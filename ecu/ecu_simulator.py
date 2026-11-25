@@ -1,0 +1,1381 @@
+
+import queue
+import threading
+import time
+
+from ecu.did_manager import DIDManager
+from ecu.dtc_manager import DTCManager
+from ecu.ecu_state import ECUState
+from ecu.security_access import SecurityAccess
+
+
+class ECUSimulator:
+    """Procesează cereri UDS pentru un ECU virtual."""
+
+    FUEL_PUMP_DID = 0xF200
+    COOLING_FAN_DID = 0xF201
+    WARNING_LAMP_DID = 0xF202
+
+    DYNAMIC_DID_MIN = 0xF300
+    DYNAMIC_DID_MAX = 0xF3FF
+
+    MEMORY_BASE_ADDRESS = 0x10000000
+    MEMORY_SIZE = 4096
+
+    # Intervalele sunt convenții pentru simulator.
+    ROE_TIMER_INTERVALS = {
+        0x01: 1.000,
+        0x02: 0.300,
+        0x03: 0.025,
+    }
+
+    def __init__(self, vin="WVWZZZ1JZXW000001"):
+        self.state = ECUState()
+        self.did_manager = DIDManager(self.state, vin)
+        self.dtc_manager = DTCManager()
+        self.security = SecurityAccess(self.state)
+
+        self.communication_control_type = 0x00
+        self.communication_type = 0x01
+        self.rx_enabled = True
+        self.tx_enabled = True
+
+        self.memory = bytearray(
+            index & 0xFF for index in range(self.MEMORY_SIZE)
+        )
+
+        self.routines = {
+            0x0201: {
+                "name": "ECU Self-Test",
+                "status": "not_started",
+                "result": 0x00,
+            },
+            0x0202: {
+                "name": "Engine System Test",
+                "status": "not_started",
+                "result": 0x00,
+            },
+            0x0203: {
+                "name": "Communication Test",
+                "status": "not_started",
+                "result": 0x00,
+            },
+        }
+
+        self.outputs = {
+            self.FUEL_PUMP_DID: {
+                "name": "Fuel Pump",
+                "default": 0x00,
+                "value": 0x00,
+                "control_parameter": 0x00,
+            },
+            self.COOLING_FAN_DID: {
+                "name": "Cooling Fan",
+                "default": 0x00,
+                "value": 0x00,
+                "control_parameter": 0x00,
+            },
+            self.WARNING_LAMP_DID: {
+                "name": "Warning Lamp",
+                "default": 0x00,
+                "value": 0x00,
+                "control_parameter": 0x00,
+            },
+        }
+
+        self.dynamic_dids = {}
+
+        # --------------------------------------------------
+        # RESPONSE ON EVENT - SERVICE 0x86
+        # --------------------------------------------------
+
+        self._roe_lock = threading.RLock()
+
+        # Configurările evenimentelor.
+        self._roe_events = {}
+
+        # Identificator unic pentru fiecare configurare.
+        self._roe_next_event_id = 1
+
+        # Coada FIFO cu răspunsurile asincrone.
+        self._roe_notification_queue = queue.Queue()
+
+        # Starea anterioară a DTC-urilor.
+        self._roe_last_dtc_snapshot = {}
+
+        # Starea anterioară a DID-urilor monitorizate.
+        self._roe_last_did_values = {}
+
+        # Ultimul moment de declanșare pentru fiecare timer.
+        self._roe_timer_deadlines = {}
+
+    @staticmethod
+    def negative_response(service_id, nrc):
+        return bytes([0x7F, service_id, nrc])
+
+    def process_request(self, request):
+        """Procesează o cerere UDS și returnează răspunsul."""
+
+        if not isinstance(request, (bytes, bytearray)) or len(request) == 0:
+            raise ValueError("Cerere UDS invalidă sau goală.")
+
+        request = bytes(request)
+        service_id = request[0]
+
+        handlers = {
+            0x10: self._diagnostic_session_control,
+            0x11: self._ecu_reset,
+            0x14: self._clear_diagnostic_information,
+            0x19: self._read_dtc_information,
+            0x22: self._read_data_by_identifier,
+            0x23: self._read_memory_by_address,
+            0x27: self._security_access,
+            0x28: self._communication_control,
+            0x2C: self._dynamically_define_data_identifier,
+            0x2F: self._input_output_control_by_identifier,
+            0x31: self._routine_control,
+            0x3D: self._write_memory_by_address,
+            0x3E: self._tester_present,
+            0x85: self._control_dtc_setting,
+            0x86: self._response_on_event,
+        }
+
+        handler = handlers.get(service_id)
+
+        if handler is None:
+            return self.negative_response(service_id, 0x11)
+
+        try:
+            return handler(request)
+        except (ValueError, OverflowError):
+            return self.negative_response(service_id, 0x31)
+
+    # --------------------------------------------------
+    # DIAGNOSTIC SESSION CONTROL - SERVICE 0x10
+    # --------------------------------------------------
+
+    def _diagnostic_session_control(self, request):
+        if len(request) != 2:
+            return self.negative_response(0x10, 0x13)
+
+        session = request[1] & 0x7F
+
+        if session not in (0x01, 0x02, 0x03):
+            return self.negative_response(0x10, 0x12)
+
+        self.state.set_session(session)
+
+        return bytes([0x50, session, 0x00, 0x32, 0x01, 0xF4])
+
+    # --------------------------------------------------
+    # ECU RESET - SERVICE 0x11
+    # --------------------------------------------------
+
+    def _ecu_reset(self, request):
+        if len(request) != 2:
+            return self.negative_response(0x11, 0x13)
+
+        reset_type = request[1] & 0x7F
+
+        if reset_type not in (0x01, 0x02, 0x03):
+            return self.negative_response(0x11, 0x12)
+
+        self.state.reset(reset_type)
+        self.security.reset()
+
+        self.communication_control_type = 0x00
+        self.communication_type = 0x01
+        self.rx_enabled = True
+        self.tx_enabled = True
+
+        for routine in self.routines.values():
+            routine["status"] = "not_started"
+            routine["result"] = 0x00
+
+        self._reset_outputs()
+        self.dynamic_dids.clear()
+
+        return bytes([0x51, reset_type])
+
+    # --------------------------------------------------
+    # COMMUNICATION CONTROL - SERVICE 0x28
+    # --------------------------------------------------
+
+    def _communication_control(self, request):
+        if len(request) != 3:
+            return self.negative_response(0x28, 0x13)
+
+        subfunction = request[1]
+        control_type = subfunction & 0x7F
+        communication_type = request[2]
+
+        if control_type not in (0x00, 0x01, 0x02, 0x03):
+            return self.negative_response(0x28, 0x12)
+
+        if communication_type not in (0x01, 0x02, 0x03):
+            return self.negative_response(0x28, 0x31)
+
+        if control_type == 0x00:
+            self.rx_enabled = True
+            self.tx_enabled = True
+        elif control_type == 0x01:
+            self.rx_enabled = True
+            self.tx_enabled = False
+        elif control_type == 0x02:
+            self.rx_enabled = False
+            self.tx_enabled = True
+        elif control_type == 0x03:
+            self.rx_enabled = False
+            self.tx_enabled = False
+
+        self.communication_control_type = control_type
+        self.communication_type = communication_type
+
+        if subfunction & 0x80:
+            return None
+
+        return bytes([0x68, control_type])
+
+    # --------------------------------------------------
+    # DYNAMICALLY DEFINE DATA IDENTIFIER - SERVICE 0x2C
+    # --------------------------------------------------
+
+    def _dynamically_define_data_identifier(self, request):
+        """Procesează UDS Dynamically Define Data Identifier."""
+
+        if len(request) < 2:
+            return self.negative_response(0x2C, 0x13)
+
+        subfunction = request[1]
+        control_type = subfunction & 0x7F
+
+        if control_type == 0x01:
+            if len(request) != 8:
+                return self.negative_response(0x2C, 0x13)
+
+            dynamic_did = int.from_bytes(request[2:4], "big")
+            source_did = int.from_bytes(request[4:6], "big")
+            position = request[6]
+            memory_size = request[7]
+
+            if not self.DYNAMIC_DID_MIN <= dynamic_did <= self.DYNAMIC_DID_MAX:
+                return self.negative_response(0x2C, 0x31)
+
+            if position == 0 or memory_size == 0:
+                return self.negative_response(0x2C, 0x31)
+
+            source_value = self.did_manager.read_did(source_did)
+
+            if source_value is None:
+                return self.negative_response(0x2C, 0x31)
+
+            source_value = bytes(source_value)
+
+            start = position - 1
+            end = start + memory_size
+
+            if end > len(source_value):
+                return self.negative_response(0x2C, 0x31)
+
+            self.dynamic_dids[dynamic_did] = {
+                "type": "identifier",
+                "source_did": source_did,
+                "position": start,
+                "memory_size": memory_size,
+            }
+
+            response = bytes([
+                0x6C,
+                0x01,
+                (dynamic_did >> 8) & 0xFF,
+                dynamic_did & 0xFF,
+            ])
+
+            if subfunction & 0x80:
+                return None
+
+            return response
+
+        elif control_type == 0x02:
+            if len(request) < 6:
+                return self.negative_response(0x2C, 0x13)
+
+            dynamic_did = int.from_bytes(request[2:4], "big")
+            address_and_length_format = request[4]
+
+            address_length = (
+                ((address_and_length_format >> 4) & 0x0F) + 1
+            )
+            memory_size_length = (
+                (address_and_length_format & 0x0F) + 1
+            )
+
+            if address_length > 4 or memory_size_length > 4:
+                return self.negative_response(0x2C, 0x31)
+
+            expected_length = 5 + address_length + memory_size_length
+
+            if len(request) != expected_length:
+                return self.negative_response(0x2C, 0x13)
+
+            address_start = 5
+            address_end = address_start + address_length
+            size_end = address_end + memory_size_length
+
+            address = int.from_bytes(
+                request[address_start:address_end],
+                "big"
+            )
+
+            memory_size = int.from_bytes(
+                request[address_end:size_end],
+                "big"
+            )
+
+            if not self.DYNAMIC_DID_MIN <= dynamic_did <= self.DYNAMIC_DID_MAX:
+                return self.negative_response(0x2C, 0x31)
+
+            if memory_size == 0:
+                return self.negative_response(0x2C, 0x31)
+
+            memory_offset = address - self.MEMORY_BASE_ADDRESS
+            memory_end = memory_offset + memory_size
+
+            if memory_offset < 0 or memory_end > len(self.memory):
+                return self.negative_response(0x2C, 0x31)
+
+            self.dynamic_dids[dynamic_did] = {
+                "type": "memory_address",
+                "address": address,
+                "memory_size": memory_size,
+            }
+
+            response = bytes([
+                0x6C,
+                0x02,
+                (dynamic_did >> 8) & 0xFF,
+                dynamic_did & 0xFF,
+            ])
+
+            if subfunction & 0x80:
+                return None
+
+            return response
+
+        elif control_type == 0x03:
+            if len(request) != 4:
+                return self.negative_response(0x2C, 0x13)
+
+            dynamic_did = int.from_bytes(request[2:4], "big")
+
+            if dynamic_did not in self.dynamic_dids:
+                return self.negative_response(0x2C, 0x31)
+
+            del self.dynamic_dids[dynamic_did]
+
+            response = bytes([
+                0x6C,
+                0x03,
+                (dynamic_did >> 8) & 0xFF,
+                dynamic_did & 0xFF,
+            ])
+
+            if subfunction & 0x80:
+                return None
+
+            return response
+
+        return self.negative_response(0x2C, 0x12)
+
+    # --------------------------------------------------
+    # INPUT OUTPUT CONTROL - SERVICE 0x2F
+    # --------------------------------------------------
+
+    def _reset_outputs(self):
+        for output in self.outputs.values():
+            output["value"] = output["default"]
+            output["control_parameter"] = 0x00
+
+    def _input_output_control_by_identifier(self, request):
+        if len(request) < 4:
+            return self.negative_response(0x2F, 0x13)
+
+        did = int.from_bytes(request[1:3], byteorder="big")
+        control_parameter = request[3]
+        control_option_record = request[4:]
+
+        output = self.outputs.get(did)
+
+        if output is None:
+            return self.negative_response(0x2F, 0x31)
+
+        if control_parameter not in (0x00, 0x01, 0x02, 0x03):
+            return self.negative_response(0x2F, 0x12)
+
+        if control_parameter == 0x00:
+            if control_option_record:
+                return self.negative_response(0x2F, 0x13)
+
+            output["value"] = output["default"]
+            output["control_parameter"] = 0x00
+
+        elif control_parameter == 0x01:
+            if control_option_record:
+                return self.negative_response(0x2F, 0x13)
+
+            output["value"] = output["default"]
+            output["control_parameter"] = 0x01
+
+        elif control_parameter == 0x02:
+            if control_option_record:
+                return self.negative_response(0x2F, 0x13)
+
+            output["control_parameter"] = 0x02
+
+        elif control_parameter == 0x03:
+            if len(control_option_record) != 1:
+                return self.negative_response(0x2F, 0x13)
+
+            requested_value = control_option_record[0]
+
+            if requested_value not in (0x00, 0x01):
+                return self.negative_response(0x2F, 0x31)
+
+            output["value"] = requested_value
+            output["control_parameter"] = 0x03
+
+        return bytes([
+            0x6F,
+            (did >> 8) & 0xFF,
+            did & 0xFF,
+            control_parameter,
+            output["value"],
+        ])
+
+    # --------------------------------------------------
+    # ROUTINE CONTROL - SERVICE 0x31
+    # --------------------------------------------------
+
+    def _routine_control(self, request):
+        if len(request) < 4:
+            return self.negative_response(0x31, 0x13)
+
+        subfunction = request[1]
+        control_type = subfunction & 0x7F
+
+        routine_id = int.from_bytes(request[2:4], byteorder="big")
+
+        if control_type not in (0x01, 0x02, 0x03):
+            return self.negative_response(0x31, 0x12)
+
+        routine = self.routines.get(routine_id)
+
+        if routine is None:
+            return self.negative_response(0x31, 0x31)
+
+        if control_type == 0x01:
+            if routine["status"] == "running":
+                return self.negative_response(0x31, 0x24)
+
+            routine["status"] = "running"
+            routine["result"] = 0x01
+
+        elif control_type == 0x02:
+            if routine["status"] != "running":
+                return self.negative_response(0x31, 0x24)
+
+            routine["status"] = "stopped"
+            routine["result"] = 0x02
+
+        elif control_type == 0x03:
+            if routine["status"] == "not_started":
+                return self.negative_response(0x31, 0x24)
+
+        response = bytes([
+            0x71,
+            control_type,
+            (routine_id >> 8) & 0xFF,
+            routine_id & 0xFF,
+            routine["result"],
+        ])
+
+        if subfunction & 0x80:
+            return None
+
+        return response
+
+    # --------------------------------------------------
+    # READ DATA BY IDENTIFIER - SERVICE 0x22
+    # --------------------------------------------------
+
+    def _read_data_by_identifier(self, request):
+        if len(request) < 3 or (len(request) - 1) % 2 != 0:
+            return self.negative_response(0x22, 0x13)
+
+        response = bytearray([0x62])
+
+        for index in range(1, len(request), 2):
+            did = int.from_bytes(request[index:index + 2], "big")
+
+            if did in self.dynamic_dids:
+                definition = self.dynamic_dids[did]
+
+                if definition["type"] == "identifier":
+                    source_value = self.did_manager.read_did(
+                        definition["source_did"]
+                    )
+
+                    if source_value is None:
+                        return self.negative_response(0x22, 0x31)
+
+                    source_value = bytes(source_value)
+
+                    start = definition["position"]
+                    end = start + definition["memory_size"]
+
+                    value = source_value[start:end]
+
+                elif definition["type"] == "memory_address":
+                    address = definition["address"]
+                    memory_size = definition["memory_size"]
+
+                    memory_offset = address - self.MEMORY_BASE_ADDRESS
+                    memory_end = memory_offset + memory_size
+
+                    if memory_offset < 0 or memory_end > len(self.memory):
+                        return self.negative_response(0x22, 0x31)
+
+                    value = bytes(
+                        self.memory[memory_offset:memory_end]
+                    )
+
+                else:
+                    return self.negative_response(0x22, 0x31)
+
+                if len(value) != definition["memory_size"]:
+                    return self.negative_response(0x22, 0x31)
+
+            else:
+                value = self.did_manager.read_did(did)
+
+                if value is None:
+                    return self.negative_response(0x22, 0x31)
+
+            response.extend(did.to_bytes(2, "big"))
+            response.extend(value)
+
+        return bytes(response)
+
+    # --------------------------------------------------
+    # READ MEMORY BY ADDRESS - SERVICE 0x23
+    # --------------------------------------------------
+
+    def _read_memory_by_address(self, request):
+        if len(request) < 3:
+            return self.negative_response(0x23, 0x13)
+
+        address_and_length_format = request[1]
+
+        address_length = (
+            ((address_and_length_format >> 4) & 0x0F) + 1
+        )
+        memory_size_length = (
+            (address_and_length_format & 0x0F) + 1
+        )
+
+        if address_length > 4 or memory_size_length > 4:
+            return self.negative_response(0x23, 0x31)
+
+        expected_length = 2 + address_length + memory_size_length
+
+        if len(request) != expected_length:
+            return self.negative_response(0x23, 0x13)
+
+        address_start = 2
+        address_end = address_start + address_length
+        size_end = address_end + memory_size_length
+
+        address = int.from_bytes(
+            request[address_start:address_end],
+            byteorder="big"
+        )
+        memory_size = int.from_bytes(
+            request[address_end:size_end],
+            byteorder="big"
+        )
+
+        if memory_size == 0:
+            return self.negative_response(0x23, 0x31)
+
+        memory_offset = address - self.MEMORY_BASE_ADDRESS
+        memory_end = memory_offset + memory_size
+
+        if memory_offset < 0 or memory_end > len(self.memory):
+            return self.negative_response(0x23, 0x31)
+
+        memory_data = bytes(self.memory[memory_offset:memory_end])
+
+        return bytes([0x63]) + memory_data
+
+    # --------------------------------------------------
+    # WRITE MEMORY BY ADDRESS - SERVICE 0x3D
+    # --------------------------------------------------
+
+    def _write_memory_by_address(self, request):
+        if len(request) < 3:
+            return self.negative_response(0x3D, 0x13)
+
+        address_and_length_format = request[1]
+
+        address_length = (
+            ((address_and_length_format >> 4) & 0x0F) + 1
+        )
+        memory_size_length = (
+            (address_and_length_format & 0x0F) + 1
+        )
+
+        if address_length > 4 or memory_size_length > 4:
+            return self.negative_response(0x3D, 0x31)
+
+        address_start = 2
+        address_end = address_start + address_length
+        size_end = address_end + memory_size_length
+
+        if len(request) < size_end:
+            return self.negative_response(0x3D, 0x13)
+
+        address = int.from_bytes(
+            request[address_start:address_end],
+            byteorder="big"
+        )
+        memory_size = int.from_bytes(
+            request[address_end:size_end],
+            byteorder="big"
+        )
+
+        if memory_size == 0:
+            return self.negative_response(0x3D, 0x31)
+
+        expected_length = size_end + memory_size
+
+        if len(request) != expected_length:
+            return self.negative_response(0x3D, 0x13)
+
+        memory_offset = address - self.MEMORY_BASE_ADDRESS
+        memory_end = memory_offset + memory_size
+
+        if memory_offset < 0 or memory_end > len(self.memory):
+            return self.negative_response(0x3D, 0x31)
+
+        data = request[size_end:]
+        self.memory[memory_offset:memory_end] = data
+
+        return (
+            bytes([0x7D, address_and_length_format])
+            + address.to_bytes(address_length, byteorder="big")
+            + memory_size.to_bytes(memory_size_length, byteorder="big")
+        )
+
+    # --------------------------------------------------
+    # SECURITY ACCESS - SERVICE 0x27
+    # --------------------------------------------------
+
+    def _security_access(self, request):
+        if len(request) < 2:
+            return self.negative_response(0x27, 0x13)
+
+        subfunction = request[1] & 0x7F
+
+        if subfunction == 0x01:
+            if len(request) != 2:
+                return self.negative_response(0x27, 0x13)
+
+            seed = self.security.generate_seed()
+            return bytes([0x67, 0x01]) + seed
+
+        if subfunction == 0x02:
+            if len(request) != 6:
+                return self.negative_response(0x27, 0x13)
+
+            if self.security._seed is None:
+                return self.negative_response(0x27, 0x24)
+
+            key = request[2:6]
+
+            if self.security.verify_key(key):
+                return bytes([0x67, 0x02])
+
+            return self.negative_response(0x27, 0x35)
+
+        return self.negative_response(0x27, 0x12)
+
+    # --------------------------------------------------
+    # TESTER PRESENT - SERVICE 0x3E
+    # --------------------------------------------------
+
+    def _tester_present(self, request):
+        if len(request) != 2:
+            return self.negative_response(0x3E, 0x13)
+
+        subfunction = request[1]
+
+        if (subfunction & 0x7F) != 0x00:
+            return self.negative_response(0x3E, 0x12)
+
+        if subfunction & 0x80:
+            return None
+
+        return bytes([0x7E, 0x00])
+
+    # --------------------------------------------------
+    # CLEAR DIAGNOSTIC INFORMATION - SERVICE 0x14
+    # --------------------------------------------------
+
+    def _clear_diagnostic_information(self, request):
+        if len(request) != 4:
+            return self.negative_response(0x14, 0x13)
+
+        if self.state.session == 0x01:
+            return self.negative_response(0x14, 0x22)
+
+        group = int.from_bytes(request[1:4], "big")
+        self.dtc_manager.clear_dtcs(group)
+
+        return bytes([0x54])
+
+    # --------------------------------------------------
+    # READ DTC INFORMATION - SERVICE 0x19
+    # --------------------------------------------------
+
+    def _read_dtc_information(self, request):
+        if len(request) != 3:
+            return self.negative_response(0x19, 0x13)
+
+        subfunction = request[1] & 0x7F
+
+        if subfunction != 0x02:
+            return self.negative_response(0x19, 0x12)
+
+        status_mask = request[2]
+
+        matching_dtcs = [
+            dtc for dtc in self.dtc_manager.get_dtcs()
+            if dtc["status"] & status_mask
+        ]
+
+        response = bytearray([0x59, 0x02, 0xFF])
+
+        for dtc in matching_dtcs:
+            response.extend(dtc["code"].to_bytes(3, "big"))
+            response.append(dtc["status"])
+
+        return bytes(response)
+
+    # --------------------------------------------------
+    # CONTROL DTC SETTING - SERVICE 0x85
+    # --------------------------------------------------
+
+    def _control_dtc_setting(self, request):
+        if len(request) != 2:
+            return self.negative_response(0x85, 0x13)
+
+        subfunction = request[1]
+        control_type = subfunction & 0x7F
+
+        if control_type not in (0x01, 0x02):
+            return self.negative_response(0x85, 0x12)
+
+        if control_type == 0x01:
+            self.dtc_manager.set_dtc_setting(True)
+        else:
+            self.dtc_manager.set_dtc_setting(False)
+
+        if subfunction & 0x80:
+            return None
+
+        return bytes([0xC5, control_type])
+
+    # --------------------------------------------------
+    # RESPONSE ON EVENT - SERVICE 0x86
+    # --------------------------------------------------
+
+    def _response_on_event(self, request):
+        """
+        Implementare ROE pentru simulator.
+
+        Formate de configurare folosite:
+          86 01 [DTC mask] [eventWindowTime] [service record...]
+          86 02 [timer type] [eventWindowTime] [service record...]
+          86 03 [DID_H] [DID_L] [eventWindowTime] [service record...]
+
+        Subfuncțiile:
+          00 = Stop
+          01 = Configure DTC event
+          02 = Configure timer event
+          03 = Configure DID event
+          04 = Report configured events
+          05 = Start
+          06 = Clear configured events
+        """
+
+        if len(request) < 2:
+            return self.negative_response(0x86, 0x13)
+
+        subfunction_byte = request[1]
+        subfunction = subfunction_byte & 0x7F
+        suppress_positive_response = bool(subfunction_byte & 0x80)
+
+        if subfunction == 0x00:
+            if len(request) != 2:
+                return self.negative_response(0x86, 0x13)
+
+            with self._roe_lock:
+                for event in self._roe_events.values():
+                    event["active"] = False
+
+                self._roe_timer_deadlines.clear()
+
+            response = bytes([0xC6, 0x00])
+
+        elif subfunction == 0x01:
+            response = self._roe_configure_dtc_event(request)
+
+        elif subfunction == 0x02:
+            response = self._roe_configure_timer_event(request)
+
+        elif subfunction == 0x03:
+            response = self._roe_configure_did_event(request)
+
+        elif subfunction == 0x04:
+            if len(request) != 2:
+                return self.negative_response(0x86, 0x13)
+
+            response = self._roe_report_events()
+
+        elif subfunction == 0x05:
+            if len(request) != 2:
+                return self.negative_response(0x86, 0x13)
+
+            response = self._roe_start_events()
+
+        elif subfunction == 0x06:
+            if len(request) != 2:
+                return self.negative_response(0x86, 0x13)
+
+            with self._roe_lock:
+                self._roe_events.clear()
+                self._roe_last_did_values.clear()
+                self._roe_last_dtc_snapshot = self._get_dtc_snapshot()
+                self._roe_timer_deadlines.clear()
+
+            response = bytes([0xC6, 0x06])
+
+        else:
+            return self.negative_response(0x86, 0x12)
+
+        if response is None:
+            return None
+
+        if response[0] == 0x7F:
+            return response
+
+        if suppress_positive_response:
+            return None
+
+        return response
+
+    def _roe_parse_common_record(self, request, parameter_length):
+        """
+        Extrage parametrii comuni pentru configurarea unui eveniment.
+
+        Returnează:
+          event_parameter
+          event_window_time
+          service_to_respond_to
+        """
+
+        minimum_length = 2 + parameter_length + 1 + 1
+
+        if len(request) < minimum_length:
+            raise ValueError("Înregistrare ROE incompletă.")
+
+        parameter_start = 2
+        parameter_end = parameter_start + parameter_length
+
+        event_parameter = request[parameter_start:parameter_end]
+        event_window_time = request[parameter_end]
+        service_record = request[parameter_end + 1:]
+
+        if not service_record:
+            raise ValueError("ServiceToRespondToRecord lipsește.")
+
+        if service_record[0] in (0x86, 0x00):
+            raise ValueError("Serviciu ROE invalid pentru notificare.")
+
+        return (
+            event_parameter,
+            event_window_time,
+            bytes(service_record),
+        )
+
+    def _roe_create_event(
+        self,
+        event_type,
+        event_parameter,
+        event_window_time,
+        service_record,
+    ):
+        """Înregistrează un eveniment nou."""
+
+        with self._roe_lock:
+            event_id = self._roe_next_event_id
+            self._roe_next_event_id += 1
+
+            event = {
+                "id": event_id,
+                "type": event_type,
+                "parameter": event_parameter,
+                "event_window_time": event_window_time,
+                "service_record": bytes(service_record),
+                "active": False,
+                "created_at": time.monotonic(),
+            }
+
+            if event_type == "did":
+                did = int.from_bytes(event_parameter, "big")
+                current_value = self._read_monitorable_did(did)
+
+                if current_value is None:
+                    return None
+
+                self._roe_last_did_values[event_id] = current_value
+
+            elif event_type == "dtc":
+                self._roe_last_dtc_snapshot = self._get_dtc_snapshot()
+
+            self._roe_events[event_id] = event
+
+            return event_id
+
+    def _roe_configure_dtc_event(self, request):
+        try:
+            parameters, window, service_record = (
+                self._roe_parse_common_record(request, 1)
+            )
+
+            status_mask = parameters[0]
+
+            if status_mask == 0:
+                return self.negative_response(0x86, 0x31)
+
+            event_id = self._roe_create_event(
+                "dtc",
+                parameters,
+                window,
+                service_record,
+            )
+
+            if event_id is None:
+                return self.negative_response(0x86, 0x31)
+
+            return bytes([0xC6, 0x01, status_mask])
+
+        except ValueError:
+            return self.negative_response(0x86, 0x13)
+
+    def _roe_configure_timer_event(self, request):
+        try:
+            parameters, window, service_record = (
+                self._roe_parse_common_record(request, 1)
+            )
+
+            timer_type = parameters[0]
+
+            if timer_type not in self.ROE_TIMER_INTERVALS:
+                return self.negative_response(0x86, 0x31)
+
+            event_id = self._roe_create_event(
+                "timer",
+                parameters,
+                window,
+                service_record,
+            )
+
+            if event_id is None:
+                return self.negative_response(0x86, 0x31)
+
+            return bytes([0xC6, 0x02, timer_type])
+
+        except ValueError:
+            return self.negative_response(0x86, 0x13)
+
+    def _roe_configure_did_event(self, request):
+        try:
+            parameters, window, service_record = (
+                self._roe_parse_common_record(request, 2)
+            )
+
+            did = int.from_bytes(parameters, "big")
+
+            current_value = self._read_monitorable_did(did)
+
+            if current_value is None:
+                return self.negative_response(0x86, 0x31)
+
+            event_id = self._roe_create_event(
+                "did",
+                parameters,
+                window,
+                service_record,
+            )
+
+            if event_id is None:
+                return self.negative_response(0x86, 0x31)
+
+            return bytes([
+                0xC6,
+                0x03,
+                (did >> 8) & 0xFF,
+                did & 0xFF,
+            ])
+
+        except ValueError:
+            return self.negative_response(0x86, 0x13)
+
+    def _roe_start_events(self):
+        now = time.monotonic()
+        started = 0
+
+        with self._roe_lock:
+            for event_id, event in self._roe_events.items():
+                event["active"] = True
+                started += 1
+
+                if event["type"] == "timer":
+                    timer_type = event["parameter"][0]
+                    interval = self.ROE_TIMER_INTERVALS[timer_type]
+                    self._roe_timer_deadlines[event_id] = now + interval
+
+                elif event["type"] == "did":
+                    did = int.from_bytes(event["parameter"], "big")
+                    self._roe_last_did_values[event_id] = (
+                        self._read_monitorable_did(did)
+                    )
+
+            self._roe_last_dtc_snapshot = self._get_dtc_snapshot()
+
+        if started == 0:
+            return self.negative_response(0x86, 0x24)
+
+        return bytes([0xC6, 0x05])
+
+    def _roe_report_events(self):
+        """Raportează configurările evenimentelor."""
+
+        response = bytearray([0xC6, 0x04])
+
+        with self._roe_lock:
+            events = list(self._roe_events.values())
+
+            response.append(len(events) & 0xFF)
+
+            for event in events:
+                event_type = event["type"]
+
+                type_code = {
+                    "dtc": 0x01,
+                    "timer": 0x02,
+                    "did": 0x03,
+                }[event_type]
+
+                response.extend([
+                    event["id"] & 0xFF,
+                    type_code,
+                    0x01 if event["active"] else 0x00,
+                    event["event_window_time"],
+                ])
+
+                response.extend(event["parameter"])
+
+        return bytes(response)
+
+    # --------------------------------------------------
+    # RESPONSE ON EVENT - MONITORING
+    # --------------------------------------------------
+
+    def _get_dtc_snapshot(self):
+        """Returnează o copie simplă a stării DTC."""
+
+        return {
+            dtc["code"]: dtc["status"]
+            for dtc in self.dtc_manager.get_dtcs()
+        }
+
+    def _read_monitorable_did(self, did):
+        """Citește DID-uri standard sau DID-uri dinamice."""
+
+        if did in self.dynamic_dids:
+            definition = self.dynamic_dids[did]
+
+            if definition["type"] == "identifier":
+                source = self.did_manager.read_did(
+                    definition["source_did"]
+                )
+
+                if source is None:
+                    return None
+
+                start = definition["position"]
+                end = start + definition["memory_size"]
+                value = bytes(source)[start:end]
+
+                if len(value) != definition["memory_size"]:
+                    return None
+
+                return value
+
+            if definition["type"] == "memory_address":
+                offset = (
+                    definition["address"] - self.MEMORY_BASE_ADDRESS
+                )
+                end = offset + definition["memory_size"]
+
+                if offset < 0 or end > len(self.memory):
+                    return None
+
+                return bytes(self.memory[offset:end])
+
+            return None
+
+        value = self.did_manager.read_did(did)
+
+        if value is None:
+            return None
+
+        return bytes(value)
+
+    def _roe_execute_service_record(self, event):
+        """
+        Execută serviciul configurat și pune răspunsul în coada FIFO.
+
+        Răspunsurile negative nu sunt trimise ca notificări.
+        """
+
+        service_record = event["service_record"]
+
+        try:
+            response = self.process_request(service_record)
+        except Exception:
+            return
+
+        if response is None:
+            return
+
+        response = bytes(response)
+
+        if not response or response[0] == 0x7F:
+            return
+
+        notification = {
+            "event_id": event["id"],
+            "event_type": event["type"],
+            "request": service_record,
+            "response": response,
+            "timestamp": time.time(),
+        }
+
+        self._roe_notification_queue.put(notification)
+
+    def _roe_check_dtc_events(self):
+        current_snapshot = self._get_dtc_snapshot()
+
+        with self._roe_lock:
+            previous_snapshot = self._roe_last_dtc_snapshot
+            self._roe_last_dtc_snapshot = current_snapshot
+
+            active_events = [
+                dict(event)
+                for event in self._roe_events.values()
+                if event["active"] and event["type"] == "dtc"
+            ]
+
+        for event in active_events:
+            status_mask = event["parameter"][0]
+
+            changed_codes = set(current_snapshot) | set(previous_snapshot)
+
+            triggered = False
+
+            for code in changed_codes:
+                old_status = previous_snapshot.get(code)
+                new_status = current_snapshot.get(code)
+
+                if old_status == new_status:
+                    continue
+
+                if new_status is not None and new_status & status_mask:
+                    triggered = True
+                    break
+
+            if triggered:
+                self._roe_execute_service_record(event)
+
+    def _roe_check_did_events(self):
+        with self._roe_lock:
+            active_events = [
+                dict(event)
+                for event in self._roe_events.values()
+                if event["active"] and event["type"] == "did"
+            ]
+
+        for event in active_events:
+            event_id = event["id"]
+            did = int.from_bytes(event["parameter"], "big")
+            current_value = self._read_monitorable_did(did)
+
+            if current_value is None:
+                continue
+
+            with self._roe_lock:
+                previous_value = self._roe_last_did_values.get(event_id)
+                self._roe_last_did_values[event_id] = current_value
+
+            if previous_value is not None and current_value != previous_value:
+                self._roe_execute_service_record(event)
+
+    def _roe_check_timer_events(self):
+        now = time.monotonic()
+        due_events = []
+
+        with self._roe_lock:
+            for event_id, event in self._roe_events.items():
+                if not event["active"] or event["type"] != "timer":
+                    continue
+
+                deadline = self._roe_timer_deadlines.get(event_id)
+
+                if deadline is None or now < deadline:
+                    continue
+
+                timer_type = event["parameter"][0]
+                interval = self.ROE_TIMER_INTERVALS[timer_type]
+
+                # Evităm acumularea excesivă de declanșări.
+                self._roe_timer_deadlines[event_id] = now + interval
+                due_events.append(dict(event))
+
+        for event in due_events:
+            self._roe_execute_service_record(event)
+
+    def check_response_on_event_conditions(self):
+        """
+        Verifică evenimentele configurate.
+
+        Va fi apelată periodic de adaptorul CAN, astfel încât simulatorul
+        să poată genera notificări fără o a doua citire a magistralei CAN.
+        """
+
+        self._roe_check_dtc_events()
+        self._roe_check_did_events()
+        self._roe_check_timer_events()
+
+    def get_pending_response_on_event(self):
+        """
+        Returnează următoarea notificare asincronă sau None.
+
+        Această metodă va fi utilizată ulterior de ECUCANAdapter.
+        """
+
+        self.check_response_on_event_conditions()
+
+        try:
+            return self._roe_notification_queue.get_nowait()
+        except queue.Empty:
+            return None
+
+    def get_response_on_event_queue_size(self):
+        return self._roe_notification_queue.qsize()
+
+    def clear_response_on_event_queue(self):
+        while True:
+            try:
+                self._roe_notification_queue.get_nowait()
+            except queue.Empty:
+                break
+
+    # --------------------------------------------------
+    # PUBLIC DTC API
+    # --------------------------------------------------
+
+    def add_dtc(self, code, status=0x2F):
+        return self.dtc_manager.add_dtc(code, status)
+
+    def remove_dtc(self, code):
+        return self.dtc_manager.remove_dtc(code)
+
+    # --------------------------------------------------
+    # ECU STATUS
+    # --------------------------------------------------
+
+    def get_status(self):
+        """Returnează o copie a parametrilor principali ECU."""
+
+        self.check_response_on_event_conditions()
+
+        with self._roe_lock:
+            roe_events = {
+                event_id: {
+                    "type": event["type"],
+                    "parameter": bytes(event["parameter"]),
+                    "event_window_time": event["event_window_time"],
+                    "service_record": bytes(event["service_record"]),
+                    "active": event["active"],
+                }
+                for event_id, event in self._roe_events.items()
+            }
+
+        return {
+            "session": self.state.session,
+            "security_unlocked": self.state.security_unlocked,
+            "ignition_on": self.state.ignition_on,
+            "engine_running": self.state.engine_running,
+            "voltage": self.state.voltage,
+            "coolant_temperature": self.state.coolant_temperature,
+            "engine_rpm": self.state.engine_rpm,
+            "vehicle_speed": self.state.vehicle_speed,
+            "dtc_count": self.dtc_manager.get_dtc_count(),
+            "dtc_setting_enabled": (
+                self.dtc_manager.is_dtc_setting_enabled()
+            ),
+            "reset_count": self.state.reset_count,
+            "communication_control_type": self.communication_control_type,
+            "communication_type": self.communication_type,
+            "rx_enabled": self.rx_enabled,
+            "tx_enabled": self.tx_enabled,
+            "routines": {
+                routine_id: {
+                    "name": routine["name"],
+                    "status": routine["status"],
+                    "result": routine["result"],
+                }
+                for routine_id, routine in self.routines.items()
+            },
+            "outputs": {
+                did: {
+                    "name": output["name"],
+                    "value": output["value"],
+                    "control_parameter": output["control_parameter"],
+                }
+                for did, output in self.outputs.items()
+            },
+            "dynamic_dids": {
+                did: dict(definition)
+                for did, definition in self.dynamic_dids.items()
+            },
+            "roe": {
+                "configured_events": roe_events,
+                "notification_queue_size": (
+                    self._roe_notification_queue.qsize()
+                ),
+            },
+        }
