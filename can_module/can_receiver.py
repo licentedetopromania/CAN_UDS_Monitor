@@ -8,17 +8,7 @@ from PySide6.QtCore import QThread, Signal
 
 
 class CANReceiver(QThread):
-    """
-    Receptor CAN central.
-
-    Responsabilități:
-    - Citește cadrele CAN într-un singur thread.
-    - Păstrează mesajele pentru consumatorii UDS.
-    - Permite recepționarea cadrelor Flow Control de către ISOTPHandler.
-    - Gestionează Flow Control automat pentru răspunsurile ECU Multi Frame.
-    - Detectează notificările ROE pasive.
-    - Asamblează notificările ISO-TP Multi Frame.
-    """
+    """Receptor CAN central pentru mesaje UDS, ISO-TP și notificări ROE."""
 
     message_received = Signal(object)
     error_occurred = Signal(str)
@@ -35,7 +25,6 @@ class CANReceiver(QThread):
         self.bus = bus
 
         self._running = Event()
-
         self._messages = deque(maxlen=10000)
         self._condition = Condition()
 
@@ -45,10 +34,17 @@ class CANReceiver(QThread):
         self._uds_transaction_active = False
 
         self._roe_notification_callback = None
+        self._uds_unsolicited_response_callback = None
 
+        # Cererea testerului și fereastra de răspuns întârziat.
         self._solicited_response_pending = False
         self._solicited_deadline = 0.0
-        self._solicited_timeout = 2.0
+        self._solicited_timeout = 5.0
+        self._last_tester_service_id = None
+
+        # True numai dacă cererea a fost trimisă în timpul
+        # unei tranzacții UDS active.
+        self._solicited_request_was_transactional = False
 
         self._passive_assembly = None
         self._passive_timeout = 2.0
@@ -58,14 +54,10 @@ class CANReceiver(QThread):
     # =========================================================
 
     def start(self, *args, **kwargs):
-        """Activează receptorul înainte de pornirea thread-ului Qt."""
-
         self._running.set()
-
         return super().start(*args, **kwargs)
 
     def run(self):
-        """Bucla principală de recepție CAN."""
 
         while self._running.is_set():
 
@@ -88,9 +80,7 @@ class CANReceiver(QThread):
                     self.message_received.emit(message)
 
             except Exception as error:
-
                 self.error_occurred.emit(str(error))
-
                 time.sleep(0.05)
 
         with self._condition:
@@ -99,12 +89,6 @@ class CANReceiver(QThread):
         self.receiver_stopped.emit()
 
     def stop(self, timeout=3000):
-        """
-        Oprește receptorul și așteaptă terminarea thread-ului.
-
-        Returnează True dacă thread-ul s-a oprit.
-        Returnează False dacă timeout-ul a expirat.
-        """
 
         self._running.clear()
 
@@ -121,25 +105,15 @@ class CANReceiver(QThread):
     # =========================================================
 
     def set_roe_notification_callback(self, callback):
-        """Configurează callback-ul pentru notificările ROE."""
-
         self._roe_notification_callback = callback
 
-    def set_uds_transaction_active(self, active):
-        """
-        Marchează existența unei tranzacții UDS active.
+    def set_uds_unsolicited_response_callback(self, callback):
+        self._uds_unsolicited_response_callback = callback
 
-        În timpul unei tranzacții UDS, cadrele ECU sunt lăsate
-        în coada normală pentru ISOTPHandler.
-        """
+    def set_uds_transaction_active(self, active):
 
         with self._state_lock:
-
             self._uds_transaction_active = bool(active)
-
-            if not active:
-                self._solicited_response_pending = False
-                self._solicited_deadline = 0.0
 
     def _is_uds_transaction_active(self):
 
@@ -151,7 +125,6 @@ class CANReceiver(QThread):
     # =========================================================
 
     def _handle_tester_request(self, message):
-        """Detectează o cerere transmisă de tester."""
 
         if message.arbitration_id != self.TESTER_REQUEST_ID:
             return
@@ -159,17 +132,35 @@ class CANReceiver(QThread):
         if message.is_extended_id or not message.data:
             return
 
-        frame_type = message.data[0] >> 4
+        data = bytes(message.data)
+        frame_type = data[0] >> 4
 
-        if frame_type not in (0, 1):
+        service_id = None
+
+        if frame_type == 0x0:
+            length = data[0] & 0x0F
+
+            if length >= 1 and len(data) >= 2:
+                service_id = data[1]
+
+        elif frame_type == 0x1:
+
+            if len(data) >= 3:
+                service_id = data[2]
+
+        if service_id is None:
             return
 
         with self._state_lock:
-
+            self._last_tester_service_id = service_id
             self._solicited_response_pending = True
-
             self._solicited_deadline = (
                 time.monotonic() + self._solicited_timeout
+            )
+
+            # Memorăm dacă cererea a aparținut unei tranzacții.
+            self._solicited_request_was_transactional = (
+                self._uds_transaction_active
             )
 
     def _has_solicited_response_pending(self):
@@ -180,18 +171,21 @@ class CANReceiver(QThread):
                 self._solicited_response_pending
                 and time.monotonic() > self._solicited_deadline
             ):
-
-                self._solicited_response_pending = False
-                self._solicited_deadline = 0.0
+                self._clear_solicited_response_locked()
 
             return self._solicited_response_pending
+
+    def _clear_solicited_response_locked(self):
+
+        self._solicited_response_pending = False
+        self._solicited_deadline = 0.0
+        self._last_tester_service_id = None
+        self._solicited_request_was_transactional = False
 
     def _complete_solicited_response(self):
 
         with self._state_lock:
-
-            self._solicited_response_pending = False
-            self._solicited_deadline = 0.0
+            self._clear_solicited_response_locked()
 
     def _expire_solicited_response(self):
 
@@ -201,86 +195,157 @@ class CANReceiver(QThread):
                 self._solicited_response_pending
                 and time.monotonic() > self._solicited_deadline
             ):
+                self._clear_solicited_response_locked()
 
-                self._solicited_response_pending = False
-                self._solicited_deadline = 0.0
+    def _get_matching_request_type(self, payload):
+        """
+        Returnează:
+            None: nu există cerere corespunzătoare.
+            False: cerere normală, fără tranzacție UDS activă.
+            True: cerere trimisă în timpul unei tranzacții UDS.
+        """
+
+        payload = bytes(payload)
+
+        if not payload:
+            return None
+
+        with self._state_lock:
+
+            if not self._solicited_response_pending:
+                return None
+
+            if time.monotonic() > self._solicited_deadline:
+                self._clear_solicited_response_locked()
+                return None
+
+            request_sid = self._last_tester_service_id
+
+            if request_sid is None:
+                return None
+
+            positive_sid = (request_sid + 0x40) & 0xFF
+
+            matches = payload[0] == positive_sid
+
+            if (
+                len(payload) >= 2
+                and payload[0] == 0x7F
+                and payload[1] == request_sid
+            ):
+                matches = True
+
+            if not matches:
+                return None
+
+            return self._solicited_request_was_transactional
 
     # =========================================================
     # CAN MESSAGE PROCESSING
     # =========================================================
 
     def _handle_incoming_message(self, message):
-        """
-        Procesează cadrele CAN.
 
-        True:
-            Mesajul a fost consumat intern.
-
-        False:
-            Mesajul trebuie păstrat în coada normală.
-        """
-
-        # Detectăm cererile testerului.
+        # Cererile testerului sunt păstrate în coada normală.
         if message.arbitration_id == self.TESTER_REQUEST_ID:
 
             self._handle_tester_request(message)
 
             return False
 
-        # Procesăm numai răspunsurile ECU standard.
         if (
             message.arbitration_id != self.ECU_RESPONSE_ID
             or message.is_extended_id
             or not message.data
         ):
-
             return False
 
         frame_type = message.data[0] >> 4
 
-        # IMPORTANT:
-        # Flow Control primit de la ECU trebuie păstrat în coadă.
-        # ISOTPHandler._wait_for_flow_control() îl consumă.
+        # Flow Control primit de la ECU trebuie să ajungă
+        # la ISOTPHandler.
         if frame_type == 3:
             return False
 
-        # ECU a trimis First Frame.
-        # Trimitem FC imediat, inclusiv pentru răspunsurile UDS.
+        # Pentru First Frame trimitem FC automat.
         if frame_type == 1:
-
             self._send_automatic_flow_control()
 
-        # Dacă există o tranzacție UDS activă, toate cadrele
-        # trebuie să ajungă la ISOTPHandler.
+        # În timpul unei tranzacții active, toate cadrele ECU
+        # sunt păstrate pentru ISOTPHandler.
         if self._is_uds_transaction_active():
 
             self._passive_assembly = None
 
+            if frame_type == 0:
+                data = bytes(message.data)
+
+                if len(data) >= 2:
+                    length = data[0] & 0x0F
+
+                    if 0 < length <= len(data) - 1:
+                        payload = data[1:1 + length]
+
+                        if self._get_matching_request_type(payload) is not None:
+                            self._complete_solicited_response()
+
+            elif frame_type == 1:
+                data = bytes(message.data)
+
+                if len(data) >= 4:
+                    payload_prefix = data[2:8]
+
+                    if (
+                        self._get_matching_request_type(payload_prefix)
+                        is not None
+                    ):
+                        self._complete_solicited_response()
+
             return False
 
-        # Continuăm asamblarea unei notificări Multi Frame.
+        # Continuăm asamblarea unui mesaj pasiv Multi Frame.
         if (
             self._passive_assembly is not None
             and frame_type == 2
         ):
-
             return self._handle_passive_consecutive_frame(message)
 
-        # Dacă a început un mesaj nou, abandonăm asamblarea veche.
         if self._passive_assembly is not None:
-
             self._passive_assembly = None
 
-        # Single Frame.
         if frame_type == 0:
-
             return self._handle_single_frame(message)
 
-        # First Frame.
         if frame_type == 1:
-
             return self._handle_first_frame(message)
 
+        return False
+
+    # =========================================================
+    # PASSIVE PAYLOAD CLASSIFICATION
+    # =========================================================
+
+    def _classify_passive_payload(self, payload, source):
+
+        request_type = self._get_matching_request_type(payload)
+
+        if request_type is None:
+            self._queue_passive_notification(
+                payload,
+                source=source,
+            )
+            return True
+
+        if request_type:
+            # Cererea a fost trimisă în timpul unei tranzacții
+            # active, dar răspunsul a sosit după tranzacție.
+            self._queue_unsolicited_uds_response(payload)
+            self._complete_solicited_response()
+            return True
+
+        # Cerere normală, fără tranzacție UDS activă.
+        # Păstrăm cadrul original în coada CAN.
+        self._complete_solicited_response()
         return False
 
     # =========================================================
@@ -302,24 +367,12 @@ class CANReceiver(QThread):
         if len(data) < length + 1:
             return True
 
-        # Răspuns solicitat de tester.
-        if (
-            self._is_uds_transaction_active()
-            or self._has_solicited_response_pending()
-        ):
-
-            self._complete_solicited_response()
-
-            return False
-
         payload = data[1:1 + length]
 
-        self._queue_passive_notification(
+        return self._classify_passive_payload(
             payload,
             source="passive_single_frame",
         )
-
-        return True
 
     # =========================================================
     # MULTI FRAME - FIRST FRAME
@@ -337,42 +390,42 @@ class CANReceiver(QThread):
             | data[1]
         )
 
-        if total_length <= 6:
+        if total_length <= 6 or total_length > 4095:
             return True
 
-        if total_length > 4095:
-            return True
+        initial_payload = bytearray(data[2:])
 
-        # Un răspuns solicitat nu trebuie asamblat aici.
-        if (
-            self._is_uds_transaction_active()
-            or self._has_solicited_response_pending()
-        ):
+        request_type = self._get_matching_request_type(
+            initial_payload
+        )
 
-            return False
+        if request_type is None:
+            classification = "roe"
+            passthrough = False
+
+        elif request_type:
+            classification = "uds"
+            passthrough = False
+
+        else:
+            # Cerere normală fără tranzacție activă.
+            # Toate cadrele trebuie păstrate pentru consumator.
+            classification = "uds"
+            passthrough = True
 
         self._passive_assembly = {
-
             "total_length": total_length,
-
-            "payload": bytearray(data[2:]),
-
+            "payload": initial_payload,
             "expected_sequence": 1,
-
-            "deadline": (
-                time.monotonic() + self._passive_timeout
-            ),
-
+            "classification": classification,
+            "passthrough": passthrough,
+            "deadline": time.monotonic() + self._passive_timeout,
         }
 
-        if (
-            len(self._passive_assembly["payload"])
-            >= total_length
-        ):
+        if len(initial_payload) >= total_length:
+            return self._finish_passive_assembly()
 
-            self._finish_passive_assembly()
-
-        return True
+        return not passthrough
 
     # =========================================================
     # MULTI FRAME - CONSECUTIVE FRAME
@@ -388,17 +441,13 @@ class CANReceiver(QThread):
         data = bytes(message.data)
 
         if len(data) < 2:
-
             self._passive_assembly = None
-
             return True
 
         sequence = data[0] & 0x0F
 
         if sequence != assembly["expected_sequence"]:
-
             self._passive_assembly = None
-
             return True
 
         assembly["payload"].extend(data[1:])
@@ -411,36 +460,57 @@ class CANReceiver(QThread):
             time.monotonic() + self._passive_timeout
         )
 
-        if (
-            len(assembly["payload"])
-            >= assembly["total_length"]
-        ):
+        if len(assembly["payload"]) >= assembly["total_length"]:
+            return self._finish_passive_assembly()
 
-            self._finish_passive_assembly()
-
-        return True
+        return not assembly["passthrough"]
 
     def _finish_passive_assembly(self):
 
         assembly = self._passive_assembly
-
         self._passive_assembly = None
 
         if assembly is None:
-            return
+            return True
 
         payload = bytes(
-            assembly["payload"][
-                :assembly["total_length"]
-            ]
+            assembly["payload"][:assembly["total_length"]]
         )
 
-        if payload:
+        if not payload:
+            return True
 
+        # Cadre Multi Frame destinat consumatorului normal.
+        if assembly["passthrough"]:
+            self._complete_solicited_response()
+            return False
+
+        if assembly["classification"] == "uds":
+
+            request_type = self._get_matching_request_type(payload)
+
+            if request_type:
+                self._queue_unsolicited_uds_response(payload)
+                self._complete_solicited_response()
+
+            elif request_type is False:
+                # Cererea nu a aparținut unei tranzacții.
+                # Nu clasificăm răspunsul ca ROE.
+                self._complete_solicited_response()
+
+            else:
+                self._queue_passive_notification(
+                    payload,
+                    source="passive_multi_frame",
+                )
+
+        else:
             self._queue_passive_notification(
                 payload,
                 source="passive_multi_frame",
             )
+
+        return True
 
     def _expire_passive_assembly(self):
 
@@ -450,7 +520,6 @@ class CANReceiver(QThread):
             return
 
         if time.monotonic() > assembly["deadline"]:
-
             self._passive_assembly = None
 
     # =========================================================
@@ -463,23 +532,16 @@ class CANReceiver(QThread):
             return
 
         try:
-
             message = can.Message(
-
                 arbitration_id=self.TESTER_REQUEST_ID,
-
                 data=self.FLOW_CONTROL_FRAME,
-
                 is_extended_id=False,
-
                 is_fd=False,
-
             )
 
             self.bus.send(message)
 
         except (can.CanError, ValueError) as error:
-
             self.error_occurred.emit(
                 f"Eroare la trimiterea Flow Control: {error}"
             )
@@ -496,23 +558,42 @@ class CANReceiver(QThread):
             return
 
         metadata = {
-
             "rx_id": self.ECU_RESPONSE_ID,
-
             "is_extended_id": False,
-
             "source": source,
-
         }
 
         try:
-
             callback(payload, metadata)
 
         except Exception as error:
-
             self.error_occurred.emit(
                 f"Eroare notificare ROE: {error}"
+            )
+
+    # =========================================================
+    # UNSOLICITED UDS RESPONSES
+    # =========================================================
+
+    def _queue_unsolicited_uds_response(self, payload):
+
+        callback = self._uds_unsolicited_response_callback
+
+        if callback is None:
+            return
+
+        metadata = {
+            "rx_id": self.ECU_RESPONSE_ID,
+            "is_extended_id": False,
+            "source": "unsolicited_uds_response",
+        }
+
+        try:
+            callback(payload, metadata)
+
+        except Exception as error:
+            self.error_occurred.emit(
+                f"Eroare răspuns UDS nesolicitat: {error}"
             )
 
     # =========================================================
@@ -526,12 +607,6 @@ class CANReceiver(QThread):
         is_extended_id=None,
         frame_types=None,
     ):
-        """
-        Citește primul mesaj care corespunde filtrelor.
-
-        Mesajele care nu corespund filtrelor sunt păstrate
-        în coadă și pot fi citite ulterior.
-        """
 
         deadline = time.monotonic() + timeout
 
@@ -543,7 +618,6 @@ class CANReceiver(QThread):
                     not self._running.is_set()
                     and not self._messages
                 ):
-
                     return None
 
                 for index, message in enumerate(self._messages):
@@ -552,14 +626,12 @@ class CANReceiver(QThread):
                         arbitration_id is not None
                         and message.arbitration_id != arbitration_id
                     ):
-
                         continue
 
                     if (
                         is_extended_id is not None
                         and message.is_extended_id != is_extended_id
                     ):
-
                         continue
 
                     if frame_types is not None:
@@ -572,10 +644,7 @@ class CANReceiver(QThread):
                         if frame_type not in frame_types:
                             continue
 
-                    # Eliminăm numai mesajul găsit.
-                    # Restul mesajelor rămân în coadă.
                     del self._messages[index]
-
                     return message
 
                 remaining = deadline - time.monotonic()
@@ -602,15 +671,10 @@ class CANReceiver(QThread):
                 return None
 
             message = self.receive_message(
-
                 timeout=remaining,
-
                 arbitration_id=arbitration_id,
-
                 is_extended_id=is_extended_id,
-
                 frame_types={3},
-
             )
 
             if message is not None:
@@ -619,11 +683,9 @@ class CANReceiver(QThread):
     def clear_queue(self):
 
         with self._condition:
-
             self._messages.clear()
 
     def get_queue_size(self):
 
         with self._condition:
-
             return len(self._messages)

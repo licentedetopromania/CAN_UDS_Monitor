@@ -54,11 +54,13 @@ class CANManager:
             return False
 
     def set_receiver(self, receiver):
-        """Asociază receptorul central și callback-ul pentru notificări."""
+        """Asociază receptorul central și callback-urile notificărilor."""
 
         self.receiver = receiver
 
         if receiver is not None:
+
+            # Callback pentru notificările ROE.
             callback_setter = getattr(
                 receiver,
                 "set_roe_notification_callback",
@@ -68,6 +70,19 @@ class CANManager:
             if callable(callback_setter):
                 callback_setter(self.queue_roe_notification)
 
+            # Callback separat pentru răspunsurile UDS nesolicitate.
+            uds_callback_setter = getattr(
+                receiver,
+                "set_uds_unsolicited_response_callback",
+                None,
+            )
+
+            if callable(uds_callback_setter):
+                uds_callback_setter(
+                    self.queue_unsolicited_uds_response
+                )
+
+            # Sincronizarea stării tranzacției UDS.
             transaction_setter = getattr(
                 receiver,
                 "set_uds_transaction_active",
@@ -75,7 +90,9 @@ class CANManager:
             )
 
             if callable(transaction_setter):
-                transaction_setter(self._uds_transaction_active)
+                transaction_setter(
+                    self._uds_transaction_active
+                )
 
     @property
     def automatic_flow_control(self):
