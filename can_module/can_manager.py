@@ -16,8 +16,13 @@ class CANManager:
         self.channel = None
         self.receiver = None
 
+        # Coada notificărilor ROE.
         self._roe_notifications = deque(maxlen=1000)
         self._roe_condition = threading.Condition()
+
+        # Coada răspunsurilor UDS nesolicitate.
+        self._uds_unsolicited_responses = deque(maxlen=1000)
+        self._uds_unsolicited_condition = threading.Condition()
 
         # Permite o singură tranzacție UDS activă la un moment dat.
         self._uds_transaction_lock = threading.Lock()
@@ -292,6 +297,78 @@ class CANManager:
     def clear_roe_notifications(self):
         with self._roe_condition:
             self._roe_notifications.clear()
+
+    # ---------------------------------------------------------
+    # UDS - unsolicited response queue
+    # ---------------------------------------------------------
+
+    def queue_unsolicited_uds_response(self, payload, metadata=None):
+        """
+        Adaugă un răspuns UDS care nu corespunde tranzacției active.
+
+        Aceste mesaje sunt păstrate separat de notificările ROE.
+        """
+
+        payload = bytes(payload)
+
+        if not payload:
+            raise ValueError(
+                "Răspunsul UDS nesolicitat nu poate fi gol."
+            )
+
+        response = {
+            "payload": payload,
+            "metadata": metadata,
+            "timestamp": time.time(),
+        }
+
+        with self._uds_unsolicited_condition:
+            self._uds_unsolicited_responses.append(response)
+            self._uds_unsolicited_condition.notify_all()
+
+        return response
+
+    def receive_unsolicited_uds_response(self, timeout=0):
+        """Preia următorul răspuns UDS nesolicitat."""
+
+        if timeout < 0:
+            raise ValueError(
+                "Timeout-ul nu poate fi negativ."
+            )
+
+        deadline = time.monotonic() + timeout
+
+        with self._uds_unsolicited_condition:
+            while not self._uds_unsolicited_responses:
+                if timeout == 0:
+                    return None
+
+                remaining = deadline - time.monotonic()
+
+                if remaining <= 0:
+                    return None
+
+                self._uds_unsolicited_condition.wait(remaining)
+
+            return self._uds_unsolicited_responses.popleft()
+
+    def get_pending_unsolicited_uds_responses(self):
+        """Returnează o copie a răspunsurilor UDS nesolicitate."""
+
+        with self._uds_unsolicited_condition:
+            return list(self._uds_unsolicited_responses)
+
+    def get_unsolicited_uds_response_count(self):
+        with self._uds_unsolicited_condition:
+            return len(self._uds_unsolicited_responses)
+
+    def clear_unsolicited_uds_responses(self):
+        with self._uds_unsolicited_condition:
+            self._uds_unsolicited_responses.clear()
+
+    # ---------------------------------------------------------
+    # CAN frame validation
+    # ---------------------------------------------------------
 
     def validate_frame(self, message):
         if not isinstance(message, can.Message):

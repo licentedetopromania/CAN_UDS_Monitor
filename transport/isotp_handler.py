@@ -312,9 +312,14 @@ class ISOTPHandler:
         return response[0] == expected_positive_sid
 
     def _queue_unexpected_response(self, response):
+        """
+        Păstrează separat răspunsurile UDS care nu corespund
+        serviciului solicitat. Nu le introduce în coada ROE.
+        """
+
         queue_method = getattr(
             self.can_manager,
-            "queue_roe_notification",
+            "queue_unsolicited_uds_response",
             None,
         )
 
