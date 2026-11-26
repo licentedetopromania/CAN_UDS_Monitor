@@ -23,11 +23,25 @@ class ECUSimulator:
 
     MAX_ROE_NOTIFICATIONS = 1000
 
-    # Intervalele sunt convenții pentru simulator.
     ROE_TIMER_INTERVALS = {
         0x01: 1.000,
         0x02: 0.300,
         0x03: 0.025,
+    }
+
+    # Duratele standardizate pentru eventWindowTime.
+    # Valoarea 0x00 reprezintă o fereastră fără limită de timp.
+    ROE_EVENT_WINDOW_DURATIONS = {
+        0x00: None,
+        0x01: 1.0,
+        0x02: 10.0,
+        0x03: 60.0,
+        0x04: 600.0,
+        0x05: 3600.0,
+        0x06: 36000.0,
+        0x07: 86400.0,
+        0x08: 864000.0,
+        0x09: 8640000.0,
     }
 
     def __init__(self, vin="WVWZZZ1JZXW000001"):
@@ -86,37 +100,26 @@ class ECUSimulator:
 
         self.dynamic_dids = {}
 
-        # --------------------------------------------------
         # RESPONSE ON EVENT - SERVICE 0x86
-        # --------------------------------------------------
 
         self._roe_lock = threading.RLock()
-
-        # Serializează evaluarea condițiilor ROE.
         self._roe_check_lock = threading.Lock()
 
-        # Configurările evenimentelor.
         self._roe_events = {}
-
-        # Identificator unic pentru fiecare configurare.
         self._roe_next_event_id = 1
 
-        # Coada FIFO cu capacitate limitată.
         self._roe_notification_queue = queue.Queue(
             maxsize=self.MAX_ROE_NOTIFICATIONS
         )
 
-        # Numărul notificărilor eliminate când coada a fost plină.
         self._roe_dropped_notifications = 0
-
-        # Starea anterioară a DTC-urilor.
         self._roe_last_dtc_snapshot = {}
-
-        # Starea anterioară a DID-urilor monitorizate.
         self._roe_last_did_values = {}
-
-        # Ultimul moment de declanșare pentru fiecare timer.
         self._roe_timer_deadlines = {}
+
+        # Momentul expirării ferestrei pentru fiecare eveniment.
+        # None înseamnă că evenimentul nu are limită de timp.
+        self._roe_event_deadlines = {}
 
     @staticmethod
     def negative_response(service_id, nrc):
@@ -802,7 +805,8 @@ class ECUSimulator:
             return None
 
         return bytes([0xC5, control_type])
-            # --------------------------------------------------
+
+    # --------------------------------------------------
     # RESPONSE ON EVENT - SERVICE 0x86
     # --------------------------------------------------
 
@@ -810,7 +814,7 @@ class ECUSimulator:
         """
         Implementare ROE pentru simulator.
 
-        Formate de configurare folosite:
+        Formate:
           86 01 [DTC mask] [eventWindowTime] [service record...]
           86 02 [timer type] [eventWindowTime] [service record...]
           86 03 [DID_H] [DID_L] [eventWindowTime] [service record...]
@@ -836,14 +840,14 @@ class ECUSimulator:
             if len(request) != 2:
                 return self.negative_response(0x86, 0x13)
 
-            # Stop nu golește coada.
-            # Notificările deja generate rămân disponibile pentru transmitere.
+            # Stop păstrează notificările deja generate.
             with self._roe_check_lock:
                 with self._roe_lock:
                     for event in self._roe_events.values():
                         event["active"] = False
 
                     self._roe_timer_deadlines.clear()
+                    self._roe_event_deadlines.clear()
 
             response = bytes([0xC6, 0x00])
 
@@ -872,14 +876,14 @@ class ECUSimulator:
             if len(request) != 2:
                 return self.negative_response(0x86, 0x13)
 
-            # Clear oprește evaluarea evenimentelor în curs,
-            # elimină configurările și golește coada notificărilor.
+            # Clear șterge evenimentele și notificările în așteptare.
             with self._roe_check_lock:
                 with self._roe_lock:
                     self._roe_events.clear()
                     self._roe_last_did_values.clear()
                     self._roe_last_dtc_snapshot = self._get_dtc_snapshot()
                     self._roe_timer_deadlines.clear()
+                    self._roe_event_deadlines.clear()
 
                     self._clear_response_on_event_queue_unlocked()
 
@@ -900,14 +904,7 @@ class ECUSimulator:
         return response
 
     def _roe_parse_common_record(self, request, parameter_length):
-        """
-        Extrage parametrii comuni pentru configurarea unui eveniment.
-
-        Returnează:
-          event_parameter
-          event_window_time
-          service_to_respond_to
-        """
+        """Extrage parametrii comuni pentru configurarea unui eveniment."""
 
         minimum_length = 2 + parameter_length + 1 + 1
 
@@ -923,6 +920,9 @@ class ECUSimulator:
 
         if not service_record:
             raise ValueError("ServiceToRespondToRecord lipsește.")
+
+        if event_window_time not in self.ROE_EVENT_WINDOW_DURATIONS:
+            raise ValueError("eventWindowTime invalid.")
 
         if service_record[0] in (0x86, 0x00):
             raise ValueError("Serviciu ROE invalid pentru notificare.")
@@ -1058,6 +1058,12 @@ class ECUSimulator:
             return self.negative_response(0x86, 0x13)
 
     def _roe_start_events(self):
+        """
+        Activează evenimentele și pornește ferestrele de timp.
+
+        Fiecare apel Start resetează deadline-ul fiecărui eveniment.
+        """
+
         now = time.monotonic()
         started = 0
 
@@ -1066,6 +1072,17 @@ class ECUSimulator:
                 for event_id, event in self._roe_events.items():
                     event["active"] = True
                     started += 1
+
+                    duration = self.ROE_EVENT_WINDOW_DURATIONS[
+                        event["event_window_time"]
+                    ]
+
+                    if duration is None:
+                        self._roe_event_deadlines[event_id] = None
+                    else:
+                        self._roe_event_deadlines[event_id] = (
+                            now + duration
+                        )
 
                     if event["type"] == "timer":
                         timer_type = event["parameter"][0]
@@ -1084,7 +1101,6 @@ class ECUSimulator:
             return self.negative_response(0x86, 0x24)
 
         return bytes([0xC6, 0x05])
-
     def _roe_report_events(self):
         """Raportează configurările evenimentelor."""
 
@@ -1096,13 +1112,11 @@ class ECUSimulator:
             response.append(len(events) & 0xFF)
 
             for event in events:
-                event_type = event["type"]
-
                 type_code = {
                     "dtc": 0x01,
                     "timer": 0x02,
                     "did": 0x03,
-                }[event_type]
+                }[event["type"]]
 
                 response.extend([
                     event["id"] & 0xFF,
@@ -1170,6 +1184,36 @@ class ECUSimulator:
 
         return bytes(value)
 
+    def _roe_expire_events(self, now=None):
+        """
+        Dezactivează evenimentele ale căror ferestre au expirat.
+
+        Se păstrează configurările, astfel încât Report să le poată
+        afișa și un nou Start să le poată reactiva.
+        """
+
+        if now is None:
+            now = time.monotonic()
+
+        with self._roe_lock:
+            expired_event_ids = []
+
+            for event_id, event in self._roe_events.items():
+                if not event["active"]:
+                    continue
+
+                deadline = self._roe_event_deadlines.get(event_id)
+
+                if deadline is not None and now >= deadline:
+                    expired_event_ids.append(event_id)
+
+            for event_id in expired_event_ids:
+                self._roe_events[event_id]["active"] = False
+                self._roe_event_deadlines.pop(event_id, None)
+                self._roe_timer_deadlines.pop(event_id, None)
+
+            return len(expired_event_ids)
+
     def _roe_execute_service_record(self, event):
         """
         Execută serviciul configurat și pune răspunsul în coada FIFO.
@@ -1205,7 +1249,6 @@ class ECUSimulator:
             self._roe_notification_queue.put_nowait(notification)
 
         except queue.Full:
-            # Păstrăm notificările cele mai recente.
             try:
                 self._roe_notification_queue.get_nowait()
             except queue.Empty:
@@ -1217,8 +1260,6 @@ class ECUSimulator:
             try:
                 self._roe_notification_queue.put_nowait(notification)
             except queue.Full:
-                # Dacă un alt producător a ocupat între timp locul,
-                # înregistrăm și această notificare ca pierdută.
                 with self._roe_lock:
                     self._roe_dropped_notifications += 1
 
@@ -1239,7 +1280,6 @@ class ECUSimulator:
             status_mask = event["parameter"][0]
 
             changed_codes = set(current_snapshot) | set(previous_snapshot)
-
             triggered = False
 
             for code in changed_codes:
@@ -1312,6 +1352,12 @@ class ECUSimulator:
         """
 
         with self._roe_check_lock:
+            now = time.monotonic()
+
+            # Expirarea este verificată înainte de declanșarea
+            # oricărui eveniment.
+            self._roe_expire_events(now)
+
             self._roe_check_dtc_events()
             self._roe_check_did_events()
             self._roe_check_timer_events()
@@ -1320,8 +1366,7 @@ class ECUSimulator:
         """
         Returnează următoarea notificare asincronă sau None.
 
-        Păstrează comportamentul existent: verifică întâi condițiile,
-        apoi extrage următoarea notificare din coadă.
+        Verifică întâi condițiile ROE, apoi extrage notificarea.
         """
 
         self.check_response_on_event_conditions()
@@ -1335,11 +1380,7 @@ class ECUSimulator:
         return self._roe_notification_queue.qsize()
 
     def _clear_response_on_event_queue_unlocked(self):
-        """
-        Golește coada ROE.
-
-        Se folosește intern când blocarea evaluării ROE este deja obținută.
-        """
+        """Golește coada ROE fără a modifica blocarea externă."""
 
         while True:
             try:
@@ -1374,7 +1415,8 @@ class ECUSimulator:
     # --------------------------------------------------
 
     def get_status(self):
-        """Returnează o copie a parametrilor principali ECU.
+        """
+        Returnează o copie a parametrilor principali ECU.
 
         Nu verifică și nu declanșează evenimente ROE.
         """
@@ -1387,6 +1429,7 @@ class ECUSimulator:
                     "event_window_time": event["event_window_time"],
                     "service_record": bytes(event["service_record"]),
                     "active": event["active"],
+                    "deadline": self._roe_event_deadlines.get(event_id),
                 }
                 for event_id, event in self._roe_events.items()
             }

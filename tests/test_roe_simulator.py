@@ -1,4 +1,7 @@
+
 import time
+
+import pytest
 
 from ecu.ecu_simulator import ECUSimulator
 
@@ -146,3 +149,223 @@ def test_roe_clear_removes_configured_events():
     report = ecu.process_request(bytes([0x86, 0x04]))
 
     assert report == bytes([0xC6, 0x04, 0x00])
+
+
+# --------------------------------------------------
+# EVENT WINDOW TIME TESTS
+# --------------------------------------------------
+
+@pytest.mark.parametrize(
+    "event_window_time",
+    range(0x00, 0x0A)
+)
+def test_roe_accepts_supported_event_window_values(event_window_time):
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        event_window_time,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    assert response == bytes([
+        0xC6, 0x03, 0xF4, 0x0C
+    ])
+
+    event = next(iter(ecu._roe_events.values()))
+
+    assert event["event_window_time"] == event_window_time
+
+
+def test_roe_rejects_unsupported_event_window_value():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x0A,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    assert response == bytes([0x7F, 0x86, 0x13])
+    assert len(ecu._roe_events) == 0
+
+
+def test_roe_event_window_starts_only_after_start(monkeypatch):
+    ecu = ECUSimulator()
+
+    # Folosim o durată scurtă pentru test.
+    monkeypatch.setitem(
+        ECUSimulator.ROE_EVENT_WINDOW_DURATIONS,
+        0x01,
+        0.15
+    )
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x01,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    assert response == bytes([0xC6, 0x03, 0xF4, 0x0C])
+
+    event_id = next(iter(ecu._roe_events))
+
+    # Așteptăm înainte de Start.
+    time.sleep(0.20)
+
+    # Evenimentul nu trebuie să expire înainte de Start.
+    assert ecu._roe_events[event_id]["active"] is False
+
+    response = ecu.process_request(bytes([0x86, 0x05]))
+
+    assert response == bytes([0xC6, 0x05])
+    assert ecu._roe_events[event_id]["active"] is True
+
+    deadline = ecu._roe_event_deadlines[event_id]
+
+    assert deadline is not None
+    assert deadline > time.monotonic()
+
+
+def test_roe_event_window_expiration_deactivates_event(monkeypatch):
+    ecu = ECUSimulator()
+
+    monkeypatch.setitem(
+        ECUSimulator.ROE_EVENT_WINDOW_DURATIONS,
+        0x01,
+        0.05
+    )
+
+    ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x01,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    event_id = next(iter(ecu._roe_events))
+
+    response = ecu.process_request(bytes([0x86, 0x05]))
+    assert response == bytes([0xC6, 0x05])
+
+    assert ecu._roe_events[event_id]["active"] is True
+
+    time.sleep(0.08)
+
+    ecu.check_response_on_event_conditions()
+
+    assert ecu._roe_events[event_id]["active"] is False
+    assert event_id not in ecu._roe_event_deadlines
+    assert event_id not in ecu._roe_timer_deadlines
+
+    # Configurația rămâne disponibilă pentru Report.
+    assert event_id in ecu._roe_events
+
+    report = ecu.process_request(bytes([0x86, 0x04]))
+
+    assert report[0:3] == bytes([0xC6, 0x04, 0x01])
+
+
+def test_roe_zero_event_window_never_expires():
+    ecu = ECUSimulator()
+
+    ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    event_id = next(iter(ecu._roe_events))
+
+    response = ecu.process_request(bytes([0x86, 0x05]))
+    assert response == bytes([0xC6, 0x05])
+
+    assert ecu._roe_event_deadlines[event_id] is None
+
+    # Simulăm trecerea timpului fără a aștepta în timp real.
+    ecu._roe_expire_events(
+        now=time.monotonic() + 100000000
+    )
+
+    assert ecu._roe_events[event_id]["active"] is True
+
+
+def test_roe_start_restarts_event_window(monkeypatch):
+    ecu = ECUSimulator()
+
+    monkeypatch.setitem(
+        ECUSimulator.ROE_EVENT_WINDOW_DURATIONS,
+        0x01,
+        10.0
+    )
+
+    ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x01,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    event_id = next(iter(ecu._roe_events))
+
+    response = ecu.process_request(bytes([0x86, 0x05]))
+    assert response == bytes([0xC6, 0x05])
+
+    first_deadline = ecu._roe_event_deadlines[event_id]
+
+    # Stop dezactivează evenimentele, dar păstrează configurarea.
+    response = ecu.process_request(bytes([0x86, 0x00]))
+    assert response == bytes([0xC6, 0x00])
+
+    assert ecu._roe_events[event_id]["active"] is False
+
+    response = ecu.process_request(bytes([0x86, 0x05]))
+    assert response == bytes([0xC6, 0x05])
+
+    second_deadline = ecu._roe_event_deadlines[event_id]
+
+    assert ecu._roe_events[event_id]["active"] is True
+    assert second_deadline is not None
+    assert second_deadline > first_deadline
+
+
+def test_roe_stop_preserves_already_queued_notifications():
+    ecu = ECUSimulator()
+
+    ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+        0x22, 0xF4, 0x0C
+    ]))
+
+    ecu.process_request(bytes([0x86, 0x05]))
+
+    ecu.state.set_engine_rpm(3000)
+
+    # Generăm notificarea fără să o extragem din coadă.
+    ecu.check_response_on_event_conditions()
+
+    assert ecu.get_response_on_event_queue_size() == 1
+
+    # Stop dezactivează evenimentele, dar păstrează notificările.
+    response = ecu.process_request(bytes([0x86, 0x00]))
+
+    assert response == bytes([0xC6, 0x00])
+
+    assert ecu.get_response_on_event_queue_size() == 1
+
+    # Notificarea trebuie să fie încă disponibilă.
+    queued_notification = ecu.get_pending_response_on_event()
+
+    assert queued_notification is not None
+    assert queued_notification["event_type"] == "did"
+    assert queued_notification["request"] == bytes([
+        0x22, 0xF4, 0x0C
+    ])
+
+    assert ecu.get_response_on_event_queue_size() == 0
