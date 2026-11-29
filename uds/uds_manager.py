@@ -23,6 +23,9 @@ class UDSManager:
         if not self.can_manager.connected:
             raise RuntimeError("CAN nu este conectat.")
 
+        if not isinstance(payload, (bytes, bytearray, memoryview)):
+            raise TypeError("Cererea UDS trebuie să fie bytes, bytearray sau memoryview.")
+
         payload = bytes(payload)
 
         if not payload:
@@ -30,9 +33,15 @@ class UDSManager:
 
         self.transport.send(payload)
 
-        response = self.transport.receive(
-            expected_service_id=payload[0]
-        )
+        if payload[0] == 0x10 and len(payload) >= 2:
+            response = self.transport.receive(
+                expected_service_id=payload[0],
+                expected_subfunction=payload[1] & 0x7F,
+            )
+        else:
+            response = self.transport.receive(
+                expected_service_id=payload[0]
+            )
 
         return self.responses.parse_response(response)
 
@@ -48,6 +57,12 @@ class UDSManager:
 
     def read_data_by_identifier(self, did):
         request = self.services.read_data_by_identifier(did)
+        return self.send_request(request)
+
+    def write_data_by_identifier(self, did, data):
+        """Scrie valoarea unui Data Identifier prin UDS 0x2E."""
+
+        request = self.services.write_data_by_identifier(did, data)
         return self.send_request(request)
 
     def tester_present(self):

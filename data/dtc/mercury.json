@@ -1,0 +1,4132 @@
+{
+  "P1000": {
+    "description": "OBD System Readiness Test Not Complete",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1001": {
+    "description": "KOER Test Cannot Be Completed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1039": {
+    "description": "Vehicle Speed Signal Missing or Improper",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1051": {
+    "description": "Brake Switch Signal Missing or Improper",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1100": {
+    "description": "Mass Air Flow Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1101": {
+    "description": "Mass Air Flow Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1105": {
+    "description": "Dual Alternator Upper Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1106": {
+    "description": "Dual Alternator Lower Fault Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1107": {
+    "description": "Dual Alternator Lower Circuit Malfunction Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1108": {
+    "description": "Dual Alternator Battery Lamp Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1109": {
+    "description": "IAT B Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1111": {
+    "description": "System Pass",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1112": {
+    "description": "Intake Air Temperature Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1114": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent Low Voltage IAT B Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1115": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent High Voltage IAT B Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1116": {
+    "description": "Engine Coolant Temperature Sensor is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1117": {
+    "description": "Engine Coolant Temperature Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1118": {
+    "description": "Manifold Absolute Temperature Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1119": {
+    "description": "Manifold Absolute Temperature Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1120": {
+    "description": "Throttle Position Sensor Out of Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1121": {
+    "description": "Throttle Position Sensor Inconsistent with Mass Air Flow Sensor",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1122": {
+    "description": "Throttle Position TP Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1123": {
+    "description": "Throttle Position Sensor In Range But Higher Than Expected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1124": {
+    "description": "Throttle Position Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1125": {
+    "description": "Throttle Position Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1127": {
+    "description": "Exhaust Not Warm Enough Downstream O2 Sensor Not Tested",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1128": {
+    "description": "Upstream Heated Oxygen Sensor Signals Reversed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1129": {
+    "description": "Downstream Heated Oxygen Sensor Signals Reversed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1130": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Adaptive Fuel Limit Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1131": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1132": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1133": {
+    "description": "Bank 1 Fuel Control Shifted Lean",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1134": {
+    "description": "Bank 1 Fuel Control Shifted Rich",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1135": {
+    "description": "Pedal Position Sensor A Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1137": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1138": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1139": {
+    "description": "Water In Fuel Indicator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1140": {
+    "description": "Water In Fuel Condition",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1141": {
+    "description": "Fuel Restriction Indicator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1142": {
+    "description": "Fuel Restriction Condition",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1150": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Adaptive Fuel Limit Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1151": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1152": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1153": {
+    "description": "Bank 2 Fuel Control Shifted Lean",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1154": {
+    "description": "Bank 2 Fuel Control Shifted Rich",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1155": {
+    "description": "Alternative Fuel Controller",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1157": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1158": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1168": {
+    "description": "Fuel Rail Sensor In-Range Low Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1169": {
+    "description": "Fuel Rail Sensor In-Range High Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1170": {
+    "description": "ESO Engine Shut Off Solenoid Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1171": {
+    "description": "Rotor Sensor Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1172": {
+    "description": "Rotor Control Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1173": {
+    "description": "Rotor Calibration Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1174": {
+    "description": "Cam Sensor Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1175": {
+    "description": "Cam Control Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1176": {
+    "description": "Cam Calibration Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1177": {
+    "description": "Synchronization Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1180": {
+    "description": "Fuel Delivery System Malfunction Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1181": {
+    "description": "Fuel Delivery System Malfunction High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1183": {
+    "description": "Engine Oil Temperature Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1184": {
+    "description": "Engine Oil Temperature Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1185": {
+    "description": "FTS High Fuel Pump Temperature Sensor High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1186": {
+    "description": "FTS Low Fuel Pump Temperature Sensor Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1187": {
+    "description": "Variant Selection",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1188": {
+    "description": "Calibration Memory Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1189": {
+    "description": "Pump Speed Signal Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1190": {
+    "description": "Calibration Resistor Out Of Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1191": {
+    "description": "Key Line Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1192": {
+    "description": "Voltage External",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1193": {
+    "description": "EGR Drive Overcurrent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1194": {
+    "description": "ECU A/D Converter",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1195": {
+    "description": "SCP HBCC Failed To Initialize",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1196": {
+    "description": "Key Off Voltage High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1197": {
+    "description": "Key Off Voltage Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1198": {
+    "description": "Pump Rotor Control Underfueling",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1209": {
+    "description": "Injector Control Pressure System Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1210": {
+    "description": "Injector Control Pressure Above Expected Level",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1211": {
+    "description": "Injector Control Pressure Sensor Above Below Desired",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1212": {
+    "description": "Injector Control Pressure Not Detected During Crank",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1213": {
+    "description": "Start Injector Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1214": {
+    "description": "Pedal Position Sensor B Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1215": {
+    "description": "Pedal Position Sensor C Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1216": {
+    "description": "Pedal Position Sensor C Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1217": {
+    "description": "Pedal Position Sensor C Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1218": {
+    "description": "CID High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1219": {
+    "description": "CID Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1220": {
+    "description": "Series Throttle Control Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1221": {
+    "description": "Traction Control System Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1222": {
+    "description": "Traction Control Output Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1223": {
+    "description": "Pedal Demand Sensor B Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1224": {
+    "description": "Throttle Position Sensor B Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1227": {
+    "description": "Wastegate Failed Closed Over Pressure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1228": {
+    "description": "Wastegate Failed Open Under Pressure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1229": {
+    "description": "Intercooler Pump Driver Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1230": {
+    "description": "Open Power to Fuel Pump Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1231": {
+    "description": "High Speed Fuel Pump Relay Activated",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1232": {
+    "description": "Low Speed Fuel Pump Primary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1233": {
+    "description": "Fuel Pump Driver Module Off-Line",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1234": {
+    "description": "Fuel Pump Driver Module Off-Line",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1235": {
+    "description": "Fuel Pump Control Out of Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1236": {
+    "description": "Fuel Pump Control Out of Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1237": {
+    "description": "Fuel Pump Secondary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1238": {
+    "description": "Fuel Pump Secondary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1239": {
+    "description": "Speed Fuel Pump Positive Feed Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1243": {
+    "description": "Second Fuel Pump Faulty or Ground Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1244": {
+    "description": "Alternator Load Input Failed High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1245": {
+    "description": "Alternator Load Input Failed Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1246": {
+    "description": "Alternator Load Input Failed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1247": {
+    "description": "Turbo Boost Pressure Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1248": {
+    "description": "Turbo Boost Pressure Not Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1249": {
+    "description": "Wastegate Control Valve Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1250": {
+    "description": "Lack of Power to FPRC Solenoid",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1252": {
+    "description": "Pedal Correlation PDS1 and LPDS High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1253": {
+    "description": "Pedal Correlation PDS1 and LPDS Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1254": {
+    "description": "Pedal Correlation PDS2 and LPDS High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1255": {
+    "description": "Pedal Correlation PDS2 and LPDS Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1256": {
+    "description": "Pedal Correlation PDS1 and HPDS",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1257": {
+    "description": "Pedal Correlation PDS2 and HPDS",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1258": {
+    "description": "Pedal Correlation PDS1 and PDS2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1260": {
+    "description": "Theft Detected Engine Disabled",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1261": {
+    "description": "Cylinder 1 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1262": {
+    "description": "Cylinder 2 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1263": {
+    "description": "Cylinder 3 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1264": {
+    "description": "Cylinder 4 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1265": {
+    "description": "Cylinder 5 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1266": {
+    "description": "Cylinder 6 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1267": {
+    "description": "Cylinder 7 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1268": {
+    "description": "Cylinder 8 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1270": {
+    "description": "Engine RPM or Vehicle Speed Limiter Reached",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1271": {
+    "description": "Cylinder 1 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1272": {
+    "description": "Cylinder 2 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1273": {
+    "description": "Cylinder 3 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1274": {
+    "description": "Cylinder 4 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1275": {
+    "description": "Cylinder 5 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1276": {
+    "description": "Cylinder 6 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1277": {
+    "description": "Cylinder 7 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1278": {
+    "description": "Cylinder 8 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1280": {
+    "description": "Injection Control Pressure Out Of Range Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1281": {
+    "description": "Injection Control Pressure Out Of Range High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1282": {
+    "description": "Excessive Injection Control Pressure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1283": {
+    "description": "IPR Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1284": {
+    "description": "Aborted KOER ICP Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1285": {
+    "description": "Cylinder Head Over Temp Sensed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1286": {
+    "description": "Fuel Pulse In Range But Lower Than Expected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1287": {
+    "description": "Fuel Pulse In Range But Higher Than Expected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1288": {
+    "description": "Cylinder Head Temperature Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1289": {
+    "description": "Cylinder Head Temperature Sensor Signal Greater Than Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1290": {
+    "description": "Cylinder Head Temperature Sensor Signal Less Than Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1291": {
+    "description": "Injector High Side Short To GND Or VBATT Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1292": {
+    "description": "Injector High Side Short To GND Or VBATT Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1293": {
+    "description": "Injector High Side Open Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1294": {
+    "description": "Injector High Side Open Bank 2 Target Idle Not Reached",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1295": {
+    "description": "Multi-faults Bank 1 With Low Side Shorts",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1296": {
+    "description": "Multi-faults Bank 2 With Low Side Shorts",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1297": {
+    "description": "Injector High Sides Shorted Together",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1298": {
+    "description": "IDM Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1299": {
+    "description": "Cylinder Head Temperature Sensor Detected Engine Overheating Condition",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1300": {
+    "description": "Boost Calibration Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1301": {
+    "description": "Boost Calibration High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1302": {
+    "description": "Boost Calibration Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1303": {
+    "description": "EGR Calibration Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1304": {
+    "description": "EGR Calibration High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1305": {
+    "description": "EGR Calibration Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1306": {
+    "description": "Kickdown Relay Pull In Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1307": {
+    "description": "Kickdown Relay Hold Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1308": {
+    "description": "A/C Clutch Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1309": {
+    "description": "Misfire Detection Monitor Not Enabled",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1316": {
+    "description": "Injector Circuit IDM Codes Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1317": {
+    "description": "Injector Circuit IDM Codes Not Updated",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1340": {
+    "description": "Camshaft Position Sensor B Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1351": {
+    "description": "Ignition Diagnostic Monitor Circuit Input Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1352": {
+    "description": "Ignition Coil A Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1353": {
+    "description": "Ignition Coil B Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1354": {
+    "description": "Ignition Coil C Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1355": {
+    "description": "Ignition Coil D Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1356": {
+    "description": "Loss of Ignition Diagnostic Module Input to PCM",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1357": {
+    "description": "Ignition Diagnostic Monitor Pulsewidth Not Defined",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1358": {
+    "description": "Ignition Diagnostic Monitor Signal Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1359": {
+    "description": "Spark Output Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1360": {
+    "description": "Ignition Coil A Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1361": {
+    "description": "Ignition Control IC Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1362": {
+    "description": "Ignition Coil C Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1363": {
+    "description": "Ignition Coil D Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1364": {
+    "description": "Ignition Coil Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1365": {
+    "description": "Ignition Coil Secondary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1369": {
+    "description": "Engine Temperature Light Monitor Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1380": {
+    "description": "VCT Solenoid Valve Circuit Short or Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1381": {
+    "description": "Cam Timing Advance is Excessive",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1383": {
+    "description": "Cam Timing Advance is Excessive",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1385": {
+    "description": "Variable Cam Timing Solenoid B Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1386": {
+    "description": "Variable Cam Timing Overadvanced Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1388": {
+    "description": "Variable Cam Timing Overretarded Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1389": {
+    "description": "Glow Plug Circuit High Side Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1390": {
+    "description": "Octane Adjust Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1391": {
+    "description": "Glow Plug Circuit Low Input Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1392": {
+    "description": "Glow Plug Circuit High Input Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1393": {
+    "description": "Glow Plug Circuit Low Input Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1394": {
+    "description": "Glow Plug Circuit High Input Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1395": {
+    "description": "Glow Plug Monitor Fault Bank 1",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1396": {
+    "description": "Glow Plug Monitor Fault Bank 2",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1397": {
+    "description": "System Voltage Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1399": {
+    "description": "Glow Plug Circuit High Side High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1400": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1401": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1402": {
+    "description": "EGR Metering Orifice Restricted",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1403": {
+    "description": "Differential Pressure Feedback Electronic Sensor Hoses Reversed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1404": {
+    "description": "IAT B Circuit Malfunction Exhaust Gas Recirculation Closed Position Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1405": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Upstream Hose",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1406": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Downstream Hose",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1407": {
+    "description": "EGR No Flow Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1408": {
+    "description": "EGR Flow Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1409": {
+    "description": "EGR Vacuum Regulator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1410": {
+    "description": "EGR Barometric Pressure Sensor VREF Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1411": {
+    "description": "Secondary Air is Not being diverted",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1413": {
+    "description": "Secondary Air Injection System Monitor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1414": {
+    "description": "Secondary Air Injection System Monitor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1431": {
+    "description": "Misfire Monitor Disabled Unable to Learn Trigger Wheel Profile",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1442": {
+    "description": "Secondary Air Injection System Monitor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1443": {
+    "description": "Evaporative Emission Control System Vacuum System Purge Control Solenoid or Purge Control Valve Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1444": {
+    "description": "Purge Flow Sensor Circuit Input Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1445": {
+    "description": "Purge Flow Sensor Circuit Input High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1450": {
+    "description": "Inability of Evaporative Emission Control System to Bleed Fuel Tank",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1451": {
+    "description": "EVAP Control System Canister Vent Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1452": {
+    "description": "Inability of Evaporative Emission Control System to Bleed Fuel Tank",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1455": {
+    "description": "Substantial Leak or Blockage in Evaporative Emission Control System",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1457": {
+    "description": "Unable To Pull Vacuum In Tank",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1460": {
+    "description": "Wide Open Throttle Air Conditioning Cutoff Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1461": {
+    "description": "Air Conditioning Pressure Sensor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1462": {
+    "description": "Air Conditioning Pressure Sensor Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1463": {
+    "description": "Air Conditioning Pressure Sensor Insufficient Pressure Change",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1464": {
+    "description": "ACCS to PCM High During Self-Test",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1465": {
+    "description": "A/C Relay Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1466": {
+    "description": "A/C Refrigerant Temperature Sensor Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1469": {
+    "description": "Low Air Conditioning Cycling Period",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1473": {
+    "description": "Fan Secondary High with Fans Off",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1474": {
+    "description": "Low Fan Control Primary Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1479": {
+    "description": "High Fan Control Primary Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1480": {
+    "description": "Fan Secondary Low with Low Fans On",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1481": {
+    "description": "Fan Secondary Low with High Fans On",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1482": {
+    "description": "SCP",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1483": {
+    "description": "Power to Cooling Fan Exceeded Normal Draw",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1484": {
+    "description": "Variable Load Control Module Pin 1 Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1485": {
+    "description": "EGRV Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1500": {
+    "description": "Vehicle Speed Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1501": {
+    "description": "Programmable Speedometer & Odometer Module Vehicle Speed Sensor Intermittent Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1502": {
+    "description": "Invalid or Missing Vehicle Speed Message or Brake Data",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1504": {
+    "description": "Intake Air Control Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1505": {
+    "description": "Idle Air Control System at Adaptive Clip",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1506": {
+    "description": "Idle Air Control Over Speed Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1507": {
+    "description": "Idle Air Control Under Speed Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1512": {
+    "description": "Intake Manifold Runner Control Stuck Closed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1513": {
+    "description": "Intake Manifold Runner Control Stuck Closed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1516": {
+    "description": "Intake Manifold Runner Control Input Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1517": {
+    "description": "Intake Manifold Runner Control Input Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1518": {
+    "description": "Intake Manifold Runner Control Fault Stuck Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1519": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1520": {
+    "description": "Intake Manifold Runner Control Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1530": {
+    "description": "Open or Short to A/C Compressor Clutch Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1531": {
+    "description": "Invalid Test Accelerator Pedal Movement",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1532": {
+    "description": "IMCC Circuit Malfunction Bank B",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1533": {
+    "description": "AAI Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1534": {
+    "description": "Inertia Switch Activated",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1536": {
+    "description": "Parking Brake Switch Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1537": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1538": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1539": {
+    "description": "Power to A/C Compressor Clutch Circuit Exceeded Normal Current Draw",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1549": {
+    "description": "Intake Manifold Temperature Valve Vacuum Actuator Connection",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1550": {
+    "description": "Power Steering Pressure Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1565": {
+    "description": "Speed Control Command Switch Out of Range High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1566": {
+    "description": "Speed Control Command Switch Out of Range Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1567": {
+    "description": "Speed Control Output Circuit Continuity",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1568": {
+    "description": "Speed Control Unable to Hold Speed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1572": {
+    "description": "Brake Pedal Switch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1573": {
+    "description": "Throttle Position Not Available",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1574": {
+    "description": "Throttle Position Sensor Disagreement Between Sensors",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1575": {
+    "description": "Pedal Position Out of Self Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1576": {
+    "description": "Pedal Position Not Available",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1577": {
+    "description": "Pedal Position Sensor Disagreement Between Sensors",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1578": {
+    "description": "ETC Power Less Than Demand",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1579": {
+    "description": "ETC In Power Limiting Mode",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1580": {
+    "description": "Electronic Throttle Monitor PCM Override",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1581": {
+    "description": "Electronic Throttle Monitor Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1582": {
+    "description": "Electronic Throttle Monitor Data Available",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1583": {
+    "description": "Electronic Throttle Monitor Cruise Disable",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1584": {
+    "description": "Throttle Control Detected ETB Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1585": {
+    "description": "Throttle Control Unit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1586": {
+    "description": "Throttle Control Unit Throttle Position Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1587": {
+    "description": "Throttle Control Unit Modulated Command Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1588": {
+    "description": "Throttle Control Unit Detected Loss of Return Spring",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1589": {
+    "description": "Throttle Control Unit Unable To Control Desired Throttle Angle",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1600": {
+    "description": "Loss of KAM Power Open Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1605": {
+    "description": "PCM Keep Alive Memory Test Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1625": {
+    "description": "Voltage to Vehicle Load Control Module Fan Circuit Not Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1626": {
+    "description": "Voltage to Vehicle Load Control Module Circuit Not Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1634": {
+    "description": "Data Output Link Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1635": {
+    "description": "Tire Axle Ratio Out of Acceptable Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1636": {
+    "description": "Inductive Signature Chip Communication Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1639": {
+    "description": "Vehicle ID Block Corrupted or Not Programmed",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1640": {
+    "description": "Powertrain DTCs Available in Another Module",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1641": {
+    "description": "Fuel Pump Primary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1642": {
+    "description": "Fuel Pump Monitor Circuit High Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1643": {
+    "description": "Fuel Pump Monitor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1644": {
+    "description": "Fuel Pump Speed Control Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1650": {
+    "description": "Power Steering Pressure Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1651": {
+    "description": "Power Steering Pressure Switch Input Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1656": {
+    "description": "CAN Link PCM PCM Circuit Network",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1657": {
+    "description": "CAN Link Chip Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1660": {
+    "description": "Output Circuit Check Signal High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1661": {
+    "description": "Output Circuit Check Signal Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1662": {
+    "description": "IDM_EN Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1663": {
+    "description": "Fuel Demand Command Signal Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1667": {
+    "description": "CI Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1668": {
+    "description": "PCM IDM Communications Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1670": {
+    "description": "Electronic Feedback Signal Not Detected",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1690": {
+    "description": "Wastegate Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1700": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1701": {
+    "description": "Reverse Engagement Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1702": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1703": {
+    "description": "Brake On Off Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1704": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1705": {
+    "description": "Manual Lever Position Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1706": {
+    "description": "High Vehicle Speed Observed in Park",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1707": {
+    "description": "Transfer Case Neutral Indicator Hard Fault Present",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1709": {
+    "description": "Park or Neutral Position Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1710": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1711": {
+    "description": "Transmission Fluid Temperature Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1712": {
+    "description": "Trans Torque Reduction Request Signal Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1713": {
+    "description": "TFT Sensor In Range Failure Low Value",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1714": {
+    "description": "SSA Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1715": {
+    "description": "SSB Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1716": {
+    "description": "SSC Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1717": {
+    "description": "SSD Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1718": {
+    "description": "TFT Sensor In Range Failure High",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1720": {
+    "description": "Vehicle Speed Meter Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1721": {
+    "description": "Gear 1 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1722": {
+    "description": "Gear 2 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1723": {
+    "description": "Gear 3 incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1724": {
+    "description": "Gear 4 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1725": {
+    "description": "Insufficient Engine Speed Increase During Self Test",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1726": {
+    "description": "Insufficient Engine Speed Decrease During Self Test",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1727": {
+    "description": "Coast Clutch Solenoid Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1728": {
+    "description": "Transmission Slip Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1729": {
+    "description": "4x4 Low Switch Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1731": {
+    "description": "1-2 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1732": {
+    "description": "2-3 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1733": {
+    "description": "3-4 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1740": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1741": {
+    "description": "Torque Converter Clutch Control Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1742": {
+    "description": "Torque Converter Clutch Solenoid Faulty",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1743": {
+    "description": "Torque Converter Clutch Solenoid Faulty",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1744": {
+    "description": "Torque Converter Clutch System Stuck in Off Position",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1745": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1746": {
+    "description": "Electronic Pressure Control Solenoid A Open Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1747": {
+    "description": "Electronic Pressure Control Solenoid A Short Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1748": {
+    "description": "EPC Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1749": {
+    "description": "Electronic Pressure Control Solenoid Failed Low",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1751": {
+    "description": "Shift Solenoid A Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1754": {
+    "description": "Coast Clutch Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1756": {
+    "description": "Shift Solenoid B Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1760": {
+    "description": "Transmission system problems",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1761": {
+    "description": "Shift Solenoid C Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1762": {
+    "description": "Overdrive Band Failed Off",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1766": {
+    "description": "Shift Solenoid D Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1767": {
+    "description": "Torque Converter Clutch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1768": {
+    "description": "Performance Normal Winter Mode Input Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1770": {
+    "description": "Clutch Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1779": {
+    "description": "Transmission Control Indicator Lamp Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1780": {
+    "description": "Transmission Control Switch Circuit is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1781": {
+    "description": "4x4 Low Switch is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1782": {
+    "description": "P/ES Circuit Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1783": {
+    "description": "Transmission Over-Temperature Condition",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1784": {
+    "description": "Transmission Mechanical Failure First And Reverse",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1785": {
+    "description": "Transmission Mechanical Failure First And Second",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1786": {
+    "description": "3-2 Downshift Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1787": {
+    "description": "2-1 Downshift Error",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1788": {
+    "description": "Pressure Control Solenoid B Open Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1789": {
+    "description": "Pressure Control Solenoid B Short Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1795": {
+    "description": "Idle Switch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1804": {
+    "description": "Transmission 4-Wheel Drive High Indicator Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1806": {
+    "description": "Transmission 4-Wheel Drive High Indicator Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1808": {
+    "description": "Transmission 4-Wheel Drive Low Indicator Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1810": {
+    "description": "TFP Valve Position Switch Circuit Transmission 4-Wheel Drive Low Indicator Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1812": {
+    "description": "Transmission 4-Wheel Drive Mode Select Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1815": {
+    "description": "Transmission 4-Wheel Drive Mode Select Short Circuit To Ground",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1819": {
+    "description": "Transmission Neutral Safety Switch Short Circuit To Ground",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1820": {
+    "description": "Transmission Transfer Case Clockwise Shift Relay Coil Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1822": {
+    "description": "Transmission Transfer Case Clockwise Shift Relay Coil Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1824": {
+    "description": "Transmission 4-Wheel Drive Clutch Relay Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1826": {
+    "description": "Transmission 4-Wheel Drive Low Clutch Relay Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1828": {
+    "description": "Transmission Transfer Case Counter Clockwise Shift Relay Coil Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1830": {
+    "description": "Transmission Transfer Case Counter Clockwise Shift Relay Coil Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1832": {
+    "description": "Transmission Transfer Case Differential Lock-Up Solenoid Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1834": {
+    "description": "Transmission Transfer Case Differential Lock-Up Solenoid Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1838": {
+    "description": "Transmission Transfer Case Shift Motor Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1846": {
+    "description": "Transmission Transfer Case Contact Plate A Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1850": {
+    "description": "Transmission Transfer Case Contact Plate B Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1854": {
+    "description": "Transmission Transfer Case Contact Plate C Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1858": {
+    "description": "Transmission Transfer Case Contact Plate D Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1866": {
+    "description": "Transmission Transfer Case System Concern Servicing Required",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1867": {
+    "description": "Transmission Transfer Case Contact Plate General Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1876": {
+    "description": "Transmission Transfer Case 2-Wheel Drive Solenoid Circuit Failure",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1877": {
+    "description": "Transmission Transfer Case 2-Wheel Drive Solenoid Circuit Short To Battery",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1881": {
+    "description": "Engine Coolant Level Switch Circuit Failure GEM",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1882": {
+    "description": "Engine Coolant Level Switch Circuit Short to Ground",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1883": {
+    "description": "Engine Coolant Level Switch Circuit Failure GEM",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1884": {
+    "description": "Engine Coolant Level Lamp Circuit Short to Ground",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1891": {
+    "description": "Transmission Transfer Case Contact Plate Ground Return Open Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1900": {
+    "description": "Output Shaft Speed OSS Circuit Intermittent Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1901": {
+    "description": "Turbine Shaft Speed TSS Circuit Intermittent Malfunction",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1902": {
+    "description": "Kickdown Solenoid Relay Control Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1903": {
+    "description": "Kickdown Solenoid Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  },
+  "P1904": {
+    "description": "Kickdown Solenoid Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "MERCURY",
+    "source": "Wal33D/dtc-database",
+    "source_file": "mercury_codes"
+  }
+}

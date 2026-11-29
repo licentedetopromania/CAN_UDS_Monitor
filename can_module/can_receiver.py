@@ -19,10 +19,11 @@ class CANReceiver(QThread):
 
     FLOW_CONTROL_FRAME = bytes([0x30, 0x00, 0x00])
 
-    def __init__(self, bus, parent=None):
+    def __init__(self, bus, parent=None, logger=None):
         super().__init__(parent)
 
         self.bus = bus
+        self.logger = logger
 
         self._running = Event()
         self._messages = deque(maxlen=10000)
@@ -69,15 +70,23 @@ class CANReceiver(QThread):
                     self._expire_solicited_response()
                     continue
 
+                if self.logger is not None:
+                    try:
+                        self.logger.log_rx(message)
+                    except Exception as error:
+                        self.error_occurred.emit(
+                            f"DataLogger RX error: {error}"
+                        )
+
                 consumed = self._handle_incoming_message(message)
 
                 if not consumed:
-
                     with self._condition:
                         self._messages.append(message)
                         self._condition.notify_all()
 
-                    self.message_received.emit(message)
+                # CAN Monitor primește toate cadrele brute.
+                self.message_received.emit(message)
 
             except Exception as error:
                 self.error_occurred.emit(str(error))
@@ -240,6 +249,21 @@ class CANReceiver(QThread):
 
             return self._solicited_request_was_transactional
 
+    @staticmethod
+    def _is_response_pending(payload):
+        """
+        Identifică răspunsul UDS NRC 0x78:
+        7F <Requested SID> 78
+        """
+
+        payload = bytes(payload)
+
+        return (
+            len(payload) >= 3
+            and payload[0] == 0x7F
+            and payload[2] == 0x78
+        )
+
     # =========================================================
     # CAN MESSAGE PROCESSING
     # =========================================================
@@ -286,7 +310,16 @@ class CANReceiver(QThread):
                     if 0 < length <= len(data) - 1:
                         payload = data[1:1 + length]
 
-                        if self._get_matching_request_type(payload) is not None:
+                        request_type = (
+                            self._get_matching_request_type(payload)
+                        )
+
+                        # NRC 0x78 este intermediar.
+                        # Nu închidem cererea până la răspunsul final.
+                        if (
+                            request_type is not None
+                            and not self._is_response_pending(payload)
+                        ):
                             self._complete_solicited_response()
 
             elif frame_type == 1:
@@ -295,9 +328,15 @@ class CANReceiver(QThread):
                 if len(data) >= 4:
                     payload_prefix = data[2:8]
 
-                    if (
+                    request_type = (
                         self._get_matching_request_type(payload_prefix)
-                        is not None
+                    )
+
+                    # Verificăm și prefixul First Frame.
+                    # Dacă este NRC 0x78, păstrăm cererea activă.
+                    if (
+                        request_type is not None
+                        and not self._is_response_pending(payload_prefix)
                     ):
                         self._complete_solicited_response()
 
@@ -480,7 +519,7 @@ class CANReceiver(QThread):
         if not payload:
             return True
 
-        # Cadre Multi Frame destinat consumatorului normal.
+        # Cadru Multi Frame destinat consumatorului normal.
         if assembly["passthrough"]:
             self._complete_solicited_response()
             return False

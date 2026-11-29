@@ -23,6 +23,13 @@ class ECUSimulator:
 
     MAX_ROE_NOTIFICATIONS = 1000
 
+    # Singurele servicii permise în ServiceToRespondToRecord.
+    ROE_ALLOWED_SERVICE_RECORDS = frozenset({
+        0x19,  # Read DTC Information
+        0x22,  # Read Data By Identifier
+        0x23,  # Read Memory By Address
+    })
+
     ROE_TIMER_INTERVALS = {
         0x01: 1.000,
         0x02: 0.300,
@@ -101,7 +108,6 @@ class ECUSimulator:
         self.dynamic_dids = {}
 
         # RESPONSE ON EVENT - SERVICE 0x86
-
         self._roe_lock = threading.RLock()
         self._roe_check_lock = threading.Lock()
 
@@ -144,6 +150,7 @@ class ECUSimulator:
             0x27: self._security_access,
             0x28: self._communication_control,
             0x2C: self._dynamically_define_data_identifier,
+            0x2E: self._write_data_by_identifier,
             0x2F: self._input_output_control_by_identifier,
             0x31: self._routine_control,
             0x3D: self._write_memory_by_address,
@@ -170,12 +177,18 @@ class ECUSimulator:
         if len(request) != 2:
             return self.negative_response(0x10, 0x13)
 
-        session = request[1] & 0x7F
+        subfunction = request[1]
+        session = subfunction & 0x7F
 
         if session not in (0x01, 0x02, 0x03):
             return self.negative_response(0x10, 0x12)
 
         self.state.set_session(session)
+
+        # Bitul 7 suprimă numai răspunsul pozitiv; tranziția de sesiune
+        # se execută în continuare. Răspunsurile negative nu se suprimă.
+        if subfunction & 0x80:
+            return None
 
         return bytes([0x50, session, 0x00, 0x32, 0x01, 0xF4])
 
@@ -206,6 +219,24 @@ class ECUSimulator:
 
         self._reset_outputs()
         self.dynamic_dids.clear()
+
+        # ECU Reset șterge și starea Response On Event.
+        # Ordinea lock-urilor este aceeași ca în operațiile ROE:
+        # _roe_check_lock înainte de _roe_lock.
+        with self._roe_check_lock:
+            with self._roe_lock:
+                self._roe_events.clear()
+                self._roe_next_event_id = 1
+                self._roe_last_dtc_snapshot = self._get_dtc_snapshot()
+                self._roe_last_did_values.clear()
+                self._roe_timer_deadlines.clear()
+                self._roe_event_deadlines.clear()
+                self._roe_dropped_notifications = 0
+                self._clear_response_on_event_queue_unlocked()
+
+        # Bitul 7 suprimă doar răspunsul pozitiv.
+        if request[1] & 0x80:
+            return None
 
         return bytes([0x51, reset_type])
 
@@ -398,8 +429,7 @@ class ECUSimulator:
             return response
 
         return self.negative_response(0x2C, 0x12)
-
-    # --------------------------------------------------
+            # --------------------------------------------------
     # INPUT OUTPUT CONTROL - SERVICE 0x2F
     # --------------------------------------------------
 
@@ -515,7 +545,8 @@ class ECUSimulator:
             return None
 
         return response
-            # --------------------------------------------------
+
+    # --------------------------------------------------
     # READ DATA BY IDENTIFIER - SERVICE 0x22
     # --------------------------------------------------
 
@@ -540,30 +571,25 @@ class ECUSimulator:
                         return self.negative_response(0x22, 0x31)
 
                     source_value = bytes(source_value)
+                    start_pos = definition["position"]
+                    end_pos = start_pos + definition["memory_size"]
+                    value = source_value[start_pos:end_pos]
 
-                    start = definition["position"]
-                    end = start + definition["memory_size"]
-
-                    value = source_value[start:end]
-
-                elif definition["type"] == "memory_address":
-                    address = definition["address"]
-                    memory_size = definition["memory_size"]
-
-                    memory_offset = address - self.MEMORY_BASE_ADDRESS
-                    memory_end = memory_offset + memory_size
-
-                    if memory_offset < 0 or memory_end > len(self.memory):
+                    if len(value) != definition["memory_size"]:
                         return self.negative_response(0x22, 0x31)
 
-                    value = bytes(
-                        self.memory[memory_offset:memory_end]
+                elif definition["type"] == "memory_address":
+                    offset = (
+                        definition["address"] - self.MEMORY_BASE_ADDRESS
                     )
+                    end_pos = offset + definition["memory_size"]
+
+                    if offset < 0 or end_pos > len(self.memory):
+                        return self.negative_response(0x22, 0x31)
+
+                    value = bytes(self.memory[offset:end_pos])
 
                 else:
-                    return self.negative_response(0x22, 0x31)
-
-                if len(value) != definition["memory_size"]:
                     return self.negative_response(0x22, 0x31)
 
             else:
@@ -572,14 +598,56 @@ class ECUSimulator:
                 if value is None:
                     return self.negative_response(0x22, 0x31)
 
-            response.extend(did.to_bytes(2, "big"))
+                value = bytes(value)
+
+            response.extend([
+                (did >> 8) & 0xFF,
+                did & 0xFF,
+            ])
             response.extend(value)
 
         return bytes(response)
 
     # --------------------------------------------------
-    # READ MEMORY BY ADDRESS - SERVICE 0x23
+    # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
     # --------------------------------------------------
+
+    def _write_data_by_identifier(self, request):
+        if len(request) < 4:
+            return self.negative_response(0x2E, 0x13)
+
+        # Este necesară sesiunea Extended.
+        if self.state.session != 0x03:
+            return self.negative_response(0x2E, 0x7F)
+
+        # Este necesar Security Access deblocat.
+        if not self.state.security_unlocked:
+            return self.negative_response(0x2E, 0x33)
+
+        did = int.from_bytes(request[1:3], byteorder="big")
+        data = request[3:]
+
+        current_value = self.did_manager.read_did(did)
+
+        if current_value is None:
+            return self.negative_response(0x2E, 0x31)
+
+        if did not in self.did_manager.writable_dids:
+            return self.negative_response(0x2E, 0x31)
+
+        if len(data) != len(current_value):
+            return self.negative_response(0x2E, 0x13)
+
+        try:
+            self.did_manager.write_did(did, data)
+        except (ValueError, OverflowError):
+            return self.negative_response(0x2E, 0x31)
+
+        return bytes([
+            0x6E,
+            (did >> 8) & 0xFF,
+            did & 0xFF,
+        ])
 
     def _read_memory_by_address(self, request):
         if len(request) < 3:
@@ -638,14 +706,13 @@ class ECUSimulator:
 
         address_and_length_format = request[1]
 
-        address_length = (
-            ((address_and_length_format >> 4) & 0x0F) + 1
-        )
-        memory_size_length = (
-            (address_and_length_format & 0x0F) + 1
-        )
+        address_length = (address_and_length_format >> 4) & 0x0F
+        memory_size_length = address_and_length_format & 0x0F
 
-        if address_length > 4 or memory_size_length > 4:
+        if not (1 <= address_length <= 4):
+            return self.negative_response(0x3D, 0x31)
+
+        if not (1 <= memory_size_length <= 4):
             return self.negative_response(0x3D, 0x31)
 
         address_start = 2
@@ -672,6 +739,13 @@ class ECUSimulator:
         if len(request) != expected_length:
             return self.negative_response(0x3D, 0x13)
 
+        # Politica de acces este aceeași ca pentru WriteDataByIdentifier.
+        if self.state.session != 0x03:
+            return self.negative_response(0x3D, 0x7E)
+
+        if not self.state.security_unlocked:
+            return self.negative_response(0x3D, 0x33)
+
         memory_offset = address - self.MEMORY_BASE_ADDRESS
         memory_end = memory_offset + memory_size
 
@@ -686,11 +760,6 @@ class ECUSimulator:
             + address.to_bytes(address_length, byteorder="big")
             + memory_size.to_bytes(memory_size_length, byteorder="big")
         )
-
-    # --------------------------------------------------
-    # SECURITY ACCESS - SERVICE 0x27
-    # --------------------------------------------------
-
     def _security_access(self, request):
         if len(request) < 2:
             return self.negative_response(0x27, 0x13)
@@ -701,12 +770,18 @@ class ECUSimulator:
             if len(request) != 2:
                 return self.negative_response(0x27, 0x13)
 
+            if self.security.is_locked:
+                return self.negative_response(0x27, 0x36)
+
             seed = self.security.generate_seed()
             return bytes([0x67, 0x01]) + seed
 
         if subfunction == 0x02:
             if len(request) != 6:
                 return self.negative_response(0x27, 0x13)
+
+            if self.security.is_locked:
+                return self.negative_response(0x27, 0x36)
 
             if self.security._seed is None:
                 return self.negative_response(0x27, 0x24)
@@ -809,7 +884,6 @@ class ECUSimulator:
     # --------------------------------------------------
     # RESPONSE ON EVENT - SERVICE 0x86
     # --------------------------------------------------
-
     def _response_on_event(self, request):
         """
         Implementare ROE pentru simulator.
@@ -903,8 +977,103 @@ class ECUSimulator:
 
         return response
 
+    # --------------------------------------------------
+    # ROE SERVICE RECORD VALIDATION
+    # --------------------------------------------------
+
+    def _roe_validate_service_record(self, service_record):
+        """
+        Validează ServiceToRespondToRecord fără să execute serviciul.
+        Returnează None dacă este valid, NRC 0x13 pentru structură
+        invalidă sau NRC 0x31 pentru serviciu/parametri neacceptați.
+        """
+        if not service_record:
+            return 0x13
+
+        service_id = service_record[0]
+
+        if service_id not in self.ROE_ALLOWED_SERVICE_RECORDS:
+            return 0x31
+
+        # Read DTC Information: doar subfuncția 0x02 este implementată.
+        if service_id == 0x19:
+            if len(service_record) < 2:
+                return 0x13
+
+            subfunction = service_record[1] & 0x7F
+
+            if subfunction != 0x02:
+                return 0x31
+
+            if len(service_record) != 3:
+                return 0x13
+
+            return None
+
+        # Read Data By Identifier.
+        if service_id == 0x22:
+            if len(service_record) < 3:
+                return 0x13
+
+            if (len(service_record) - 1) % 2 != 0:
+                return 0x13
+
+            for index in range(1, len(service_record), 2):
+                did = int.from_bytes(
+                    service_record[index:index + 2], "big"
+                )
+
+                if self._read_monitorable_did(did) is None:
+                    return 0x31
+
+            return None
+
+        # Read Memory By Address.
+        if service_id == 0x23:
+            if len(service_record) < 2:
+                return 0x13
+
+            alfid = service_record[1]
+            address_length = (alfid >> 4) & 0x0F
+            memory_size_length = alfid & 0x0F
+
+            if not (1 <= address_length <= 4):
+                return 0x31
+
+            if not (1 <= memory_size_length <= 4):
+                return 0x31
+
+            expected_length = 2 + address_length + memory_size_length
+
+            if len(service_record) != expected_length:
+                return 0x13
+
+            address_start = 2
+            address_end = address_start + address_length
+            size_end = address_end + memory_size_length
+
+            address = int.from_bytes(
+                service_record[address_start:address_end], "big"
+            )
+            memory_size = int.from_bytes(
+                service_record[address_end:size_end], "big"
+            )
+
+            if memory_size == 0:
+                return 0x31
+
+            memory_offset = address - self.MEMORY_BASE_ADDRESS
+            memory_end = memory_offset + memory_size
+
+            if memory_offset < 0 or memory_end > len(self.memory):
+                return 0x31
+
+            return None
+
+        return 0x31
+
     def _roe_parse_common_record(self, request, parameter_length):
-        """Extrage parametrii comuni pentru configurarea unui eveniment."""
+        """Extrage parametrii comuni și validează Service Record."""
 
         minimum_length = 2 + parameter_length + 1 + 1
 
@@ -916,21 +1085,22 @@ class ECUSimulator:
 
         event_parameter = request[parameter_start:parameter_end]
         event_window_time = request[parameter_end]
-        service_record = request[parameter_end + 1:]
-
-        if not service_record:
-            raise ValueError("ServiceToRespondToRecord lipsește.")
+        service_record = bytes(request[parameter_end + 1:])
 
         if event_window_time not in self.ROE_EVENT_WINDOW_DURATIONS:
             raise ValueError("eventWindowTime invalid.")
 
-        if service_record[0] in (0x86, 0x00):
-            raise ValueError("Serviciu ROE invalid pentru notificare.")
+        validation_nrc = self._roe_validate_service_record(
+            service_record
+        )
+
+        if validation_nrc is not None:
+            raise ROEServiceRecordError(validation_nrc)
 
         return (
             event_parameter,
             event_window_time,
-            bytes(service_record),
+            service_record,
         )
 
     def _roe_create_event(
@@ -995,6 +1165,8 @@ class ECUSimulator:
 
             return bytes([0xC6, 0x01, status_mask])
 
+        except ROEServiceRecordError as error:
+            return self.negative_response(0x86, error.nrc)
         except ValueError:
             return self.negative_response(0x86, 0x13)
 
@@ -1021,6 +1193,8 @@ class ECUSimulator:
 
             return bytes([0xC6, 0x02, timer_type])
 
+        except ROEServiceRecordError as error:
+            return self.negative_response(0x86, error.nrc)
         except ValueError:
             return self.negative_response(0x86, 0x13)
 
@@ -1054,6 +1228,8 @@ class ECUSimulator:
                 did & 0xFF,
             ])
 
+        except ROEServiceRecordError as error:
+            return self.negative_response(0x86, error.nrc)
         except ValueError:
             return self.negative_response(0x86, 0x13)
 
@@ -1101,6 +1277,7 @@ class ECUSimulator:
             return self.negative_response(0x86, 0x24)
 
         return bytes([0xC6, 0x05])
+
     def _roe_report_events(self):
         """Raportează configurările evenimentelor."""
 
@@ -1213,7 +1390,6 @@ class ECUSimulator:
                 self._roe_timer_deadlines.pop(event_id, None)
 
             return len(expired_event_ids)
-
     def _roe_execute_service_record(self, event):
         """
         Execută serviciul configurat și pune răspunsul în coada FIFO.
@@ -1342,7 +1518,6 @@ class ECUSimulator:
 
         for event in due_events:
             self._roe_execute_service_record(event)
-
     def check_response_on_event_conditions(self):
         """
         Verifică evenimentele configurate.
@@ -1484,3 +1659,11 @@ class ECUSimulator:
                 "dropped_notifications": roe_dropped_notifications,
             },
         }
+
+
+class ROEServiceRecordError(ValueError):
+    """Eroare de validare Service Record cu NRC UDS asociat."""
+
+    def __init__(self, nrc):
+        self.nrc = nrc
+        super().__init__(f"Service Record invalid (NRC 0x{nrc:02X}).")

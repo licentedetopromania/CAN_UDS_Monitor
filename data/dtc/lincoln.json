@@ -1,0 +1,3719 @@
+{
+  "P1000": {
+    "description": "OBD System Readiness Test Not Complete",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1001": {
+    "description": "KOER Test Cannot Be Completed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1039": {
+    "description": "Vehicle Speed Signal Missing or Improper",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1051": {
+    "description": "Brake Switch Signal Missing or Improper",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1100": {
+    "description": "Mass Air Flow Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1101": {
+    "description": "Mass Air Flow Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1105": {
+    "description": "Dual Alternator Upper Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1106": {
+    "description": "Dual Alternator Lower Fault Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1107": {
+    "description": "Dual Alternator Lower Circuit Malfunction Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1108": {
+    "description": "Dual Alternator Battery Lamp Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1109": {
+    "description": "IAT B Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1111": {
+    "description": "System Pass",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1112": {
+    "description": "Intake Air Temperature Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1114": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent Low Voltage IAT B Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1115": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent High Voltage IAT B Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1116": {
+    "description": "Engine Coolant Temperature Sensor is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1117": {
+    "description": "Engine Coolant Temperature Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1118": {
+    "description": "Manifold Absolute Temperature Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1119": {
+    "description": "Manifold Absolute Temperature Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1120": {
+    "description": "Throttle Position Sensor Out of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1121": {
+    "description": "Throttle Position Sensor Inconsistent with Mass Air Flow Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1122": {
+    "description": "Throttle Position TP Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1123": {
+    "description": "Throttle Position Sensor In Range But Higher Than Expected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1124": {
+    "description": "Throttle Position Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1125": {
+    "description": "Throttle Position Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1127": {
+    "description": "Exhaust Not Warm Enough Downstream O2 Sensor Not Tested",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1128": {
+    "description": "Upstream Heated Oxygen Sensor Signals Reversed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1129": {
+    "description": "Downstream Heated Oxygen Sensor Signals Reversed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1130": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Adaptive Fuel Limit Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1131": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1132": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1133": {
+    "description": "Bank 1 Fuel Control Shifted Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1134": {
+    "description": "Bank 1 Fuel Control Shifted Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1135": {
+    "description": "Pedal Position Sensor A Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1137": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1138": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1139": {
+    "description": "Water In Fuel Indicator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1140": {
+    "description": "Water In Fuel Condition",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1141": {
+    "description": "Fuel Restriction Indicator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1142": {
+    "description": "Fuel Restriction Condition",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1150": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Adaptive Fuel Limit Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1151": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1152": {
+    "description": "Lack of Upstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1153": {
+    "description": "Bank 2 Fuel Control Shifted Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1154": {
+    "description": "Bank 2 Fuel Control Shifted Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1155": {
+    "description": "Alternative Fuel Controller",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1157": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Lean Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1158": {
+    "description": "Lack of Downstream Heated Oxygen Sensor Switch Sensor Indicates Rich Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1168": {
+    "description": "Fuel Rail Sensor In-Range Low Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1169": {
+    "description": "Fuel Rail Sensor In-Range High Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1170": {
+    "description": "ESO Engine Shut Off Solenoid Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1171": {
+    "description": "Rotor Sensor Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1172": {
+    "description": "Rotor Control Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1173": {
+    "description": "Rotor Calibration Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1174": {
+    "description": "Cam Sensor Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1175": {
+    "description": "Cam Control Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1176": {
+    "description": "Cam Calibration Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1177": {
+    "description": "Synchronization Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1180": {
+    "description": "Fuel Delivery System Malfunction Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1181": {
+    "description": "Fuel Delivery System Malfunction High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1183": {
+    "description": "Engine Oil Temperature Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1184": {
+    "description": "Engine Oil Temperature Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1185": {
+    "description": "FTS High Fuel Pump Temperature Sensor High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1186": {
+    "description": "FTS Low Fuel Pump Temperature Sensor Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1187": {
+    "description": "Variant Selection",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1188": {
+    "description": "Calibration Memory Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1189": {
+    "description": "Pump Speed Signal Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1190": {
+    "description": "Calibration Resistor Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1191": {
+    "description": "Key Line Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1192": {
+    "description": "Voltage External",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1193": {
+    "description": "EGR Drive Overcurrent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1194": {
+    "description": "ECU A/D Converter",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1195": {
+    "description": "SCP HBCC Failed To Initialize",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1196": {
+    "description": "Key Off Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1197": {
+    "description": "Key Off Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1198": {
+    "description": "Pump Rotor Control Underfueling",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1209": {
+    "description": "Injector Control Pressure System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1210": {
+    "description": "Injector Control Pressure Above Expected Level",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1211": {
+    "description": "Injector Control Pressure Sensor Above Below Desired",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1212": {
+    "description": "Injector Control Pressure Not Detected During Crank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1213": {
+    "description": "Start Injector Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1214": {
+    "description": "Pedal Position Sensor B Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1215": {
+    "description": "Pedal Position Sensor C Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1216": {
+    "description": "Pedal Position Sensor C Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1217": {
+    "description": "Pedal Position Sensor C Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1218": {
+    "description": "CID High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1219": {
+    "description": "CID Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1220": {
+    "description": "Series Throttle Control Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1221": {
+    "description": "Traction Control System Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1222": {
+    "description": "Traction Control Output Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1223": {
+    "description": "Pedal Demand Sensor B Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1224": {
+    "description": "Throttle Position Sensor B Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1227": {
+    "description": "Wastegate Failed Closed Over Pressure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1228": {
+    "description": "Wastegate Failed Open Under Pressure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1229": {
+    "description": "Intercooler Pump Driver Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1230": {
+    "description": "Open Power to Fuel Pump Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1231": {
+    "description": "High Speed Fuel Pump Relay Activated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1232": {
+    "description": "Low Speed Fuel Pump Primary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1233": {
+    "description": "Fuel Pump Driver Module Off-Line",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1234": {
+    "description": "Fuel Pump Driver Module Off-Line",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1235": {
+    "description": "Fuel Pump Control Out of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1236": {
+    "description": "Fuel Pump Control Out of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1237": {
+    "description": "Fuel Pump Secondary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1238": {
+    "description": "Fuel Pump Secondary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1239": {
+    "description": "Speed Fuel Pump Positive Feed Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1243": {
+    "description": "Second Fuel Pump Faulty or Ground Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1244": {
+    "description": "Alternator Load Input Failed High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1245": {
+    "description": "Alternator Load Input Failed Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1246": {
+    "description": "Alternator Load Input Failed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1247": {
+    "description": "Turbo Boost Pressure Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1248": {
+    "description": "Turbo Boost Pressure Not Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1249": {
+    "description": "Wastegate Control Valve Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1250": {
+    "description": "Lack of Power to FPRC Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1252": {
+    "description": "Pedal Correlation PDS1 and LPDS High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1253": {
+    "description": "Pedal Correlation PDS1 and LPDS Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1254": {
+    "description": "Pedal Correlation PDS2 and LPDS High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1255": {
+    "description": "Pedal Correlation PDS2 and LPDS Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1256": {
+    "description": "Pedal Correlation PDS1 and HPDS",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1257": {
+    "description": "Pedal Correlation PDS2 and HPDS",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1258": {
+    "description": "Pedal Correlation PDS1 and PDS2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1260": {
+    "description": "Theft Detected Engine Disabled",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1261": {
+    "description": "Cylinder 1 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1262": {
+    "description": "Cylinder 2 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1263": {
+    "description": "Cylinder 3 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1264": {
+    "description": "Cylinder 4 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1265": {
+    "description": "Cylinder 5 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1266": {
+    "description": "Cylinder 6 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1267": {
+    "description": "Cylinder 7 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1268": {
+    "description": "Cylinder 8 High To Low Side Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1270": {
+    "description": "Engine RPM or Vehicle Speed Limiter Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1271": {
+    "description": "Cylinder 1 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1272": {
+    "description": "Cylinder 2 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1273": {
+    "description": "Cylinder 3 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1274": {
+    "description": "Cylinder 4 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1275": {
+    "description": "Cylinder 5 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1276": {
+    "description": "Cylinder 6 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1277": {
+    "description": "Cylinder 7 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1278": {
+    "description": "Cylinder 8 High To Low Side Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1280": {
+    "description": "Injection Control Pressure Out Of Range Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1281": {
+    "description": "Injection Control Pressure Out Of Range High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1282": {
+    "description": "Excessive Injection Control Pressure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1283": {
+    "description": "IPR Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1284": {
+    "description": "Aborted KOER ICP Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1285": {
+    "description": "Cylinder Head Over Temp Sensed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1286": {
+    "description": "Fuel Pulse In Range But Lower Than Expected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1287": {
+    "description": "Fuel Pulse In Range But Higher Than Expected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1288": {
+    "description": "Cylinder Head Temperature Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1289": {
+    "description": "Cylinder Head Temperature Sensor Signal Greater Than Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1290": {
+    "description": "Cylinder Head Temperature Sensor Signal Less Than Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1291": {
+    "description": "Injector High Side Short To GND Or VBATT Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1292": {
+    "description": "Injector High Side Short To GND Or VBATT Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1293": {
+    "description": "Injector High Side Open Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1294": {
+    "description": "Injector High Side Open Bank 2 Target Idle Not Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1295": {
+    "description": "Multi-faults Bank 1 With Low Side Shorts",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1296": {
+    "description": "Multi-faults Bank 2 With Low Side Shorts",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1297": {
+    "description": "Injector High Sides Shorted Together",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1298": {
+    "description": "IDM Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1299": {
+    "description": "Cylinder Head Temperature Sensor Detected Engine Overheating Condition",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1300": {
+    "description": "Boost Calibration Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1301": {
+    "description": "Boost Calibration High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1302": {
+    "description": "Boost Calibration Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1303": {
+    "description": "EGR Calibration Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1304": {
+    "description": "EGR Calibration High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1305": {
+    "description": "EGR Calibration Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1306": {
+    "description": "Kickdown Relay Pull In Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1307": {
+    "description": "Kickdown Relay Hold Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1308": {
+    "description": "A/C Clutch Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1309": {
+    "description": "Misfire Detection Monitor Not Enabled",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1316": {
+    "description": "Injector Circuit IDM Codes Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1317": {
+    "description": "Injector Circuit IDM Codes Not Updated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1340": {
+    "description": "Camshaft Position Sensor B Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1351": {
+    "description": "Ignition Diagnostic Monitor Circuit Input Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1352": {
+    "description": "Ignition Coil A Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1353": {
+    "description": "Ignition Coil B Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1354": {
+    "description": "Ignition Coil C Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1355": {
+    "description": "Ignition Coil D Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1356": {
+    "description": "Loss of Ignition Diagnostic Module Input to PCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1357": {
+    "description": "Ignition Diagnostic Monitor Pulsewidth Not Defined",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1358": {
+    "description": "Ignition Diagnostic Monitor Signal Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1359": {
+    "description": "Spark Output Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1360": {
+    "description": "Ignition Coil A Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1361": {
+    "description": "Ignition Control IC Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1362": {
+    "description": "Ignition Coil C Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1363": {
+    "description": "Ignition Coil D Secondary Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1364": {
+    "description": "Ignition Coil Primary Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1365": {
+    "description": "Ignition Coil Secondary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1369": {
+    "description": "Engine Temperature Light Monitor Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1380": {
+    "description": "VCT Solenoid Valve Circuit Short or Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1381": {
+    "description": "Cam Timing Advance is Excessive",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1383": {
+    "description": "Cam Timing Advance is Excessive",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1385": {
+    "description": "Variable Cam Timing Solenoid B Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1386": {
+    "description": "Variable Cam Timing Overadvanced Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1388": {
+    "description": "Variable Cam Timing Overretarded Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1389": {
+    "description": "Glow Plug Circuit High Side Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1390": {
+    "description": "Octane Adjust Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1391": {
+    "description": "Glow Plug Circuit Low Input Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1392": {
+    "description": "Glow Plug Circuit High Input Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1393": {
+    "description": "Glow Plug Circuit Low Input Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1394": {
+    "description": "Glow Plug Circuit High Input Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1395": {
+    "description": "Glow Plug Monitor Fault Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1396": {
+    "description": "Glow Plug Monitor Fault Bank 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1397": {
+    "description": "System Voltage Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1399": {
+    "description": "Glow Plug Circuit High Side High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1400": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1402": {
+    "description": "EGR Metering Orifice Restricted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1403": {
+    "description": "Differential Pressure Feedback Electronic Sensor Hoses Reversed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1404": {
+    "description": "IAT B Circuit Malfunction Exhaust Gas Recirculation Closed Position Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1405": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Upstream Hose",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1406": {
+    "description": "Differential Pressure Feedback Electronic Sensor Circuit Downstream Hose",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1407": {
+    "description": "EGR No Flow Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1408": {
+    "description": "EGR Flow Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1409": {
+    "description": "EGR Vacuum Regulator Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "EGR Barometric Pressure Sensor VREF Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1411": {
+    "description": "Secondary Air is Not being Diverted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1413": {
+    "description": "Secondary Air Injection System Monitor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1414": {
+    "description": "Secondary Air Injection System Monitor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1431": {
+    "description": "Misfire Monitor Disabled Unable to Learn Trigger Wheel Profile",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1442": {
+    "description": "Secondary Air Injection System Monitor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1443": {
+    "description": "Evaporative Emission Control System Vacuum System Purge Control Solenoid or Purge Control Valve Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1444": {
+    "description": "Purge Flow Sensor Circuit Input Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1445": {
+    "description": "Purge Flow Sensor Circuit Input High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1450": {
+    "description": "Inability of Evaporative Emission Control System to Bleed Fuel Tank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1451": {
+    "description": "EVAP Control System Canister Vent Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1452": {
+    "description": "Inability of Evaporative Emission Control System to Bleed Fuel Tank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1455": {
+    "description": "Substantial Leak or Blockage in Evaporative Emission Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1457": {
+    "description": "Unable To Pull Vacuum In Tank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1460": {
+    "description": "Wide Open Throttle Air Conditioning Cutoff Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1461": {
+    "description": "Air Conditioning Pressure Sensor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1462": {
+    "description": "Air Conditioning Pressure Sensor Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1463": {
+    "description": "Air Conditioning Pressure Sensor Insufficient Pressure Change",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1464": {
+    "description": "ACCS to PCM High During Self-Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1465": {
+    "description": "A/C Relay Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1466": {
+    "description": "A/C Refrigerant Temperature Sensor Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1469": {
+    "description": "Low Air Conditioning Cycling Period",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1473": {
+    "description": "Fan Secondary High with Fans Off",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1474": {
+    "description": "Low Fan Control Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1479": {
+    "description": "High Fan Control Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1480": {
+    "description": "Fan Secondary Low with Low Fans On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1481": {
+    "description": "Fan Secondary Low with High Fans On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1482": {
+    "description": "SCP",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1483": {
+    "description": "Power to Cooling Fan Exceeded Normal Draw",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1484": {
+    "description": "Variable Load Control Module Pin 1 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1485": {
+    "description": "EGRV Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "Vehicle Speed Sensor Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1501": {
+    "description": "Programmable Speedometer & Odometer Module Vehicle Speed Sensor Intermittent Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1502": {
+    "description": "Invalid or Missing Vehicle Speed Message or Brake Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1504": {
+    "description": "Intake Air Control Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1505": {
+    "description": "Idle Air Control System at Adaptive Clip",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1506": {
+    "description": "Idle Air Control Over Speed Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1507": {
+    "description": "Idle Air Control Under Speed Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1512": {
+    "description": "Intake Manifold Runner Control Stuck Closed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1513": {
+    "description": "Intake Manifold Runner Control Stuck Closed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1516": {
+    "description": "Intake Manifold Runner Control Input Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1517": {
+    "description": "Intake Manifold Runner Control Input Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1518": {
+    "description": "Intake Manifold Runner Control Fault Stuck Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1519": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1520": {
+    "description": "Intake Manifold Runner Control Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1530": {
+    "description": "Open or Short to A/C Compressor Clutch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1531": {
+    "description": "Invalid Test Accelerator Pedal Movement",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1532": {
+    "description": "IMCC Circuit Malfunction Bank B",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1533": {
+    "description": "AAI Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1534": {
+    "description": "Inertia Switch Activated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1536": {
+    "description": "Parking Brake Switch Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1537": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1538": {
+    "description": "Intake Manifold Runner Control Stuck Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1539": {
+    "description": "Power to A/C Compressor Clutch Circuit Exceeded Normal Current Draw",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1549": {
+    "description": "Intake Manifold Temperature Valve Vacuum Actuator Connection",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1550": {
+    "description": "Power Steering Pressure Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1565": {
+    "description": "Speed Control Command Switch Out of Range High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1566": {
+    "description": "Speed Control Command Switch Out of Range Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1567": {
+    "description": "Speed Control Output Circuit Continuity",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1568": {
+    "description": "Speed Control Unable to Hold Speed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1572": {
+    "description": "Brake Pedal Switch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1573": {
+    "description": "Throttle Position Not Available",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1574": {
+    "description": "Throttle Position Sensor Disagreement Between Sensors",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1575": {
+    "description": "Pedal Position Out of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1576": {
+    "description": "Pedal Position Not Available",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1577": {
+    "description": "Pedal Position Sensor Disagreement Between Sensors",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1578": {
+    "description": "ETC Power Less Than Demand",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1579": {
+    "description": "ETC In Power Limiting Mode",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1580": {
+    "description": "Electronic Throttle Monitor PCM Override",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1581": {
+    "description": "Electronic Throttle Monitor Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1582": {
+    "description": "Electronic Throttle Monitor Data Available",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1583": {
+    "description": "Electronic Throttle Monitor Cruise Disable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1584": {
+    "description": "Throttle Control Detected ETB Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1585": {
+    "description": "Throttle Control Unit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1586": {
+    "description": "Throttle Control Unit Throttle Position Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1587": {
+    "description": "Throttle Control Unit Modulated Command Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1588": {
+    "description": "Throttle Control Unit Detected Loss of Return Spring",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1589": {
+    "description": "Throttle Control Unit Unable To Control Desired Throttle Angle",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "Loss of KAM Power Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1605": {
+    "description": "PCM Keep Alive Memory Test Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1625": {
+    "description": "Voltage to Vehicle Load Control Module Fan Circuit Not Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1626": {
+    "description": "Voltage to Vehicle Load Control Module Circuit Not Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1634": {
+    "description": "Data Output Link Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1635": {
+    "description": "Tire Axle Ratio Out of Acceptable Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1636": {
+    "description": "Inductive Signature Chip Communication Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1639": {
+    "description": "Vehicle ID Block Corrupted or Not Programmed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1640": {
+    "description": "Powertrain DTCs Available in Another Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1641": {
+    "description": "Fuel Pump Primary Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1642": {
+    "description": "Fuel Pump Monitor Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1643": {
+    "description": "Fuel Pump Monitor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1644": {
+    "description": "Fuel Pump Speed Control Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1650": {
+    "description": "Power Steering Pressure Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1651": {
+    "description": "Power Steering Pressure Switch Input Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1656": {
+    "description": "CAN Link PCM PCM Circuit Network",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1657": {
+    "description": "CAN Link Chip Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1660": {
+    "description": "Output Circuit Check Signal High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1661": {
+    "description": "Output Circuit Check Signal Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1662": {
+    "description": "IDM_EN Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1663": {
+    "description": "Fuel Demand Command Signal Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1667": {
+    "description": "CI Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1668": {
+    "description": "PCM IDM Communications Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1670": {
+    "description": "Electronic Feedback Signal Not Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1690": {
+    "description": "Wastegate Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1700": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1701": {
+    "description": "Reverse Engagement Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1702": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1703": {
+    "description": "Brake On Off Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1704": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1705": {
+    "description": "Manual Lever Position Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1706": {
+    "description": "High Vehicle Speed Observed in Park",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1707": {
+    "description": "Transfer Case Neutral Indicator Hard Fault Present",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1709": {
+    "description": "Park or Neutral Position Switch Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1710": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1711": {
+    "description": "Transmission Fluid Temperature Sensor Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1712": {
+    "description": "Trans Torque Reduction Request Signal Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1713": {
+    "description": "TFT Sensor In Range Failure Low Value",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1714": {
+    "description": "SSA Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1715": {
+    "description": "SSB Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1716": {
+    "description": "SSC Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1717": {
+    "description": "SSD Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1718": {
+    "description": "TFT Sensor In Range Failure High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1720": {
+    "description": "Vehicle Speed Meter Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1721": {
+    "description": "Gear 1 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1722": {
+    "description": "Gear 2 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1723": {
+    "description": "Gear 3 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1724": {
+    "description": "Gear 4 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1725": {
+    "description": "Insufficient Engine Speed Increase During Self Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1726": {
+    "description": "Insufficient Engine Speed Decrease During Self Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1727": {
+    "description": "Coast Clutch Solenoid Inductive Signature Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1728": {
+    "description": "Transmission Slip Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1729": {
+    "description": "4x4 Low Switch Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1731": {
+    "description": "1-2 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1732": {
+    "description": "2-3 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1733": {
+    "description": "3-4 Shift Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1740": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1741": {
+    "description": "Torque Converter Clutch Control Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1742": {
+    "description": "Torque Converter Clutch Solenoid Faulty",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1743": {
+    "description": "Torque Converter Clutch Solenoid Faulty",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1744": {
+    "description": "Torque Converter Clutch System Stuck in Off Position",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1745": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1746": {
+    "description": "Electronic Pressure Control Solenoid A Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1747": {
+    "description": "Electronic Pressure Control Solenoid A Short Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1748": {
+    "description": "EPC Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1749": {
+    "description": "Electronic Pressure Control Solenoid Failed Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1751": {
+    "description": "Shift Solenoid A Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1754": {
+    "description": "Coast Clutch Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1756": {
+    "description": "Shift Solenoid B Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1760": {
+    "description": "Transmission System Problems",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1761": {
+    "description": "Shift Solenoid C Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1762": {
+    "description": "Overdrive Band Failed Off",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1766": {
+    "description": "Shift Solenoid D Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1767": {
+    "description": "Torque Converter Clutch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1768": {
+    "description": "Performance Normal Winter Mode Input Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1770": {
+    "description": "Clutch Solenoid Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1779": {
+    "description": "Transmission Control Indicator Lamp Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Transmission Control Switch Circuit is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1781": {
+    "description": "4x4 Low Switch is Out of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1782": {
+    "description": "P/ES Circuit Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1783": {
+    "description": "Transmission Over-Temperature Condition",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1784": {
+    "description": "Transmission Mechanical Failure First And Reverse",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1785": {
+    "description": "Transmission Mechanical Failure First And Second",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1786": {
+    "description": "3-2 Downshift Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1787": {
+    "description": "2-1 Downshift Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1788": {
+    "description": "Pressure Control Solenoid B Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1789": {
+    "description": "Pressure Control Solenoid B Short Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "Idle Switch Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1804": {
+    "description": "Transmission 4-Wheel Drive High Indicator Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1806": {
+    "description": "Transmission 4-Wheel Drive High Indicator Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1808": {
+    "description": "Transmission 4-Wheel Drive Low Indicator Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1810": {
+    "description": "TFP Valve Position Switch Circuit Transmission 4-Wheel Drive Low Indicator Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1812": {
+    "description": "Transmission 4-Wheel Drive Mode Select Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1815": {
+    "description": "Transmission 4-Wheel Drive Mode Select Short Circuit To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1819": {
+    "description": "Transmission Neutral Safety Switch Short Circuit To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1820": {
+    "description": "Transmission Transfer Case Clockwise Shift Relay Coil Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1822": {
+    "description": "Transmission Transfer Case Clockwise Shift Relay Coil Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1824": {
+    "description": "Transmission 4-Wheel Drive Clutch Relay Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1826": {
+    "description": "Transmission 4-Wheel Drive Low Clutch Relay Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1828": {
+    "description": "Transmission Transfer Case Counter Clockwise Shift Relay Coil Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1830": {
+    "description": "Transmission Transfer Case Counter Clockwise Shift Relay Coil Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1832": {
+    "description": "Transmission Transfer Case Differential Lock-Up Solenoid Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1834": {
+    "description": "Transmission Transfer Case Differential Lock-Up Solenoid Short Circuit To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1838": {
+    "description": "Transmission Transfer Case Shift Motor Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1846": {
+    "description": "Transmission Transfer Case Contact Plate A Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1850": {
+    "description": "Transmission Transfer Case Contact Plate B Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1854": {
+    "description": "Transmission Transfer Case Contact Plate C Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1858": {
+    "description": "Transmission Transfer Case Contact Plate D Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1866": {
+    "description": "Transmission Transfer Case System Concern Servicing Required",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1867": {
+    "description": "Transmission Transfer Case Contact Plate General Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1876": {
+    "description": "Transmission Transfer Case 2-Wheel Drive Solenoid Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1877": {
+    "description": "Transmission Transfer Case 2-Wheel Drive Solenoid Circuit Short To Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1881": {
+    "description": "Engine Coolant Level Switch Circuit Failure GEM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1882": {
+    "description": "Engine Coolant Level Switch Circuit Short to Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1883": {
+    "description": "Engine Coolant Level Switch Circuit Failure GEM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1884": {
+    "description": "Engine Coolant Level Lamp Circuit Short to Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1891": {
+    "description": "Transmission Transfer Case Contact Plate Ground Return Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1900": {
+    "description": "Output Shaft Speed OSS Circuit Intermittent Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1901": {
+    "description": "Turbine Shaft Speed TSS Circuit Intermittent Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1902": {
+    "description": "Kickdown Solenoid Relay Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1903": {
+    "description": "Kickdown Solenoid Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1904": {
+    "description": "Kickdown Solenoid Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "LINCOLN",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

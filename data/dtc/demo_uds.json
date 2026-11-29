@@ -1,0 +1,44 @@
+{
+  "F00001": {
+    "description": "[SIMULATION] Engine coolant temperature sensor circuit fault",
+    "system": "Engine Cooling",
+    "component": "Coolant Temperature Sensor",
+    "severity": "Medium",
+    "recommendation": "Demo scenario: inspect the simulated coolant temperature sensor, wiring and connector."
+  },
+  "F00002": {
+    "description": "[SIMULATION] Intake air temperature sensor signal fault",
+    "system": "Engine",
+    "component": "Intake Air Temperature Sensor",
+    "severity": "Low",
+    "recommendation": "Demo scenario: inspect the simulated intake air temperature sensor and wiring."
+  },
+  "F00003": {
+    "description": "[SIMULATION] Fuel pressure regulation fault",
+    "system": "Fuel System",
+    "component": "Fuel Pressure Regulator",
+    "severity": "High",
+    "recommendation": "Demo scenario: inspect simulated fuel pressure readings and pressure regulation."
+  },
+  "F00004": {
+    "description": "[SIMULATION] ABS wheel speed sensor signal fault",
+    "system": "Braking System",
+    "component": "Wheel Speed Sensor",
+    "severity": "High",
+    "recommendation": "Demo scenario: inspect the simulated wheel speed sensor and its electrical connection."
+  },
+  "F00005": {
+    "description": "[SIMULATION] Transmission temperature signal fault",
+    "system": "Transmission",
+    "component": "Transmission Temperature Sensor",
+    "severity": "Medium",
+    "recommendation": "Demo scenario: inspect the simulated transmission temperature signal and wiring."
+  },
+  "F00006": {
+    "description": "[SIMULATION] Battery voltage outside expected range",
+    "system": "Electrical System",
+    "component": "Battery and Charging System",
+    "severity": "High",
+    "recommendation": "Demo scenario: inspect simulated battery voltage, alternator output and electrical connections."
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "P1105": {
+    "description": "Atmospheric Pressure Sensor In Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1220": {
+    "description": "Fuel Quantity Actuator Y231",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1221": {
+    "description": "CAN Communication ETC Or ETS Interrupted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1222": {
+    "description": "IFI Accelerator Pedal Position Sensor R252",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1223": {
+    "description": "Fuel Rack Position Sensor Y2311",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1335": {
+    "description": "CKP Sensor IFI",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1350": {
+    "description": "Injection Sensor Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1351": {
+    "description": "Injection Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1352": {
+    "description": "Needle Lift Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "EGR Lifting Sender B283",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1404": {
+    "description": "EGR Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1465": {
+    "description": "EPW Power",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1470": {
+    "description": "Pressure Control Flap Vacuum Transducer Y312",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1475": {
+    "description": "Resonance Intake Line Switchover Valve Y227",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1476": {
+    "description": "Resonance Intake Manifold Switchover Valve Y226",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1480": {
+    "description": "Preglow Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1481": {
+    "description": "Glow Plug Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1482": {
+    "description": "Preglow Control Module N142",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1520": {
+    "description": "Cruise Control Switch S40",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1610": {
+    "description": "Voltage Supply Missing Or Relay Module K40",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1611": {
+    "description": "IFI Control Module N37",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1612": {
+    "description": "IFI Control Module N37 Voltage Circuit 15",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1613": {
+    "description": "IFI Control Module N37",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1614": {
+    "description": "IFI Control Module N37 Voltage Or Fuel Metering Actuator Y231K1 Or Fuel Rack Position Sensor Y2311",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1615": {
+    "description": "IFI Control Module N37 Supply Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1617": {
+    "description": "Control Module Fault Or Control Module Not Coded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1622": {
+    "description": "Electrohydraulic Shut-Off Actuator Y11",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1625": {
+    "description": "Check Engine MIL",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1630": {
+    "description": "Drive Authorization Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1705": {
+    "description": "Starter Lock-Out Backup Lamp Switch S161",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Modulation Pressure Switchover Valve ATCC Y34 Or Upshift Delay Switchover Valve ATCC Y35",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1781": {
+    "description": "Upshift Delay Switchover Valve ATCC Y35",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MERCEDES-BENZ",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

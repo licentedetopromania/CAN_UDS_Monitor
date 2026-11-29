@@ -31,6 +31,7 @@ class ECUCANAdapter:
         self._running = threading.Event()
         self._thread = None
         self.error = None
+        self._pending_roe_notification = None
 
     @staticmethod
     def _log(message):
@@ -39,6 +40,11 @@ class ECUCANAdapter:
     def start(self):
         if self._running.is_set():
             return
+
+        if self._thread is not None and self._thread.is_alive():
+            raise RuntimeError(
+                "ECU CAN Adapter: firul anterior încă rulează."
+            )
 
         self.error = None
 
@@ -212,20 +218,22 @@ class ECUCANAdapter:
 
         finally:
             self._running.clear()
+            bus = self.bus
+            self.bus = None
+            if bus is not None:
+                try:
+                    bus.shutdown()
+                except Exception as error:
+                    self._log(f"CAN bus cleanup error: {error}")
 
     # --------------------------------------------------
     # RESPONSE ON EVENT - ASYNCHRONOUS TRANSMISSION
     # --------------------------------------------------
 
     def _send_pending_roe_notifications(self):
+        """Transmite notificările ROE și păstrează notificarea
+        curentă dacă transmisia eșuează.
         """
-        Transmite notificările ROE din coada simulatorului.
-
-        Metoda rulează exclusiv în thread-ul principal al adaptorului,
-        deci nu introduce un al doilea cititor CAN sau un al doilea
-        mecanism concurent de transmisie.
-        """
-
         if not self._running.is_set():
             return
 
@@ -241,18 +249,17 @@ class ECUCANAdapter:
         if getter is None:
             return
 
-        # Limităm numărul de notificări într-o singură iterație,
-        # pentru a nu bloca procesarea cererilor testerului.
-        max_notifications = 10
-
-        for _ in range(max_notifications):
+        for _ in range(10):
             if not self._running.is_set():
                 return
 
             if not self.simulator.tx_enabled:
                 return
 
-            notification = getter()
+            if self._pending_roe_notification is None:
+                self._pending_roe_notification = getter()
+
+            notification = self._pending_roe_notification
 
             if notification is None:
                 return
@@ -260,10 +267,10 @@ class ECUCANAdapter:
             response = notification.get("response")
 
             if not response:
+                self._pending_roe_notification = None
                 continue
 
             response = bytes(response)
-
             event_id = notification.get("event_id", "?")
             event_type = notification.get("event_type", "unknown")
 
@@ -274,6 +281,7 @@ class ECUCANAdapter:
             )
 
             self._send_response(response)
+            self._pending_roe_notification = None
 
     # --------------------------------------------------
     # CAN TRANSMISSION

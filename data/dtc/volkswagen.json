@@ -1,0 +1,4754 @@
+{
+  "P1101": {
+    "description": "Oxygen Sensor Circuit Bank 1 Sensor 1 Voltage Too Low/Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1102": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 Sensor 1 Voltage Too Low/Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1103": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 Sensor 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1104": {
+    "description": "Oxygen Sensor Bank 1 Sensor 2 Voltage Too Low/Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1105": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 Sensor 2 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1106": {
+    "description": "Oxygen Sensor Circuit Bank 2 Sensor 1 Voltage Too Low/Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1107": {
+    "description": "Oxygen Sensor Heating Circuit Bank 2 Sensor 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1108": {
+    "description": "Oxygen Sensor Heating Circuit Bank 2 Sensor 1 Output Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1109": {
+    "description": "Oxygen Sensor Circuit Bank 2 Sensor 2 Voltage Too Low/Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1110": {
+    "description": "Oxygen Sensor Heating Circuit Bank 2 Sensor 2 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1111": {
+    "description": "Oxygen Sensor Control Bank 1 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1112": {
+    "description": "Oxygen Sensor Control Bank 1 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1113": {
+    "description": "Oxygen Sensor Heater Resistance Too High Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1114": {
+    "description": "Bank 1 Sensor 2 Resistance Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1115": {
+    "description": "Oxygen Sensor Heater Circuit Short To Ground Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1116": {
+    "description": "Oxygen Sensor Heater Circuit Open Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1117": {
+    "description": "Oxygen Sensor Heater Circuit Short To Ground Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1118": {
+    "description": "Oxygen Sensor Heater Circuit Open Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1119": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 1 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1120": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 1 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1121": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 2 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1122": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 2 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1123": {
+    "description": "Long Term Fuel Trim Add Air Bank 1 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1124": {
+    "description": "Long Term Fuel Trim Add Air Bank 1 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1125": {
+    "description": "Long Term Fuel Trim Add Air Bank 2 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1126": {
+    "description": "Long Term Fuel Trim Add Air Bank 2 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1127": {
+    "description": "Long Term Fuel Trim Bank 1 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1128": {
+    "description": "Long Term Fuel Trim Bank 1 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1129": {
+    "description": "Long Term Fuel Trim Bank 2 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1130": {
+    "description": "Long Term Fuel Trim Bank 2 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1131": {
+    "description": "Bank 2 Sensor 1 Resistance Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1132": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 + 2 Sensor 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1133": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 + 2 Sensor 1 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1134": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 + 2 Sensor 2 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1135": {
+    "description": "Oxygen Sensor Heating Circuit Bank 1 + 2 Sensor 2 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1136": {
+    "description": "Long Term Fuel Trim Add Fuel Bank 1 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1137": {
+    "description": "Long Term Fuel Trim Add Fuel Bank 1 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1138": {
+    "description": "Long Term Fuel Trim Add Fuel Bank 2 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1139": {
+    "description": "Long Term Fuel Trim Add Fuel Bank 2 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1140": {
+    "description": "Bank 2 Sensor 2 Resistance Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1141": {
+    "description": "Load Calculation Cross Check Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1142": {
+    "description": "Load Calculation Cross Check Lower Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1143": {
+    "description": "Load Calculation Cross Check Upper Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1144": {
+    "description": "Mass Or Volume Air Flow Circuit Open/Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1145": {
+    "description": "Mass Or Volume Air Flow Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1146": {
+    "description": "Mass Or Volume Air Flow Circuit Power Supply Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1147": {
+    "description": "Oxygen Sensor Control Bank 2 System Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1148": {
+    "description": "Oxygen Sensor Control Bank 2 System Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1149": {
+    "description": "Oxygen Sensor Control Bank 1 Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1150": {
+    "description": "Oxygen Sensor Control Bank 2 Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1151": {
+    "description": "Bank 1 Long Term Fuel Trim Range 1 Lower Lean Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1152": {
+    "description": "Bank 1 Long Term Fuel Trim Range 2 Lower Lean Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1154": {
+    "description": "Manifold Switch Over Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1155": {
+    "description": "Manifold Absolute Pressure Sensor Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1156": {
+    "description": "Manifold Absolute Pressure Sensor Circuit Open/Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1157": {
+    "description": "Manifold Absolute Pressure Sensor Circuit Power Supply Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1158": {
+    "description": "Manifold Absolute Pressure Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1160": {
+    "description": "Manifold Temperature Sensor Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1161": {
+    "description": "Manifold Temperature Sensor Circuit Open/Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1162": {
+    "description": "Fuel Temperature Sensor Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1163": {
+    "description": "Fuel Temperature Sensor Circuit Open/Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1164": {
+    "description": "Fuel Temperature Sensor Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1165": {
+    "description": "Bank 1 Long Term Fuel Trim Range 1 Lower Lean Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1166": {
+    "description": "Bank 1 Long Term Fuel Trim Range 2 Upper Rich Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1171": {
+    "description": "Throttle Actuation Potentiometer Signal 2 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1172": {
+    "description": "Throttle Actuation Potentiometer Signal 2 Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1173": {
+    "description": "Throttle Actuation Potentiometer Signal 2 Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1174": {
+    "description": "Fuel Trim Bank 1 Different Injection Times",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1176": {
+    "description": "Rear Oxygen Sensor Correction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1177": {
+    "description": "Oxygen Sensor Correction Behind Catalyst Bank 1 Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1178": {
+    "description": "Linear Oxygen Sensor Pump Current Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1179": {
+    "description": "Linear Oxygen Sensor Pump Current Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1180": {
+    "description": "Linear Oxygen Sensor Pump Current Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1181": {
+    "description": "Linear Oxygen Sensor Reference Voltage Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1182": {
+    "description": "Linear Oxygen Sensor Reference Voltage Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1183": {
+    "description": "Linear Oxygen Sensor Reference Voltage Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1184": {
+    "description": "Linear Oxygen Sensor Common Ground Wire Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1185": {
+    "description": "Linear Oxygen Sensor Common Ground Wire Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1186": {
+    "description": "Linear Oxygen Sensor Common Ground Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1187": {
+    "description": "Linear Oxygen Sensor Compensation Resistor Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1188": {
+    "description": "Linear Oxygen Sensor Compensation Resistor Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1189": {
+    "description": "Linear Oxygen Sensor Compensation Resistor Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1190": {
+    "description": "Linear Oxygen Sensor Reference Voltage Incorrect Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1196": {
+    "description": "Oxygen Sensor Heater Circuit Bank 1 Sensor 1 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1197": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 1 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1198": {
+    "description": "Oxygen Sensor Heater Circuit Bank 1 Sensor 2 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1199": {
+    "description": "Oxygen Sensor Heater Circuit Bank 2 Sensor 2 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1201": {
+    "description": "Cylinder 1 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1202": {
+    "description": "Cylinder 2 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1203": {
+    "description": "Cylinder 3 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1204": {
+    "description": "Cylinder 4 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1205": {
+    "description": "Cylinder 5 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1206": {
+    "description": "Cylinder 6 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1207": {
+    "description": "Cylinder 7 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1208": {
+    "description": "Cylinder 8 Fuel Injector Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1209": {
+    "description": "Intake Valves For Cylinder Shut-Off Short Circuit To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1210": {
+    "description": "Intake Valves For Cylinder Shut-Off Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1211": {
+    "description": "Intake Valves For Cylinder Shut-Off Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1213": {
+    "description": "Cylinder 1 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1214": {
+    "description": "Cylinder 2 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1215": {
+    "description": "Cylinder 3 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1216": {
+    "description": "Cylinder 4 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1217": {
+    "description": "Cylinder 5 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1218": {
+    "description": "Cylinder 6 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1219": {
+    "description": "Cylinder 7 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1220": {
+    "description": "Cylinder 8 Fuel Injector Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1225": {
+    "description": "Cylinder 1 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1226": {
+    "description": "Cylinder 2 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1227": {
+    "description": "Cylinder 3 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1228": {
+    "description": "Cylinder 4 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1229": {
+    "description": "Cylinder 5 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1230": {
+    "description": "Cylinder 6 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1231": {
+    "description": "Cylinder 7 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1232": {
+    "description": "Cylinder 8 Injector Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1237": {
+    "description": "Cylinder 1 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1238": {
+    "description": "Cylinder 2 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1239": {
+    "description": "Cylinder 3 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1240": {
+    "description": "Cylinder 4 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1241": {
+    "description": "Cylinder 5 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1242": {
+    "description": "Cylinder 6 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1243": {
+    "description": "Cylinder 7 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1244": {
+    "description": "Cylinder 8 Injector Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1245": {
+    "description": "Needle Lift Sensor Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1246": {
+    "description": "Needle Lift Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1247": {
+    "description": "Needle Lift Sensor Circuit Open/Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1248": {
+    "description": "Injection Start Control Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1249": {
+    "description": "Fuel Consumption Signal Electrical Fault In Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1250": {
+    "description": "Fuel Level Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1251": {
+    "description": "Start Of Injection Solenoid Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1252": {
+    "description": "Start Of Injection Solenoid Circuit Open/Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1253": {
+    "description": "Fuel Consumption Signal Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1254": {
+    "description": "Fuel Consumption Signal Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1255": {
+    "description": "Engine Coolant Temperature Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1256": {
+    "description": "Engine Coolant Temperature Circuit Open/Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1257": {
+    "description": "Engine Coolant System Valve Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1258": {
+    "description": "Engine Coolant System Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1259": {
+    "description": "Engine Coolant System Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1280": {
+    "description": "Fuel Injection Air Control Valve Circuit Flow Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1283": {
+    "description": "Fuel Injection Air Control Valve Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1284": {
+    "description": "Fuel Injection Air Control Valve Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1285": {
+    "description": "Fuel Injection Air Control Valve Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1286": {
+    "description": "Fuel Injection Air Control Valve Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1287": {
+    "description": "Turbocharge Bypass Valve Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1288": {
+    "description": "Turbocharge Bypass Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1289": {
+    "description": "Turbocharge Bypass Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1300": {
+    "description": "Misfire Detected Fuel Level Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1319": {
+    "description": "Knock Sensor 1 Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1320": {
+    "description": "Knock Sensor 2 Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1321": {
+    "description": "Knock Sensor 3 Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1322": {
+    "description": "Knock Sensor 3 Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1323": {
+    "description": "Knock Sensor 4 Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1324": {
+    "description": "Knock Sensor 4 Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1325": {
+    "description": "Cylinder 1 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1326": {
+    "description": "Cylinder 2 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1327": {
+    "description": "Cylinder 3 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1328": {
+    "description": "Cylinder 4 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1329": {
+    "description": "Cylinder 5 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1330": {
+    "description": "Cylinder 6 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1331": {
+    "description": "Cylinder 7 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1332": {
+    "description": "Cylinder 8 Knock Control Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1335": {
+    "description": "Engine Torque Monitoring 2 Control Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1336": {
+    "description": "Engine Torque Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1337": {
+    "description": "CMP Sensor Bank 1 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1338": {
+    "description": "CMP Sensor Bank 1 Open Circuit Or Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1339": {
+    "description": "Crankshaft Position Engine Speed Sensor Cross Connected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1340": {
+    "description": "CKP CMP Sensor Signals Out Of Sequence",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1341": {
+    "description": "Ignition Coil Output Stage 1 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1342": {
+    "description": "Ignition Coil Power Output State 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1343": {
+    "description": "Ignition Coil Output Stage 2 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1345": {
+    "description": "Ignition Coil Output Stage 3 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1346": {
+    "description": "Ignition Coil Power Output State 3 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1347": {
+    "description": "Bank 2 Crankshaft Camshaft Position Sensor Signal Out Of Sequence",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1348": {
+    "description": "Ignition Coil Power Output Stage 1 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1349": {
+    "description": "Ignition Coil Power Output Stage 2 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1350": {
+    "description": "Ignition Coil Power Output Stage 3 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1354": {
+    "description": "Modulation Piston Displacement Sensor Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1355": {
+    "description": "Cylinder 1 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1356": {
+    "description": "Cylinder 1 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1357": {
+    "description": "Cylinder 1 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1358": {
+    "description": "Cylinder 2 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1359": {
+    "description": "Cylinder 2 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1360": {
+    "description": "Cylinder 2 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1361": {
+    "description": "Cylinder 3 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1362": {
+    "description": "Cylinder 3 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1363": {
+    "description": "Cylinder 3 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1364": {
+    "description": "Cylinder 4 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1365": {
+    "description": "Cylinder 4 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1366": {
+    "description": "Cylinder 4 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1367": {
+    "description": "Cylinder 5 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1368": {
+    "description": "Cylinder 5 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1369": {
+    "description": "Cylinder 5 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1370": {
+    "description": "Cylinder 6 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1371": {
+    "description": "Cylinder 6 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1372": {
+    "description": "Cylinder 6 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1373": {
+    "description": "Cylinder 7 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1374": {
+    "description": "Cylinder 7 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1375": {
+    "description": "Cylinder 7 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1376": {
+    "description": "Cylinder 8 Ignition Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1377": {
+    "description": "Cylinder 8 Ignition Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1378": {
+    "description": "Cylinder 8 Ignition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1386": {
+    "description": "Internal Control Module Knock Control Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1387": {
+    "description": "Control Unit Internal Altitude Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1388": {
+    "description": "Control Unit Internal Throttle Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1391": {
+    "description": "CMP Sensor Bank 2 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1392": {
+    "description": "CMP Sensor Bank 2 Open Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1393": {
+    "description": "Ignition Coil Power Output Stage 1 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1394": {
+    "description": "Ignition Coil Power Output Stage 2 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1395": {
+    "description": "Ignition Coil Power Output Stage 3 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1396": {
+    "description": "Engine Speed Sensor Missing Tooth",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1397": {
+    "description": "Engine Speed Wheel Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1398": {
+    "description": "Engine RPM Signal Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1399": {
+    "description": "Engine RPM Signal Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1400": {
+    "description": "EGR Valve Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "EGR Valve Power Stage Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1402": {
+    "description": "EGR Valve Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1403": {
+    "description": "EGR Flow Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1404": {
+    "description": "EGR Flow Adaptation Not Carried Out",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1406": {
+    "description": "EGR Temperature Sensor Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1407": {
+    "description": "EGR Temperature Sensor Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1408": {
+    "description": "EGR Temperature Sensor Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1409": {
+    "description": "Tank Ventilation Valve Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "Tank Ventilation Valve Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1411": {
+    "description": "Secondary Air Injection System Bank 2 Flow Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1412": {
+    "description": "EGR Differential Pressure Sensor Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1413": {
+    "description": "EGR Differential Pressure Sensor Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1414": {
+    "description": "Secondary Air Injection System Bank 2 Leak Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1417": {
+    "description": "Fuel Level Sensor Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1418": {
+    "description": "Fuel Level Sensor Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1420": {
+    "description": "Secondary Air Injection Control Module Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1421": {
+    "description": "Secondary Air Injection Valve Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1422": {
+    "description": "Secondary Air Injection Valve Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1423": {
+    "description": "Secondary Air Injection System Bank 1 Flow Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1424": {
+    "description": "Secondary Air Injection System Bank 1 Leak Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1425": {
+    "description": "Tank Ventilation Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1426": {
+    "description": "Tank Ventilation Valve Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1432": {
+    "description": "Secondary Air Injection Valve Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1433": {
+    "description": "Secondary Air Injection Pump Relay Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1434": {
+    "description": "Secondary Air Injection Pump Relay Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1435": {
+    "description": "Secondary Air Injection Pump Relay Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1436": {
+    "description": "Secondary Air Injection Pump Relay Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1439": {
+    "description": "EGR Valve Position Sensor Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1440": {
+    "description": "EGR Valve Power Stage Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1441": {
+    "description": "EGR Valve Circuit Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1442": {
+    "description": "EGR Valve Position Sensor Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1443": {
+    "description": "EGR Valve Position Sensor Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1444": {
+    "description": "EGR Valve Position Sensor Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1445": {
+    "description": "Catalyst Temperature Sensor 2 Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1446": {
+    "description": "Catalyst Temperature Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1447": {
+    "description": "Catalyst Temperature Circuit Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1448": {
+    "description": "Catalyst Temperature Sensor 2 Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1449": {
+    "description": "Catalyst Temperature Sensor 2 Circuit Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1450": {
+    "description": "Secondary Air Injection System Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1451": {
+    "description": "Secondary Air Injection Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1452": {
+    "description": "Secondary Air Injection System Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1453": {
+    "description": "Exhaust Gas Temperature Sensor 1 Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1454": {
+    "description": "Exhaust Gas Temperature Sensor 1 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1455": {
+    "description": "Exhaust Gas Temperature Sensor 1 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1456": {
+    "description": "Exhaust Gas Temperature Control Bank 1 Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1457": {
+    "description": "Exhaust Gas Temperature Sensor 2 Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1458": {
+    "description": "Exhaust Gas Temperature Sensor 2 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1459": {
+    "description": "Exhaust Gas Temperature Sensor 2 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1460": {
+    "description": "Exhaust Gas Temperature Control Bank 2 Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1461": {
+    "description": "Exhaust Gas Temperature Control Bank 1 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1462": {
+    "description": "Exhaust Gas Temperature Control Bank 2 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1465": {
+    "description": "Additive Pump Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1466": {
+    "description": "Additive Pump Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1467": {
+    "description": "EVAP Canister Purge Solenoid Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1468": {
+    "description": "EVAP Canister Purge Solenoid Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1469": {
+    "description": "EVAP Canister Purge Solenoid Valve Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1470": {
+    "description": "EVAP Emission Control System LDP Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1471": {
+    "description": "EVAP Emission Control System LDP Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1472": {
+    "description": "EVAP Emission Control System LDP Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1473": {
+    "description": "EVAP Emission Control System LDP Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1475": {
+    "description": "EVAP Emission Control System LDP Malfunction Signal Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1476": {
+    "description": "EVAP Emission Control System LDP Malfunction Insufficient Vacuum",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1477": {
+    "description": "EVAP Emission Control System LDP Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1478": {
+    "description": "EVAP Emission Control System LDP Clamped Tube Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "Fuel Pump Relay Electrical Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1501": {
+    "description": "Fuel Pump Relay Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1502": {
+    "description": "Fuel Pump Relay Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1503": {
+    "description": "Load Signal From Generator Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1504": {
+    "description": "Intake Air System Bypass Leak Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1505": {
+    "description": "Closed Throttle Position Does Not Close Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1506": {
+    "description": "Closed Throttle Position Switch Does Not Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1507": {
+    "description": "Idle System Learned Value Lower Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1508": {
+    "description": "Idle System Learned Value Upper Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1509": {
+    "description": "Idle Air Control Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1510": {
+    "description": "Idle Air Control Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1511": {
+    "description": "Intake Manifold Changeover Valve Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1512": {
+    "description": "Intake Manifold Changeover Valve Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1513": {
+    "description": "Intake Manifold Changeover Valve 2 Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1514": {
+    "description": "Intake Manifold Changeover Valve 2 Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1515": {
+    "description": "Intake Manifold Changeover Valve Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1516": {
+    "description": "Intake Manifold Changeover Valve Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1517": {
+    "description": "Main Relay Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1518": {
+    "description": "Main Relay Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1519": {
+    "description": "Intake Camshaft Control Bank 1 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1520": {
+    "description": "Intake Manifold Changeover Valve 2 Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1521": {
+    "description": "Intake Manifold Changeover Valve 2 Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1522": {
+    "description": "Intake Camshaft Control Bank 2 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1523": {
+    "description": "Crash Signal From Airbag Control Unit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1525": {
+    "description": "Intake Camshaft Control Circuit Bank 1 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1526": {
+    "description": "Intake Camshaft Control Circuit Bank 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1527": {
+    "description": "Intake Camshaft Control Circuit Bank 1 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1528": {
+    "description": "Intake Camshaft Control Circuit Bank 1 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1529": {
+    "description": "Intake Camshaft Control Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1530": {
+    "description": "Intake Camshaft Control Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1531": {
+    "description": "Intake Camshaft Control Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1533": {
+    "description": "Intake Camshaft Control Circuit Bank 2 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1534": {
+    "description": "Intake Camshaft Control Circuit Bank 2 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1535": {
+    "description": "Intake Camshaft Control Circuit Bank 2 Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1536": {
+    "description": "Intake Camshaft Control Circuit Bank 2 Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1537": {
+    "description": "Engine Shutoff Solenoid Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1538": {
+    "description": "Engine Shutoff Solenoid Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1539": {
+    "description": "Clutch Pedal Switch Signal Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1540": {
+    "description": "Vehicle Speed Sensor High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1541": {
+    "description": "Fuel Pump Relay Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1542": {
+    "description": "Throttle Actuation Potentiometer Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1543": {
+    "description": "Throttle Actuation Potentiometer Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1544": {
+    "description": "Throttle Actuation Potentiometer Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1545": {
+    "description": "Throttle Position Control Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1546": {
+    "description": "Boost Pressure Control Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1547": {
+    "description": "Boost Pressure Control Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1548": {
+    "description": "Boost Pressure Control Valve Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1549": {
+    "description": "Boost Pressure Control Valve Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1550": {
+    "description": "Charge Pressure Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1551": {
+    "description": "Barometric Pressure Sensor Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1552": {
+    "description": "Barometric Pressure Sensor Circuit Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1553": {
+    "description": "Barometric Manifold Pressure Signal Ratio Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1554": {
+    "description": "Idle Speed Control Throttle Position Missing Adaptation Conditions",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1555": {
+    "description": "Charge Pressure Upper Limit Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1556": {
+    "description": "Charge Pressure Negative Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1557": {
+    "description": "Charge Pressure Positive Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1558": {
+    "description": "Throttle Actuator Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1559": {
+    "description": "Idle Speed Control Throttle Position Adaptation Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1560": {
+    "description": "Maximum Engine Speed Exceeded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1561": {
+    "description": "Quantity Adjuster Deviation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1562": {
+    "description": "Quantity Adjuster Upper Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1563": {
+    "description": "Quantity Adjuster Lower Limit Attained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1564": {
+    "description": "Idle Speed Control Throttle Position Low Voltage During Adaptation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1565": {
+    "description": "Idle Speed Control Throttle Position Lower Limit Not Obtained",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1566": {
+    "description": "Load Signal From A/C Compressor Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1567": {
+    "description": "Load Signal From A/C Compressor No Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1568": {
+    "description": "Idle Speed Control Throttle Position Mechanical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1569": {
+    "description": "Switch For CCS Signal Faulty",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1570": {
+    "description": "Control Unit Locked",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1571": {
+    "description": "Left Engine Mount Solenoid Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1572": {
+    "description": "Left Engine Mount Solenoid Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1573": {
+    "description": "Left Engine Mount Solenoid Valve Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1574": {
+    "description": "Left Engine Mount Solenoid Valve Electrical Fault In Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1575": {
+    "description": "Right Engine Mount Solenoid Valve Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1576": {
+    "description": "Right Engine Mount Solenoid Valve Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1577": {
+    "description": "Right Engine Mount Solenoid Valve Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1578": {
+    "description": "Right Engine Mount Solenoid Valve Electrical Fault In Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1579": {
+    "description": "Idle Speed Control Throttle Position Adaptation Not Started",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1580": {
+    "description": "Throttle Actuator Bank 1 Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1581": {
+    "description": "Idle Speed Control Throttle Position Adaptation Not Carried Out",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1582": {
+    "description": "Idle Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1583": {
+    "description": "Transmission Mount Valves Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1584": {
+    "description": "Transmission Mount Valves Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1585": {
+    "description": "Transmission Mount Valves Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1586": {
+    "description": "Engine Mount Solenoid Valves Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1587": {
+    "description": "Engine Mount Solenoid Valves Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1588": {
+    "description": "Engine Mount Solenoid Valves Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "Power Supply Terminal No 15 Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1602": {
+    "description": "Power Supply Terminal No 30 Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1603": {
+    "description": "Internal Control Module Self Check",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1604": {
+    "description": "Internal Control Module Driver Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1605": {
+    "description": "Rough Road Acceleration Sensor Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1606": {
+    "description": "Rough Road Spec Engine Torque ABS ECU Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1607": {
+    "description": "Vehicle Speed Signal Error Message From Instrument Cluster",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1608": {
+    "description": "Steering Angle Signal Error Message From Steering Angle Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1609": {
+    "description": "Crash Shut Down Activated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1611": {
+    "description": "MIL Call-Up Circuit TCM Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1612": {
+    "description": "Engine Control Module Incorrect Coding",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1613": {
+    "description": "MIL Call-Up Circuit Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1614": {
+    "description": "MIL Call-Up Circuit Transmission Control Module Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1615": {
+    "description": "Engine Oil Temperature Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1616": {
+    "description": "Glow Plug Heater Indicator Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1617": {
+    "description": "Glow Plug Heater Indicator Circuit Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1618": {
+    "description": "Glow Plug Heater Relay Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1619": {
+    "description": "Glow Plug Heater Relay Circuit Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1620": {
+    "description": "Engine Coolant Temperature Signal Open Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1621": {
+    "description": "Engine Coolant Temperature Signal Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1622": {
+    "description": "Engine Coolant Temperature Signal Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1623": {
+    "description": "Data Bus Powertrain No Communication",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1624": {
+    "description": "MIL Request Signal Active",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1625": {
+    "description": "CAN Bus Unplausible Message From Transmission Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1626": {
+    "description": "Data Bus Drive Missing Command From M/T",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1627": {
+    "description": "Data Bus Powertrain Missing Message From Fuel Injection Pump",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1628": {
+    "description": "Data Bus Powertrain Missing Message From Distance Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1629": {
+    "description": "Data Bus Powertrain Missing Message From Distance Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1630": {
+    "description": "Accelerator Pedal Position Sensor 1 Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1631": {
+    "description": "Accelerator Pedal Position Sensor 1 Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1632": {
+    "description": "Accelerator Pedal Position Sensor 1 Power Supply Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1633": {
+    "description": "Accelerator Pedal Position Sensor 2 Signal Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1634": {
+    "description": "Accelerator Pedal Position Sensor 2 Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1635": {
+    "description": "Data Bus Powertrain Missing Message From Air Condition Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1636": {
+    "description": "Data Bus Powertrain Missing Message From Airbag Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1637": {
+    "description": "Data Bus Powertrain Missing Message From Central Electronic Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1638": {
+    "description": "Data Bus Powertrain Missing Message From Clutch Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1639": {
+    "description": "Accelerator Pedal Position Sensor 1/2 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1640": {
+    "description": "Internal Control Module EEPROM Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1641": {
+    "description": "Check DTC Memory Of Air Condition ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1642": {
+    "description": "Check DTC Memory Of Airbag ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1643": {
+    "description": "Check DTC Memory Of Central ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1644": {
+    "description": "Check DTC Memory Of Clutch ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1645": {
+    "description": "Data Bus Powertrain Defect",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1646": {
+    "description": "Check DTC Memory Of All Wheel Drive ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1647": {
+    "description": "Check Coding Of ECUs In Data Bus Powertrain",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1648": {
+    "description": "Data Bus Powertrain Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1649": {
+    "description": "Data Bus Powertrain Missing Message From Brake Controller",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1650": {
+    "description": "Data Bus Powertrain Missing Message From Instrument Panel ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1651": {
+    "description": "Data Bus Powertrain Missing Messages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1652": {
+    "description": "Check DTC Memory Of Transmissions ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1653": {
+    "description": "Check DTC Memory Of Brake ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1654": {
+    "description": "Check DTC Memory Of Control Panel ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1655": {
+    "description": "Check DTC Memory Of Distance Control ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1656": {
+    "description": "A/C Clutch Relays Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1657": {
+    "description": "A/C Clutch Relays Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1658": {
+    "description": "Data Bus Powertrain Range Performance From Distance Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1676": {
+    "description": "Drive By Wire MIL Circuit Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1677": {
+    "description": "Drive By Wire MIL Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1678": {
+    "description": "Drive By Wire MIL Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1679": {
+    "description": "Drive By Wire MIL Circuit Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1681": {
+    "description": "Control Module Programming Not Finished",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1684": {
+    "description": "Control Unit Programming Communication Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1686": {
+    "description": "Control Unit Error Programming",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1690": {
+    "description": "MIL Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1691": {
+    "description": "MIL Open Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1692": {
+    "description": "MIL Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1693": {
+    "description": "MIL Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1694": {
+    "description": "MIL Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1704": {
+    "description": "Kick Down Switch Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1711": {
+    "description": "Wheel Speed Signal 1 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1716": {
+    "description": "Wheel Speed Signal 2 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1721": {
+    "description": "Wheel Speed Signal 3 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1723": {
+    "description": "Starter Interlock Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1724": {
+    "description": "Starter Interlock Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1726": {
+    "description": "Wheel Speed Signal 4 Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1728": {
+    "description": "Different Wheel Speed Signals Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1729": {
+    "description": "Starter Interlock Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1733": {
+    "description": "Tiptronic Switch Down Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1739": {
+    "description": "Tiptronic Switch Up Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1741": {
+    "description": "Clutch Pressure Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1742": {
+    "description": "Clutch Torque Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1743": {
+    "description": "Clutch Slip Control Signal Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1744": {
+    "description": "Tiptronic Switch Recognition Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1745": {
+    "description": "Transmission Control Unit Relay Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1746": {
+    "description": "Transmission Control Unit Relay Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1747": {
+    "description": "Transmission Control Unit Relay Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1748": {
+    "description": "Transmission Control Unit Self-Check",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1749": {
+    "description": "Transmission Control Unit Incorrect Coding",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1750": {
+    "description": "Power Supply Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1751": {
+    "description": "Power Supply Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1752": {
+    "description": "Power Supply Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1760": {
+    "description": "Shift Lock Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1761": {
+    "description": "Shift Lock Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1762": {
+    "description": "Shift Lock Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1763": {
+    "description": "Shift Lock Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1765": {
+    "description": "Hydraulic Pressure Sensor 2 Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1766": {
+    "description": "Throttle Angle Signal Stuck Off",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1767": {
+    "description": "Throttle Angle Signal Stuck On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1768": {
+    "description": "Hydraulic Pressure Sensor 2 Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1769": {
+    "description": "Hydraulic Pressure Sensor 2 Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1770": {
+    "description": "Load Signal Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1771": {
+    "description": "Load Signal Stuck Off",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1772": {
+    "description": "Load Signal Stuck On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1773": {
+    "description": "Hydraulic Pressure Sensor 1 Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1774": {
+    "description": "Hydraulic Pressure Sensor 1 Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1775": {
+    "description": "Hydraulic Pressure Sensor 1 Adaptation At Limit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1778": {
+    "description": "Solenoid EV7 Electrical Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Engine Intervention Readable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1781": {
+    "description": "Engine Torque Reduction Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1782": {
+    "description": "Engine Torque Reduction Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1784": {
+    "description": "Shift Up Down Wire Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1785": {
+    "description": "Shift Up Down Wire Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1786": {
+    "description": "Reversing Light Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1787": {
+    "description": "Reversing Light Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1788": {
+    "description": "Reversing Light Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1789": {
+    "description": "Idle Speed Intervention Circuit Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1790": {
+    "description": "Transmission Range Display Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1791": {
+    "description": "Transmission Range Display Circuit Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1792": {
+    "description": "Transmission Range Display Circuit Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1793": {
+    "description": "Output Speed Sensor 2 Circuit No Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "Vehicle Speed Signal Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1796": {
+    "description": "Vehicle Speed Signal Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1797": {
+    "description": "Vehicle Speed Signal Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1798": {
+    "description": "Output Speed Sensor 2 Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1799": {
+    "description": "Output Speed Sensor 2 Circuit RPM Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1813": {
+    "description": "Pressure Control Solenoid 1 Electrical",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1814": {
+    "description": "Pressure Control Solenoid 1 Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1815": {
+    "description": "Pressure Control Solenoid 1 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1818": {
+    "description": "Pressure Control Solenoid 2 Electrical",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1819": {
+    "description": "Pressure Control Solenoid 2 Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1820": {
+    "description": "Pressure Control Solenoid 2 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1823": {
+    "description": "Pressure Control Solenoid 3 Electrical",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1824": {
+    "description": "Pressure Control Solenoid 3 Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1825": {
+    "description": "Pressure Control Solenoid 3 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1828": {
+    "description": "Pressure Control Solenoid 4 Electrical",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1829": {
+    "description": "Pressure Control Solenoid 4 Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1830": {
+    "description": "Pressure Control Solenoid 4 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1834": {
+    "description": "Pressure Control Solenoid 5 Open Short To Ground",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1835": {
+    "description": "Pressure Control Solenoid 5 Short To B+",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1841": {
+    "description": "Engine Transmission Control Do Not Match",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1842": {
+    "description": "Check DTC Memory Of Instrument Panel ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1843": {
+    "description": "Check DTC Memory Of Distance Control ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1844": {
+    "description": "Check DTC Memory Of Central Electronic Control ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1847": {
+    "description": "Check DTC Memory Of Brake System ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1848": {
+    "description": "Check DTC Memory Of Engine ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1849": {
+    "description": "Check DTC Memory Of Transmission ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1850": {
+    "description": "CAN Bus Missing Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1851": {
+    "description": "CAN Bus Missing Message From Brake Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1852": {
+    "description": "CAN Bus Unplausible Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1853": {
+    "description": "CAN Bus Unplausible Message From Brake Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1854": {
+    "description": "CAN Bus Hardware Defective",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1855": {
+    "description": "CAN Bus Software Version Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1856": {
+    "description": "Throttle Pedal Position Sensor A Circuit Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1857": {
+    "description": "Load Signal Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1858": {
+    "description": "Engine Speed Input Circuit Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1859": {
+    "description": "Brake Switch Circuit Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1860": {
+    "description": "Kick Down Switch Error Message From Engine Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1861": {
+    "description": "Throttle Position Sensor Error Message From ECM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1862": {
+    "description": "Data Bus Powertrain Missing Message From Instrument Panel ECU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1863": {
+    "description": "Data Bus Powertrain Missing Message From Steering Angle Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1864": {
+    "description": "Data Bus Powertrain Missing Message From ADR Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1865": {
+    "description": "Data Bus Powertrain Missing Message From Central Electronics",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1866": {
+    "description": "Data Bus Powertrain Missing Messages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "VOLKSWAGEN",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

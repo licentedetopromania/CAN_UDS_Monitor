@@ -1,0 +1,250 @@
+{
+  "P1100": {
+    "description": "Semnal neplauzibil de la senzorul MAF sau MAP",
+    "system": "Engine Management",
+    "component": "Senzori debit aer / presiune admisie",
+    "severity": "Unknown",
+    "recommendation": "Verificați valorile MAF și MAP, cablajul, conectorii și eventualele pierderi de aer.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel"
+  },
+  "P1110": {
+    "description": "Defecțiune în circuitul electrovalvei de control al aerului din galeria de admisie 1",
+    "system": "Engine Management",
+    "component": "Electrovalvă galerie admisie 1",
+    "severity": "Unknown",
+    "recommendation": "Verificați electrovalva, alimentarea electrică, cablajul și conectorii.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel"
+  },
+  "P1111": {
+    "description": "Defecțiune în circuitul electrovalvei de control al aerului din galeria de admisie 2",
+    "system": "Engine Management",
+    "component": "Electrovalvă galerie admisie 2",
+    "severity": "Unknown",
+    "recommendation": "Verificați electrovalva, alimentarea electrică, cablajul și conectorii.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel"
+  },
+  "P1120": {
+    "description": "Semnal incorect asociat senzorului pedalei de accelerație sau senzorului MAP",
+    "system": "Engine Management",
+    "component": "Senzor pedală accelerație / senzor MAP",
+    "severity": "Unknown",
+    "recommendation": "Comparați semnalele senzorilor cu valorile cerute de ECU și verificați cablajul. Interpretarea depinde de sistemul de injecție.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel",
+    "variants": [
+      {
+        "description": "Senzor poziție pedală accelerație 1 - intrare prea mare",
+        "applicability": "Opel Astra H; aplicații Motronic și Simtec documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Senzor poziție pedală accelerație 1 - intrare prea mică sau circuit întrerupt",
+        "applicability": "Opel Astra H; aplicații Motronic și Simtec documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Raport incorect între semnalele senzorilor 1 și 2 ai pedalei de accelerație",
+        "applicability": "Opel Astra H; inclusiv Motronic ME 7.6.x și Simtec 71",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      }
+    ],
+    "applicability": "Consultă aplicabilitatea fiecărei variante; interpretarea depinde de ECU și motorizare."
+  },
+  "P1122": {
+    "description": "Semnal incorect de la senzorul B al poziției pedalei de accelerație",
+    "system": "Engine Management",
+    "component": "Senzor poziție pedală accelerație B",
+    "severity": "Unknown",
+    "recommendation": "Verificați semnalul senzorului, alimentarea, masa și continuitatea cablajului.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel",
+    "variants": [
+      {
+        "description": "Senzor poziție pedală accelerație 2 - intrare prea mare",
+        "applicability": "Opel Astra H; aplicații Motronic, Simtec și EDC16 documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Senzor poziție pedală accelerație 2 - intrare prea mică sau circuit întrerupt",
+        "applicability": "Opel Astra H; aplicații Motronic, Simtec și EDC16 documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Senzor poziție pedală accelerație 2 - performanță în afara domeniului",
+        "applicability": "Opel Astra H; aplicații EDC16 documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Raport incorect între semnalele senzorilor 1 și 2 ai pedalei",
+        "applicability": "Opel Astra H; aplicații Motronic și EDC16 documentate",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      }
+    ],
+    "applicability": "Consultă aplicabilitatea fiecărei variante; interpretarea depinde de ECU și motorizare."
+  },
+  "P1125": {
+    "description": "Defecțiune asociată circuitului supapei de reglare a turbocompresorului",
+    "system": "Engine Management",
+    "component": "Supapă comandă turbocompresor",
+    "severity": "Unknown",
+    "recommendation": "Verificați supapa de comandă, furtunurile aferente, cablajul și comanda ECU.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel",
+    "variants": [
+      {
+        "description": "Feedback actuator clapetă - semnal în afara domeniului sau performanță incorectă",
+        "applicability": "Opel Astra H; Motronic ME 7.6.x și EDC16C9 documentate",
+        "source": "Opel Team Niedersachsen - Astra H fault code list",
+        "source_url": "https://www.opel-niedersachsen.de/media/files/Astra-H-Fehlercode-Liste.pdf"
+      }
+    ],
+    "applicability": "Consultă aplicabilitatea fiecărei variante; interpretarea depinde de ECU și motorizare."
+  },
+  "P1130": {
+    "description": "Defecțiune asociată sondei lambda încălzite HO2S, banca 1",
+    "system": "Engine Management",
+    "component": "Sondă lambda încălzită",
+    "severity": "Unknown",
+    "recommendation": "Verificați încălzirea sondei, cablajul, conectorii și semnalul sondei.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel"
+  },
+  "P1170": {
+    "description": "Defecțiune a controlului amestecului aer-combustibil, banca 1",
+    "system": "Engine Management",
+    "component": "Control amestec / injecție",
+    "severity": "Unknown",
+    "recommendation": "Verificați corecțiile de combustibil, admisia de aer, presiunea combustibilului și senzorii relevanți.",
+    "manufacturer": "OPEL",
+    "source": "GerritSpeek Opel DTC list; OpelBook Corsa B engine management reference",
+    "source_url": "https://www.gerritspeek.nl/obd/dtc_opel.html",
+    "reference": "https://www.opelbook.ru/en/corsa/B/power/manage/specifikacii-sistemy-elektrooborudovaniya-dvigателя",
+    "year": "Opel Corsa B 1993-2000 reference; applicability varies by vehicle and ECU",
+    "source_file": "community_references_opel",
+    "variants": [
+      {
+        "description": "Amestec aer-combustibil prea sărac, banca 1",
+        "applicability": "Opel Astra H; Simtec 71.6 documentat",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      },
+      {
+        "description": "Amestec aer-combustibil prea bogat, banca 1",
+        "applicability": "Opel Astra H; Simtec 71.6 documentat",
+        "source": "Opel Astra H workshop diagnostic documentation",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/"
+      }
+    ],
+    "applicability": "Consultă aplicabilitatea fiecărei variante; interpretarea depinde de ECU și motorizare."
+  },
+  "P1105": {
+    "description": "Defecțiune a semnalului senzorului de presiune barometrică",
+    "system": "Engine Management",
+    "component": "Senzor presiune barometrică",
+    "severity": "Unknown",
+    "recommendation": "Verificați senzorul barometric, alimentarea, masa și cablajul. Comparați presiunea barometrică cu presiunea de supraalimentare conform procedurii ECU.",
+    "manufacturer": "OPEL",
+    "source": "Vauxhall Astra H workshop diagnostic procedures",
+    "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/electronic_diesel_control_edc_16_c9/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_edc_16c9/16c39_z_19_dt_z_19_dth_z_19_dtl/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/",
+    "source_file": "astra_h_workshop_manual",
+    "year": "Astra H; aplicabilitate în funcție de motor și ECU",
+    "applicability": "Variante documentate pentru EDC16 C9 și Multijet 6JO; nu reprezintă o definiție universală Opel.",
+    "variants": [
+      {
+        "description": "Circuit senzor presiune barometrică - semnal prea mare",
+        "applicability": "Astra H, EDC16 C9; Z19 DT, Z19 DTH, Z19 DTL",
+        "source": "Vauxhall Astra H workshop manual - EDC16 C9",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/electronic_diesel_control_edc_16_c9/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_edc_16c9/16c39_z_19_dt_z_19_dth_z_19_dtl/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/"
+      },
+      {
+        "description": "Circuit senzor presiune barometrică - semnal prea mic",
+        "applicability": "Astra H, EDC16 C9; Z19 DT, Z19 DTH, Z19 DTL",
+        "source": "Vauxhall Astra H workshop manual - EDC16 C9",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/electronic_diesel_control_edc_16_c9/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_edc_16c9/16c39_z_19_dt_z_19_dth_z_19_dtl/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/"
+      },
+      {
+        "description": "Presiunea barometrică nu este plauzibilă față de presiunea de supraalimentare",
+        "applicability": "Astra H, EDC16 C9; Z19 DT, Z19 DTH, Z19 DTL",
+        "source": "Vauxhall Astra H workshop manual - EDC16 C9",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/electronic_diesel_control_edc_16_c9/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_edc_16c9/16c39_z_19_dt_z_19_dth_z_19_dtl/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/"
+      },
+      {
+        "description": "Senzor barometric intern - semnal prea mic / scurtcircuit la masă",
+        "applicability": "Astra H, Multijet 6JO; Z13 DTH",
+        "source": "Vauxhall Astra H workshop manual - Multijet 6JO",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/multijet_6jo/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_multijet_6jo_z_13_dth/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/"
+      },
+      {
+        "description": "Senzor barometric intern - semnal prea mare / scurtcircuit la tensiune",
+        "applicability": "Astra H, Multijet 6JO; Z13 DTH",
+        "source": "Vauxhall Astra H workshop manual - Multijet 6JO",
+        "source_url": "https://workshop-manuals.com/vauxhall/astra-h/j__engine_and_engine_aggregates/fuel_injection_systems/multijet_6jo/diagnostic_information_and_procedures/diagnostic_procedures/electronic_diesel_injection_system_multijet_6jo_z_13_dth/b-xx_functional_group_tests/b-001_diagnostic_trouble_code/"
+      }
+    ]
+  },
+  "P1895": {
+    "description": "Defecțiune dependentă de sistem: comunicație CAN cu ECM sau mod de avarie cu putere limitată",
+    "system": "Engine Management / CAN Communication",
+    "component": "ECM și comunicație CAN",
+    "severity": "High",
+    "recommendation": "Verificați comunicația CAN, alimentarea și masele ECM și codurile prezente în celelalte module. Confirmați interpretarea după ECU și procedura de diagnostic specifică vehiculului.",
+    "manufacturer": "OPEL",
+    "source": "Opel Team Niedersachsen - Fehlercode list",
+    "source_url": "https://www.opel-team-niedersachsen.de/media/files/Fehlercode.pdf",
+    "source_file": "opel_team_niedersachsen_fault_code_list",
+    "year": "Aplicabilitate dependentă de model și sistem",
+    "applicability": "Lista Opel indică mai multe interpretări; identificarea ECU și a procedurii de diagnostic este obligatorie.",
+    "variants": [
+      {
+        "description": "Lipsă comunicație CAN cu ECM (modulul de comandă al motorului)",
+        "applicability": "Opel Astra H; procedură de diagnostic B-019 în lista consultată",
+        "source": "Opel Team Niedersachsen - Fehlercode list",
+        "source_url": "https://www.opel-team-niedersachsen.de/media/files/Fehlercode.pdf"
+      },
+      {
+        "description": "Mod de avarie - putere limitată",
+        "applicability": "Opel; procedură B-046 în lista consultată. Modelul și ECU-ul nu sunt precizate în acea intrare.",
+        "source": "Opel Team Niedersachsen - Fehlercode list",
+        "source_url": "https://www.opel-team-niedersachsen.de/media/files/Fehlercode.pdf"
+      }
+    ]
+  }
+}

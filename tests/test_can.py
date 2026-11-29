@@ -256,3 +256,43 @@ def test_ecu_adapter_clears_running_flag_after_runtime_error():
 
     finally:
         adapter.stop()
+
+
+def test_begin_uds_transaction_releases_lock_if_receiver_raises():
+    manager = CANManager()
+
+    class FailingReceiver:
+        def set_uds_transaction_active(self, active):
+            if active:
+                raise RuntimeError("Simulated receiver error")
+
+    manager.receiver = FailingReceiver()
+
+    try:
+        manager.begin_uds_transaction()
+        assert False, "Era așteptată o excepție RuntimeError."
+    except RuntimeError:
+        pass
+
+    assert not manager.uds_transaction_active
+    assert not manager._uds_transaction_lock.locked()
+
+
+def test_end_uds_transaction_releases_lock_if_receiver_raises():
+    manager = CANManager()
+
+    class FailingReceiver:
+        def set_uds_transaction_active(self, active):
+            if not active:
+                raise RuntimeError("Simulated receiver error")
+
+    manager.receiver = FailingReceiver()
+    manager.begin_uds_transaction()
+
+    try:
+        manager.end_uds_transaction()
+        assert False, "Era așteptată o excepție RuntimeError."
+    except RuntimeError:
+        pass
+
+    assert not manager._uds_transaction_lock.locked()

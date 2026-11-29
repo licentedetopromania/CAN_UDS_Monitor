@@ -1,0 +1,1378 @@
+{
+  "P1113": {
+    "description": "High pressure fuel regulation : Rail pressure measured lower than the minimum pressure",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1152": {
+    "description": "Position indicator of the bypass mixer : Valve jammed (Intermittently)",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1161": {
+    "description": "EGR throttle position copy signal : Valve jammed",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1162": {
+    "description": "Position indicator signal of the EGR valve : Valve jammed during driving",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1164": {
+    "description": "Diesel pressure signal : Drift thresholds",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1166": {
+    "description": "High pressure fuel regulation : Measured rail pressure higher than the maximum pressure",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1197": {
+    "description": "Injectors control : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1199": {
+    "description": "High pressure fuel regulation : Running out of fuel prevention strategy",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P119F": {
+    "description": "Regeneration not achieved : Oil dilution fault detected",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1279": {
+    "description": "Exhaust heat recovery valve fault : Valve jammed open",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1349": {
+    "description": "Pre-heating relay circuit : Short-circuit to battery positive or excessive temperature",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1350": {
+    "description": "Pre-heating relay circuit : Control short-circuited to earth or open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1351": {
+    "description": "Pre-heating relay circuit : Coherence ; Relay supplied and glow plugs not supplied",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1352": {
+    "description": "Pre-heating relay circuit : Coherence ; Relay not supplied and plugs supplied",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1366": {
+    "description": "Control of injector for cylinder n°1 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1367": {
+    "description": "Control of injector for cylinder n°2 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1368": {
+    "description": "Control of injector for cylinder n°3 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1369": {
+    "description": "Control of injector for cylinder n°4 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1393": {
+    "description": "Gearbox ECU fault : Request to stop the engine (coming from the gearbox)",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1394": {
+    "description": "Gearbox ECU fault : Cruise control / speed limiter off request (from the gearbox)",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1403": {
+    "description": "Additional heating circuit 1 : Short circuit to earth, short circuit to positive, open circuit or actuator malfunction",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1404": {
+    "description": "Additional heating circuit 2 : Short circuit to earth, short circuit to positive, open circuit or actuator malfunction",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1433": {
+    "description": "Particle filter additive system : Additive pump fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1434": {
+    "description": "Particle filter additive system : Excessive temperature or open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1435": {
+    "description": "Particle filter additive system : Additive system fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1442": {
+    "description": "Particle filter additive system : Adding additive impossible, or an incorrect signal from the additive level sensor",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1443": {
+    "description": "Particle filter additive system : Short circuit to earth",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1444": {
+    "description": "Particle filter additive system : Short circuit to positive",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1445": {
+    "description": "Particle filter additive system : Quantity of additive remaining in the tank too great",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1446": {
+    "description": "Particle filter additive system : Insufficient quantity of additive remaining in the reservoir",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1447": {
+    "description": "Exhaust differential pressure sensor signal (particle filter) : Clogged particle filter",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1457": {
+    "description": "Particle filter fault : Particle filter holed or absent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1459": {
+    "description": "Position indicator signal of the EGR valve : Valve jammed open while driving",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1461": {
+    "description": "Electric EGR valve position copy signal : Difference between the stops programmed at long-term",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1462": {
+    "description": "Electric EGR valve position copy signal : Difference between the stops programmed at short term",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1470": {
+    "description": "Position indicator of the bypass mixer : Valve jammed",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1471": {
+    "description": "Throttle housing electrovalve control (EGR) : Throttle open",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1490": {
+    "description": "Regeneration not achieved : Regeneration request too frequent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1505": {
+    "description": "Engine stopped : Triggering of the air bag impact detector",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1506": {
+    "description": "Air conditioning authorisation not received : No communication on CAN network ; Value received incorrect",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1526": {
+    "description": "Alternator charge information fault : Alternator fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1527": {
+    "description": "Alternator charge information fault : The alternator charge signal is lower than a minimum threshold",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1528": {
+    "description": "Alternator charge information fault : The charge signal from the alternator is higher than a maximum threshold",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1536": {
+    "description": "Brake switch signal : Lack of coherence between the 2 brake pedal signals",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1586": {
+    "description": "Supply of the rail pressure sensor, the flowmeter and the EGR valve copy : Supply voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1587": {
+    "description": "Supply of the rail pressure sensor, the flowmeter and the EGR valve copy : Supply voltage too high",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1589": {
+    "description": "Flowmeter signal : Supply voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1590": {
+    "description": "Flowmeter signal : Supply voltage too high",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1600": {
+    "description": "Injector configuration : Characterisation of the injectors incorrect or not carried out",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1607": {
+    "description": "Vehicle speed limiter : Reference speed outside the tolerance",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1612": {
+    "description": "Coded anti-start : Code ADC2 reading or writing error",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1613": {
+    "description": "Injectors category configuration : Configuration not carried out or incorrect",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1614": {
+    "description": "Accelerator pedal point of resistance information fault : No signal",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1615": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1625": {
+    "description": "CAN communication : ESP request incoherent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1631": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1633": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1634": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1637": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1638": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1639": {
+    "description": "Injection system supply relay circuit (Power stage) : Open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1640": {
+    "description": "Injection system supply relay circuit (power stage) : Excessive operating temperature",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1641": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1642": {
+    "description": "\"MIL\" warning lamp (Malfunction Indicator Lamp) (Application connected by wire only) : Open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1643": {
+    "description": "Accelerator pedal point of resistance sensor information : Open circuit or short circuitto earth",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1644": {
+    "description": "Accelerator pedal point of resistance sensor information : Short circuit to positive",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1645": {
+    "description": "Accelerator pedal point of resistance sensor information : Plausibility",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1667": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1670": {
+    "description": "CAN communication : Incoherent torque values requested by the ESP",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1693": {
+    "description": "Controlled engine starting and stopping : Starting or stopping requests absent or not valid",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1694": {
+    "description": "Controlled engine starting and stopping : Open circuit on the starter line",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1695": {
+    "description": "Controlled engine starting and stopping : Starter motor stuck or drop in battery voltage",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1696": {
+    "description": "Controlled engine starting and stopping : Starting requests not valid",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P16A0": {
+    "description": "Engine overrevving fault : Auto supply of the engine with oil",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1700": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1727": {
+    "description": "CAN communication : Torque requested by ESP is incoherent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1728": {
+    "description": "CAN communication : Incoherence of the torque information sent on the CAN",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P3007": {
+    "description": "Flowmeter signal : Air flow too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P3008": {
+    "description": "Flowmeter signal : Air flow too strong",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1000": {
+    "description": "CAN communication : Engine management ECU silent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1003": {
+    "description": "CAN communication : CAN bus absent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1118": {
+    "description": "CAN communication : Absence of communication with the BSI ECU",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1213": {
+    "description": "CAN communication : ESP torque request error",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2000": {
+    "description": "Remote Controlled Wake-up : Main triggering request absent or not valid",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2003": {
+    "description": "Remote Controlled Wake-up : Main wake-up request not plausible",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2118": {
+    "description": "Remote controlled ECU wake-up : Problem with communication with the BSI",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Volvo",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "S40",
+      "V50"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  }
+}

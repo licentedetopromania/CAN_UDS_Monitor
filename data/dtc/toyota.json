@@ -1,0 +1,407 @@
+{
+  "P1100": {
+    "description": "BARO Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1120": {
+    "description": "Accelerator Pedal Position Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1121": {
+    "description": "Accelerator Pedal Position Sensor Range Performance Problem",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1125": {
+    "description": "Throttle Control Motor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1126": {
+    "description": "Magnetic Clutch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1127": {
+    "description": "ETCS Actuator Power Source Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1128": {
+    "description": "Throttle Control Motor Lock",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1129": {
+    "description": "Electric Throttle Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1130": {
+    "description": "Air/Fuel Sensor Circuit Range Performance Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1133": {
+    "description": "Air/Fuel Sensor Circuit Response Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1135": {
+    "description": "Air/Fuel Sensor Heater Circuit Response Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1150": {
+    "description": "Air/Fuel Sensor Circuit Range Performance Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1153": {
+    "description": "Air/Fuel Sensor Circuit Response Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1155": {
+    "description": "Air/Fuel Sensor Heater Circuit Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1200": {
+    "description": "Fuel Pump Relay Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1300": {
+    "description": "Igniter Circuit Malfunction No 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1305": {
+    "description": "Igniter Circuit Malfunction No 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1335": {
+    "description": "No Crankshaft Position Sensor Signal Engine Running",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1349": {
+    "description": "VVT System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1400": {
+    "description": "Sub-Throttle Position Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "Sub-Throttle Position Sensor Range Performance Problem",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1405": {
+    "description": "Turbo Pressure Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1406": {
+    "description": "Turbo Pressure Sensor Range Performance Problem",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "EGR Valve Position Sensor Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1411": {
+    "description": "EGR Valve Position Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "Starter Signal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1510": {
+    "description": "Boost Pressure Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1511": {
+    "description": "Boost Pressure Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1512": {
+    "description": "Boost Pressure High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1520": {
+    "description": "Stop Lamp Switch Signal Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1565": {
+    "description": "Cruise Control Main Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "ECM BATT Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1605": {
+    "description": "Knock Control CPU",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1630": {
+    "description": "Traction Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1633": {
+    "description": "ECM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1652": {
+    "description": "Idle Air Control Valve Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1656": {
+    "description": "OCV Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1658": {
+    "description": "Wastegate Valve Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1661": {
+    "description": "EGR Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1662": {
+    "description": "EGR Bypass Valve Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1700": {
+    "description": "Vehicle Speed Sensor 2 Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1705": {
+    "description": "Direct Clutch Speed Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1765": {
+    "description": "Linear Shift Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Park Neutral Position Switch Malfunction Only For A/T",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1895": {
+    "description": "TCM To ECM Torque Reduction Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "TOYOTA",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

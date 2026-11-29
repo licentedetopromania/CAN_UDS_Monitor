@@ -1,0 +1,299 @@
+{
+  "P1100": {
+    "description": "Induction Control Motor Position Sensor Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1101": {
+    "description": "Traction Control Vacuum Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1102": {
+    "description": "Traction Control Ventilation Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1103": {
+    "description": "Turbocharger Wastegate Actuator",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1104": {
+    "description": "Turbocharger Wastegate Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1105": {
+    "description": "Fuel Pressure Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1294": {
+    "description": "Target Idle Speed Not Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1295": {
+    "description": "No 5 Volt Supply To TP Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1296": {
+    "description": "No 5 Volt Supply To MAP Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1297": {
+    "description": "No Charge In MAP From Start To Run",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1300": {
+    "description": "Ignition Timing Adjustment Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1390": {
+    "description": "Timing Belt Skipped One Tooth Or More",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1391": {
+    "description": "Intermittent Loss Of CMP Or CKP Sensor Signals",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1400": {
+    "description": "Manifold Differential Pressure Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1443": {
+    "description": "EVAP Purge Control Solenoid 2 Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1486": {
+    "description": "EVAP Leak Monitor Pinched Hose Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1487": {
+    "description": "High Speed Radiator Fan Control Relay Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1489": {
+    "description": "High Speed Condenser Fan Control Relay Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1490": {
+    "description": "Low Speed Fan Control Relay Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1492": {
+    "description": "Battery Temperature Sensor High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1494": {
+    "description": "EVAP Ventilation Switch Or Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1495": {
+    "description": "EVAP Ventilation Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1496": {
+    "description": "5 Volt Supply Output Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "Alternator FR Terminal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "Serial Communication Link",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1696": {
+    "description": "PCM Failure EEPROM Write Denied",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1698": {
+    "description": "No CCD Messages From TCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1715": {
+    "description": "Pulse Generator Assembly",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1750": {
+    "description": "Solenoid Assembly",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1751": {
+    "description": "A/T Control Relay",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1791": {
+    "description": "PCM ECT Level Signal To TCM Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "Throttle Position Input Circuit To TCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1899": {
+    "description": "P/N Position Transaxle Range Switch Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MITSUBISHI",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

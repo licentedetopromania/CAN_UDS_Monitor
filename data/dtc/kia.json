@@ -1,0 +1,686 @@
+{
+  "P1102": {
+    "description": "HO2S11 Heater Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1105": {
+    "description": "HO2S12 Heater Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1115": {
+    "description": "H02S12 Heater Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1117": {
+    "description": "HO2S12 Heater Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1123": {
+    "description": "Long Term Fuel Trim Adaptive Air System Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1124": {
+    "description": "Long Term Fuel Trim Adaptive Air System High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1127": {
+    "description": "Long Term Fuel Trim Multiplicative Air System Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1128": {
+    "description": "Long Term Fuel Trim Multiplicative Air System High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1140": {
+    "description": "Load Calculation Cross Check",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1170": {
+    "description": "HO2S11 Circuit Voltage Stuck At Mid-Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1195": {
+    "description": "EGR Boost Or Pressure Sensor Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1196": {
+    "description": "Ignition Switch Start Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1213": {
+    "description": "Fuel Injector 1 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1214": {
+    "description": "Fuel Injector 2 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1215": {
+    "description": "Fuel Injector 3 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1216": {
+    "description": "Fuel Injector 4 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1225": {
+    "description": "Fuel Injector 1 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1226": {
+    "description": "Fuel Injector 2 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1227": {
+    "description": "Fuel Injector 3 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1228": {
+    "description": "Fuel Injector 4 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1250": {
+    "description": "Pressure Regulator Control Solenoid Valve Open Or Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1252": {
+    "description": "Pressure Regulator Control Solenoid Valve No. 2 Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1307": {
+    "description": "Chassis Acceleration Sensor Signal Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1308": {
+    "description": "Chassis Acceleration Sensor Signal Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1309": {
+    "description": "Chassis Acceleration Sensor Signal High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1345": {
+    "description": "No SGC Signal 1.6L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1386": {
+    "description": "Knock Sensor Control Zero Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "EGR Control Solenoid Circuit Signal Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1402": {
+    "description": "EGR Control Solenoid Circuit Signal High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "EVAP Purge Control Solenoid Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1412": {
+    "description": "EGR Differential Pressure Sensor Signal Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1413": {
+    "description": "EGR Differential Pressure Sensor Signal High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1425": {
+    "description": "EVAP Purge Control Solenoid Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1449": {
+    "description": "Canister Drain Cut Valve Open Or Short 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1450": {
+    "description": "Excessive Vacuum Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1455": {
+    "description": "Fuel Tank Sending Unit Open Or Short 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1457": {
+    "description": "Purge Solenoid Valve Low System Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1458": {
+    "description": "A/C Compressor Clutch Signal Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1485": {
+    "description": "EGR Vent Control Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1486": {
+    "description": "EGR Vacuum Control Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1487": {
+    "description": "EGR Boost Sensor Solenoid Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1496": {
+    "description": "EGR Stepper Motor Malfunction Circuit 1 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1497": {
+    "description": "EGR Stepper Motor Malfunction Circuit 2 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1498": {
+    "description": "EGR Stepper Motor Malfunction Circuit 3 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1499": {
+    "description": "EGR Stepper Motor Malfunction Circuit 4 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "No Vehicle Speed Signal to TCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1505": {
+    "description": "Idle Air Control Valve Opening Coil Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1506": {
+    "description": "Idle Air Control Valve Opening Coil Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1507": {
+    "description": "Idle Air Control Valve Closing Coil Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1508": {
+    "description": "Idle Air Control Valve Closing Coil Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1510": {
+    "description": "Idle Air Control Valve Closing Coil High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1513": {
+    "description": "Idle Air Control Valve Closing Coil Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1515": {
+    "description": "A/T To M/T Codification",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1523": {
+    "description": "VICS Solenoid Valve",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1552": {
+    "description": "Idle Air Control Valve Opening Coil Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1553": {
+    "description": "Idle Air Control Valve Opening Coil High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1586": {
+    "description": "A/T To M/T Codification",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1606": {
+    "description": "Chassis Accelerator Sensor Signal Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1608": {
+    "description": "PCM Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1611": {
+    "description": "MIL Request Circuit Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1614": {
+    "description": "MIL Request Circuit Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1616": {
+    "description": "Chassis Accelerator Sensor Signal Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1617": {
+    "description": "Chassis Accelerator Sensor Signal High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1624": {
+    "description": "TCM To PCM MIL Request Signal Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1631": {
+    "description": "Alternator T Open Or No Power Output 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1632": {
+    "description": "Battery Voltage Detection Circuit for Alternator Regulator 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1633": {
+    "description": "Battery Overcharge",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1634": {
+    "description": "Alternator B Open 1.8L",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1655": {
+    "description": "Unused Power Stage 'B'",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1660": {
+    "description": "Power Stage Group 'B'",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1665": {
+    "description": "Power Stage Group 'A'",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1693": {
+    "description": "MIL Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1743": {
+    "description": "Torque Converter Clutch Solenoid Valve Open Or Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1794": {
+    "description": "Battery Or Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "4WD Switch Signal Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1797": {
+    "description": "Clutch Pedal Switch MT Or P/N Switch Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "KIA",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

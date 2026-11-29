@@ -7,6 +7,7 @@ from gui.main_window import MainWindow
 
 def main():
     app = QApplication(sys.argv)
+    app.setStyle('Fusion')
     app.setApplicationName("CAN & UDS Monitor")
 
     window = MainWindow()

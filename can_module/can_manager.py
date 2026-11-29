@@ -1,3 +1,4 @@
+from storage.data_logger import DataLogger
 
 import threading
 import time
@@ -10,11 +11,15 @@ class CANManager:
     """Gestionează conexiunea CAN și cozile de mesaje și notificări."""
 
     def __init__(self):
+        self.data_logger = DataLogger()
         self.bus = None
         self.connected = False
         self.interface = None
         self.channel = None
+        self.bitrate = None
+        self.can_fd_enabled = False
         self.receiver = None
+        self._connection_config = None
 
         # Coada notificărilor ROE.
         self._roe_notifications = deque(maxlen=1000)
@@ -41,6 +46,8 @@ class CANManager:
 
             self.interface = "virtual"
             self.channel = channel
+            self.bitrate = None
+            self.can_fd_enabled = False
             self.connected = True
             return True
 
@@ -51,6 +58,104 @@ class CANManager:
             self.channel = None
 
             print(f"Eroare conectare CAN: {error}")
+            return False
+
+    def connect_hardware(
+        self,
+        interface,
+        channel,
+        bitrate=500000,
+        **kwargs
+    ):
+        """Connect hardware through the selected python-can backend."""
+
+        interface = str(interface).strip().lower()
+
+        requested_config = {
+            "interface": interface,
+            "channel": str(channel),
+            "bitrate": int(bitrate) if bitrate is not None else None,
+            **kwargs,
+        }
+
+        if self.connected:
+            if self._connection_config == requested_config:
+                return True
+
+            raise RuntimeError(
+                "Disconnect the current CAN bus before changing configuration."
+            )
+
+        if interface not in can.VALID_INTERFACES:
+            raise ValueError(
+                f"Unsupported python-can backend: {interface}"
+            )
+
+        if interface == "virtual":
+            raise ValueError(
+                "Use connect_virtual() for Virtual CAN."
+            )
+
+        if not channel and interface not in (
+            "udp_multicast",
+        ):
+            raise ValueError(
+                "CAN channel or device identifier is required."
+            )
+
+        bus_options = dict(kwargs)
+
+        # Accept options specific to each python-can backend.
+        backend_options = bus_options.pop("backend_options", None)
+        if backend_options is not None:
+            if not isinstance(backend_options, dict):
+                raise TypeError("backend_options must be a dictionary")
+            bus_options.update(backend_options)
+
+        bus_options["interface"] = interface
+        bus_options.setdefault("channel", channel)
+
+        # SocketCAN bitrate is configured by the operating system.
+        if interface == "socketcan":
+            bus_options.pop("bitrate", None)
+        elif bitrate is not None:
+            bus_options.setdefault("bitrate", int(bitrate))
+
+        try:
+            self.bus = can.Bus(**bus_options)
+
+            self.interface = interface
+            self.channel = channel
+            self.bitrate = (
+                int(bitrate)
+                if bitrate is not None and interface != "socketcan"
+                else None
+            )
+            self.can_fd_enabled = bool(bus_options.get("fd", False))
+            self._connection_config = requested_config
+            self.connected = True
+
+            return True
+
+        except Exception as error:
+            if self.bus is not None:
+                try:
+                    self.bus.shutdown()
+                except Exception:
+                    pass
+
+            self.bus = None
+            self.connected = False
+            self.interface = None
+            self.channel = None
+            self.bitrate = None
+            self.can_fd_enabled = False
+            self._connection_config = None
+
+            print(
+                f"CAN hardware connection failed "
+                f"({interface}): {error}"
+            )
             return False
 
     def set_receiver(self, receiver):
@@ -107,8 +212,9 @@ class CANManager:
 
     @property
     def uds_transaction_active(self):
-        with self._uds_transaction_lock:
-            return self._uds_transaction_active
+        # Nu obținem _uds_transaction_lock aici:
+        # acesta este deja deținut pe durata tranzacției UDS.
+        return self._uds_transaction_active
 
     def begin_uds_transaction(self):
         """
@@ -123,17 +229,38 @@ class CANManager:
                 "Există deja o tranzacție UDS activă."
             )
 
-        self._uds_transaction_active = True
+        try:
+            self._uds_transaction_active = True
 
-        if self.receiver is not None:
-            setter = getattr(
-                self.receiver,
-                "set_uds_transaction_active",
-                None,
-            )
+            if self.receiver is not None:
+                setter = getattr(
+                    self.receiver,
+                    "set_uds_transaction_active",
+                    None,
+                )
 
-            if callable(setter):
-                setter(True)
+                if callable(setter):
+                    setter(True)
+
+        except Exception:
+            self._uds_transaction_active = False
+
+            try:
+                if self.receiver is not None:
+                    setter = getattr(
+                        self.receiver,
+                        "set_uds_transaction_active",
+                        None,
+                    )
+
+                    if callable(setter):
+                        setter(False)
+            except Exception:
+                pass
+            finally:
+                self._uds_transaction_lock.release()
+
+            raise
 
     def end_uds_transaction(self):
         """Marchează sfârșitul tranzacției UDS active."""
@@ -143,36 +270,47 @@ class CANManager:
 
         self._uds_transaction_active = False
 
-        if self.receiver is not None:
-            setter = getattr(
-                self.receiver,
-                "set_uds_transaction_active",
-                None,
-            )
+        try:
+            if self.receiver is not None:
+                setter = getattr(
+                    self.receiver,
+                    "set_uds_transaction_active",
+                    None,
+                )
 
-            if callable(setter):
-                setter(False)
+                if callable(setter):
+                    setter(False)
 
-        if self._uds_transaction_lock.locked():
-            self._uds_transaction_lock.release()
+        finally:
+            if self._uds_transaction_lock.locked():
+                self._uds_transaction_lock.release()
 
     def disconnect(self):
+        """Safely close the CAN bus and reset connection state."""
+
         self.end_uds_transaction()
         self.receiver = None
 
-        if self.bus is not None:
-            self.bus.shutdown()
+        bus = self.bus
 
-        self.bus = None
-        self.connected = False
-        self.interface = None
-        self.channel = None
+        try:
+            if bus is not None:
+                bus.shutdown()
+        finally:
+            self.bus = None
+            self.connected = False
+            self.interface = None
+            self.channel = None
+            self.bitrate = None
+            self.can_fd_enabled = False
+            self._connection_config = None
 
     def send_message(
         self,
         arbitration_id,
         data,
         is_extended_id=False,
+        is_fd=False,
     ):
         if not self.connected or self.bus is None:
             raise RuntimeError(
@@ -184,9 +322,16 @@ class CANManager:
                 "Datele CAN trebuie să fie bytes."
             )
 
-        if len(data) > 8:
+        if is_fd and not self.can_fd_enabled:
             raise ValueError(
-                "CAN clasic permite maximum 8 bytes."
+                "CAN-FD is not enabled for this connection."
+            )
+
+        max_data_length = 64 if is_fd else 8
+        if len(data) > max_data_length:
+            raise ValueError(
+                f"{'CAN-FD' if is_fd else 'Classic CAN'} "
+                f"allows maximum {max_data_length} data bytes."
             )
 
         if not isinstance(arbitration_id, int):
@@ -209,10 +354,11 @@ class CANManager:
             arbitration_id=arbitration_id,
             data=data,
             is_extended_id=is_extended_id,
-            is_fd=False,
+            is_fd=is_fd,
         )
 
         self.bus.send(message)
+        self.data_logger.log_tx(message)
         return message
 
     def receive_message(
@@ -398,7 +544,8 @@ class CANManager:
             if not 0 <= message.arbitration_id <= 0x7FF:
                 return False
 
-        if message.dlc < 0 or message.dlc > 8:
+        max_dlc = 64 if message.is_fd else 8
+        if message.dlc < 0 or message.dlc > max_dlc:
             return False
 
         if len(message.data) != message.dlc:

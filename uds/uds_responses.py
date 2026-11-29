@@ -47,6 +47,9 @@ class UdsResponses:
     def parse_response(cls, response):
         """Interpretează un payload UDS și returnează rezultatul."""
 
+        if not isinstance(response, (bytes, bytearray, memoryview)):
+            raise TypeError("Răspunsul UDS trebuie să fie bytes, bytearray sau memoryview.")
+
         response = bytes(response)
 
         if not response:

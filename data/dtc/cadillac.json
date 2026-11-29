@@ -1,0 +1,3620 @@
+{
+  "P1031": {
+    "description": "HO2S Heater Current Monitor Control Circuit Sensors 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1032": {
+    "description": "HO2S Heater Warm Up Control Circuit Sensors 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1105": {
+    "description": "Secondary Vacuum Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1106": {
+    "description": "MAP Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1107": {
+    "description": "MAP Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1108": {
+    "description": "BARO To MAP Sensor Circuit Comparison Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1109": {
+    "description": "Secondary Port Throttle System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1111": {
+    "description": "Intake Air Temperature (IAT) Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1112": {
+    "description": "Intake Air Temperature (IAT) Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1113": {
+    "description": "Intake Resonance Switchover Valve Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1114": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1115": {
+    "description": "Engine Coolant Temperature (ECT) Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1116": {
+    "description": "ECT Signal Unstable Or Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1117": {
+    "description": "Engine Coolant Temp Signal Out-Of-Range Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1118": {
+    "description": "Engine Coolant Temp Signal Out-Of Range High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1119": {
+    "description": "ECT Signal Out Of Rage With TFT Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1120": {
+    "description": "Throttle Position (TP) Sensor 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1121": {
+    "description": "TP Sensor Circuit Intermittent High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1122": {
+    "description": "TP Sensor Circuit Intermittent Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1125": {
+    "description": "Accelerator Pedal Position (APP) System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1130": {
+    "description": "HO2S Circuit Low Variance Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1131": {
+    "description": "HO2S Circuit Low Variance Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1132": {
+    "description": "H02S Circuit Low Variance Bank 2 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1133": {
+    "description": "HO2S Insufficient Switching",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1134": {
+    "description": "HO2S Transition Time Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1135": {
+    "description": "HO2S Lean Average Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1136": {
+    "description": "HO2S Rich Average Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1137": {
+    "description": "HO2S Bank 1 Sensor 2 Lean Or Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1138": {
+    "description": "HO2S Bank 1 Sensor 2 Rich Or High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1139": {
+    "description": "HO2S Insufficient Switching Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1140": {
+    "description": "HO2S Transition Time Ratio Bank 1 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1141": {
+    "description": "HO2S Bank 1 Sensor 2 Average Voltage Level",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1143": {
+    "description": "HO2S Bank 1 Sensor 3 Lean Or Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1144": {
+    "description": "HO2S Bank 1 Sensor 3 Rich Or High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1145": {
+    "description": "HO2S Cross Counts Bank 1 Sensor 3",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1153": {
+    "description": "HO2S Insufficient Switching",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1154": {
+    "description": "HO2S Transition Time Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1155": {
+    "description": "HO2S Lean Average Bank 2 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1156": {
+    "description": "HO2S Rich Average Bank 2 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1157": {
+    "description": "HO2S Bank 2 Sensor 2 Lean System Or Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1158": {
+    "description": "HO2S Bank 2 Sensor 2 Rich Or High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1159": {
+    "description": "HO2S Cross Counts Bank 2 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1161": {
+    "description": "HO2S Heater Power Stage Circuit Bank 2 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1163": {
+    "description": "HO2S Bank 2 Sensor 3 Lean System Or Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1164": {
+    "description": "HO2S Bank 2 Sensor 3 Rich Or High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1165": {
+    "description": "HO2S Cross Counts Bank 2 Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1170": {
+    "description": "Bank To Bank Fuel Trim Offset",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1171": {
+    "description": "Fuel System Lean During Acceleration",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1185": {
+    "description": "Engine Oil Temperature Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1186": {
+    "description": "EOT Circuit Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1187": {
+    "description": "EOT Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1188": {
+    "description": "EOT Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1189": {
+    "description": "Engine Oil Pressure Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1190": {
+    "description": "Engine Vacuum Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1191": {
+    "description": "Intake Air Duct Air Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1200": {
+    "description": "Injector Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1201": {
+    "description": "(Alternative Fuel) Gas Mass Sensor Circuit Range/Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1202": {
+    "description": "(Alternative Fuel) Gas Mass Sensor Circuit Low Frequency",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1203": {
+    "description": "(Alternative Fuel) Gas Mass Sensor Circuit High Frequency",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1211": {
+    "description": "Mass Air Flow Circuit Intermittent High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1212": {
+    "description": "Mass Air Flow Circuit Intermittent Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1214": {
+    "description": "Injection Pump Timing Offset",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1215": {
+    "description": "Ground Fault Detection Indicated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1216": {
+    "description": "Fuel Solenoid Response Time Too Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1217": {
+    "description": "Fuel Solenoid Response Time Too Long",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1218": {
+    "description": "Injection Pump Calibration Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1219": {
+    "description": "Throttle Position Sensor Reference Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1220": {
+    "description": "Throttle Position (TP) Sensor 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1221": {
+    "description": "Throttle Position (TP) Sensor 1-2 Correlation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1222": {
+    "description": "Injector Control Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1225": {
+    "description": "Injector Circuit Cylinder 2 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1228": {
+    "description": "Injector Circuit Cylinder 3 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1231": {
+    "description": "Injector Circuit Cylinder 4 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1234": {
+    "description": "Injector Circuit Cylinder 5 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1237": {
+    "description": "Injector Circuit Cylinder 6 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1240": {
+    "description": "Injector Circuit Cylinder 7 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1243": {
+    "description": "Injector Circuit Cylinder 8 Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1245": {
+    "description": "Intake Plenum Switchover Valve",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1250": {
+    "description": "Early Fuel Evaporation Heater Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1257": {
+    "description": "Supercharger System Overboost",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1258": {
+    "description": "Engine Coolant Overtemperature Protection Mode Active",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1260": {
+    "description": "Last Test Failed SCC Or Theft Detected Vehicle Immobilized",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1270": {
+    "description": "Accelerator Pedal Position Sensor A/D Converter Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1271": {
+    "description": "APP Sensor 1-2 Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1272": {
+    "description": "Accelerator Pedal Position Sensor 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1273": {
+    "description": "Accelerator Pedal Position Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1274": {
+    "description": "Injectors Wired Incorrectly",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1275": {
+    "description": "Accelerator Pedal Position (APP) Sensor 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1276": {
+    "description": "Accelerator Pedal Position (APP) Sensor 1 Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1277": {
+    "description": "Accelerator Pedal Position Sensor 1 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1278": {
+    "description": "Accelerator Pedal Position Sensor 1 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1280": {
+    "description": "Accelerator Pedal Position (APP) Sensor 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1281": {
+    "description": "Accelerator Pedal Position (APP) Sensor 2 Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1282": {
+    "description": "Accelerator Pedal Position Sensor 2 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1283": {
+    "description": "Accelerator Pedal Position Sensor 2 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1285": {
+    "description": "Accelerator Pedal Position (APP) Sensor 3 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1286": {
+    "description": "Accelerator Pedal Position (APP) Sensor 3 Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1287": {
+    "description": "Accelerator Pedal Position Sensor 3 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1288": {
+    "description": "Accelerator Pedal Position Sensor 3 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1300": {
+    "description": "Ignitor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1305": {
+    "description": "Ignition Coil 2 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1310": {
+    "description": "Ignition Coil 3 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1315": {
+    "description": "Ignition Coil 4 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1320": {
+    "description": "IC Module 4X Ref Circuit Intermittent No Pulses",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1321": {
+    "description": "Electronic Ignition System Fault Line",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1322": {
+    "description": "EI System Or Ignition Control Missing",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1323": {
+    "description": "24X Reference Circuit Low Frequency",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1324": {
+    "description": "Crank RPM Too Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1335": {
+    "description": "CKP Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1336": {
+    "description": "Crankshaft Position (CKP) System Variation Not Learned",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1345": {
+    "description": "CKP/CMP Correlation",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1346": {
+    "description": "Intake Camshaft Position (CMP) Sensor System Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1350": {
+    "description": "Ignition Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1351": {
+    "description": "IC Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1352": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1353": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.3",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1354": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.4",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1355": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.5",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1356": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1357": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.7",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1358": {
+    "description": "IC Output High/Pulse Detected When Grounded Cyl.8",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1359": {
+    "description": "Ignition Control Circuit Group A",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1360": {
+    "description": "Ignition Control Circuit Group B",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1361": {
+    "description": "IC Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1362": {
+    "description": "IC Cylinder 2 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1363": {
+    "description": "IC Cylinder 3 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1364": {
+    "description": "IC Cylinder 4 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1365": {
+    "description": "IC Cylinder 5 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1366": {
+    "description": "IC Cylinder 6 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1367": {
+    "description": "IC Cylinder 7 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1368": {
+    "description": "IC Cylinder 8 Not Toggling After Enable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1370": {
+    "description": "IC Module 4X Reference Circuit Too Many Pulses",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1371": {
+    "description": "DI Low Resolution Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1372": {
+    "description": "Crankshaft Position Sensor Circuit Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1374": {
+    "description": "3X Reference Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1375": {
+    "description": "24X Reference Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1376": {
+    "description": "Ignition Ground Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1377": {
+    "description": "IC Module CAM Pulse To 4X Reference Pulse Comparison",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1380": {
+    "description": "Misfire Detected Rough Road Data Not Available",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1381": {
+    "description": "Misfire Detected No Communication with Brake Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1390": {
+    "description": "Wheel Speed Sensor 1, G-Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1391": {
+    "description": "Wheel Speed Sensor 1, G-Sensor Circuit Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1392": {
+    "description": "Wheel Speed Sensor 1, G-Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1393": {
+    "description": "Wheel Speed Sensor 1, G-Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1394": {
+    "description": "Wheel Speed Sensor 1, G-Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1395": {
+    "description": "Wheel Speed Sensor 2, G-Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1396": {
+    "description": "Wheel Speed Sensor 2, G-Sensor Circuit Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1397": {
+    "description": "Wheel Speed Sensor 2, G-Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1398": {
+    "description": "Wheel Speed Sensor 2, G-Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1399": {
+    "description": "Wheel Speed Sensor 2, G-Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1403": {
+    "description": "Exhaust Gas Recirculation System Valve 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1404": {
+    "description": "Exhaust Gas Recirculation System Valve 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1405": {
+    "description": "Exhaust Gas Recirculation System Valve 3",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1406": {
+    "description": "EGR Valve Pintle Position Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1407": {
+    "description": "EGR Air Intrusion In Exhaust Supply To EGR Valve",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1408": {
+    "description": "Intake Manifold Pressure Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1409": {
+    "description": "EGR Vacuum System Leak",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "Fuel Tank Pressure System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1415": {
+    "description": "Secondary Air Injection (AIR) System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1416": {
+    "description": "AIR System Bank 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1418": {
+    "description": "Secondary Air Injection System Relay A Control Circuit High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1420": {
+    "description": "Intake Air Low Pressure Switch Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1421": {
+    "description": "Intake Air Low Pressure Switch Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1423": {
+    "description": "Intake Air High Pressure Switch Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1431": {
+    "description": "Fuel Level Sensor 2 Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1432": {
+    "description": "Fuel Level Sensor 2 Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1433": {
+    "description": "Fuel Level Sensor 2 Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1441": {
+    "description": "Evaporative Emission (EVAP) System Flow During Non-Purge",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1442": {
+    "description": "EVAP Vacuum Switch High Voltage During Ignition On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1450": {
+    "description": "Barometric Pressure Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1451": {
+    "description": "Barometric Pressure Sensor Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1460": {
+    "description": "Cooling Fan Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1480": {
+    "description": "Cooling Fan 1 Control Circuit High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1483": {
+    "description": "Engine Cooling System Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1500": {
+    "description": "Starter Signal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1501": {
+    "description": "Vehicle Speed Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1502": {
+    "description": "Theft Deterrent System No Password Received",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1503": {
+    "description": "Theft Deterrent System Password Incorrect",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1504": {
+    "description": "Vehicle Speed Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1508": {
+    "description": "IAC System Low RPM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1509": {
+    "description": "IAC System High RPM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1510": {
+    "description": "Back UP Power Supply",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1511": {
+    "description": "Throttle Control System Backup System Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1514": {
+    "description": "Throttle Body Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1515": {
+    "description": "Control Module Throttle Actuator Position Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1516": {
+    "description": "Throttle Actuator Control (TAC) Module Throttle Actuator Position Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1517": {
+    "description": "Throttle Actuator Control (TAC) Module Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1518": {
+    "description": "Throttle Actuator Control (TAC) Module Serial Data Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1519": {
+    "description": "Electronic Throttle Module Low Volts Communication Disable",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1520": {
+    "description": "Gear Indicator System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1521": {
+    "description": "Transmission Engaged At High Throttle Angle",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1522": {
+    "description": "Park/Neutral To Drive/Reverse At High RPM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1523": {
+    "description": "Electronic Throttle Control Throttle Return",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1524": {
+    "description": "TP Sensor Learned CI Throttle Angle Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1525": {
+    "description": "Throttle Body Service Required",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1526": {
+    "description": "TP Sensor Learn Not Complete",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1527": {
+    "description": "Transmission Range/Pressure Switch Comparison",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1528": {
+    "description": "Governor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1529": {
+    "description": "Heated Windshield Request Problem",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1530": {
+    "description": "Ignition Timing Adjustment Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1531": {
+    "description": "A/C Low Side Temperature Sensor Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1532": {
+    "description": "A/C Evaporator Temperature Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1533": {
+    "description": "A/C Evaporator Temperature Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1534": {
+    "description": "A/C High Side Temperature Sensor Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1535": {
+    "description": "A/C High Side Temperature Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1536": {
+    "description": "A/C System ECT Overtemperature",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1537": {
+    "description": "A/C Request Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1538": {
+    "description": "A/C Request Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1539": {
+    "description": "Air Conditioning (A/C) Clutch Feedback Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1540": {
+    "description": "A/C System High Pressure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1541": {
+    "description": "A/C High Side Over Temperature",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1542": {
+    "description": "A/C System High Pressure High Temperature",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1543": {
+    "description": "A/C System Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1544": {
+    "description": "A/C Refrigerant Condition Very Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1545": {
+    "description": "A/C Clutch Relay Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1546": {
+    "description": "Air Conditioning (A/C) Clutch Feedback Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1547": {
+    "description": "A/C System Performance Degraded",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1548": {
+    "description": "A/C Recirculation Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1554": {
+    "description": "Cruise Engaged Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1555": {
+    "description": "Electronic Variable Orifice Output",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1558": {
+    "description": "Cruise Control Servo Indicates Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1559": {
+    "description": "Cruise Control Power Management Mode",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1560": {
+    "description": "Cruise Control System Transaxle Not In Drive",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1561": {
+    "description": "Cruise Vent Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1562": {
+    "description": "Cruise Vacuum Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1563": {
+    "description": "Cruise Vehicle Speed Set Speed Difference Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1564": {
+    "description": "Cruise Control System Vehicle Accel Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1565": {
+    "description": "Cruise Servo Position Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1566": {
+    "description": "Cruise Control System Engine RPM Too High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1567": {
+    "description": "Cruise Control System Active Braking Control Active",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1568": {
+    "description": "Cruise Servo Stroke Greater Than Commanded In Cruise",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1569": {
+    "description": "Cruise Servo Stroke High While Not In Cruise",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1570": {
+    "description": "Cruise Control System Traction Control Active",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1571": {
+    "description": "TCS PWM Circuit No Frequency",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1572": {
+    "description": "ASR Active Circuit Low Too Long",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1573": {
+    "description": "PCM EBTCM Serial Data Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1574": {
+    "description": "Stoplamp Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1575": {
+    "description": "Extended Travel Brake Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1576": {
+    "description": "BBV Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1577": {
+    "description": "BBV Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1578": {
+    "description": "BBV Sensor Circuit Low Vacuum",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1579": {
+    "description": "P/N To D/R At High Throttle Angle",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1580": {
+    "description": "Cruise Move Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1581": {
+    "description": "Cruise Move Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1582": {
+    "description": "Cruise Direction Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1583": {
+    "description": "Cruise Direction Circuit High Volume",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1584": {
+    "description": "Cruise Control Disabled",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1585": {
+    "description": "Cruise Inhibit Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1586": {
+    "description": "Cruise Control Brake Switch 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1587": {
+    "description": "Cruise Control Clutch Control Circuit Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1588": {
+    "description": "Cruise Control Clutch Control Circuit High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1599": {
+    "description": "Engine Stall Or Near Stall Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "PCM Battery",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1601": {
+    "description": "Serial Communication Problem With Device 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1602": {
+    "description": "Loss Of EBTCM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1603": {
+    "description": "Loss Of SDM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1604": {
+    "description": "Loss Of IPC Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1605": {
+    "description": "Loss Of HVAX Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1606": {
+    "description": "Serial Communication Problem With Device 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1607": {
+    "description": "Serial Communication Problem With Device 7",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1608": {
+    "description": "Serial Communication Problem With Device 8",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1609": {
+    "description": "Loss Of TCS Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1610": {
+    "description": "Loss Of PZM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1611": {
+    "description": "Loss Of CVRTD Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1612": {
+    "description": "Loss Of IPM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1613": {
+    "description": "Loss Of DIM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1614": {
+    "description": "Loss Of RIM Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1615": {
+    "description": "Loss Of VTD Serial Data",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1617": {
+    "description": "Engine Oil Level Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1619": {
+    "description": "Engine Oil Life Monitor Reset Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1620": {
+    "description": "Low Coolant Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1621": {
+    "description": "PCM Memory Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1622": {
+    "description": "Cylinder Select",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1623": {
+    "description": "Transmission Temp Pull-Up Resistor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1624": {
+    "description": "Customer Snapshot Data Available",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1625": {
+    "description": "PCM System Reset",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1626": {
+    "description": "Theft Deterrent Fuel Enable Signal Lost",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1627": {
+    "description": "A/D Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1628": {
+    "description": "ECT Pull-Up Resistor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1629": {
+    "description": "Theft Deterrent System Cranking Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1630": {
+    "description": "Theft Deterrent Learn Mode Active",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1631": {
+    "description": "Theft Deterrent Start Enable Signal Not Correct",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1632": {
+    "description": "Theft Deterrent System Fuel Disabled",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1633": {
+    "description": "Ignition Supply Power Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1634": {
+    "description": "Ignition 1 Power Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1635": {
+    "description": "5 Volt Reference 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1636": {
+    "description": "PCM Stack Overrun",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1637": {
+    "description": "Generator L-Terminal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1638": {
+    "description": "Generator F-Terminal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1639": {
+    "description": "5 Volt Reference 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1640": {
+    "description": "Driver 1 Input High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1641": {
+    "description": "FC Relay 1 Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1642": {
+    "description": "FC Relay 2 And 3 Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1643": {
+    "description": "Engine Speed Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1644": {
+    "description": "TP Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1645": {
+    "description": "EVAP Solenoid Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1646": {
+    "description": "Driver 1 Line 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1647": {
+    "description": "Driver 1 Line 7",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1650": {
+    "description": "Driver 2 Input High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1651": {
+    "description": "Fan 1 Relay Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1652": {
+    "description": "Powertrain Induced Chassis Pitch Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1653": {
+    "description": "Oil Level Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1654": {
+    "description": "Service Throttle Soon Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1655": {
+    "description": "EVAP Purge Solenoid Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1656": {
+    "description": "Driver 2 Line 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1657": {
+    "description": "1-4 Upshift Solenoid Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1658": {
+    "description": "Starter Enable Relay Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1660": {
+    "description": "Cooling Fans Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1661": {
+    "description": "MIL Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1662": {
+    "description": "Cruise Control Inhibit Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1663": {
+    "description": "Oil Life Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1664": {
+    "description": "1-4 Upshift Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1665": {
+    "description": "Driver 3 Line 5",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1666": {
+    "description": "Driver 3 Line 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1667": {
+    "description": "Reverse Inhibit Solenoid Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1669": {
+    "description": "ABS Unit Expected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1670": {
+    "description": "Driver 4",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1671": {
+    "description": "Driver 4 Line 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1672": {
+    "description": "Low Engine Oil Level Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1673": {
+    "description": "Engine Hot Lamp Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1674": {
+    "description": "Tachometer Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1675": {
+    "description": "EVAP Vent Solenoid Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1676": {
+    "description": "Driver 4 Line 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1677": {
+    "description": "Driver 4 Line 7",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1680": {
+    "description": "Driver 5",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1681": {
+    "description": "Driver 5 Line 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1682": {
+    "description": "Driver 5 Line 2",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1683": {
+    "description": "Driver 5 Line 3",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1684": {
+    "description": "Driver 5 Line 4",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1685": {
+    "description": "Driver 5 Line 5",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1686": {
+    "description": "Driver 5 Line 6",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1687": {
+    "description": "Driver 5 Line 7",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1689": {
+    "description": "Delivered Torque Circuit Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1690": {
+    "description": "ECM Loop Overrun",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1691": {
+    "description": "Coolant Gage Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1692": {
+    "description": "Coolant Gage Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1693": {
+    "description": "Tachometer Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1694": {
+    "description": "Tachometer Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1695": {
+    "description": "Remote Keyless Entry Circuit Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1696": {
+    "description": "Remote Keyless Entry Voltage High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1700": {
+    "description": "Transmission MIL Request",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1701": {
+    "description": "Transmission MIL Request Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1705": {
+    "description": "P/N Signal Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1740": {
+    "description": "Transmission Torque Reduction Request Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1743": {
+    "description": "TP Signal From ECM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1760": {
+    "description": "ECM Supply Voltage Interrupted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1779": {
+    "description": "Engine Torque Delivered To TCM Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Park/Neutral Position (PNP) Switch Circuit Engine Torque Signal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1790": {
+    "description": "Transmission Control Module Checksum",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1791": {
+    "description": "Transmission Control Module Loop",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1792": {
+    "description": "Transmission Control Module Reprogrammable Memory",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1793": {
+    "description": "Transmission Control Module Stack Overrun",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "CAN Bus Throttle Body Position",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1800": {
+    "description": "TCM Power Control Relay Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1801": {
+    "description": "Performance Selector Switch Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1804": {
+    "description": "Ground Control Relay",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1810": {
+    "description": "TFP Valve Position Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1811": {
+    "description": "Maximum Adapt And Long Shift",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1812": {
+    "description": "Transmission Over Temperature Condition",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1813": {
+    "description": "Torque Control",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1814": {
+    "description": "Torque Converter Overstressed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1815": {
+    "description": "Transmission Range Switch Start In Wrong Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1816": {
+    "description": "TFP Valve Position Switch Park/Neutral With Drive Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1817": {
+    "description": "TFP Valve Position Switch Reverse With Drive Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1818": {
+    "description": "TFP Valve Position Switch Drive Without Drive Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1819": {
+    "description": "Internal Mode Switch No Start Wrong Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1820": {
+    "description": "Internal Mode Switch Circuit A Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1822": {
+    "description": "Internal Mode Switch Circuit B High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1823": {
+    "description": "Internal Mode Switch Circuit P Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1825": {
+    "description": "Internal Mode Switch Illegal Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1826": {
+    "description": "Internal Mode Switch Circuit C High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1831": {
+    "description": "PC Solenoid Power Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1833": {
+    "description": "A/T Solenoids Power Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1835": {
+    "description": "Kick-Down Switch",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1836": {
+    "description": "Kick-Down Switch Failed Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1837": {
+    "description": "Kick-Down Switch Failed Short",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1842": {
+    "description": "1-2 Shift Solenoid Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1843": {
+    "description": "1-2 Shift Solenoid Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1844": {
+    "description": "Torque Reduction Signal Circuit Desired By TCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1845": {
+    "description": "Transmission Gear Ratio Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1847": {
+    "description": "2-3 Shift Solenoid Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1850": {
+    "description": "Brake Band Apply Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1851": {
+    "description": "Brake Band Apply Solenoid Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1852": {
+    "description": "Brake Band Apply Solenoid Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1853": {
+    "description": "Brake Band Apply Solenoid High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1860": {
+    "description": "TCC PWM Solenoid Circuit Electrical",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1864": {
+    "description": "Torque Converter Clutch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1868": {
+    "description": "Transmission Fluid Life",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1870": {
+    "description": "Transmission Component Slipping",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1871": {
+    "description": "Undefined Gear Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1873": {
+    "description": "TCC Stator Temp. Switch Circuit Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1874": {
+    "description": "TCC Stator Temp. Switch Circuit High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1875": {
+    "description": "4WD Low Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1884": {
+    "description": "TCC Enable/Shift Light Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1886": {
+    "description": "Shift Timing Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1887": {
+    "description": "TCC Release Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1890": {
+    "description": "ECM Data Input Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1891": {
+    "description": "Throttle Position Sensor PWM Signal Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1892": {
+    "description": "Throttle Position Sensor PWM Signal High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1893": {
+    "description": "Engine Torque Signal Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1894": {
+    "description": "Engine Torque Signal High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1895": {
+    "description": "TCM To ECM Torque Reduction Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "CADILLAC",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

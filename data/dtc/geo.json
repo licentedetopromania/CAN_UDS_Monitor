@@ -1,0 +1,192 @@
+{
+  "P1250": {
+    "description": "Early Fuel Evaporation Heater Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1300": {
+    "description": "Ignition Coil 1 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1305": {
+    "description": "Ignition Coil 2 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1310": {
+    "description": "Ignition Coil 3 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1315": {
+    "description": "Ignition Coil 4 Primary Feedback Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1335": {
+    "description": "Crankshaft Position Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1346": {
+    "description": "Intake Camshaft Position System Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1349": {
+    "description": "Intake Camshaft Position System",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1408": {
+    "description": "MAP Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1410": {
+    "description": "Fuel Tank Pressure System Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1450": {
+    "description": "Barometric Pressure Sensor Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1451": {
+    "description": "Barometric Pressure Sensor Performance",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1460": {
+    "description": "Cooling Fan Control System Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1500": {
+    "description": "Starter Signal Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1510": {
+    "description": "Backup Power Supply Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1520": {
+    "description": "Stop Lamp Switch Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1530": {
+    "description": "Ignition Timing Adjustment Switch Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1600": {
+    "description": "PCM Battery Circuit Fault",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  },
+  "P1656": {
+    "description": "Intake CMP Actuator Solenoid Control Circuit",
+    "system": "Powertrain",
+    "component": "Powertrain diagnostic code; component unspecified by source",
+    "severity": "Unknown",
+    "recommendation": "Consult manufacturer service information for the exact vehicle and confirm the fault before replacing components.",
+    "manufacturer": "GEO",
+    "source": "Wal33D/dtc-database",
+    "source_file": "geo_codes"
+  }
+}

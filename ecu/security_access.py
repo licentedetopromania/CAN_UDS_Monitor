@@ -37,11 +37,18 @@ class SecurityAccess:
         if self.state is not None:
             self.state.security_unlocked = self._unlocked
 
+    @property
+    def is_locked(self):
+        """Indică dacă a fost atins numărul maxim de încercări."""
+        return self._failed_attempts >= self.MAX_ATTEMPTS
+
     def generate_seed(self):
-        """Generează un seed nou de 4 bytes."""
+        """Generează un seed nou fără a reseta contorul de eșecuri."""
+        if self.is_locked:
+            return None
+
         self._seed = secrets.token_bytes(4)
         self._unlocked = False
-        self._failed_attempts = 0
         self._sync_state()
         return self._seed
 

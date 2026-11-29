@@ -369,3 +369,189 @@ def test_roe_stop_preserves_already_queued_notifications():
     ])
 
     assert ecu.get_response_on_event_queue_size() == 0
+
+
+# --------------------------------------------------
+# ROE SERVICE RECORD WHITELIST TESTS
+# --------------------------------------------------
+
+@pytest.mark.parametrize(
+    "service_record",
+    [
+        bytes([0x10, 0x01]),       # Diagnostic Session Control
+        bytes([0x11, 0x01]),       # ECU Reset
+        bytes([0x14, 0xFF, 0xFF, 0xFF]),  # Clear DTC
+        bytes([0x27, 0x01]),       # Security Access
+        bytes([0x2E, 0xF1, 0x90]), # Write Data By Identifier
+        bytes([0x31, 0x01, 0x00, 0x01]),  # Routine Control
+        bytes([0x3E, 0x00]),       # Tester Present
+        bytes([0x86, 0x00]),       # Response On Event
+    ],
+)
+def test_roe_rejects_disallowed_service_record_sid(service_record):
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0x7F, 0x86, 0x31])
+    assert len(ecu._roe_events) == 0
+
+
+@pytest.mark.parametrize(
+    "service_record",
+    [
+        bytes([0x19, 0x01]),       # Subfuncție neimplementată
+        bytes([0x19, 0x03, 0xFF]), # Altă subfuncție
+    ],
+)
+def test_roe_rejects_unsupported_read_dtc_subfunctions(service_record):
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0x7F, 0x86, 0x31])
+    assert len(ecu._roe_events) == 0
+
+
+@pytest.mark.parametrize(
+    "service_record",
+    [
+        bytes([0x19]),             # Lipsește subfuncția
+        bytes([0x19, 0x02]),       # Lipsește status mask
+        bytes([0x22]),             # Fără DID
+        bytes([0x22, 0xF4]),       # DID incomplet
+        bytes([0x23]),             # Fără ALFID
+        bytes([0x23, 0x44, 0x10]), # Adresă incompletă
+    ],
+)
+def test_roe_rejects_malformed_service_records(service_record):
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0x7F, 0x86, 0x13])
+    assert len(ecu._roe_events) == 0
+
+
+def test_roe_rejects_unknown_did_in_service_record():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+        0x22, 0xFF, 0xFF,
+    ]))
+
+    assert response == bytes([0x7F, 0x86, 0x31])
+    assert len(ecu._roe_events) == 0
+
+
+def test_roe_accepts_multiple_readable_dids_in_service_record():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+        0x22,
+        0xF4, 0x0C,
+        0xF1, 0x90,
+    ]))
+
+    assert response == bytes([0xC6, 0x03, 0xF4, 0x0C])
+    assert len(ecu._roe_events) == 1
+
+
+def test_roe_accepts_read_dtc_information_service_record():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+        0x19, 0x02, 0xFF,
+    ]))
+
+    assert response == bytes([0xC6, 0x03, 0xF4, 0x0C])
+    assert len(ecu._roe_events) == 1
+
+
+def test_roe_accepts_valid_read_memory_by_address_service_record():
+    ecu = ECUSimulator()
+
+    address = ecu.MEMORY_BASE_ADDRESS
+    address_bytes = address.to_bytes(4, "big")
+    size_bytes = (1).to_bytes(4, "big")
+
+    service_record = (
+        bytes([0x23, 0x44])
+        + address_bytes
+        + size_bytes
+    )
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0xC6, 0x03, 0xF4, 0x0C])
+    assert len(ecu._roe_events) == 1
+
+
+def test_roe_rejects_read_memory_address_outside_memory():
+    ecu = ECUSimulator()
+
+    address = ecu.MEMORY_BASE_ADDRESS + len(ecu.memory)
+    address_bytes = address.to_bytes(4, "big")
+    size_bytes = (1).to_bytes(4, "big")
+
+    service_record = (
+        bytes([0x23, 0x44])
+        + address_bytes
+        + size_bytes
+    )
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0x7F, 0x86, 0x31])
+    assert len(ecu._roe_events) == 0
+
+
+@pytest.mark.parametrize(
+    "service_record",
+    [
+        bytes([0x23, 0x55, 0x10, 0x00, 0x00, 0x00,
+               0x00, 0x00, 0x00, 0x01]),
+        bytes([0x23, 0x44, 0x10, 0x00, 0x00, 0x00,
+               0x00, 0x00, 0x00, 0x00]),
+    ],
+)
+def test_roe_rejects_invalid_read_memory_address_format(service_record):
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(bytes([
+        0x86, 0x03,
+        0xF4, 0x0C,
+        0x00,
+    ]) + service_record)
+
+    assert response == bytes([0x7F, 0x86, 0x31])
+    assert len(ecu._roe_events) == 0

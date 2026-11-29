@@ -1,0 +1,1154 @@
+{
+  "B0081": {
+    "description": "Wiring issues, Control module problems, A problem with the airbag",
+    "system": "Body",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "C0040": {
+    "description": "A faulty wheel speed sensor, A problem with the wheel speed sensor circuit, Reluctor issues, A problem with the ABS module",
+    "system": "Chassis",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0010": {
+    "description": "Powertrain Control Module (PCM) failure, Variable valve timing actuator failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0011": {
+    "description": "Camshaft variable timing solenoid failure, Engine oil level is too low, The engine is not timed correctly, The engine oil does not meet the manufacturer's requirements, Variable valve timing actuator failure, Worn timing chain",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0012": {
+    "description": "Camshaft variable timing solenoid failure, Engine oil level is too low, The engine is not timed correctly, The engine oil does not meet the manufacturer's requirements, Variable valve timing actuator failure, Worn timing chain",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0013": {
+    "description": "Powertrain Control Module (PCM) failure, Variable valve timing actuator failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0014": {
+    "description": "Camshaft variable timing solenoid failure, Engine oil level is too low, The engine is not timed correctly, The engine oil does not meet the manufacturer's requirements, Variable valve timing actuator failure, Worn timing chain",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0101": {
+    "description": "Large vacuum leaks, Split Intake Air Boot or PCV Hose, Defective intake manifold gaskets, Mass Airflow Sensor (MAF), Mass Air Flow Sensor circuit and or wiring problems, Defective Barometric Pressure Sensor, Dirty or contaminated Mass Air Flow Sensing wire or filament, PCM software needs to be updated",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0102": {
+    "description": "The Mass Airflow Sensor (MAF) Sensor is unplugged or the wiring is damaged, Loose or corroded electrical terminals in the MAF Sensor circuit, Faulty MAF Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0113": {
+    "description": "Defective Intake Air Temperature Sensor, Dirty air filter, Defective Mass Air Flow Sensor, Faulty or corroded Intake Air Temperature Sensor wiring or connections",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0128": {
+    "description": "Defective Engine Thermostat, Defective Engine Coolant Temperature Sensor, Defective Intake Air Temperature Sensor, Defective Cooling System, Low Engine Coolant, Dirty Engine Coolant causing incorrect Coolant Temperature Sensor readings, Defective/always running Engine Cooling fan(s)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0135": {
+    "description": "Defective Oxygen Sensor/Air Fuel Ratio Sensor, defective Oxygen Sensor/Air Fuel Ratio Sensor Heater Circuit, Exhaust System Leak, Intake Air System leak, Low Fuel Pressure, Defective Engine Coolant Temperature Sensor, Defective sensor wiring and or circuit problem, PCM software needs to be updated, Defective PCM",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0171": {
+    "description": "Control module software needs to be updated, Vacuum leaks (intake manifold gaskets, vacuum hoses, PCV hoses, etc.), Mass air flow sensor, Plugged fuel filter or weak fuel pump, Plugged or dirty fuel injectors",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0174": {
+    "description": "PCM software needs to be updated, Vacuum leaks (Intake Manifold Gaskets, vacuum hoses, PCV hoses, etc.), Faulty Mass Airflow (MAF) Sensor, Plugged Fuel Filter or weak Fuel Pump, Plugged or dirty Fuel Injectors",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0200": {
+    "description": "Defective Fuel Injector, Faulty or corroded Fuel Injector, wiring, and or connections, Plugged Fuel Injector, Dirt in the Fuel Injector",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0201": {
+    "description": "Defective Fuel Injector, Faulty or corroded Fuel Injector, wiring, and or connections, Plugged Fuel Injector, Dirt in the Fuel Injector",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0202": {
+    "description": "Malfunction of the Fuel Injector, Malfunction of the PCM Fuel Injector driver circuit, Defective wiring/connections in the Fuel Injector wiring harness, Defective Fuel Injector power circuit(s)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0203": {
+    "description": "Fuel injector failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0205": {
+    "description": "Fuel injector failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0300": {
+    "description": "Worn out spark plugs, ignition wires, coil(s), distributor cap and rotor (when applicable), Incorrect ignition timing, Vacuum leak(s), Low or weak fuel pressure, Improperly functioning EGR system, Defective Mass Air Flow Sensor, Defective Crankshaft and or Camshaft Sensor, Defective Throttle Position Sensor, Mechanical engine problems (i.e.—low compression, leaking head gasket(s), or valve problems)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0301": {
+    "description": "Worn out spark plugs, ignition wires, coil(s), distributor cap and rotor (when applicable), Incorrect ignition timing, Vacuum leak(s), Low or weak fuel pressure, Improperly functioning EGR system, Defective Mass Air Flow Sensor, Defective Crankshaft and or Camshaft Sensor, Defective Throttle Position Sensor, Mechanical engine problems (i.e.—low compression, leaking head gasket(s), or valve problems)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0302": {
+    "description": "Worn out spark plugs, ignition wires, coil(s), distributor cap and rotor (when applicable), Incorrect ignition timing, Vacuum leak(s), Low or weak fuel pressure, Improperly functioning EGR system, Defective Mass Air Flow Sensor, Defective Crankshaft and or Camshaft Sensor, Defective Throttle Position Sensor, Mechanical engine problems (i.e.—low compression, leaking head gasket(s), or valve problems)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0303": {
+    "description": "Worn out spark plugs, ignition wires, coil(s), distributor cap and rotor (when applicable), Incorrect ignition timing, Vacuum leak(s), Low or weak fuel pressure, Improperly functioning EGR system, Defective Mass Air Flow Sensor, Defective Crankshaft and or Camshaft Sensor, Defective Throttle Position Sensor, Mechanical engine problems (i.e.—low compression, leaking head gasket(s), or valve problems)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0304": {
+    "description": "Worn out spark plugs, ignition wires, coil(s), distributor cap and rotor (when applicable), Incorrect ignition timing, Vacuum leak(s), Low or weak fuel pressure, Improperly functioning EGR system, Defective Mass Air Flow Sensor, Defective Crankshaft and or Camshaft Sensor, Defective Throttle Position Sensor, Mechanical engine problems (i.e.—low compression, leaking head gasket(s), or valve problems)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0401": {
+    "description": "Restriction in the EGR passages usually caused by carbon buildup, The EGR Valve is defective, Lack of proper vacuum or electrical signal to the EGR valve, Malfunctioning EGR Vacuum supply solenoid, Lack of proper EGR system feedback to the computer from the: Manifold Absolute Pressure Sensor (MAP), Differential EGR Pressure Feedback Sensor (DPFE), EGR Valve Position Sensor (EVP), EGR Temperature Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0420": {
+    "description": "Inefficient Catalytic Converter(s), Defective Front or Rear Oxygen Sensor(s), Misfiring engines",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0430": {
+    "description": "Defective Catalytic Converter, Internal engine damage resulting in high oil consumption and or a leaking Head Gasket has damaged the Catalytic Converter",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0440": {
+    "description": "Missing fuel cap, Defective or damaged fuel cap, Distorted or damaged Fuel Tank Filler Neck, Torn or punctured Evaporative system hose(s), Defective Fuel Tank Sending Unit gasket or seal, Split or damaged Carbon Canister, Defective Evaporative Vent Valve and or Evaporative Purge Valve, Defective or damaged fuel tank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0441": {
+    "description": "Missing fuel cap, Stuck open or closed purge valve, Defective or damaged fuel cap, Distorted damaged or cracked Fuel Tank Filler Neck, Torn or punctured Evaporative system hose(s), Defective Fuel Tank Sending Unit gasket or seal, Split or damaged Carbon Canister, Defective Evaporative Vent Valve, Defective or damaged fuel tank",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0442": {
+    "description": "Defective or damaged fuel cap, Distorted or damaged Fuel Tank Filler Neck, Small tear or puncture in the Evaporative system hose(s) and or Carbon Canister, Defective Fuel Tank Sending Unit gasket or seal, Small split in a seam of the Carbon Canister, Defective Evaporative Vent Valve and or Evaporative Purge Valve, Defective or damaged Fuel Tank, Defective Fuel Tank Pressure Sensor, Defective Leak Detection Pump, Slightly loose and or worn clamps or hardened O-rings anywhere in the EVAP system",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0455": {
+    "description": "Missing fuel cap, Defective or damaged fuel cap, Distorted or damaged Fuel Tank Filler Neck, Torn or punctured Evaporative system hose(s), Defective Fuel Tank Sending Unit gasket or seal, Split or damaged Carbon Canister, Defective Evaporative Vent Valve and or Evaporative Purge Valve, Defective or damaged fuel tank, Defective Fuel Tank Pressure Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0500": {
+    "description": "Defective Vehicle Speed Sensor, Defective Speedometer, Vehicle Speed Sensor wiring or connector, Communication (CAN) bus problems, Defective transmission or differential Vehicle Speed Sensor drive gear",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0501": {
+    "description": "Defective Vehicle Speed Sensor, Defective Speedometer, Vehicle Speed Sensor wiring or connector, Communication (CAN) bus problems, Defective transmission or differential Vehicle Speed Sensor drive gear",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0505": {
+    "description": "Defective Idle Air Control Motor, Intake Manifold Vacuum leaks, Carbon buildup in the Throttle Body air passages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0506": {
+    "description": "Defective or sticking Idle Air Control Motor, Intake Manifold Vacuum leaks, Carbon buildup in the Throttle Body air passages, Defective Power Steering Pressure Switch",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0507": {
+    "description": "Defective or sticking Idle Air Control Motor, Intake Manifold Vacuum leaks, Carbon buildup in the Throttle Body air passages, Defective Coolant Temperature Sensor, Defective Charging System/Alternator, Defective Power Steering Pressure Switch",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0600": {
+    "description": "Defective PCM (Power Train Control Module), Defective PCM data bus wiring/connections, Defective PCM data bus ground circuit(s), Defective PCM or other control module controlled output devices, Defective CAN bus communication",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0601": {
+    "description": "Lack of proper voltage to the PCM, Defective PCM memory module, Defective PCM ground circuit(s), Defective PCM controlled output devices",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0602": {
+    "description": "Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0603": {
+    "description": "Lack of proper voltage to the Keep Alive Memory connection on the PCM, Defective PCM Keep Alive Memory Module (KAM), Defective PCM ground circuit(s), Defective PCM controlled output devices",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0605": {
+    "description": "Lack of proper voltage and or ground to the PCM, Defective PCM ROM memory module, Defective PCM ground circuit(s), Defective PCM controlled output devices",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0700": {
+    "description": "Defective Shift Solenoids, Defective Engine Coolant Temperature Sensor, Defective Valve Body, Dirty transmission fluid that restricts the hydraulic passages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0705": {
+    "description": "Defective Transmission Range Sensor (PRNDL input), Defective Transmission Range Sensor (PRNDL input) wiring or connector, Defective Valve Body, Defective manual shift valve linkage, Dirty transmission fluid that restricts the hydraulic passages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0706": {
+    "description": "Defective Transmission Range Sensor (PRNDL input), Defective Transmission Range Sensor (PRNDL input) wiring or connector, Defective Valve Body, Defective manual shift valve linkage, Dirty transmission fluid that restricts the hydraulic passages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0720": {
+    "description": "Defective Output Speed Sensor, Defective Shift Solenoids, Defective Engine Coolant Temperature Sensor, Defective Valve Body, Dirty transmission fluid that restricts the hydraulic passages, Defective Output Speed Sensor wiring or connector",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0730": {
+    "description": "Defective Shift Solenoids, Defective Engine Coolant Temperature Sensor, Defective Valve Body, Dirty transmission fluid that restricts the hydraulic passages",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0841": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission fluid pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0842": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission fluid pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0845": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission fluid pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0846": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission fluid pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0847": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission fluid pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0901": {
+    "description": "Clutch master cylinder failure, Clutch solenoid failure, Transmission Control Module (TCM) failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0935": {
+    "description": "Hydraulic power unit assembly failure, Transmission Control Module (TCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0942": {
+    "description": "Hydraulic power unit assembly failure, Transmission Control Module (TCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0944": {
+    "description": "Clogged transmission filter, Transmission fluid level is low, Transmission oil pump failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0961": {
+    "description": "Transmission shift solenoid failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0A08": {
+    "description": "Inverter/converter assembly failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0A0D": {
+    "description": "High voltage safety device failure, Inverter/converter assembly failure, Power management control module failure, Service disconnect plug is not properly connected, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0A0F": {
+    "description": "Hybrid transaxle assembly failure, Internal engine failure, Power management control module failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0A7F": {
+    "description": "Poor connections at the HV battery, A problem with the HV battery, ECU issues",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0A80": {
+    "description": "High voltage battery assembly failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0B22": {
+    "description": "Battery contactor assembly failure, Battery Energy Control Module (BECM) failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0B24": {
+    "description": "Battery Energy Control Module (BECM) failure, High voltage battery assembly failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0B26": {
+    "description": "Battery Energy Control Module (BECM) failure, High voltage battery assembly failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0B28": {
+    "description": "Battery Energy Control Module (BECM) failure, High voltage battery assembly failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0B30": {
+    "description": "Battery Energy Control Module (BECM) failure, High voltage battery assembly failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0C00": {
+    "description": "Drive motor generator power inverter control module failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0C09": {
+    "description": "Drive motor generator assembly failure, Drive motor generator power inverter control module failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0C11": {
+    "description": "Coolant system leak, Drive motor generator power inverter control module failure, Engine cooling fan failure, Water pump failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0C14": {
+    "description": "Coolant system leak, Drive motor generator power inverter control module failure, Engine cooling fan failure, Water pump failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P0C15": {
+    "description": "Coolant system leak, Drive motor generator power inverter control module failure, Engine cooling fan failure, Water pump failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2000": {
+    "description": "Diesel Particulate Filter (DPF) failure, Intake air leak, Mass Airflow (MAF) sensor is dirty/loss of calibration",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2004": {
+    "description": "A failed IMRC actuator, A problem with the intake manifold or linkage, Wiring issues",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2006": {
+    "description": "Intake manifold runner control actuator failure, Powertrain Control Module (PCM) failure, Restricted vacuum lines",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2101": {
+    "description": "Accelerator Pedal Position (APP) assembly failure, Powertrain Control Module (PCM) failure, Throttle control motor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2122": {
+    "description": "Accelerator Pedal Position (APP) assembly failure, Powertrain Control Module (PCM) failure, Throttle control motor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2135": {
+    "description": "Accelerator Pedal Position (APP) assembly failure, Powertrain Control Module (PCM) failure, Throttle Position Sensor (TPS) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2138": {
+    "description": "Accelerator Pedal Position (APP) assembly failure, Powertrain Control Module (PCM) failure, Throttle Position Sensor (TPS) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2181": {
+    "description": "Engine coolant heater failure, Engine coolant level is too low, Thermostat failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2210": {
+    "description": "NOx sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2213": {
+    "description": "NOx sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2237": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2238": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2251": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2302": {
+    "description": "Ignition coil failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2303": {
+    "description": "Ignition coil failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2305": {
+    "description": "Ignition coil failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2308": {
+    "description": "Ignition coil failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2310": {
+    "description": "Ignition coil failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2401": {
+    "description": "Evap leak detection pump failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2402": {
+    "description": "Evap leak detection pump failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2422": {
+    "description": "EVAP vent valve failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2431": {
+    "description": "Air control solenoid failure, Powertrain Control Module (PCM) failure, Secondary Air System pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2432": {
+    "description": "Air control solenoid failure, Powertrain Control Module (PCM) failure, Secondary Air System pressure sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2500": {
+    "description": "Alternator failure, Battery failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2501": {
+    "description": "Alternator failure, Battery failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2503": {
+    "description": "Alternator failure, Battery failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2509": {
+    "description": "Powertrain Control Module (PCM) failure, Powertrain Control Module (PCM) power relay failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P250C": {
+    "description": "Oil level sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2601": {
+    "description": "Coolant Heat Storage (CHS) water pump failure, Coolant Heat Storage (CHS) water pump relay, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2607": {
+    "description": "Intake air heater, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2609": {
+    "description": "Intake air heater, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2610": {
+    "description": "An internal PCM problem, A problem with the PCM power or ground circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2614": {
+    "description": "Broken tone ring, Camshaft Position Sensor (CMP) failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2706": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission shift solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2711": {
+    "description": "Internal transmission failure, Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2714": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission shift solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2716": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission shift solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2723": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission shift solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2803": {
+    "description": "Powertrain Control Module (PCM) failure, Transmission Control Module (TCM) failure, Transmission range sensor failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2806": {
+    "description": "Powertrain Control Module (PCM) failure, Transmission Control Module (TCM) failure, Transmission range sensor failure, Transmission range sensor is out of adjustment, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2809": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission pressure control solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2810": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission pressure control solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2815": {
+    "description": "Transmission Control Module (TCM) failure, Transmission fluid level is low, Transmission pressure control solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2A00": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2A01": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2A03": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2A04": {
+    "description": "Exhaust leak, Oxygen sensor failure, Powertrain Control Module (PCM) failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P2BA8": {
+    "description": "Faulty NOx Sensors, NOx Sensors harness is open or shorted, NOx Sensors circuit poor electrical connection, Faulty Diesel Particulate Filter (DPF)",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P3000": {
+    "description": "Fuel level is too low, High voltage battery assembly failure, High voltage battery is not sufficiently charged",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P3100": {
+    "description": "High voltage powertrain control module failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P3400": {
+    "description": "Faulty Cylinder Deactivation System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P3401": {
+    "description": "Engine oil level is too low, Powertrain Control Module (PCM) failure, Variable valve timing solenoid failure, Wiring issue",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "U0001": {
+    "description": "A faulty wheel speed sensor, A problem with the wheel speed sensor circuit, Reluctor issues, A problem with the ABS module",
+    "system": "Network",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "U0073": {
+    "description": "A faulty control module, A problem with the CAN bus",
+    "system": "Network",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "U0100": {
+    "description": "A faulty PCM, A problem with the control module circuit, A problem with the CAN bus",
+    "system": "Network",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "U0107": {
+    "description": "A dead battery, A faulty TAC module, A problem with TAC module circuit, A problem with the CAN bus",
+    "system": "Network",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "U0121": {
+    "description": "A dead battery, A faulty ABS module, A problem with ABS module circuit, A problem with the CAN bus",
+    "system": "Network",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "AUDI",
+    "source": "Wal33D/dtc-database (MIT)"
+  }
+}

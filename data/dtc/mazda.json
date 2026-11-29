@@ -1,0 +1,3119 @@
+{
+  "P1000": {
+    "description": "OBD II Monitor Testing Not Completed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1001": {
+    "description": "Unable to Achieve Self-Test Function Or SCP Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1100": {
+    "description": "Mass Air Flow Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1101": {
+    "description": "Mass Air Flow Sensor Circuit Out Of Self-Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1102": {
+    "description": "Mass Air Flow Sensor Signal Inconsistent With Throttle Position Sensor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1103": {
+    "description": "Mass Air Flow Sensor Signal Inconsistent With Engine Speed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1110": {
+    "description": "Intake Air Temperature Sensor Signal Dynamic Chamber Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1112": {
+    "description": "Intake Air Temperature Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1113": {
+    "description": "Intake Air Temperature Sensor Signal Dynamic Chamber Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1114": {
+    "description": "Intake Air Temperature Sensor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1116": {
+    "description": "ECT Sensor Circuit Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1117": {
+    "description": "ECT Sensor Signal Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1120": {
+    "description": "Throttle Position Sensor Out Of Range Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1121": {
+    "description": "Throttle Position Sensor Signal Not Consistent With Mass Air Flow Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1122": {
+    "description": "Throttle Position Stuck Closed",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1123": {
+    "description": "Throttle Position Stuck Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1124": {
+    "description": "Throttle Position Sensor Signal Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1125": {
+    "description": "Throttle Position Sensor Signal Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1126": {
+    "description": "Throttle Position Narrow Range Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1127": {
+    "description": "HO2S Bank 1 Sensor 2 Heater Not On During Key On Engine Running Self Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1128": {
+    "description": "HO2S Bank 1 Sensor 1 Signals Swapped In Key On Engine Running Self Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1129": {
+    "description": "Downstream H02S Sensors Swapped",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1130": {
+    "description": "HO2S Bank 1 Sensor 1 Not Switching Fuel Control Limit Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1131": {
+    "description": "HO2S Bank 1 Sensor 1 Signal Below 0.45v AF Ratio Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1132": {
+    "description": "HO2S Bank 1 Sensor 1 Signal Above 0.45v AF Ratio Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1133": {
+    "description": "Bank 1 Fuel Control Shifted Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1134": {
+    "description": "Bank 1 Fuel Control Shifted Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1135": {
+    "description": "HO2S Bank 1 Sensor 1 Heater Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1136": {
+    "description": "HO2S Bank 1 Sensor 1 Heater Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1137": {
+    "description": "HO2S Bank 1 Sensor 2 Not Switching Fuel Control Limit Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1138": {
+    "description": "HO2S Bank 1 Sensor 2 Signal Above 0.45v AF Ratio Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1141": {
+    "description": "HO2S Bank 1 Sensor 2 Heater Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1142": {
+    "description": "HO2S Bank 1 Sensor 2 Heater Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1143": {
+    "description": "HO2S Bank 1 Sensor 3 Signal Below 0.45v AF Ratio Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1144": {
+    "description": "HO2S Bank 1 Sensor 3 Signal Above 0.45v AF Ratio Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1150": {
+    "description": "HO2S Bank 2 Sensor 1 Not Switching Fuel Control Limit Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1151": {
+    "description": "HO2S Bank 2 Sensor 1 Signal Below 0.45v AF Ratio Too Lean",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1152": {
+    "description": "HO2S Bank 2 Sensor 1 Signal Above 0.45v AF Ratio Too Rich",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1153": {
+    "description": "Bank 2 Fuel Control Shifted Lean FAOSC",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1154": {
+    "description": "Bank 2 Fuel Control Shifted Rich FAOSC",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1169": {
+    "description": "HO2S Bank 1 Sensor 1 Circuit Fixed Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1170": {
+    "description": "HO2S Bank 1 Sensor 1 Circuit Fixed Bank 1 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1173": {
+    "description": "HO2S Bank 2 Sensor 1 Circuit Fixed Bank 2 Sensor 1",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1182": {
+    "description": "Fuel Shut Off Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1189": {
+    "description": "Pump Speed Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1190": {
+    "description": "Calibration Resistor Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1191": {
+    "description": "TP Controlled Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1194": {
+    "description": "ECM PCM A D Converter",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1195": {
+    "description": "EGR Boost Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1196": {
+    "description": "Ignition Switch Start Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1197": {
+    "description": "Mileage Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1213": {
+    "description": "Start Injector Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1221": {
+    "description": "Traction Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1222": {
+    "description": "Traction Control Output Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1226": {
+    "description": "Control Sleeve Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1235": {
+    "description": "Fuel Pump Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1236": {
+    "description": "Fuel Pump Control Out Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1248": {
+    "description": "Turbo Boost Pressure Not Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1250": {
+    "description": "Pressure Regulator Control Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1251": {
+    "description": "Air Mixture Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1252": {
+    "description": "Pressure Regulator Control Solenoid 2 Circuit Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1260": {
+    "description": "Anti-Theft System Signal Detected Engine Disabled",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1270": {
+    "description": "Engine RPM or Vehicle Speed Limit Reached",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1279": {
+    "description": "Control Sleeve Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1298": {
+    "description": "Injector Driver Module Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1309": {
+    "description": "Misfire Detection Monitor",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1312": {
+    "description": "Injection Pump Timing Actuator Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1318": {
+    "description": "Injection Timing Piston Position Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1319": {
+    "description": "Injection Timing Piston Position Sensor Circuit Range Performance",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1345": {
+    "description": "No CMP or SGC Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1351": {
+    "description": "Ignition Diagnostic Monitor Signal Lost To PCM Or Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1352": {
+    "description": "Ignition Coil A Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1353": {
+    "description": "Ignition Coil B Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1354": {
+    "description": "Ignition Coil C Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1358": {
+    "description": "Ignition Diagnostic Monitor Signal Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1359": {
+    "description": "SPOUT Signal Lost To Powertrain Control Module Or Out Of Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1360": {
+    "description": "Ignition Coil A Secondary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1361": {
+    "description": "Ignition Coil B Secondary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1362": {
+    "description": "Ignition Coil C Secondary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1364": {
+    "description": "Ignition Coil Primary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1365": {
+    "description": "Ignition Coil Secondary Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1382": {
+    "description": "Camshaft Position Timing Solenoid 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1387": {
+    "description": "Camshaft Position Timing Solenoid 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1390": {
+    "description": "Octane Adjust Shorting Bar Out Or Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1400": {
+    "description": "DPFE Sensor Circuit Low Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1401": {
+    "description": "DPFE Sensor Circuit High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1402": {
+    "description": "EGR Valve Position Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1405": {
+    "description": "DPFE Sensor Upstream Hose Off Or Plugged",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1406": {
+    "description": "DPFE Sensor Downstream Hose Off Or Plugged",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1407": {
+    "description": "No EGR Flow Detected",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1408": {
+    "description": "EGR System Flow Out Of Key On Engine Running Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1409": {
+    "description": "EGR Vacuum Regulator Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1410": {
+    "description": "EGR Boost Solenoid Valve Stuck",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1412": {
+    "description": "Exhaust Gas Recirculation Valve Frozen",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1415": {
+    "description": "Air Pump Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1416": {
+    "description": "Port Air Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1417": {
+    "description": "Port Air Relief Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1418": {
+    "description": "Split Air 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1419": {
+    "description": "Split Air 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1439": {
+    "description": "Floor Temp Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1443": {
+    "description": "EVAP System Purge Flow Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1444": {
+    "description": "EVAP Purge Flow Sensor Circuit Low Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1445": {
+    "description": "EVAP Purge Flow Sensor Circuit High Voltage",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1446": {
+    "description": "Evaporative Vacuum Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1449": {
+    "description": "Evaporative Check Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1450": {
+    "description": "Unable To Bleed Up Fuel Tank Vacuum",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1451": {
+    "description": "Canister Vent Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1455": {
+    "description": "Fuel Tank Level Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1456": {
+    "description": "Fuel Tank Temperature Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1457": {
+    "description": "Purge Solenoid Control System",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1458": {
+    "description": "A/C Compressor Clutch Signal Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1475": {
+    "description": "Fan Relay Low Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1476": {
+    "description": "Fan Relay High Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1508": {
+    "description": "Idle Air Control Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1509": {
+    "description": "Idle Air Control Circuit Shorted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1514": {
+    "description": "High Load Neutral Drive Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1516": {
+    "description": "Gear Change Neutral Drive Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1517": {
+    "description": "Cranking Neutral Drive Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1534": {
+    "description": "Restraint Deployment Indicator Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1562": {
+    "description": "Powertrain Control Module +B Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1566": {
+    "description": "TCM B+ Voltage Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1569": {
+    "description": "IMRC Circuit Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1570": {
+    "description": "IMRC Circuit High",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1600": {
+    "description": "Loss Of KAM Power Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1601": {
+    "description": "Powertrain Control Module Communication Line To TCM Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1602": {
+    "description": "Powertrain Control Module Communication Line To TCM Error, Immobilizer System Communication Error With Powertrain Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1603": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1604": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1605": {
+    "description": "Powertrain Control Module Keep Alive Memory Test Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1608": {
+    "description": "Powertrain Control Module ECM CPU DTC Test Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1609": {
+    "description": "Powertrain Control Module ECM CPU Knock Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1621": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1622": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1623": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1624": {
+    "description": "Immobilizer System Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1627": {
+    "description": "Powertrain Control Module ECM TCS Line Communication Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1628": {
+    "description": "Powertrain Control Module ECM TCS Any Line Communication Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1630": {
+    "description": "Alternator Regulator 1 Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1631": {
+    "description": "Generator Output Voltage Signal No Output",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1632": {
+    "description": "Battery Voltage Detection Circuit for Alternator Regulator",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1633": {
+    "description": "Battery Overcharge Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1634": {
+    "description": "Generator Terminal B Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1645": {
+    "description": "Fuel Pump Resistor Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1649": {
+    "description": "Fuel Injection Pump Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1650": {
+    "description": "Power Steering Pressure Switch Out Of Range Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1651": {
+    "description": "Power Steering Pressure Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1652": {
+    "description": "Power Steering Pressure Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1680": {
+    "description": "Metering Oil Pump Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1682": {
+    "description": "Metering Oil Pump Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1683": {
+    "description": "Metering Oil Pump Temperature Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1684": {
+    "description": "Metering Oil Pump Position Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1685": {
+    "description": "Metering Oil Pump Stepping Motor Cont Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1686": {
+    "description": "Metering Oil Pump Stepping Motor Cont Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1687": {
+    "description": "Metering Oil Pump Stepping Motor Cont Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1688": {
+    "description": "Metering Oil Pump Stepping Motor Cont Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1689": {
+    "description": "Oil Pressure Control Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1690": {
+    "description": "Wastegate Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1691": {
+    "description": "Turbo Pressure Control Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1692": {
+    "description": "Turbo Control Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1693": {
+    "description": "Turbo Charge Control Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1694": {
+    "description": "Turbo Charge Relief Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1701": {
+    "description": "Transmission Range Sensor Reverse Engagement Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1702": {
+    "description": "Transmission Range Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1703": {
+    "description": "Brake On Off Switch Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1705": {
+    "description": "Transmission Range Sensor Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1706": {
+    "description": "High Vehicle Speed Observed In Park",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1708": {
+    "description": "Clutch Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1709": {
+    "description": "Clutch Pedal Position Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1710": {
+    "description": "Transmission Control Module Solenoid Internal Ground Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1711": {
+    "description": "Transmission Fluid Temperature Sensor Circuit Out Of Self Test Range",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1713": {
+    "description": "Transmission Fluid Temperature Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1714": {
+    "description": "Shift Solenoid 1 Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1715": {
+    "description": "Shift Solenoid 2 Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1716": {
+    "description": "Shift Solenoid 3 Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1717": {
+    "description": "Shift Solenoid 4 Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1718": {
+    "description": "Transmission Fluid Temperature Sensor Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1719": {
+    "description": "Engine Torque Signal",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1720": {
+    "description": "Vehicle Speed Sensor 2 Signal Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1721": {
+    "description": "Gear 1 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1722": {
+    "description": "Gear 2 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1723": {
+    "description": "Gear 3 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1724": {
+    "description": "Gear 4 Incorrect Ratio",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1729": {
+    "description": "Transmission 4x4 Low Switch Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1735": {
+    "description": "First Gear Switch Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1736": {
+    "description": "Second Gear Switch Circuit Failure",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1737": {
+    "description": "Lockup Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1738": {
+    "description": "Shift Time Error",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1739": {
+    "description": "Slip Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1740": {
+    "description": "Torque Converter Clutch Solenoid Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1741": {
+    "description": "Torque Converter Clutch Control Electrical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1742": {
+    "description": "Torque Converter Clutch Solenoid Shorted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1743": {
+    "description": "Torque Converter Clutch Failed On TCIL Is On",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1744": {
+    "description": "Torque Converter Clutch Solenoid Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1745": {
+    "description": "Line Pressure Solenoid",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1746": {
+    "description": "Electronic Pressure Control Solenoid Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1747": {
+    "description": "Electronic Pressure Control Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1748": {
+    "description": "Pressure Control Solenoid A",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1749": {
+    "description": "Electronic Pressure Control Solenoid Circuit Low",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1751": {
+    "description": "Transmission Shift Solenoid A Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1752": {
+    "description": "Transmission Shift Solenoid A Circuit Shorted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1754": {
+    "description": "Transmission Coast Clutch Solenoid Electrical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1756": {
+    "description": "Transmission Shift Solenoid B Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1757": {
+    "description": "Transmission Shift Solenoid B Circuit Shorted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1759": {
+    "description": "2-4 Brake Failsafe Valve Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1761": {
+    "description": "Transmission Shift Solenoid 3 Mechanical Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1762": {
+    "description": "Transmission SS3 SS4 OD Band Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1763": {
+    "description": "Low And Reverse Brake Pressure Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1764": {
+    "description": "Low And Reverse Brake Failsafe Valve Malfunction",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1765": {
+    "description": "Transmission 3-2 Timing Solenoid Valve",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1767": {
+    "description": "Torque Converter Clutch Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1770": {
+    "description": "Clutch Solenoid Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1771": {
+    "description": "Throttle Position Sensor Circuit Open To Transmission Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1772": {
+    "description": "Throttle Position Sensor Circuit Shorted To Transmission Control Module",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1775": {
+    "description": "Torque Down Signal 1 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1776": {
+    "description": "Torque Down Signal 2 Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1777": {
+    "description": "Torque Down Response Signal Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1780": {
+    "description": "Transmission Control Switch Circuit, Overdrive Off Switch Not Cycled During The Self Test",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1781": {
+    "description": "Transmission 4x4 Low Switch Out Of Range Fault",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1783": {
+    "description": "Transmission Fluid Temperature High Input",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1788": {
+    "description": "Pressure Control Solenoid B Circuit Open",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1789": {
+    "description": "Pressure Control Solenoid B Circuit Shorted",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1790": {
+    "description": "TP Mechanical Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1791": {
+    "description": "TP Electric Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1792": {
+    "description": "Barometer Pressure Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1793": {
+    "description": "Intake Air Volume Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1794": {
+    "description": "Powertrain Control Module Battery Direct Power Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1795": {
+    "description": "Idle Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1796": {
+    "description": "Kick Down Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1797": {
+    "description": "P/N Switch Open Or Short Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1798": {
+    "description": "Coolant Temperature Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1799": {
+    "description": "Hold Switch Circuit",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1900": {
+    "description": "Turbine Speed Sensor Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1901": {
+    "description": "Torque Converter Clutch Circuit Intermittent",
+    "system": "Powertrain",
+    "component": "Manufacturer-specific diagnostic code",
+    "severity": "Unknown",
+    "recommendation": "Confirm with manufacturer service information for the exact vehicle.",
+    "manufacturer": "MAZDA",
+    "source": "Wal33D/dtc-database (MIT)"
+  },
+  "P1161": {
+    "description": "EGR throttle position copy signal : Valve jammed",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1162": {
+    "description": "Position indicator signal of the EGR valve : Valve jammed during driving",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1164": {
+    "description": "Diesel pressure signal : Drift thresholds",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1166": {
+    "description": "High pressure fuel regulation : Measured rail pressure higher than the maximum pressure",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1199": {
+    "description": "High pressure fuel regulation : Running out of fuel prevention strategy",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P119F": {
+    "description": "Regeneration not achieved : Oil dilution fault detected",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1349": {
+    "description": "Pre-heating relay circuit : Short-circuit to battery positive or excessive temperature",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1350": {
+    "description": "Pre-heating relay circuit : Control short-circuited to earth or open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1366": {
+    "description": "Control of injector for cylinder n°1 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1367": {
+    "description": "Control of injector for cylinder n°2 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1368": {
+    "description": "Control of injector for cylinder n°3 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1369": {
+    "description": "Control of injector for cylinder n°4 : Injector voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1393": {
+    "description": "Gearbox ECU fault : Request to stop the engine (coming from the gearbox)",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1394": {
+    "description": "Gearbox ECU fault : Cruise control / speed limiter off request (from the gearbox)",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1403": {
+    "description": "Additional heating circuit 1 : Short circuit to earth, short circuit to positive, open circuit or actuator malfunction",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1404": {
+    "description": "Additional heating circuit 2 : Short circuit to earth, short circuit to positive, open circuit or actuator malfunction",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1433": {
+    "description": "Particle filter additive system : Additive pump fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1434": {
+    "description": "Particle filter additive system : Excessive temperature or open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1435": {
+    "description": "Particle filter additive system : Additive system fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1442": {
+    "description": "Particle filter additive system : Adding additive impossible, or an incorrect signal from the additive level sensor",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1447": {
+    "description": "Exhaust differential pressure sensor signal (particle filter) : Clogged particle filter",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1459": {
+    "description": "Position indicator signal of the EGR valve : Valve jammed open while driving",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1461": {
+    "description": "Electric EGR valve position copy signal : Difference between the stops programmed at long-term",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1462": {
+    "description": "Electric EGR valve position copy signal : Difference between the stops programmed at short term",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1470": {
+    "description": "Position indicator of the bypass mixer : Valve jammed",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1471": {
+    "description": "Throttle housing electrovalve control (EGR) : Throttle open",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1490": {
+    "description": "Regeneration not achieved : Regeneration request too frequent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1505": {
+    "description": "Engine stopped : Triggering of the air bag impact detector",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1506": {
+    "description": "Air conditioning authorisation not received : No communication on CAN network ; Value received incorrect",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1526": {
+    "description": "Alternator charge information fault : Alternator fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1527": {
+    "description": "Alternator charge information fault : The alternator charge signal is lower than a minimum threshold",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1528": {
+    "description": "Alternator charge information fault : The charge signal from the alternator is higher than a maximum threshold",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1536": {
+    "description": "Brake switch signal : Lack of coherence between the 2 brake pedal signals",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1586": {
+    "description": "Supply of the rail pressure sensor, the flowmeter and the EGR valve copy : Supply voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1587": {
+    "description": "Supply of the rail pressure sensor, the flowmeter and the EGR valve copy : Supply voltage too high",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1589": {
+    "description": "Flowmeter signal : Supply voltage too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1590": {
+    "description": "Flowmeter signal : Supply voltage too high",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1607": {
+    "description": "Vehicle speed limiter : Reference speed outside the tolerance",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1612": {
+    "description": "Coded anti-start : Code ADC2 reading or writing error",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1613": {
+    "description": "Injectors category configuration : Configuration not carried out or incorrect",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1614": {
+    "description": "Accelerator pedal point of resistance information fault : No signal",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1615": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1625": {
+    "description": "CAN communication : ESP request incoherent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1637": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1638": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1639": {
+    "description": "Injection system supply relay circuit (Power stage) : Open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1640": {
+    "description": "Injection system supply relay circuit (power stage) : Excessive operating temperature",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1641": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1642": {
+    "description": "\"MIL\" warning lamp (Malfunction Indicator Lamp) (Application connected by wire only) : Open circuit",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1643": {
+    "description": "Accelerator pedal point of resistance sensor information : Open circuit or short circuitto earth",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1644": {
+    "description": "Accelerator pedal point of resistance sensor information : Short circuit to positive",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1667": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1670": {
+    "description": "CAN communication : Incoherent torque values requested by the ESP",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1695": {
+    "description": "Controlled engine starting and stopping : Starter motor stuck or drop in battery voltage",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1696": {
+    "description": "Controlled engine starting and stopping : Starting requests not valid",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P16A0": {
+    "description": "Engine overrevving fault : Auto supply of the engine with oil",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1700": {
+    "description": "Engine ECU : ECU internal fault",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1727": {
+    "description": "CAN communication : Torque requested by ESP is incoherent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P1728": {
+    "description": "CAN communication : Incoherence of the torque information sent on the CAN",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P3007": {
+    "description": "Flowmeter signal : Air flow too low",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "P3008": {
+    "description": "Flowmeter signal : Air flow too strong",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1000": {
+    "description": "CAN communication : Engine management ECU silent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1003": {
+    "description": "CAN communication : CAN bus absent",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1118": {
+    "description": "CAN communication : Absence of communication with the BSI ECU",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U1213": {
+    "description": "CAN communication : ESP torque request error",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2000": {
+    "description": "Remote Controlled Wake-up : Main triggering request absent or not valid",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2003": {
+    "description": "Remote Controlled Wake-up : Main wake-up request not plausible",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  },
+  "U2118": {
+    "description": "Remote controlled ECU wake-up : Problem with communication with the BSI",
+    "system": "Engine Management",
+    "component": "Bosch EDC16C34",
+    "severity": "Unknown",
+    "recommendation": "Verificați ECU-ul și aplicația vehiculului; consultați documentația tehnică specifică.",
+    "manufacturer": "Mazda",
+    "ecu_model": "Bosch EDC16C34",
+    "vehicle_models": [
+      "3"
+    ],
+    "source": "Autodiag2/database v6",
+    "source_url": "https://github.com/autodiag2/database",
+    "ecu_reference": "https://www.autotuner.com/fr/pages/ecu/bosch-edc16c34-mpc562"
+  }
+}

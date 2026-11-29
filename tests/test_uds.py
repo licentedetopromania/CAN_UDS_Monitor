@@ -241,3 +241,222 @@ def test_ecu_unknown_service():
     response = ecu.process_request(bytes([0x99]))
 
     assert response == bytes([0x7F, 0x99, 0x11])
+
+# --------------------------------------------------
+# WRITE DATA BY IDENTIFIER - SERVICE 0x2E
+# --------------------------------------------------
+
+def unlock_ecu_for_write(ecu):
+    """Activeaza sesiunea Extended si Security Access."""
+
+    session_response = ecu.process_request(bytes([0x10, 0x03]))
+    assert session_response[0] == 0x50
+
+    seed_response = ecu.process_request(bytes([0x27, 0x01]))
+    assert seed_response[:2] == bytes([0x67, 0x01])
+
+    seed = seed_response[2:]
+    key = ecu.security.calculate_key(seed)
+
+    key_response = ecu.process_request(bytes([0x27, 0x02]) + key)
+    assert key_response == bytes([0x67, 0x02])
+
+
+def test_uds_write_data_by_identifier_success():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # 2500 RPM = 10000 / 4 = 0x2710
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0C, 0x27, 0x10])
+    )
+
+    assert response == bytes([0x6E, 0xF4, 0x0C])
+    assert ecu.state.engine_rpm == 2500
+
+    read_response = ecu.process_request(
+        bytes([0x22, 0xF4, 0x0C])
+    )
+
+    assert read_response == bytes([
+        0x62, 0xF4, 0x0C, 0x27, 0x10
+    ])
+
+
+def test_uds_write_coolant_temperature():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # 95 grade Celsius = 95 + 40 = 135 = 0x87
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x05, 0x87])
+    )
+
+    assert response == bytes([0x6E, 0xF4, 0x05])
+    assert ecu.state.coolant_temperature == 95
+
+
+def test_uds_write_vehicle_speed():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0D, 0x58])
+    )
+
+    assert response == bytes([0x6E, 0xF4, 0x0D])
+    assert ecu.state.vehicle_speed == 88
+
+
+def test_uds_write_voltage():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # 13.8 V = 13800 mV = 0x35E8
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0F, 0x35, 0xE8])
+    )
+
+    assert response == bytes([0x6E, 0xF4, 0x0F])
+    assert ecu.state.voltage == 13.8
+
+
+def test_uds_write_rejected_without_security_access():
+    ecu = ECUSimulator()
+    ecu.process_request(bytes([0x10, 0x03]))
+
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0C, 0x27, 0x10])
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x33])
+
+
+def test_uds_write_rejected_in_default_session():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # Revenim in sesiunea Default, pastrand Security Access deblocat.
+    ecu.process_request(bytes([0x10, 0x01]))
+
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0C, 0x27, 0x10])
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x7F])
+
+
+def test_uds_write_vin_rejected():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    response = ecu.process_request(
+        bytes([0x2E, 0xF1, 0x90]) + b"ABCDEFGHIJKLMNOPQ"
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x31])
+
+
+def test_uds_write_unknown_did_rejected():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    response = ecu.process_request(
+        bytes([0x2E, 0xF9, 0x99, 0x12])
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x31])
+
+
+def test_uds_write_invalid_data_length_rejected():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # DID F40C necesita exact 2 bytes.
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0C, 0x12])
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x13])
+
+
+def test_uds_write_invalid_voltage_rejected():
+    ecu = ECUSimulator()
+    unlock_ecu_for_write(ecu)
+
+    # 21 V depaseste limita de 20 V.
+    response = ecu.process_request(
+        bytes([0x2E, 0xF4, 0x0F, 0x52, 0x08])
+    )
+
+    assert response == bytes([0x7F, 0x2E, 0x31])
+
+def test_manager_write_data_by_identifier():
+    uds, _ = create_manager()
+
+    uds.transport.receive.return_value = bytes([
+        0x6E, 0xF4, 0x0C
+    ])
+
+    result = uds.write_data_by_identifier(
+        0xF40C,
+        bytes([0x27, 0x10])
+    )
+
+    uds.transport.send.assert_called_once_with(
+        bytes([0x2E, 0xF4, 0x0C, 0x27, 0x10])
+    )
+
+    uds.transport.receive.assert_called_once_with(
+        expected_service_id=0x2E
+    )
+
+    assert result["positive"] is True
+    assert result["service_id"] == 0x2E
+
+
+def test_manager_write_data_by_identifier_empty_data():
+    uds, _ = create_manager()
+
+    with pytest.raises(ValueError):
+        uds.write_data_by_identifier(0xF40C, b"")
+
+    uds.transport.send.assert_not_called()
+
+
+@pytest.mark.parametrize("response", [
+    bytes([0x50, 0x03]),
+    bytearray([0x50, 0x03]),
+    memoryview(bytes([0x50, 0x03])),
+])
+def test_parse_response_accepts_binary_types(response):
+    result = UdsResponses.parse_response(response)
+    assert result["positive"] is True
+    assert result["service_id"] == 0x10
+
+
+@pytest.mark.parametrize("response", [123, [0x50, 0x03], "P\\x03"])
+def test_parse_response_rejects_invalid_types(response):
+    with pytest.raises(TypeError):
+        UdsResponses.parse_response(response)
+
+
+@pytest.mark.parametrize("payload", [
+    bytes([0x10, 0x01]),
+    bytearray([0x10, 0x01]),
+    memoryview(bytes([0x10, 0x01])),
+])
+def test_manager_send_request_accepts_binary_types(payload):
+    uds, _ = create_manager()
+    uds.send_request(payload)
+    uds.transport.send.assert_called_once_with(bytes(payload))
+
+
+@pytest.mark.parametrize("payload", [123, [0x10, 0x01], "test"])
+def test_manager_send_request_rejects_invalid_types(payload):
+    uds, _ = create_manager()
+
+    with pytest.raises(TypeError):
+        uds.send_request(payload)
+
+    uds.transport.send.assert_not_called()

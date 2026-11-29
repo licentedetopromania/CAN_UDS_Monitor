@@ -1,0 +1,60 @@
+name: Cross-platform tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Intel x64
+            os: macos-26-intel
+          - name: macOS Apple Silicon ARM64
+            os: macos-26
+          - name: Windows x64
+            os: windows-2025
+          - name: Windows ARM64
+            os: windows-11-arm
+          - name: Linux x64
+            os: ubuntu-24.04
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Report environment
+        run: |
+          python --version
+          python -c "import platform; print('OS:', platform.platform()); print('Architecture:', platform.machine())"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile Python modules
+        run: |
+          python -m compileall -q can_module tests
+
+      - name: Run complete test suite
+        run: |
+          python -m pytest -v
