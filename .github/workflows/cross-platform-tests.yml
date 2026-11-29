@@ -46,6 +46,12 @@ jobs:
           python --version
           python -c "import platform; print('OS:', platform.platform()); print('Architecture:', platform.machine())"
 
+      - name: Install Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
