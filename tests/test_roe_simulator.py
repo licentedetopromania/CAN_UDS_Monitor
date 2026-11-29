@@ -303,6 +303,9 @@ def test_roe_start_restarts_event_window(monkeypatch):
         10.0
     )
 
+    clock = [100.0]
+    monkeypatch.setattr("ecu.ecu_simulator.time.monotonic", lambda: clock[0])
+
     ecu.process_request(bytes([
         0x86, 0x03,
         0xF4, 0x0C,
@@ -322,6 +325,7 @@ def test_roe_start_restarts_event_window(monkeypatch):
     assert response == bytes([0xC6, 0x00])
 
     assert ecu._roe_events[event_id]["active"] is False
+    clock[0] += 1.0
 
     response = ecu.process_request(bytes([0x86, 0x05]))
     assert response == bytes([0xC6, 0x05])
