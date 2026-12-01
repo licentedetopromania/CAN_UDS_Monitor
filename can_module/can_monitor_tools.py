@@ -50,8 +50,11 @@ class CANMonitorToolsPanel(QWidget):
 
         dbc_toolbar = QHBoxLayout()
         self.dbc_status = QLabel("No DBC loaded")
+        self.dbc_status.setProperty("canStatus", "info")
         self.upload_dbc_button = QPushButton("Upload DBC")
+        self.upload_dbc_button.setProperty("canRole", "primary")
         self.validate_button = QPushButton("Validate DBC")
+        self.validate_button.setProperty("canRole", "success")
         self.validate_button.setEnabled(False)
         dbc_toolbar.addWidget(self.dbc_status, 1)
         dbc_toolbar.addWidget(self.upload_dbc_button)
@@ -105,12 +108,16 @@ class CANMonitorToolsPanel(QWidget):
         self.add_step_button = QPushButton("Add Step")
         self.remove_step_button = QPushButton("Remove Selected")
         self.start_button = QPushButton("Start Test")
+        self.start_button.setProperty("canRole", "success")
         self.stop_button = QPushButton("Stop Test")
+        self.stop_button.setProperty("canRole", "danger")
         self.stop_button.setEnabled(False)
         self.save_scenario_button = QPushButton("Save Scenario")
         self.load_scenario_button = QPushButton("Load Scenario")
         self.export_csv_button = QPushButton("Export CSV")
+        self.export_csv_button.setProperty("canRole", "primary")
         self.export_html_button = QPushButton("Export HTML")
+        self.export_html_button.setProperty("canRole", "success")
 
         for button in (
             self.add_step_button, self.remove_step_button,
@@ -140,6 +147,7 @@ class CANMonitorToolsPanel(QWidget):
         scenario_layout.addWidget(self.steps_table)
 
         self.test_status = QLabel("TEST: IDLE")
+        self.test_status.setProperty("canStatus", "info")
         self.test_status.setStyleSheet("font-weight: 700; padding: 4px;")
         scenario_layout.addWidget(self.test_status)
 
@@ -170,7 +178,9 @@ class CANMonitorToolsPanel(QWidget):
         self.campaign_save_button = QPushButton("Save Campaign")
         self.campaign_load_button = QPushButton("Load Campaign")
         self.campaign_start_button = QPushButton("Start Campaign")
+        self.campaign_start_button.setProperty("canRole", "success")
         self.campaign_stop_button = QPushButton("Stop Campaign")
+        self.campaign_stop_button.setProperty("canRole", "danger")
         self.campaign_stop_button.setEnabled(False)
 
         for button in (
@@ -209,6 +219,7 @@ class CANMonitorToolsPanel(QWidget):
         campaign_layout.addWidget(self.campaign_table)
 
         self.campaign_status = QLabel("CAMPAIGN: IDLE")
+        self.campaign_status.setProperty("canStatus", "info")
         self.campaign_status.setStyleSheet("font-weight: 700; padding: 4px;")
         campaign_layout.addWidget(self.campaign_status)
 
