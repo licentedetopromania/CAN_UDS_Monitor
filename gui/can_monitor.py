@@ -268,6 +268,34 @@ class CANMonitor(QWidget):
 
         return QIcon(pixmap)
 
+    def add_section_header(self, layout, title, icon_name):
+        header = QFrame()
+        header.setObjectName("canSectionHeader")
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(2, 2, 2, 8)
+        header_layout.setSpacing(10)
+
+        icon_label = QLabel()
+        icon_label.setFixedSize(24, 24)
+        icon_label.setPixmap(
+            self.load_svg_icon(icon_name).pixmap(22, 22)
+        )
+        header_layout.addWidget(icon_label)
+
+        title_label = QLabel(title)
+        title_label.setStyleSheet(
+            "font-size: 12px; font-weight: 800; "
+            "letter-spacing: 1px; border: none;"
+        )
+        header_layout.addWidget(title_label)
+        header_layout.addStretch()
+
+        header.setStyleSheet(
+            "QFrame#canSectionHeader { "
+            "border-bottom: 1px solid rgba(148,163,184,55); }"
+        )
+        layout.insertWidget(0, header)
+
     def create_metric_card(self, title, value, icon_name, accent):
         card = QFrame()
         card.setObjectName("statCard")
@@ -435,8 +463,9 @@ class CANMonitor(QWidget):
         self.live_layout.addLayout(stats_layout)
 
         # FILTER PANEL
-        filter_group = QGroupBox("  CAN FILTER CONFIGURATION  ")
+        filter_group = QGroupBox()
         filter_layout = QVBoxLayout(filter_group)
+        self.add_section_header(filter_layout, "CAN FILTER CONFIGURATION", "can_filter")
         filter_layout.setContentsMargins(14, 12, 14, 12)
         filter_layout.setSpacing(10)
 
@@ -554,8 +583,9 @@ class CANMonitor(QWidget):
         self.live_layout.addLayout(traffic_toolbar)
 
         # TRAFFIC TABLE
-        traffic_group = QGroupBox("  LIVE CAN TRAFFIC  ")
+        traffic_group = QGroupBox()
         traffic_layout = QVBoxLayout(traffic_group)
+        self.add_section_header(traffic_layout, "LIVE CAN TRAFFIC", "live_traffic")
         traffic_layout.setContentsMargins(12, 14, 12, 12)
         traffic_layout.setSpacing(6)
 
@@ -612,8 +642,9 @@ class CANMonitor(QWidget):
         traffic_layout.addWidget(self.traffic_table)
 
         # CAN MESSAGE STATISTICS
-        statistics_group = QGroupBox("  CAN MESSAGE STATISTICS  ")
+        statistics_group = QGroupBox()
         statistics_layout = QVBoxLayout(statistics_group)
+        self.add_section_header(statistics_layout, "CAN MESSAGE STATISTICS", "can_statistics")
         statistics_layout.setContentsMargins(12, 10, 12, 10)
         statistics_layout.setSpacing(6)
 
@@ -654,8 +685,9 @@ class CANMonitor(QWidget):
         self.analytics_layout.addWidget(statistics_group)
 
         # CAN ID WATCHLIST
-        watchlist_group = QGroupBox("  CAN ID WATCHLIST  ")
+        watchlist_group = QGroupBox()
         watchlist_layout = QVBoxLayout(watchlist_group)
+        self.add_section_header(watchlist_layout, "CAN ID WATCHLIST", "can_watchlist")
         watchlist_layout.setContentsMargins(12, 10, 12, 10)
         watchlist_layout.setSpacing(6)
 
@@ -705,8 +737,9 @@ class CANMonitor(QWidget):
         self.analytics_layout.addWidget(watchlist_group)
 
         # CAN ANOMALIES
-        anomalies_group = QGroupBox("  CAN ANOMALIES  ")
+        anomalies_group = QGroupBox()
         anomalies_layout = QVBoxLayout(anomalies_group)
+        self.add_section_header(anomalies_layout, "CAN ANOMALIES", "can_anomalies")
         anomalies_layout.setContentsMargins(10, 8, 10, 8)
         anomalies_layout.setSpacing(5)
 
@@ -903,8 +936,9 @@ class CANMonitor(QWidget):
         self.diagnostics_layout.addWidget(anomalies_group)
 
         # CAN FRAME INSPECTOR
-        inspector_group = QGroupBox("  CAN FRAME INSPECTOR  ")
+        inspector_group = QGroupBox()
         inspector_layout = QVBoxLayout(inspector_group)
+        self.add_section_header(inspector_layout, "CAN FRAME INSPECTOR", "frame_inspector")
         inspector_layout.setContentsMargins(12, 10, 12, 10)
         inspector_layout.setSpacing(8)
 
@@ -1010,8 +1044,9 @@ class CANMonitor(QWidget):
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Preferred
         )
-        self.dbc_signals_group = QGroupBox("  DBC SIGNALS  ")
+        self.dbc_signals_group = QGroupBox()
         dbc_signals_layout = QVBoxLayout(self.dbc_signals_group)
+        self.add_section_header(dbc_signals_layout, "DBC SIGNALS", "dbc_signals")
         dbc_signals_layout.setContentsMargins(12, 10, 12, 10)
         dbc_signals_layout.setSpacing(6)
         dbc_signals_layout.addLayout(dbc_controls)
@@ -1032,8 +1067,9 @@ class CANMonitor(QWidget):
         )
 
         # CAN_SEQUENCE_ANALYZER_V1
-        sequence_group = QGroupBox("  CAN MESSAGE SEQUENCE ANALYZER  ")
+        sequence_group = QGroupBox()
         sequence_layout = QVBoxLayout(sequence_group)
+        self.add_section_header(sequence_layout, "CAN MESSAGE SEQUENCE ANALYZER", "sequence_analyzer")
         sequence_layout.setContentsMargins(12, 10, 12, 10)
         sequence_layout.setSpacing(6)
 
