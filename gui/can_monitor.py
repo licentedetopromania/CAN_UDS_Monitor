@@ -1170,12 +1170,12 @@ class CANMonitor(QWidget):
                 area = self.analytics_scroll
                 content = self.analytics_content
                 items_info = " | ".join(
-                    f"{i}:{item.widget().__class__.__name__}"
-                    f"(h={item.widget().height()},"
-                    f"hint={item.widget().sizeHint().height()})"
+                    f"{i}:{widget.__class__.__name__}"
+                    f"(h={widget.height()},hint={widget.sizeHint().height()})"
                     for i in range(self.analytics_layout.count())
-                    if item.widget() is not None
-                    for item in [self.analytics_layout.itemAt(i)]
+                    for layout_item in [self.analytics_layout.itemAt(i)]
+                    for widget in [layout_item.widget()]
+                    if widget is not None
                 )
                 container_info = (
                     f"scroll={area.height()} "
