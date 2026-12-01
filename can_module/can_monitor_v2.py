@@ -119,7 +119,7 @@ class CANMonitorV2Panel(QWidget):
         from PySide6.QtWidgets import QSizePolicy
         self.tabs.setSizePolicy(
             QSizePolicy.Policy.Expanding,
-            QSizePolicy.Policy.Preferred
+            QSizePolicy.Policy.Maximum
         )
         self.tabs.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.tabs.tabBar().setFocusPolicy(Qt.FocusPolicy.NoFocus)

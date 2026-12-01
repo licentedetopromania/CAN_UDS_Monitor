@@ -196,12 +196,12 @@ class CANIntelligencePanel(QWidget):
         self.tabs.setMinimumHeight(0)
         self.tabs.setSizePolicy(
             self.tabs.sizePolicy().Policy.Expanding,
-            self.tabs.sizePolicy().Policy.Preferred
+            self.tabs.sizePolicy().Policy.Maximum
         )
         group.setMinimumHeight(0)
         group.setSizePolicy(
             group.sizePolicy().Policy.Expanding,
-            group.sizePolicy().Policy.Preferred
+            group.sizePolicy().Policy.Maximum
         )
         layout.addWidget(self.tabs)
         root.addWidget(group)
