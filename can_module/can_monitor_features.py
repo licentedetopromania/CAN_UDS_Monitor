@@ -257,6 +257,58 @@ class CANAdvancedPanel(QWidget):
         self.error_details_button.setProperty("canRole", "primary")
         layout.addWidget(self.error_details_button)
 
+        self.error_details_panel = QFrame()
+        self.error_details_panel.setObjectName("errorDetailsPanel")
+        self.error_details_panel.setStyleSheet(
+            "QFrame#errorDetailsPanel {"
+            "background: palette(alternate-base);"
+            "border: 1px solid palette(mid);"
+            "border-radius: 8px;}"
+        )
+        error_layout = QVBoxLayout(self.error_details_panel)
+        error_layout.setContentsMargins(12, 10, 12, 10)
+        error_layout.setSpacing(7)
+
+        self.error_details_summary = QLabel("RAPORT CADRE DE EROARE")
+        self.error_details_summary.setStyleSheet(
+            "font-weight: 800; font-size: 12px; border: none;"
+        )
+        error_layout.addWidget(self.error_details_summary)
+
+        self.error_details_breakdown = QLabel("")
+        self.error_details_breakdown.setWordWrap(True)
+        self.error_details_breakdown.setStyleSheet("border: none;")
+        error_layout.addWidget(self.error_details_breakdown)
+
+        self.error_details_table = QTableWidget(0, 5)
+        self.error_details_table.setHorizontalHeaderLabels(
+            ["TIMESTAMP", "CAN ID", "DLC", "DATA", "CHANNEL"]
+        )
+        self.error_details_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.error_details_table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        self.error_details_table.setAlternatingRowColors(True)
+        self.error_details_table.verticalHeader().setVisible(False)
+        self.error_details_table.setWordWrap(False)
+        self.error_details_table.setTextElideMode(
+            Qt.TextElideMode.ElideRight
+        )
+        self.error_details_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+        self.error_details_table.horizontalHeader().setStretchLastSection(True)
+        self.error_details_table.setMaximumHeight(230)
+        self.error_details_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+        error_layout.addWidget(self.error_details_table)
+
+        layout.addWidget(self.error_details_panel)
+        self.error_details_panel.hide()
+
         self._add_section_header(layout, "DBC SIGNAL DASHBOARD", "dbc_signals")
         self.dashboard_selector = QListWidget()
         self.dashboard_selector.setMaximumHeight(130)
@@ -823,7 +875,6 @@ class CANAdvancedPanel(QWidget):
     def _check_silent_cycles(self):
         if self.playback_active or self.database is None:
             return
-
         results = self.cycle_monitor.check_silent_messages(
             self.database, time.time()
         )
@@ -839,33 +890,49 @@ class CANAdvancedPanel(QWidget):
 
     def show_error_details(self):
         report = self.error_analyzer.report()
-        lines = [
-            f"Total cadre de eroare: {report['total']}",
-            "",
-            "Distribuție după ID:"
-        ]
 
-        if report["by_id"]:
-            for can_id, count in sorted(report["by_id"].items()):
-                lines.append(f"0x{can_id:X}: {count}")
-        else:
-            lines.append("Nu au fost detectate cadre de eroare.")
+        self.error_details_summary.setText(
+            f"RAPORT CADRE DE EROARE  |  TOTAL: {report['total']}  |  "
+            f"ID-URI DISTINCTE: {len(report['by_id'])}"
+        )
 
-        lines.extend(["", "Distribuție după canal:"])
-        for channel, count in report["by_channel"].items():
-            lines.append(f"{channel}: {count}")
+        by_id = ", ".join(
+            f"0x{can_id:X}: {count}"
+            for can_id, count in sorted(report["by_id"].items())
+        ) or "Niciun ID detectat"
 
-        lines.extend(["", "Ultimele cadre de eroare:"])
-        for item in list(report["recent"])[-20:]:
-            lines.append(
-                f"ID=0x{item['id']:X} | t={item['timestamp']:.6f} | "
-                f"DLC={item['dlc']} | DATA={item['data'] or '-'} | "
-                f"Canal={item['channel']}"
+        by_channel = ", ".join(
+            f"{channel}: {count}"
+            for channel, count in report["by_channel"].items()
+        ) or "Niciun canal raportat"
+
+        self.error_details_breakdown.setText(
+            f"Distribuție ID: {by_id}\n"
+            f"Distribuție canal: {by_channel}\n"
+            f"{report['note']}"
+        )
+
+        recent = list(report["recent"])[-20:]
+        self.error_details_table.setRowCount(len(recent))
+
+        for row, item in enumerate(recent):
+            values = (
+                f"{item['timestamp']:.6f}",
+                f"0x{item['id']:X}",
+                str(item["dlc"]),
+                item["data"] or "-",
+                str(item["channel"]),
             )
+            for column, value in enumerate(values):
+                self.error_details_table.setItem(
+                    row, column, QTableWidgetItem(value)
+                )
 
-        lines.extend(["", report["note"]])
-        QMessageBox.information(
-            self, "Analiză cadre de eroare", "\n".join(lines)
+        was_visible = self.error_details_panel.isVisible()
+        self.error_details_panel.setVisible(not was_visible)
+        self.error_details_button.setText(
+            "Detalii cadre de eroare"
+            if was_visible else "Ascunde detaliile"
         )
 
     def _refresh_analysis_status(self):

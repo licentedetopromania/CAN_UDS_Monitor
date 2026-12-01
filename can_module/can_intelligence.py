@@ -187,6 +187,11 @@ class CANIntelligencePanel(QWidget):
         self.anomaly_table = self._make_table(
             ["TIME", "CAN ID", "TYPE", "SEVERITY", "STATUS", "DETAILS"]
         )
+        self.anomaly_table.setWordWrap(False)
+        self.anomaly_table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.anomaly_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
         self.comparison_table = self._make_table(
             ["CAN ID", "SESSION A", "SESSION B", "DIFFERENCE", "STATUS"]
         )
