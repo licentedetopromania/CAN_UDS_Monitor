@@ -3975,6 +3975,30 @@ class CANMonitor(QWidget):
     def apply_theme(self, colors):
         if hasattr(self, "can_tools_panel"):
             self.can_tools_panel.apply_theme(colors)
+
+        # Recolorează toate SVG-urile butoanelor warning
+        # la fiecare schimbare de temă.
+        background = QColor(
+            colors.get("background", "#101827")
+        )
+        icon_color = (
+            "#FFFFFF"
+            if background.lightnessF() >= 0.5
+            else "#000000"
+        )
+
+        for button in self.findChildren(QPushButton):
+            if button.property("canRole") != "warning":
+                continue
+
+            icon_name = button.property("canIconName")
+            if icon_name:
+                set_role_svg_icon(
+                    button,
+                    icon_name,
+                    color=icon_color
+                )
+
         self._apply_monitor_status_theme()
 
     def _apply_uniform_heading_fonts(self):

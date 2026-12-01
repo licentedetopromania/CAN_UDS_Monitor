@@ -11,15 +11,16 @@ from PySide6.QtSvg import QSvgRenderer
 ROLE_COLORS = {
     "primary": "#FFFFFF",
     "success": "#102033",
-    "warning": "#172033",
+    "warning": "#FFFFFF",
     "danger": "#FFFFFF",
 }
 
 
-def set_role_svg_icon(button, name, size=64):
+def set_role_svg_icon(button, name, size=64, color=None):
     """Set an SVG icon colored for the button's semantic role."""
     role = button.property("canRole")
-    color = ROLE_COLORS.get(role)
+    button.setProperty("canIconName", name)
+    color = color or ROLE_COLORS.get(role)
 
     if not color:
         return False
