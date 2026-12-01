@@ -12,8 +12,17 @@ def apply_can_panel_theme(widget, colors):
     secondary = colors.get("secondary", "#334155")
     success = colors.get("success", "#16A34A")
     warning = colors.get("warning", "#D97706")
+    danger = colors.get("danger", "#DC2626")
+    success_hover = colors.get("success_hover", "#15803D")
+    warning_hover = colors.get("warning_hover", "#B45309")
+    danger_hover = colors.get("danger_hover", "#B91C1C")
 
     light = bg.upper() == "#EEF2F7"
+    success_bg = "#DCFCE7" if light else "#14532D"
+    warning_bg = "#FEF3C7" if light else "#78350F"
+    danger_bg = "#FEE2E2" if light else "#7F1D1D"
+    info_bg = "#DBEAFE" if light else "#1E3A5F"
+    status_text = "#172033" if light else "#FFFFFF"
     card = "#FFFFFF" if light else "#263548"
     border = "#D5DFEA" if light else "#35465B"
     hover = "#DCEAF5" if light else "#344B63"
@@ -74,6 +83,71 @@ def apply_can_panel_theme(widget, colors):
             color: {muted};
             background-color: {panel};
         }}
+
+        QPushButton[canRole="primary"] {{
+            background-color: {primary};
+            color: #FFFFFF;
+            border-color: {primary};
+        }}
+        QPushButton[canRole="primary"]:hover {{
+            background-color: {hover};
+            border-color: {primary};
+        }}
+        QPushButton[canRole="success"] {{
+            background-color: {success};
+            color: #FFFFFF;
+            border-color: {success};
+        }}
+        QPushButton[canRole="success"]:hover {{
+            background-color: {success_hover};
+        }}
+        QPushButton[canRole="warning"] {{
+            background-color: {warning};
+            color: #FFFFFF;
+            border-color: {warning};
+        }}
+        QPushButton[canRole="warning"]:hover {{
+            background-color: {warning_hover};
+        }}
+        QPushButton[canRole="danger"] {{
+            background-color: {danger};
+            color: #FFFFFF;
+            border-color: {danger};
+        }}
+        QPushButton[canRole="danger"]:hover {{
+            background-color: {danger_hover};
+        }}
+
+        QLabel[canStatus="success"],
+        QLabel[canStatus="warning"],
+        QLabel[canStatus="danger"],
+        QLabel[canStatus="info"] {{
+            border-radius: 9px;
+            padding: 3px 9px;
+            font-weight: 700;
+        }}
+        QLabel[canStatus="success"] {{
+            background-color: {success_bg};
+            color: {status_text};
+            border: 1px solid {success};
+        }}
+        QLabel[canStatus="warning"] {{
+            background-color: {warning_bg};
+            color: {status_text};
+            border: 1px solid {warning};
+        }}
+        QLabel[canStatus="danger"] {{
+            background-color: {danger_bg};
+            color: {status_text};
+            border: 1px solid {danger};
+        }}
+        QLabel[canStatus="info"] {{
+            background-color: {info_bg};
+            color: {status_text};
+            border: 1px solid {primary};
+        }}
+
+
 
         QTabWidget::pane {{
             background-color: {panel};
