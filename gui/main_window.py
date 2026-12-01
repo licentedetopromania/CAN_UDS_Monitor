@@ -439,26 +439,11 @@ class MainWindow(QMainWindow):
             lambda message: self.add_dashboard_traffic(message, "RX")
         )
 
-        can_monitor_scroll = QScrollArea()
-        can_monitor_scroll.setWidgetResizable(True)
-        can_monitor_scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        can_monitor_scroll.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
-        )
-
-        can_monitor_scroll.setVerticalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
-        )
-
-        can_monitor_scroll.setWidget(self.can_monitor)
-
         self.tabs.addTab(
-            can_monitor_scroll,
+            self.can_monitor,
             self.get_icon("monitor"),
             "CAN Monitor"
         )
-
         can_transmit_scroll = QScrollArea()
         can_transmit_scroll.setWidgetResizable(True)
         can_transmit_scroll.setFrameShape(QFrame.Shape.NoFrame)

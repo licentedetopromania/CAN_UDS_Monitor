@@ -359,10 +359,44 @@ class CANMonitor(QWidget):
         self.diagnostics_tab = QWidget()
         self.advanced_tools_tab = QWidget()
 
-        self.live_layout = QVBoxLayout(self.live_tab)
-        self.analytics_layout = QVBoxLayout(self.analytics_tab)
-        self.diagnostics_layout = QVBoxLayout(self.diagnostics_tab)
-        self.advanced_tools_layout = QVBoxLayout(self.advanced_tools_tab)
+        self.live_scroll = QScrollArea(self.live_tab)
+        self.analytics_scroll = QScrollArea(self.analytics_tab)
+        self.diagnostics_scroll = QScrollArea(self.diagnostics_tab)
+        self.advanced_scroll = QScrollArea(self.advanced_tools_tab)
+
+        self.live_content = QWidget()
+        self.analytics_content = QWidget()
+        self.diagnostics_content = QWidget()
+        self.advanced_content = QWidget()
+
+        for scroll, content in (
+            (self.live_scroll, self.live_content),
+            (self.analytics_scroll, self.analytics_content),
+            (self.diagnostics_scroll, self.diagnostics_content),
+            (self.advanced_scroll, self.advanced_content),
+        ):
+            scroll.setWidgetResizable(True)
+            scroll.setFrameShape(QFrame.Shape.NoFrame)
+            scroll.setHorizontalScrollBarPolicy(
+                Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+            )
+            scroll.setWidget(content)
+
+        for page, scroll in (
+            (self.live_tab, self.live_scroll),
+            (self.analytics_tab, self.analytics_scroll),
+            (self.diagnostics_tab, self.diagnostics_scroll),
+            (self.advanced_tools_tab, self.advanced_scroll),
+        ):
+            page_layout = QVBoxLayout(page)
+            page_layout.setContentsMargins(0, 0, 0, 0)
+            page_layout.setSpacing(0)
+            page_layout.addWidget(scroll)
+
+        self.live_layout = QVBoxLayout(self.live_content)
+        self.analytics_layout = QVBoxLayout(self.analytics_content)
+        self.diagnostics_layout = QVBoxLayout(self.diagnostics_content)
+        self.advanced_tools_layout = QVBoxLayout(self.advanced_content)
 
         for page_layout in (
             self.live_layout,
@@ -370,8 +404,8 @@ class CANMonitor(QWidget):
             self.diagnostics_layout,
             self.advanced_tools_layout,
         ):
-            page_layout.setContentsMargins(10, 10, 10, 10)
-            page_layout.setSpacing(10)
+            page_layout.setContentsMargins(8, 8, 8, 8)
+            page_layout.setSpacing(6)
 
         self.monitor_tabs.addTab(self.live_tab, self.load_svg_icon("monitor"), "LIVE MONITOR")
         self.monitor_tabs.addTab(self.analytics_tab, self.load_svg_icon("dashboard"), "ANALYTICS")
