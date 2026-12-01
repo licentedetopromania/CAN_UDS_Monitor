@@ -259,7 +259,7 @@ class CANIntelligencePanel(QWidget):
         table.setMinimumHeight(54)
         table.setMaximumHeight(190)
         table.setSizeAdjustPolicy(
-            QAbstractScrollArea.SizeAdjustPolicy.AdjustToContents
+            QAbstractScrollArea.SizeAdjustPolicy.AdjustIgnored
         )
         table.setSizePolicy(
             table.sizePolicy().Policy.Expanding,
