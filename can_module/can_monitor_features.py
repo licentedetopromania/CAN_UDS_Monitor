@@ -152,9 +152,13 @@ class CANAdvancedPanel(QWidget):
         self._add_section_header(layout, "PLAYBACK & RECORDING", "playback")
         buttons = QHBoxLayout()
         self.record_button = QPushButton("Înregistrează ASC/BLF")
+        self.record_button.setProperty("canRole", "success")
         self.stop_record_button = QPushButton("Oprește înregistrarea")
+        self.stop_record_button.setProperty("canRole", "danger")
         self.open_button = QPushButton("Deschide ASC/BLF")
+        self.open_button.setProperty("canRole", "primary")
         self.stop_play_button = QPushButton("Oprește redarea")
+        self.stop_play_button.setProperty("canRole", "warning")
 
         for button in (
             self.record_button, self.stop_record_button,
@@ -187,6 +191,7 @@ class CANAdvancedPanel(QWidget):
         layout.addLayout(speed_row)
 
         self.status = QLabel("Monitorizare activă")
+        self.status.setProperty("canStatus", "info")
         layout.addWidget(self.status)
 
         self._add_section_header(layout, "DBC MESSAGES", "dbc_signals")
@@ -226,10 +231,12 @@ class CANAdvancedPanel(QWidget):
         layout.addWidget(self.plot)
 
         self.errors = QLabel("Cadre de eroare: 0")
+        self.errors.setProperty("canStatus", "warning")
         layout.addWidget(self.errors)
 
         self._add_section_header(layout, "CAN BUS HEALTH", "health_score")
         self.health_label = QLabel("Scor: N/A")
+        self.health_label.setProperty("canStatus", "info")
         layout.addWidget(self.health_label)
 
         self._add_section_header(layout, "CYCLE MONITORING", "cycle_monitor")
@@ -247,6 +254,7 @@ class CANAdvancedPanel(QWidget):
         self.error_analysis_label = QLabel("Analiză cadre eroare: 0")
         layout.addWidget(self.error_analysis_label)
         self.error_details_button = QPushButton("Detalii cadre de eroare")
+        self.error_details_button.setProperty("canRole", "primary")
         layout.addWidget(self.error_details_button)
 
         self._add_section_header(layout, "DBC SIGNAL DASHBOARD", "dbc_signals")
@@ -268,6 +276,7 @@ class CANAdvancedPanel(QWidget):
 
         self._add_section_header(layout, "LOG COMPARISON", "log_comparison")
         self.diff_button = QPushButton("Compară două loguri ASC/BLF")
+        self.diff_button.setProperty("canRole", "primary")
         layout.addWidget(self.diff_button)
 
         self.diff_panel = QWidget()
