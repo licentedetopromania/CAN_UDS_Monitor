@@ -11,7 +11,7 @@ from collections import defaultdict, Counter, deque
 from datetime import datetime
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QTabWidget, QTableWidget, QTableWidgetItem, QHeaderView,
@@ -316,7 +316,7 @@ class CANMonitorV2Panel(QWidget):
             "Frames/s", "Mean interval ms"
         ])
         layout.addWidget(self.bus_table)
-        self.tabs.addTab(page, "Bus Load")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "bus_load.svg")), "Bus Load")
 
     def _build_baseline_tab(self):
         page = QWidget()
@@ -340,7 +340,7 @@ class CANMonitorV2Panel(QWidget):
             "Live DLC", "Baseline DLC", "Status"
         ])
         layout.addWidget(self.baseline_table)
-        self.tabs.addTab(page, "Baseline")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "baseline.svg")), "Baseline")
 
     def _build_bits_tab(self):
         page = QWidget()
@@ -354,7 +354,7 @@ class CANMonitorV2Panel(QWidget):
             "Constant 1", "Variable", "Variable mask"
         ])
         layout.addWidget(self.bits_table)
-        self.tabs.addTab(page, "Bit Analysis")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "bit_analysis.svg")), "Bit Analysis")
 
     def _build_timing_tab(self):
         page = QWidget()
@@ -386,7 +386,7 @@ class CANMonitorV2Panel(QWidget):
             "Deadline violations"
         ])
         layout.addWidget(self.timing_table)
-        self.tabs.addTab(page, "Timing Pro")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "timing_pro.svg")), "Timing Pro")
 
     def _build_topology_tab(self):
         page = QWidget()
@@ -403,7 +403,7 @@ class CANMonitorV2Panel(QWidget):
             "Mean separation (ms)", "Relationship"
         ])
         layout.addWidget(self.topology_table)
-        self.tabs.addTab(page, "Topology")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "topology.svg")), "Topology")
 
     def _build_report_tab(self):
         page = QWidget()
@@ -435,7 +435,7 @@ class CANMonitorV2Panel(QWidget):
             "font-family: Menlo, monospace; font-size: 14px; "
             "padding: 6px 12px;"
         )
-        self.tabs.addTab(page, "Advanced Report")
+        self.tabs.addTab(page, QIcon(str(Path(__file__).resolve().parent.parent / "assets" / "icons" / "advanced_report.svg")), "Advanced Report")
 
     def set_manager(self, manager):
         self.manager = manager
