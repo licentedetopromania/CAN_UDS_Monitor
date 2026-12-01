@@ -511,6 +511,9 @@ class CANMonitor(QWidget):
         self.add_filter_button = QPushButton("Add Filter")
         self.remove_filter_button = QPushButton("Remove Selected")
         self.clear_filters_button = QPushButton("Clear Filters")
+        self.add_filter_button.setProperty("canRole", "primary")
+        self.remove_filter_button.setProperty("canRole", "danger")
+        self.clear_filters_button.setProperty("canRole", "warning")
 
         self.add_filter_button.setIcon(self.load_svg_icon("transmit"))
         self.remove_filter_button.setIcon(self.load_svg_icon("error"))
@@ -561,6 +564,9 @@ class CANMonitor(QWidget):
         self.pause_button = QPushButton("Pause")
         self.clear_table_button = QPushButton("Clear Table")
         self.stop_receiver_button = QPushButton("Stop Receiver")
+        self.pause_button.setProperty("canRole", "primary")
+        self.clear_table_button.setProperty("canRole", "warning")
+        self.stop_receiver_button.setProperty("canRole", "danger")
         self.stop_receiver_button.setEnabled(False)
 
         self.pause_button.setIcon(self.load_svg_icon("monitor"))
@@ -674,6 +680,7 @@ class CANMonitor(QWidget):
         statistics_toolbar.addStretch()
 
         self.reset_statistics_button = QPushButton("Reset Statistics")
+        self.reset_statistics_button.setProperty("canRole", "warning")
         self.reset_statistics_button.setMinimumHeight(30)
         self.reset_statistics_button.setToolTip(
             "Reset CAN message statistics without stopping reception."
@@ -701,6 +708,8 @@ class CANMonitor(QWidget):
         )
 
         self.remove_watchlist_button = QPushButton("Remove Selected")
+        self.add_watchlist_button.setProperty("canRole", "success")
+        self.remove_watchlist_button.setProperty("canRole", "danger")
         self.remove_watchlist_button.setMinimumHeight(30)
         self.remove_watchlist_button.setToolTip(
             "Elimina intrarea selectata din Watchlist."
@@ -769,6 +778,9 @@ class CANMonitor(QWidget):
         self.export_csv_button = QPushButton("Export CSV")
         self.export_json_button = QPushButton("Export JSON")
         self.clear_anomalies_button = QPushButton("Clear Alerts")
+        self.export_csv_button.setProperty("canRole", "primary")
+        self.export_json_button.setProperty("canRole", "primary")
+        self.clear_anomalies_button.setProperty("canRole", "danger")
 
         for button in (
             self.export_csv_button,
@@ -3946,22 +3958,18 @@ class CANMonitor(QWidget):
         self._apply_monitor_status_theme()
 
     def _apply_monitor_status_theme(self):
-        colors = getattr(self.window(), "theme_colors", {})
-        light = colors.get("background", "").upper() == "#EEF2F7"
         status = self.monitor_status.text()
-
         if status == "MONITOR READY":
-            bg, fg = ("#E3EBF4", "#087EA4") if light else ("#263b57", "#20BFE0")
+            role = "info"
         elif status == "MONITOR PAUSED":
-            bg, fg = ("#FCE8D5", "#B96B12") if light else ("#49351f", "#fbbf24")
+            role = "warning"
         else:
-            bg, fg = ("#DDF3E6", "#16834A") if light else ("#173c35", "#4ade80")
+            role = "success"
 
-        self.monitor_status.setStyleSheet(
-            "font-size: 10px; font-weight: 700;"
-            "padding: 8px 13px; border-radius: 7px;"
-            f"background-color: {bg}; color: {fg};"
-        )
+        self.monitor_status.setProperty("canStatus", role)
+        self.monitor_status.style().unpolish(self.monitor_status)
+        self.monitor_status.style().polish(self.monitor_status)
+        self.monitor_status.update()
 
     def apply_theme(self, colors):
         if hasattr(self, "can_tools_panel"):
