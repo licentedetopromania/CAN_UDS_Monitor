@@ -143,12 +143,12 @@ class CANIntelligencePanel(QWidget):
     def _build_ui(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
-        root.setSpacing(4)
+        root.setSpacing(2)
         group = QGroupBox("  CAN INTELLIGENCE  ")
         group.setStyleSheet("QGroupBox::title { font-family: Arial; font-size: 14px; font-weight: 700; }")
         layout = QVBoxLayout(group)
-        layout.setContentsMargins(10, 8, 10, 8)
-        layout.setSpacing(5)
+        layout.setContentsMargins(8, 5, 8, 5)
+        layout.setSpacing(3)
 
         toolbar = QHBoxLayout()
         toolbar.setSpacing(6)
@@ -221,9 +221,9 @@ class CANIntelligencePanel(QWidget):
         for table in tables:
             fit_compact_table(
                 table,
-                max_height=240,
-                min_height=70,
-                row_height=26,
+                max_height=185,
+                min_height=54,
+                row_height=23,
             )
 
     @staticmethod
@@ -256,8 +256,8 @@ class CANIntelligencePanel(QWidget):
         table.setAlternatingRowColors(True)
         table.verticalHeader().setVisible(False)
         table.verticalHeader().setDefaultSectionSize(26)
-        table.setMinimumHeight(70)
-        table.setMaximumHeight(280)
+        table.setMinimumHeight(54)
+        table.setMaximumHeight(190)
         table.setSizeAdjustPolicy(
             QAbstractScrollArea.SizeAdjustPolicy.AdjustToContents
         )

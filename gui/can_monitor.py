@@ -713,8 +713,8 @@ class CANMonitor(QWidget):
         anomaly_input_style = (
             'font-family: "Menlo", "Monospace"; '
             'font-size: 13px; font-weight: 600; '
-            'padding: 12px 16px; '
-            'min-height: 24px; '
+            'padding: 4px 8px; '
+            'min-height: 20px; '
             'border-radius: 6px;'
         )
 
@@ -728,7 +728,7 @@ class CANMonitor(QWidget):
         self.recovery_stats_label.setStyleSheet(
             'font-family: "Menlo", "Monospace"; '
             'font-size: 13px; font-weight: 600; '
-            'padding: 7px 10px;'
+            'padding: 4px 8px;'
         )
         anomalies_toolbar.addWidget(self.recovery_stats_label)
         anomalies_toolbar.addStretch()
@@ -761,7 +761,7 @@ class CANMonitor(QWidget):
             spin.setDecimals(decimals)
             spin.setSingleStep(step)
             spin.setMaximumWidth(110)
-            spin.setMinimumHeight(42)
+            spin.setMinimumHeight(34)
             spin.setStyleSheet(
                 'font-family: "Menlo", "Monospace"; '
                 'font-size: 13px; font-weight: 600; '
@@ -808,7 +808,7 @@ class CANMonitor(QWidget):
         self.alert_status_label.setStyleSheet(
             'font-family: "Menlo", "Monospace"; '
             'font-size: 13px; font-weight: 600; '
-            'padding: 7px 10px;'
+            'padding: 4px 8px;'
         )
         anomalies_layout.addWidget(self.alert_status_label)
 
@@ -896,7 +896,7 @@ class CANMonitor(QWidget):
             QHeaderView.ResizeMode.ResizeToContents
         )
         self.anomalies_table.setMinimumHeight(64)
-        self.anomalies_table.setMaximumHeight(260)
+        self.anomalies_table.setMaximumHeight(210)
 
         self._sync_alert_controls()
         anomalies_layout.addWidget(self.anomalies_table)
@@ -1118,7 +1118,7 @@ class CANMonitor(QWidget):
             table_limits = (
                 (self.statistics_table, 240),
                 (self.watchlist_table, 200),
-                (self.anomalies_table, 260),
+                (self.anomalies_table, 210),
                 (self.dbc_signals_table, 240),
                 (self.sequence_table, 240),
             )

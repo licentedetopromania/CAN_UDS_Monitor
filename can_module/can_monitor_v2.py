@@ -107,8 +107,8 @@ class CANMonitorV2Panel(QWidget):
 
     def _build_ui(self):
         root = QVBoxLayout(self)
-        root.setContentsMargins(8, 8, 8, 8)
-        root.setSpacing(8)
+        root.setContentsMargins(5, 5, 5, 5)
+        root.setSpacing(4)
 
         title = QLabel("CAN ANALYTICS")
         title.setStyleSheet("font-family:Arial;font-size:14px;font-weight:700;padding:5px;")
@@ -232,7 +232,7 @@ class CANMonitorV2Panel(QWidget):
         from can_module.compact_tables import fit_compact_table
 
         for table in self.findChildren(QTableWidget):
-            fit_compact_table(table, max_height=240)
+            fit_compact_table(table, max_height=185)
 
     def _table(self, headers):
         table = QTableWidget(0, len(headers))
@@ -247,8 +247,8 @@ class CANMonitorV2Panel(QWidget):
             Qt.AlignmentFlag.AlignCenter
         )
         table.setHorizontalHeaderLabels(headers)
-        table.setMinimumHeight(64)
-        table.setMaximumHeight(240)
+        table.setMinimumHeight(54)
+        table.setMaximumHeight(185)
         table.setAlternatingRowColors(True)
         table.setEditTriggers(
             QTableWidget.EditTrigger.NoEditTriggers
