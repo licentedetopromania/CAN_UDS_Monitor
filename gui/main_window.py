@@ -2117,7 +2117,7 @@ class MainWindow(QMainWindow):
         heading_layout = QVBoxLayout()
         heading_layout.setSpacing(2)
 
-        heading = QLabel("System Dashboard")
+        heading = QLabel("Dashboard")
         heading.setObjectName("sectionTitle")
 
         subtitle = QLabel("Real-time CAN bus monitoring and system overview")
