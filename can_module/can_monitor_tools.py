@@ -6,6 +6,7 @@ import time
 from datetime import datetime
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QGroupBox, QLabel,
     QPushButton, QLineEdit, QTableWidget, QTableWidgetItem,
@@ -40,11 +41,12 @@ class CANMonitorToolsPanel(QWidget):
         root.setSpacing(10)
 
         # DBC QUALITY VALIDATOR
-        dbc_group = QGroupBox("DBC QUALITY VALIDATOR")
+        dbc_group = QGroupBox()
         dbc_group.setStyleSheet(
             "QGroupBox::title { font-family: Arial; font-size: 14px; font-weight: 700; }"
         )
         dbc_layout = QVBoxLayout(dbc_group)
+        self._add_section_header(dbc_layout, "DBC QUALITY VALIDATOR", "dbc_validator")
 
         dbc_toolbar = QHBoxLayout()
         self.dbc_status = QLabel("No DBC loaded")
@@ -75,11 +77,12 @@ class CANMonitorToolsPanel(QWidget):
         self.upload_dbc_button.clicked.connect(self._request_dbc_upload)
 
         # TEST SCENARIO MANAGER
-        scenario_group = QGroupBox("CAN TEST SCENARIO MANAGER")
+        scenario_group = QGroupBox()
         scenario_group.setStyleSheet(
             "QGroupBox::title { font-family: Arial; font-size: 14px; font-weight: 700; }"
         )
         scenario_layout = QVBoxLayout(scenario_group)
+        self._add_section_header(scenario_layout, "CAN TEST SCENARIO MANAGER", "test_scenario")
 
         fields = QHBoxLayout()
         self.id_input = QLineEdit()
@@ -154,11 +157,12 @@ class CANMonitorToolsPanel(QWidget):
         root.addWidget(scenario_group)
 
         # CAN TEST CAMPAIGN MANAGER
-        campaign_group = QGroupBox("CAN TEST CAMPAIGN MANAGER")
+        campaign_group = QGroupBox()
         campaign_group.setStyleSheet(
             "QGroupBox::title { font-family: Arial; font-size: 14px; font-weight: 700; }"
         )
         campaign_layout = QVBoxLayout(campaign_group)
+        self._add_section_header(campaign_layout, "CAN TEST CAMPAIGN MANAGER", "test_campaign")
 
         campaign_buttons = QHBoxLayout()
         self.campaign_add_button = QPushButton("Add Scenario")
@@ -251,6 +255,29 @@ class CANMonitorToolsPanel(QWidget):
         self._fit_tools_tables()
         self._compact_tools_timer.start()
 
+
+    def _add_section_header(self, layout, title, icon_name):
+        icon_path = (
+            Path(__file__).resolve().parent.parent
+            / "assets" / "icons" / f"{icon_name}.svg"
+        )
+        header = QHBoxLayout()
+        header.setContentsMargins(2, 2, 2, 8)
+        header.setSpacing(10)
+
+        icon_label = QLabel()
+        icon_label.setFixedSize(24, 24)
+        icon_label.setPixmap(QIcon(str(icon_path)).pixmap(22, 22))
+        header.addWidget(icon_label)
+
+        title_label = QLabel(title)
+        title_label.setStyleSheet(
+            "font-size: 13px; font-weight: 800; "
+            "letter-spacing: 1px; border: none;"
+        )
+        header.addWidget(title_label)
+        header.addStretch()
+        layout.insertLayout(0, header)
 
     def _fit_tools_tables(self):
         """Aplica politica comuna, pastrand limitele specifice Tools."""
