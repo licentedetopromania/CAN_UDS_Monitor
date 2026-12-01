@@ -1148,6 +1148,21 @@ class CANMonitor(QWidget):
         def _analytics_layout_probe(index=-1):
             def report(stage):
                 intelligence = self.intelligence_panel
+                intelligence_tabs_info = " | ".join(
+                    f"{i}:{intelligence.tabs.tabText(i)}"
+                    f"(h={intelligence.tabs.widget(i).height()},"
+                    f"hint={intelligence.tabs.widget(i).sizeHint().height()},"
+                    f"min={intelligence.tabs.widget(i).minimumHeight()},"
+                    f"max={intelligence.tabs.widget(i).maximumHeight()})"
+                    for i in range(intelligence.tabs.count())
+                )
+                print(
+                    f"[INTELLIGENCE PAGES {stage}] "
+                    f"current={intelligence.tabs.currentIndex()} "
+                    f"tabsHint={intelligence.tabs.sizeHint().height()} "
+                    f"pages=[{intelligence_tabs_info}]",
+                    flush=True
+                )
                 analytics = self.v2_panel
                 table = intelligence.tabs.currentWidget()
 
