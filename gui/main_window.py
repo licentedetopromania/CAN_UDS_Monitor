@@ -3217,6 +3217,56 @@ class MainWindow(QMainWindow):
                 border-color: transparent;
             }}
 
+            QPushButton[canRole="primary"] {{
+                background-color: {COLORS['primary']};
+                color: #FFFFFF;
+                border: 1px solid {COLORS['primary']};
+            }}
+            QPushButton[canRole="success"] {{
+                background-color: {COLORS['success']};
+                color: {uds_success_text};
+                border: 1px solid {COLORS['success']};
+            }}
+            QPushButton[canRole="warning"] {{
+                background-color: {COLORS['warning']};
+                color: #172033;
+                border: 1px solid {COLORS['warning']};
+            }}
+            QPushButton[canRole="danger"] {{
+                background-color: #DC2626;
+                color: #FFFFFF;
+                border: 1px solid #DC2626;
+            }}
+
+            QLabel[canStatus="success"],
+            QLabel[canStatus="warning"],
+            QLabel[canStatus="danger"],
+            QLabel[canStatus="info"] {{
+                border-radius: 9px;
+                padding: 3px 9px;
+                font-weight: 700;
+            }}
+            QLabel[canStatus="success"] {{
+                background-color: #14532D;
+                color: #FFFFFF;
+                border: 1px solid #22C55E;
+            }}
+            QLabel[canStatus="warning"] {{
+                background-color: #78350F;
+                color: #FFFFFF;
+                border: 1px solid #F59E0B;
+            }}
+            QLabel[canStatus="danger"] {{
+                background-color: #7F1D1D;
+                color: #FFFFFF;
+                border: 1px solid #EF4444;
+            }}
+            QLabel[canStatus="info"] {{
+                background-color: #1E3A5F;
+                color: #FFFFFF;
+                border: 1px solid {COLORS['primary']};
+            }}
+
             QPushButton:focus {{
                 border: 1px solid {COLORS['panel_header']};
             }}

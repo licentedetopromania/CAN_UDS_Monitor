@@ -41,6 +41,7 @@ from can_module.can_monitor_features import CANAdvancedPanel
 from can_module.can_intelligence import CANIntelligencePanel
 from can_module.can_monitor_v2 import CANMonitorV2Panel
 from can_module.can_monitor_tools import CANMonitorToolsPanel
+from can_module.role_icons import set_role_svg_icon
 
 
 class CANStatisticsItem(QTableWidgetItem):
@@ -515,9 +516,9 @@ class CANMonitor(QWidget):
         self.remove_filter_button.setProperty("canRole", "danger")
         self.clear_filters_button.setProperty("canRole", "warning")
 
-        self.add_filter_button.setIcon(self.load_svg_icon("transmit"))
-        self.remove_filter_button.setIcon(self.load_svg_icon("error"))
-        self.clear_filters_button.setIcon(self.load_svg_icon("logs"))
+        set_role_svg_icon(self.add_filter_button, "transmit")
+        set_role_svg_icon(self.remove_filter_button, "error")
+        set_role_svg_icon(self.clear_filters_button, "logs")
 
         for button in (
             self.add_filter_button,
@@ -569,9 +570,9 @@ class CANMonitor(QWidget):
         self.stop_receiver_button.setProperty("canRole", "danger")
         self.stop_receiver_button.setEnabled(False)
 
-        self.pause_button.setIcon(self.load_svg_icon("monitor"))
-        self.clear_table_button.setIcon(self.load_svg_icon("logs"))
-        self.stop_receiver_button.setIcon(self.load_svg_icon("receive"))
+        set_role_svg_icon(self.pause_button, "monitor")
+        set_role_svg_icon(self.clear_table_button, "logs")
+        set_role_svg_icon(self.stop_receiver_button, "receive")
 
         for button in (
             self.pause_button,
