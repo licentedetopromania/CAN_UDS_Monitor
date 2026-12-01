@@ -1207,9 +1207,6 @@ class CANMonitor(QWidget):
         self.v2_panel.tabs.currentChanged.connect(_analytics_layout_probe)
         QTimer.singleShot(500, _analytics_layout_probe)
         self.analytics_layout.addWidget(self.v2_panel)
-        # CAN_ANALYTICS_BEFORE_INTELLIGENCE
-        self.analytics_layout.removeWidget(self.v2_panel)
-        self.analytics_layout.insertWidget(0, self.v2_panel)
         self.can_tools_panel = CANMonitorToolsPanel(self)
         self.advanced_tools_layout.addWidget(self.can_tools_panel)
         self.advanced_panel = CANAdvancedPanel(self)
