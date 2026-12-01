@@ -410,7 +410,7 @@ class CANMonitor(QWidget):
         self.monitor_tabs.addTab(self.live_tab, self.load_svg_icon("monitor"), "LIVE MONITOR")
         self.monitor_tabs.addTab(self.analytics_tab, self.load_svg_icon("dashboard"), "ANALYTICS")
         self.monitor_tabs.addTab(self.diagnostics_tab, self.load_svg_icon("diagnostics"), "DIAGNOSTICS")
-        self.monitor_tabs.addTab(self.advanced_tools_tab, self.load_svg_icon("ecu"), "ADVANCED TOOLS")
+        self.monitor_tabs.addTab(self.advanced_tools_tab, self.load_svg_icon("ecu"), "ADVANCED FEATURES")
 
         main_layout.addWidget(self.monitor_tabs, 1)
 
