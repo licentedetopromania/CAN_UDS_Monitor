@@ -298,6 +298,7 @@ class CANMonitorV2Panel(QWidget):
         controls.addWidget(self.bitrate_input)
 
         self.load_label = QLabel("BITRATE UNKNOWN")
+        self.load_label.setProperty("canStatus", "warning")
         self.load_label.setStyleSheet(
             "font-size:18px;font-weight:700;padding:8px;"
         )
@@ -324,14 +325,17 @@ class CANMonitorV2Panel(QWidget):
 
         controls = QHBoxLayout()
         self.learn_button = QPushButton("Start Baseline Learning")
+        self.learn_button.setProperty("canRole", "success")
         self.learn_button.clicked.connect(self._toggle_learning)
         controls.addWidget(self.learn_button)
 
         reset = QPushButton("Reset Baseline")
+        reset.setProperty("canRole", "danger")
         reset.clicked.connect(self._reset_baseline)
         controls.addWidget(reset)
 
         self.learn_status = QLabel("Baseline ready")
+        self.learn_status.setProperty("canStatus", "info")
         controls.addWidget(self.learn_status, 1)
         layout.addLayout(controls)
 
@@ -415,18 +419,21 @@ class CANMonitorV2Panel(QWidget):
         ))
 
         json_button = QPushButton("Export Advanced JSON Report")
+        json_button.setProperty("canRole", "primary")
         json_button.clicked.connect(
             lambda: self._export_report("json")
         )
         layout.addWidget(json_button)
 
         html_button = QPushButton("Export Advanced HTML Report")
+        html_button.setProperty("canRole", "success")
         html_button.clicked.connect(
             lambda: self._export_report("html")
         )
         layout.addWidget(html_button)
 
         self.report_status = QLabel("No report exported yet")
+        self.report_status.setProperty("canStatus", "info")
         self.report_status.setWordWrap(True)
         layout.addWidget(self.report_status)
         layout.addStretch()
