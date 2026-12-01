@@ -1167,6 +1167,31 @@ class CANMonitor(QWidget):
                     if scroll is not None else "scroll=NOT_FOUND"
                 )
 
+                area = self.analytics_scroll
+                content = self.analytics_content
+                items_info = " | ".join(
+                    f"{i}:{item.widget().__class__.__name__}"
+                    f"(h={item.widget().height()},"
+                    f"hint={item.widget().sizeHint().height()})"
+                    for i in range(self.analytics_layout.count())
+                    if item.widget() is not None
+                    for item in [self.analytics_layout.itemAt(i)]
+                )
+                container_info = (
+                    f"scroll={area.height()} "
+                    f"viewport={area.viewport().height()} "
+                    f"scrollValue={area.verticalScrollBar().value()} "
+                    f"scrollMax={area.verticalScrollBar().maximum()} "
+                    f"content={content.height()} "
+                    f"contentHint={content.sizeHint().height()} "
+                    f"layoutHint={self.analytics_layout.sizeHint().height()} "
+                    f"layoutGeom={self.analytics_layout.geometry().height()} "
+                    f"items=[{items_info}]"
+                )
+                print(
+                    f"[ANALYTICS CONTAINER {stage}] {container_info}",
+                    flush=True
+                )
                 children_info = " | ".join(
                     (
                         f"{i}:{traffic_layout.itemAt(i).widget().__class__.__name__}"
