@@ -34,6 +34,20 @@ class VehicleCatalogWidget(QWidget):
         self.variant_combo = QComboBox()
         self.configuration_combo = QComboBox()
 
+        for combo in (
+            self.manufacturer_combo,
+            self.model_combo,
+            self.variant_combo,
+            self.configuration_combo,
+        ):
+            combo.setMinimumHeight(42)
+            combo.setStyleSheet("""
+                QComboBox {
+                    padding: 0px 26px 0px 12px;
+                    min-height: 28px;
+                }
+            """)
+
         selector_layout.addRow("Manufacturer:", self.manufacturer_combo)
         selector_layout.addRow("Model:", self.model_combo)
         selector_layout.addRow("Variant:", self.variant_combo)

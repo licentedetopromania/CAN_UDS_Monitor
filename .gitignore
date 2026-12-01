@@ -55,3 +55,22 @@ data/external_sources/autodiag2-database/data-src/
 # Nested external repositories (kept locally)
 data/external_sources/autodiag2-database/
 data/external_sources/wal33d-dtc-database/
+
+# Python
+.venv/
+.venv_*/
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Local data and backups
+backups/
+*.asc
+*.blf
+*.mf4
+*.log

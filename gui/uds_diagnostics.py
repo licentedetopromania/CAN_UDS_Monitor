@@ -3,7 +3,7 @@ import time
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QSize
+from PySide6.QtCore import Qt, QTimer, QSize, Signal
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -31,6 +31,8 @@ from uds.uds_services import UdsServices
 
 class UDSDiagnostics(QWidget):
     """Interfață pentru diagnosticare UDS prin CAN."""
+
+    uds_transaction_completed = Signal(object)
 
     SECURITY_KEY_MASK = 0xA5C39E71
     TESTER_PRESENT_INTERVAL_MS = 2000
@@ -1456,14 +1458,19 @@ class UDSDiagnostics(QWidget):
         if uds is None:
             return None
 
+        started_at = None
+        request_bytes = bytes(payload)
+
         try:
             if log_traffic:
                 self.log(
                     f"TX {description}: "
-                    f"{payload.hex(' ').upper()}"
+                    f"{request_bytes.hex(' ').upper()}"
                 )
 
-            response = uds.send_request(payload)
+            started_at = time.monotonic()
+            response = uds.send_request(request_bytes)
+            response_time_ms = (time.monotonic() - started_at) * 1000
 
             if not isinstance(response, dict):
                 raise RuntimeError("Invalid UDS response.")
@@ -1490,9 +1497,27 @@ class UDSDiagnostics(QWidget):
                         f"{response['description']}"
                     )
 
+            self.uds_transaction_completed.emit({
+                "request": request_bytes,
+                "response": response,
+                "response_time_ms": response_time_ms,
+                "description": description,
+                "error": None,
+            })
+
             return response
 
         except Exception as error:
+            if started_at is not None:
+                response_time_ms = (time.monotonic() - started_at) * 1000
+                self.uds_transaction_completed.emit({
+                    "request": request_bytes,
+                    "response": None,
+                    "response_time_ms": response_time_ms,
+                    "description": description,
+                    "error": str(error),
+                })
+
             self.log(f"ERROR: {error}")
 
             if show_error:

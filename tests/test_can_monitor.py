@@ -223,3 +223,131 @@ def test_virtual_can_monitor_end_to_end(app):
         monitor.stop_receiver()
         monitor.close()
         manager.disconnect()
+
+
+def test_anomaly_duplicate_prevention(app):
+    monitor = CANMonitor()
+    try:
+        key = (0x123, False)
+
+        first = monitor._set_can_anomaly(
+            key, "RATE ANOMALY", "WARNING", "First"
+        )
+        second = monitor._set_can_anomaly(
+            key, "RATE ANOMALY", "WARNING", "Updated"
+        )
+
+        assert first == second
+        assert len(monitor._can_anomalies) == 1
+        assert len(monitor._can_anomaly_active) == 1
+        assert monitor._can_anomalies[first]["details"] == "Updated"
+    finally:
+        monitor.close()
+
+
+def test_anomaly_severity_escalation(app, monkeypatch):
+    import gui.can_monitor as module
+
+    monitor = CANMonitor()
+    try:
+        clock = [100.0]
+        monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
+
+        key = (0x124, False)
+
+        anomaly_id = monitor._set_can_anomaly(
+            key, "RATE ANOMALY", "WARNING", "Persistent"
+        )
+
+        clock[0] = 104.0
+        monitor.refresh_can_anomalies()
+
+        assert monitor._can_anomalies[anomaly_id]["severity"] == "CRITICAL"
+    finally:
+        monitor.close()
+
+
+def test_anomaly_recovery_history_and_statistics(app, monkeypatch):
+    import gui.can_monitor as module
+
+    monitor = CANMonitor()
+    try:
+        clock = [200.0]
+        monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
+
+        key = (0x125, True)
+
+        anomaly_id = monitor._set_can_anomaly(
+            key, "MISSING MESSAGE", "CRITICAL", "Missing"
+        )
+
+        clock[0] = 203.5
+
+        assert monitor._finish_can_anomaly(anomaly_id)
+        assert not monitor._finish_can_anomaly(anomaly_id)
+
+        anomaly = monitor._can_anomalies[anomaly_id]
+
+        assert anomaly["type"] == "MESSAGE RECOVERED"
+        assert anomaly["status"] == "RECOVERED"
+        assert anomaly["duration"] == 3.5
+        assert anomaly["recovered_at"]
+
+        recovery = monitor.get_can_recovery_statistics()
+
+        assert recovery["total_recovered"] == 1
+        assert recovery["average_duration_seconds"] == 3.5
+        assert recovery["last_duration_seconds"] == 3.5
+        assert recovery["active_anomalies"] == 0
+        assert recovery["history_events"] == 1
+    finally:
+        monitor.close()
+
+
+def test_repeated_anomaly_after_recovery_creates_new_event(app, monkeypatch):
+    import gui.can_monitor as module
+
+    monitor = CANMonitor()
+    try:
+        clock = [300.0]
+        monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
+
+        key = (0x126, False)
+
+        first = monitor._set_can_anomaly(
+            key, "RATE ANOMALY", "WARNING", "First event"
+        )
+
+        clock[0] = 301.0
+        assert monitor._finish_can_anomaly(first)
+
+        clock[0] = 302.0
+        second = monitor._set_can_anomaly(
+            key, "RATE ANOMALY", "WARNING", "Second event"
+        )
+
+        assert second != first
+        assert len(monitor._can_anomalies) == 2
+        assert monitor._can_anomalies[first]["status"] == "RECOVERED"
+        assert monitor._can_anomalies[second]["status"] == "ACTIVE"
+    finally:
+        monitor.close()
+
+
+def test_anomaly_history_limit(app):
+    monitor = CANMonitor()
+    try:
+        monitor._can_anomaly_history_limit = 2
+
+        for index in range(3):
+            key = (0x200 + index, False)
+            anomaly_id = monitor._set_can_anomaly(
+                key, "RATE ANOMALY", "WARNING", "Test"
+            )
+            monitor._finish_can_anomaly(anomaly_id)
+
+        monitor._trim_can_anomaly_history()
+
+        assert len(monitor._can_anomalies) == 2
+    finally:
+        monitor.close()

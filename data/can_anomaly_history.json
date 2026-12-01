@@ -1,0 +1,1153 @@
+{
+  "version": 2,
+  "saved_at": "2026-12-01 21:52:56",
+  "events": [
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 346.8 ms; normal 178.8 ms. | Recovered at 18:30:16; duration: 4.546 seconds.",
+      "detected": "18:30:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.54599033301929,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:16"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 347.5 ms; normal 178.8 ms. | Recovered at 18:30:16; duration: 4.544 seconds.",
+      "detected": "18:30:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.543876374984393,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:16"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 638 ms; interval asteptat 179.8 ms. | Recovered at 18:30:57; duration: 41.208 seconds.",
+      "detected": "18:30:15",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 41.20765783402021,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:57"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 636 ms; interval asteptat 180.7 ms. | Recovered at 18:30:57; duration: 41.210 seconds.",
+      "detected": "18:30:15",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 41.21016749998671,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:57"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1875.1 ms; normal 179.8 ms. | Recovered at 18:31:02; duration: 5.792 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 5.792229208978824,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:02"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 16413.04 ms; prag 210.88 ms. | Recovered at 18:31:02; duration: 5.793 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 5.793180708016735,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:02"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1928.2 ms; normal 180.7 ms. | Recovered at 18:31:02; duration: 5.791 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 5.790897165978095,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:02"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 16410.05 ms; prag 212.18 ms. | Recovered at 18:31:02; duration: 5.791 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 5.791211458999896,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:02"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 786 ms; interval asteptat 179.8 ms. | Recovered at 18:30:58; duration: 0.762 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.7620098329789471,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:58"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 785 ms; interval asteptat 180.7 ms. | Recovered at 18:30:58; duration: 0.763 seconds.",
+      "detected": "18:30:57",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.7633734999981243,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:30:58"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 733 ms; interval asteptat 179.8 ms. | Recovered at 18:31:00; duration: 1.143 seconds.",
+      "detected": "18:30:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 1.1425045839860104,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:00"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 730 ms; interval asteptat 180.7 ms. | Recovered at 18:31:00; duration: 1.197 seconds.",
+      "detected": "18:30:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 1.1972143329912797,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:31:00"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 858 ms; interval asteptat 179.8 ms.",
+      "detected": "18:31:01",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": true,
+      "acknowledged_at": "2026-12-01 18:32:27"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 802 ms; interval asteptat 180.7 ms.",
+      "detected": "18:31:01",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 779 ms; interval asteptat 179.1 ms. | Recovered at 18:49:59; duration: 19.661 seconds.",
+      "detected": "18:49:39",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 19.66060116700828,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:49:59"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 775 ms; interval asteptat 179.9 ms. | Recovered at 18:49:59; duration: 19.665 seconds.",
+      "detected": "18:49:39",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 19.665422374993796,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:49:59"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1952.7 ms; normal 179.1 ms. | Recovered at 18:50:03; duration: 4.338 seconds.",
+      "detected": "18:49:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.338466709014028,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:03"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 7996.22 ms; prag 146.42 ms. | Recovered at 18:50:03; duration: 4.339 seconds.",
+      "detected": "18:49:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.338518499978818,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:03"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1967.5 ms; normal 179.9 ms. | Recovered at 18:50:03; duration: 4.332 seconds.",
+      "detected": "18:49:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.332426875014789,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:03"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 7998.98 ms; prag 138.65 ms. | Recovered at 18:50:03; duration: 4.332 seconds.",
+      "detected": "18:49:59",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 4.33157012501033,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:03"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 821 ms; interval asteptat 179.1 ms. | Recovered at 18:50:01; duration: 1.131 seconds.",
+      "detected": "18:50:00",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 1.1313444580009673,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:01"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 821 ms; interval asteptat 179.9 ms. | Recovered at 18:50:01; duration: 1.144 seconds.",
+      "detected": "18:50:00",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 1.1443820410058834,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:50:01"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 869 ms; interval asteptat 179.1 ms.",
+      "detected": "18:50:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 854 ms; interval asteptat 179.9 ms.",
+      "detected": "18:50:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 788 ms; interval asteptat 167.7 ms. | Recovered at 18:58:40; duration: 29.584 seconds.",
+      "detected": "18:58:11",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 29.58397700000205,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:40"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 786 ms; interval asteptat 170.1 ms. | Recovered at 18:58:40; duration: 29.582 seconds.",
+      "detected": "18:58:11",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 29.582459375000326,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:40"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1666.6 ms; normal 167.7 ms. | Recovered at 18:58:44; duration: 3.909 seconds.",
+      "detected": "18:58:40",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.909480792004615,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:44"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 11979.53 ms; prag 262.17 ms. | Recovered at 18:58:44; duration: 3.910 seconds.",
+      "detected": "18:58:40",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.9096684170071967,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:44"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1668.2 ms; normal 170.1 ms. | Recovered at 18:58:44; duration: 3.908 seconds.",
+      "detected": "18:58:40",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.9075345000019297,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:44"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 11980.51 ms; prag 265.01 ms. | Recovered at 18:58:44; duration: 3.907 seconds.",
+      "detected": "18:58:40",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.907477790984558,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:44"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 904 ms; interval asteptat 167.7 ms. | Recovered at 18:58:42; duration: 0.763 seconds.",
+      "detected": "18:58:41",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.7625896660028957,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:42"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 903 ms; interval asteptat 170.1 ms. | Recovered at 18:58:42; duration: 0.763 seconds.",
+      "detected": "18:58:41",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.763428667007247,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "18:58:42"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 739 ms; interval asteptat 167.7 ms.",
+      "detected": "18:58:43",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 736 ms; interval asteptat 170.1 ms.",
+      "detected": "18:58:43",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 231.4 ms; normal 121.8 ms. | Recovered at 19:57:04; duration: 2.246 seconds.",
+      "detected": "19:57:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 2.2457855829852633,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:04"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 40.58 ms; prag 12.50 ms. | Recovered at 19:57:05; duration: 2.742 seconds.",
+      "detected": "19:57:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 2.7415674579970073,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:05"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 242.2 ms; normal 117.5 ms. | Recovered at 19:57:04; duration: 2.235 seconds.",
+      "detected": "19:57:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 2.234815667005023,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:04"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 44.57 ms; prag 12.59 ms. | Recovered at 19:57:05; duration: 2.737 seconds.",
+      "detected": "19:57:02",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 2.736502291983925,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:05"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 335 ms; interval asteptat 125.0 ms. | Recovered at 19:57:12; duration: 8.722 seconds.",
+      "detected": "19:57:03",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 8.72227404199657,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:12"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 334 ms; interval asteptat 125.9 ms. | Recovered at 19:57:12; duration: 8.729 seconds.",
+      "detected": "19:57:03",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 8.729065249994164,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:12"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1255.3 ms; normal 125.0 ms. | Recovered at 19:57:15; duration: 3.271 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.2706488339754287,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:15"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 3517.40 ms; prag 12.50 ms. | Recovered at 19:57:15; duration: 3.272 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.271521999995457,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:15"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1256.8 ms; normal 125.9 ms. | Recovered at 19:57:15; duration: 3.761 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.7612919159873854,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:15"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 3521.60 ms; prag 12.59 ms. | Recovered at 19:57:15; duration: 3.763 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 3.763336125004571,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:15"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 756 ms; interval asteptat 125.0 ms. | Recovered at 19:57:13; duration: 0.500 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.4995779170130845,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:13"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 755 ms; interval asteptat 125.9 ms. | Recovered at 19:57:13; duration: 0.500 seconds.",
+      "detected": "19:57:12",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": 0.5002824999974109,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "19:57:13"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 500 ms; interval asteptat 125.0 ms.",
+      "detected": "19:57:13",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MISSING MESSAGE (INTERRUPTED)",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 497 ms; interval asteptat 125.9 ms.",
+      "detected": "19:57:13",
+      "detected_monotonic": 206743.472628708,
+      "last_seen_monotonic": 206743.472628708,
+      "duration": null,
+      "status": "INTERRUPTED",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 406.7 ms; normal 150.3 ms. | Recovered at 21:52:21; duration: 2.209 seconds.",
+      "detected": "21:52:18",
+      "detected_monotonic": 206775.120346333,
+      "last_seen_monotonic": 206775.120346333,
+      "duration": 2.208946750004543,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:21"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 105.61 ms; prag 28.32 ms. | Recovered at 21:52:21; duration: 2.705 seconds.",
+      "detected": "21:52:19",
+      "detected_monotonic": 206775.127045375,
+      "last_seen_monotonic": 206775.703119875,
+      "duration": 2.7046326249837875,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:21"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 415.8 ms; normal 141.5 ms. | Recovered at 21:52:21; duration: 2.201 seconds.",
+      "detected": "21:52:19",
+      "detected_monotonic": 206775.130130708,
+      "last_seen_monotonic": 206775.130130708,
+      "duration": 2.200612332992023,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:21"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 109.14 ms; prag 28.68 ms. | Recovered at 21:52:21; duration: 2.703 seconds.",
+      "detected": "21:52:19",
+      "detected_monotonic": 206775.131009041,
+      "last_seen_monotonic": 206775.70932625,
+      "duration": 2.7033532919886056,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:21"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 632 ms; interval asteptat 150.3 ms. | Recovered at 21:52:51; duration: 30.871 seconds.",
+      "detected": "21:52:20",
+      "detected_monotonic": 206776.334828833,
+      "last_seen_monotonic": 206776.334828833,
+      "duration": 30.87089016698883,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:51"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 626 ms; interval asteptat 143.0 ms. | Recovered at 21:52:51; duration: 30.878 seconds.",
+      "detected": "21:52:20",
+      "detected_monotonic": 206776.33878325,
+      "last_seen_monotonic": 206776.33878325,
+      "duration": 30.87787320802454,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:51"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1700.5 ms; normal 150.3 ms. | Recovered at 21:52:56; duration: 5.621 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.209636125,
+      "last_seen_monotonic": 206810.35003025,
+      "duration": 5.621110666019376,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:56"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 12307.10 ms; prag 28.32 ms. | Recovered at 21:52:56; duration: 5.623 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.211021916,
+      "last_seen_monotonic": 206810.350131666,
+      "duration": 5.622718708997127,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:56"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "RATE ANOMALY RECOVERED",
+      "original_type": "RATE ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Interval 1691.3 ms; normal 143.0 ms. | Recovered at 21:52:56; duration: 5.618 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.21777075,
+      "last_seen_monotonic": 206810.361989666,
+      "duration": 5.617882958002156,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:56"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "JITTER ANOMALY RECOVERED",
+      "original_type": "JITTER ANOMALY",
+      "severity": "CRITICAL",
+      "details": "Jitter recent 12309.62 ms; prag 28.68 ms. | Recovered at 21:52:56; duration: 5.619 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.218730791,
+      "last_seen_monotonic": 206810.3620915,
+      "duration": 5.618698834005045,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:56"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 609 ms; interval asteptat 150.3 ms. | Recovered at 21:52:52; duration: 0.815 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.830262458,
+      "last_seen_monotonic": 206807.830262458,
+      "duration": 0.8149544170009904,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:52"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 609 ms; interval asteptat 143.0 ms. | Recovered at 21:52:52; duration: 0.826 seconds.",
+      "detected": "21:52:51",
+      "detected_monotonic": 206807.8343535,
+      "last_seen_monotonic": 206807.8343535,
+      "duration": 0.8261296660057269,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:52"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 916 ms; interval asteptat 150.3 ms. | Recovered at 21:52:54; duration: 0.784 seconds.",
+      "detected": "21:52:53",
+      "detected_monotonic": 206809.561490458,
+      "last_seen_monotonic": 206809.561490458,
+      "duration": 0.7841871670098044,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:54"
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MESSAGE RECOVERED",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 901 ms; interval asteptat 143.0 ms. | Recovered at 21:52:54; duration: 0.789 seconds.",
+      "detected": "21:52:53",
+      "detected_monotonic": 206809.562904,
+      "last_seen_monotonic": 206809.562904,
+      "duration": 0.7888885410211515,
+      "status": "RECOVERED",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "recovered_at": "21:52:54"
+    },
+    {
+      "key": [
+        2016,
+        false
+      ],
+      "type": "MISSING MESSAGE",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 483 ms; interval asteptat 150.3 ms.",
+      "detected": "21:52:54",
+      "detected_monotonic": 206810.82868525,
+      "last_seen_monotonic": 206810.82868525,
+      "duration": null,
+      "status": "ACTIVE",
+      "acknowledged": false,
+      "acknowledged_at": null
+    },
+    {
+      "key": [
+        2024,
+        false
+      ],
+      "type": "MISSING MESSAGE",
+      "original_type": "MISSING MESSAGE",
+      "severity": "CRITICAL",
+      "details": "Lipsa de 477 ms; interval asteptat 143.0 ms.",
+      "detected": "21:52:54",
+      "detected_monotonic": 206810.831568583,
+      "last_seen_monotonic": 206810.831568583,
+      "duration": null,
+      "status": "ACTIVE",
+      "acknowledged": false,
+      "acknowledged_at": null
+    }
+  ],
+  "recovery_statistics": {
+    "total": 54,
+    "total_duration": 393.5472102089552,
+    "last_duration": 5.618698834005045
+  }
+}
