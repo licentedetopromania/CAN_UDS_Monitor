@@ -149,6 +149,7 @@ class CANAdvancedPanel(QWidget):
         self.body = QWidget()
         layout = QVBoxLayout(self.body)
 
+        self._add_section_header(layout, "PLAYBACK & RECORDING", "playback")
         buttons = QHBoxLayout()
         self.record_button = QPushButton("Înregistrează ASC/BLF")
         self.stop_record_button = QPushButton("Oprește înregistrarea")
@@ -188,7 +189,7 @@ class CANAdvancedPanel(QWidget):
         self.status = QLabel("Monitorizare activă")
         layout.addWidget(self.status)
 
-        layout.addWidget(QLabel("Mesaje definite în DBC"))
+        self._add_section_header(layout, "DBC MESSAGES", "dbc_signals")
         self.dbc_table = QTableWidget(0, 5)
         self.dbc_table.setHorizontalHeaderLabels(
             ["ID", "Mesaj", "DLC", "Ciclu ms", "Cadre"]
@@ -200,7 +201,7 @@ class CANAdvancedPanel(QWidget):
         self.dbc_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         layout.addWidget(self.dbc_table)
 
-        layout.addWidget(QLabel("Analiză temporală CAN"))
+        self._add_section_header(layout, "CAN TIMING ANALYSIS", "timing_pro")
         self.timing_table = QTableWidget(0, 4)
         self.timing_table.setHorizontalHeaderLabels(
             ["ID", "Hz", "Interval mediu ms", "Jitter ms"]
@@ -227,11 +228,11 @@ class CANAdvancedPanel(QWidget):
         self.errors = QLabel("Cadre de eroare: 0")
         layout.addWidget(self.errors)
 
-        layout.addWidget(QLabel("CAN Bus Health Score"))
+        self._add_section_header(layout, "CAN BUS HEALTH", "health_score")
         self.health_label = QLabel("Scor: N/A")
         layout.addWidget(self.health_label)
 
-        layout.addWidget(QLabel("Monitorizare ciclu mesaje DBC"))
+        self._add_section_header(layout, "CYCLE MONITORING", "cycle_monitor")
         self.cycle_table = QTableWidget(0, 5)
         self.cycle_table.setHorizontalHeaderLabels(
             ["ID", "Mesaj", "Așteptat ms", "Interval ms", "Stare"]
@@ -242,12 +243,13 @@ class CANAdvancedPanel(QWidget):
         self._style_data_table(self.cycle_table)
         layout.addWidget(self.cycle_table)
 
+        self._add_section_header(layout, "ERROR ANALYSIS", "error_analysis")
         self.error_analysis_label = QLabel("Analiză cadre eroare: 0")
         layout.addWidget(self.error_analysis_label)
         self.error_details_button = QPushButton("Detalii cadre de eroare")
         layout.addWidget(self.error_details_button)
 
-        layout.addWidget(QLabel("Dashboard semnale DBC (selectează mai multe)"))
+        self._add_section_header(layout, "DBC SIGNAL DASHBOARD", "dbc_signals")
         self.dashboard_selector = QListWidget()
         self.dashboard_selector.setMaximumHeight(130)
         self.dashboard_selector.setSelectionMode(
@@ -264,6 +266,7 @@ class CANAdvancedPanel(QWidget):
             self.dashboard_grid.addWidget(plot, index // 2, index % 2)
         layout.addLayout(self.dashboard_grid)
 
+        self._add_section_header(layout, "LOG COMPARISON", "log_comparison")
         self.diff_button = QPushButton("Compară două loguri ASC/BLF")
         layout.addWidget(self.diff_button)
 
@@ -413,6 +416,36 @@ class CANAdvancedPanel(QWidget):
         self.analysis_timer.setInterval(500)
         self.analysis_timer.timeout.connect(self._check_silent_cycles)
         self.analysis_timer.start()
+
+    def _add_section_header(self, layout, title, icon_name):
+        icon_path = (
+            Path(__file__).resolve().parent.parent
+            / "assets" / "icons" / f"{icon_name}.svg"
+        )
+        header = QFrame()
+        header.setObjectName("canAdvancedSectionHeader")
+        row = QHBoxLayout(header)
+        row.setContentsMargins(2, 8, 2, 6)
+        row.setSpacing(10)
+
+        icon_label = QLabel()
+        icon_label.setFixedSize(24, 24)
+        icon_label.setPixmap(QIcon(str(icon_path)).pixmap(22, 22))
+        row.addWidget(icon_label)
+
+        title_label = QLabel(title)
+        title_label.setStyleSheet(
+            "font-size: 12px; font-weight: 800; "
+            "letter-spacing: 1px; border: none;"
+        )
+        row.addWidget(title_label)
+        row.addStretch()
+
+        header.setStyleSheet(
+            "QFrame#canAdvancedSectionHeader {"
+            "border-bottom: 1px solid palette(mid);}"
+        )
+        layout.addWidget(header)
 
     @staticmethod
     def _chevron_icon(expanded):
