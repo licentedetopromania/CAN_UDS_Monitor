@@ -2572,8 +2572,8 @@ class MainWindow(QMainWindow):
 
             QLabel#dashboardSubtitle {{
                 color: {colors['muted']};
-                font-size: 13px;
-                padding-left: 2px;
+                font-size: 11px;
+                padding: 0px;
             }}
 
             QLabel#dashboardSectionTitle {{
