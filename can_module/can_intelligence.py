@@ -153,9 +153,13 @@ class CANIntelligencePanel(QWidget):
         toolbar = QHBoxLayout()
         toolbar.setSpacing(6)
         self.status_label = QLabel("Waiting for CAN traffic")
+        self.status_label.setProperty("canStatus", "info")
         self.compare_button = QPushButton("Compare Sessions")
+        self.compare_button.setProperty("canRole", "primary")
         self.report_button = QPushButton("Export Diagnostic Report")
+        self.report_button.setProperty("canRole", "success")
         self.reset_button = QPushButton("Reset Analysis")
+        self.reset_button.setProperty("canRole", "danger")
 
         toolbar.addWidget(self.status_label, 1)
         toolbar.addWidget(self.compare_button)
