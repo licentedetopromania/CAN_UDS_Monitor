@@ -9,7 +9,7 @@ import can
 from can_module.compact_tables import fit_compact_table
 
 from PySide6.QtCore import Qt, QTimer, QThread, Signal
-from PySide6.QtGui import QColor
+from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QGroupBox, QLabel,
     QAbstractScrollArea,
@@ -187,11 +187,27 @@ class CANIntelligencePanel(QWidget):
             ["CAN ID", "SESSION A", "SESSION B", "DIFFERENCE", "STATUS"]
         )
 
-        self.tabs.addTab(self.signal_table, "Signal Changes")
-        self.tabs.addTab(self.fingerprint_table, "Payload Fingerprints")
-        self.tabs.addTab(self.profile_table, "ID Profiles")
-        self.tabs.addTab(self.anomaly_table, "Anomaly Timeline")
-        self.tabs.addTab(self.comparison_table, "Session Comparison")
+        icon_dir = Path(__file__).resolve().parents[1] / "assets" / "icons"
+        self.tabs.addTab(
+            self.signal_table, QIcon(str(icon_dir / "signal_changes.svg")),
+            "Signal Changes"
+        )
+        self.tabs.addTab(
+            self.fingerprint_table, QIcon(str(icon_dir / "payload_fingerprints.svg")),
+            "Payload Fingerprints"
+        )
+        self.tabs.addTab(
+            self.profile_table, QIcon(str(icon_dir / "id_profiles.svg")),
+            "ID Profiles"
+        )
+        self.tabs.addTab(
+            self.anomaly_table, QIcon(str(icon_dir / "anomaly_timeline.svg")),
+            "Anomaly Timeline"
+        )
+        self.tabs.addTab(
+            self.comparison_table, QIcon(str(icon_dir / "session_comparison.svg")),
+            "Session Comparison"
+        )
 
         self.tabs.setMinimumHeight(0)
         self.tabs.setSizePolicy(
