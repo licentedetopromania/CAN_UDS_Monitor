@@ -3078,19 +3078,42 @@ class MainWindow(QMainWindow):
         uds_layout.addWidget(history_title)
 
         self.dashboard_uds_history_table = QTableWidget(0, 4)
+        self.dashboard_uds_history_table.setObjectName(
+            "dashboardUdsHistoryTable"
+        )
         self.dashboard_uds_history_table.setHorizontalHeaderLabels([
             "Time", "Operation", "Result", "Response Time"
         ])
-        self.dashboard_uds_history_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+        history_header = self.dashboard_uds_history_table.horizontalHeader()
+        history_header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
         )
+        history_header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.Stretch
+        )
+        history_header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.ResizeToContents
+        )
+        history_header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.ResizeToContents
+        )
+        history_header.setMinimumHeight(36)
+
         self.dashboard_uds_history_table.verticalHeader().setVisible(False)
-        self.dashboard_uds_history_table.setEditTriggers(
-            QTableWidget.EditTrigger.NoEditTriggers
-        )
+        self.dashboard_uds_history_table.verticalHeader().setDefaultSectionSize(34)
+        self.dashboard_uds_history_table.setAlternatingRowColors(True)
+        self.dashboard_uds_history_table.setShowGrid(False)
+        self.dashboard_uds_history_table.setWordWrap(False)
         self.dashboard_uds_history_table.setSelectionBehavior(
             QTableWidget.SelectionBehavior.SelectRows
         )
+        self.dashboard_uds_history_table.setSelectionMode(
+            QTableWidget.SelectionMode.SingleSelection
+        )
+        self.dashboard_uds_history_table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+        self.dashboard_uds_history_table.setMinimumHeight(190)
         self.dashboard_uds_history_table.setMaximumHeight(230)
         uds_layout.addWidget(self.dashboard_uds_history_table)
 
@@ -3418,8 +3441,31 @@ class MainWindow(QMainWindow):
             f"{elapsed:.2f} ms",
         )
         for column, value in enumerate(values):
-            table.setItem(row, column, QTableWidgetItem(value))
+            item = QTableWidgetItem(value)
 
+            if column in (0, 2, 3):
+                item.setTextAlignment(
+                    Qt.AlignmentFlag.AlignCenter
+                )
+
+            if column == 2:
+                status_styles = {
+                    "PASS": ("#16A34A", "#FFFFFF"),
+                    "NEGATIVE RESPONSE": ("#D97706", "#FFFFFF"),
+                    "TIMEOUT / ERROR": ("#DC2626", "#FFFFFF"),
+                }
+                foreground, background = status_styles.get(
+                    result, ("#6B7280", "#FFFFFF")
+                )
+                item.setForeground(QBrush(QColor(foreground)))
+                item.setBackground(QBrush(QColor(background)))
+                font = item.font()
+                font.setBold(True)
+                item.setFont(font)
+
+            table.setItem(row, column, item)
+
+        table.setRowHeight(row, 34)
         table.scrollToBottom()
 
     def update_dashboard_uds_chart_theme(self):
