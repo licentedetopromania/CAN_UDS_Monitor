@@ -2244,6 +2244,45 @@ class MainWindow(QMainWindow):
                 "color: #9CA3AF; font-size: 12px; font-weight: 700;"
             )
 
+    def compare_dashboard_intervals(self):
+        intervals = (
+            (self.dashboard_a_from.value(), self.dashboard_a_to.value()),
+            (self.dashboard_b_from.value(), self.dashboard_b_to.value()),
+        )
+
+        totals = []
+        sample_count = len(self.dashboard_rx_samples)
+
+        for older, newer in intervals:
+            if older <= newer:
+                self.dashboard_comparison_result.setText(
+                    "Invalid interval: the start must be older than the end."
+                )
+                return
+
+            start_index = max(0, sample_count - 1 - older)
+            end_index = min(sample_count, sample_count - newer)
+
+            rx_total = sum(self.dashboard_rx_samples[start_index:end_index])
+            tx_total = sum(self.dashboard_tx_samples[start_index:end_index])
+            totals.append((rx_total, tx_total))
+
+        a_rx, a_tx = totals[0]
+        b_rx, b_tx = totals[1]
+
+        def difference(first, second):
+            if first == 0:
+                return "N/A" if second == 0 else "+∞"
+            change = (second - first) / first * 100
+            return f"{change:+.1f}%"
+
+        self.dashboard_comparison_result.setText(
+            f"Interval A — RX: {a_rx} | TX: {a_tx}    "
+            f"Interval B — RX: {b_rx} | TX: {b_tx}\n"
+            f"Change B vs A — RX: {difference(a_rx, b_rx)} | "
+            f"TX: {difference(a_tx, b_tx)}"
+        )
+
     def add_dashboard_traffic(self, message, direction):
         from PySide6.QtWidgets import QTableWidgetItem
 
@@ -2614,6 +2653,53 @@ class MainWindow(QMainWindow):
         activity_rates.addStretch()
 
         activity_layout.addLayout(activity_rates)
+
+        comparison_layout = QHBoxLayout()
+        comparison_layout.setSpacing(8)
+
+        comparison_layout.addWidget(QLabel("Interval A:"))
+        self.dashboard_a_from = QSpinBox()
+        self.dashboard_a_from.setRange(1, 59)
+        self.dashboard_a_from.setValue(30)
+        self.dashboard_a_from.setSuffix(" s ago")
+        self.dashboard_a_to = QSpinBox()
+        self.dashboard_a_to.setRange(0, 58)
+        self.dashboard_a_to.setValue(20)
+        self.dashboard_a_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_a_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_a_to)
+
+        comparison_layout.addSpacing(12)
+        comparison_layout.addWidget(QLabel("Interval B:"))
+        self.dashboard_b_from = QSpinBox()
+        self.dashboard_b_from.setRange(1, 59)
+        self.dashboard_b_from.setValue(10)
+        self.dashboard_b_from.setSuffix(" s ago")
+        self.dashboard_b_to = QSpinBox()
+        self.dashboard_b_to.setRange(0, 58)
+        self.dashboard_b_to.setValue(0)
+        self.dashboard_b_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_b_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_b_to)
+
+        self.dashboard_compare_button = QPushButton("Compare")
+        self.dashboard_compare_button.clicked.connect(
+            self.compare_dashboard_intervals
+        )
+        comparison_layout.addWidget(self.dashboard_compare_button)
+        comparison_layout.addStretch()
+        activity_layout.addLayout(comparison_layout)
+
+        self.dashboard_comparison_result = QLabel(
+            "Select two intervals and compare RX/TX traffic"
+        )
+        self.dashboard_comparison_result.setWordWrap(True)
+        self.dashboard_comparison_result.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px;"
+        )
+        activity_layout.addWidget(self.dashboard_comparison_result)
 
         self.dashboard_last_activity = None
         self.dashboard_last_activity_label = QLabel(
