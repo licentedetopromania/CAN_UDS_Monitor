@@ -2197,6 +2197,9 @@ class MainWindow(QMainWindow):
             )
 
     def update_dashboard_activity(self):
+        self.dashboard_paused_frames_label.setText(
+            f"Paused: {self.can_monitor.paused_count}"
+        )
         self.refresh_dashboard_can_health()
         rx_current = self.can_monitor.received_count
         tx_current = self.transmitted_count
@@ -2632,6 +2635,14 @@ class MainWindow(QMainWindow):
 
         self.frames_card = self.create_stat_card(
             "Received Frames", "0", "receive"
+        )
+
+        self.dashboard_paused_frames_label = QLabel("Paused: 0")
+        self.dashboard_paused_frames_label.setStyleSheet(
+            "font-size: 11px; color: #F59E0B; font-weight: 600;"
+        )
+        self.frames_card.text_layout.addWidget(
+            self.dashboard_paused_frames_label
         )
         self.frames_displayed_label = QLabel("Displayed: 0")
         self.frames_displayed_label.setStyleSheet(
