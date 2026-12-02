@@ -2739,21 +2739,20 @@ class MainWindow(QMainWindow):
             self.dashboard_chart_toggle_button,
             alignment=Qt.AlignmentFlag.AlignRight
         )
-        self.dashboard_reset_zoom_button = QPushButton("Reset zoom")
+        self.dashboard_reset_zoom_button = QPushButton("Reset")
         self.dashboard_reset_zoom_button.setFixedSize(100, 26)
         self.dashboard_reset_zoom_button.setStyleSheet("""
-            QPushButton {
+                 QPushButton {
                 color: white;
                 background-color: #2563EB;
                 border: 1px solid #1D4ED8;
                 border-radius: 6px;
-                padding: 1px 3px;
-                font-size: 10px;
+                padding: 3px 8px;
+                font-size: 11px;
                 font-weight: 600;
             }
             QPushButton:hover { background-color: #1D4ED8; }
-            QPushButton:pressed { background-color: #1E40AF; }
-        """)
+            QPushButton:pressed { background-color: #1E40AF; }    """)
         self.dashboard_reset_zoom_button.clicked.connect(
             self.reset_dashboard_zoom
         )
