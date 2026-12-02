@@ -2637,20 +2637,44 @@ class MainWindow(QMainWindow):
             "Received Frames", "0", "receive"
         )
 
-        self.dashboard_paused_frames_label = QLabel("Paused: 0")
-        self.dashboard_paused_frames_label.setStyleSheet(
-            "font-size: 11px; color: #F59E0B; font-weight: 600;"
+        # Keep the main counter visible and place details to its right.
+        frames_value = self.frames_card.value_label
+        frames_layout = self.frames_card.text_layout
+
+        frames_row = QWidget()
+        frames_row.setStyleSheet(
+            "background: transparent; border: none;"
         )
-        self.frames_card.text_layout.addWidget(
-            self.dashboard_paused_frames_label
+        frames_row_layout = QHBoxLayout(frames_row)
+        frames_row_layout.setContentsMargins(0, 0, 0, 0)
+        frames_row_layout.setSpacing(10)
+
+        frames_layout.removeWidget(frames_value)
+        frames_value.setParent(frames_row)
+        frames_value.setMinimumWidth(0)
+        frames_row_layout.addWidget(frames_value)
+
+        frames_details = QVBoxLayout()
+        frames_details.setContentsMargins(0, 0, 0, 0)
+        frames_details.setSpacing(3)
+
+        detail_style = (
+            "font-size: 10px; font-weight: 700; "
+            "background: transparent; border: none;"
         )
         self.frames_displayed_label = QLabel("Displayed: 0")
-        self.frames_displayed_label.setStyleSheet(
-            "font-size: 10px; color: #9CA3AF;"
-        )
-        self.frames_card.text_layout.addWidget(
-            self.frames_displayed_label
-        )
+        self.dashboard_paused_frames_label = QLabel("Paused: 0")
+
+        for detail in (
+            self.frames_displayed_label,
+            self.dashboard_paused_frames_label,
+        ):
+            detail.setStyleSheet(detail_style)
+            frames_details.addWidget(detail)
+
+        frames_row_layout.addLayout(frames_details)
+        frames_row_layout.addStretch(1)
+        frames_layout.addWidget(frames_row)
         self.transmitted_card = self.create_stat_card(
             "Transmitted Frames", "0", "transmit"
         )
