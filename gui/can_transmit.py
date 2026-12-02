@@ -609,6 +609,58 @@ class CANTransmit(QWidget):
                 button, icon_name, color=text_color
             )
 
+
+        # Apply HEX Data font and internal spacing to numeric editors too.
+        from PySide6.QtWidgets import QSpinBox, QDoubleSpinBox, QLineEdit
+        from PySide6.QtGui import QFont
+
+        hex_font = QFont("Menlo", 14)
+
+        for editor in self.findChildren(QSpinBox) + self.findChildren(QDoubleSpinBox):
+            editor.setFont(hex_font)
+            editor.setStyleSheet("""
+                QSpinBox, QDoubleSpinBox {
+                    font-family: Menlo;
+                    font-size: 14pt;
+                    padding-left: 18px;
+                    padding-right: 30px;
+                    padding-top: 6px;
+                    padding-bottom: 6px;
+                    min-height: 42px;
+                }
+                QSpinBox::up-button, QDoubleSpinBox::up-button,
+                QSpinBox::down-button, QDoubleSpinBox::down-button {
+                    width: 22px;
+                }
+            """)
+            line_edit = editor.findChild(QLineEdit)
+            if line_edit is not None:
+                line_edit.setFont(hex_font)
+                line_edit.setTextMargins(8, 0, 8, 0)
+                line_edit.setStyleSheet("""
+                    QLineEdit {
+                        font-family: Menlo;
+                        font-size: 14pt;
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        border: none;
+                        background: transparent;
+                    }
+                """)
+
+        # Apply the same typography to every remaining editable field.
+        for editor in self.findChildren(QLineEdit):
+            editor.setFont(hex_font)
+            editor.setTextMargins(18, 0, 18, 0)
+            editor.setStyleSheet("""
+                QLineEdit {
+                    font-family: Menlo;
+                    font-size: 14pt;
+                    padding: 7px 18px;
+                    min-height: 42px;
+                }
+            """)
+
         # Preserve table presentation.
         for table in (self.history_table, self.sequence_table):
             table.setShowGrid(False)
