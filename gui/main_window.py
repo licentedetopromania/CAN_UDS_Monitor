@@ -2831,11 +2831,6 @@ class MainWindow(QMainWindow):
         content_layout.addLayout(right_column, 6)
 
         # Extended UDS Dashboard
-        uds_layout.addWidget(
-            self.create_dashboard_section_heading(
-                "ECU & CAN Status", "ecu"
-            )
-        )
 
         overview_row = QHBoxLayout()
         overview_row.setSpacing(14)
@@ -2881,6 +2876,13 @@ class MainWindow(QMainWindow):
         actions_card_layout.setContentsMargins(12, 12, 12, 12)
         actions_card_layout.setSpacing(8)
 
+        action_roles = {
+            "vin": "primary",
+            "dtc": "primary",
+            "tester": "success",
+            "clear": "danger",
+        }
+
         actions_row = QHBoxLayout()
         for caption, action in (
             ("Read VIN", "vin"),
@@ -2889,6 +2891,7 @@ class MainWindow(QMainWindow):
             ("Clear DTC", "clear"),
         ):
             button = QPushButton(caption)
+            button.setProperty("canRole", action_roles[action])
             button.clicked.connect(
                 lambda checked=False, selected=action:
                     self.run_dashboard_uds_action(selected)
@@ -2905,6 +2908,9 @@ class MainWindow(QMainWindow):
         )
         self.dashboard_uds_clear_prompt.setWordWrap(True)
         self.dashboard_uds_clear_confirm_button = QPushButton("Confirm")
+        self.dashboard_uds_clear_confirm_button.setProperty(
+            "canRole", "danger"
+        )
         self.dashboard_uds_clear_cancel_button = QPushButton("Cancel")
 
         self.dashboard_uds_clear_confirm_button.clicked.connect(
@@ -3741,6 +3747,10 @@ class MainWindow(QMainWindow):
             return
 
         colors = self.theme_colors
+        success_text = (
+            "#102033" if colors["success"].lower() == "#4ade80"
+            else "#FFFFFF"
+        )
 
         self.dashboard_page.setStyleSheet(f"""
             QWidget#dashboardPage {{
@@ -3775,6 +3785,48 @@ class MainWindow(QMainWindow):
                 font-size: 15px;
                 font-weight: 700;
                 padding: 2px 0 6px 0;
+            }}
+
+            /* Dashboard UDS action button colors */
+            QFrame#udsCard QPushButton {{
+                border-radius: 8px;
+                padding: 9px 16px;
+                min-height: 28px;
+                font-size: 13px;
+                font-weight: 600;
+            }}
+
+            QFrame#udsCard QPushButton[canRole="primary"] {{
+                background-color: {colors['primary']};
+                color: #FFFFFF;
+                border: 1px solid {colors['primary']};
+            }}
+            QFrame#udsCard QPushButton[canRole="primary"]:hover:!disabled {{
+                background-color: {QColor(colors['primary']).darker(115).name()};
+                border-color: {QColor(colors['primary']).darker(115).name()};
+                color: #FFFFFF;
+            }}
+
+            QFrame#udsCard QPushButton[canRole="success"] {{
+                background-color: {colors['success']};
+                color: {success_text};
+                border: 1px solid {colors['success']};
+            }}
+            QFrame#udsCard QPushButton[canRole="success"]:hover:!disabled {{
+                background-color: {QColor(colors['success']).darker(115).name()};
+                border-color: {QColor(colors['success']).darker(115).name()};
+                color: {success_text};
+            }}
+
+            QFrame#udsCard QPushButton[canRole="danger"] {{
+                background-color: #DC2626;
+                color: #FFFFFF;
+                border: 1px solid #DC2626;
+            }}
+            QFrame#udsCard QPushButton[canRole="danger"]:hover:!disabled {{
+                background-color: #B91C1C;
+                border-color: #B91C1C;
+                color: #FFFFFF;
             }}
         """)
 
