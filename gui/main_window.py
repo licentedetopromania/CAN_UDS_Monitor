@@ -2107,8 +2107,8 @@ class MainWindow(QMainWindow):
             return
 
         self.errors_card.value_label.setText(
-            f"APP/COMM: {self.errors_count}\\n"
-            f"CAN ERROR FRAMES: {self.can_error_frames_count}\\n"
+            f"APP/COMM: {self.errors_count}\n"
+            f"CAN ERROR FRAMES: {self.can_error_frames_count}\n"
             f"UDS ERRORS: {self.dashboard_uds_error_count}"
         )
 
@@ -2170,7 +2170,7 @@ class MainWindow(QMainWindow):
         )
         self.errors_card = self.create_stat_card(
             "Error Breakdown",
-            "APP/COMM: 0\\nCAN ERROR FRAMES: 0\\nUDS ERRORS: 0",
+            "APP/COMM: 0\nCAN ERROR FRAMES: 0\nUDS ERRORS: 0",
             "error"
         )
         self.errors_card.value_label.setWordWrap(True)
