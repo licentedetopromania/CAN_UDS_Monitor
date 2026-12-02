@@ -2491,6 +2491,9 @@ class MainWindow(QMainWindow):
     def update_dashboard_can_counters(self, received, displayed):
         self.animate_dashboard_value(self.frames_card.value_label)
         self.frames_card.value_label.setText(str(received))
+        self.frames_displayed_label.setText(
+            f"Displayed: {displayed}"
+        )
 
     def update_dashboard_transmitted(self, message):
         self.transmitted_count += 1
@@ -2589,6 +2592,13 @@ class MainWindow(QMainWindow):
 
         self.frames_card = self.create_stat_card(
             "Received Frames", "0", "receive"
+        )
+        self.frames_displayed_label = QLabel("Displayed: 0")
+        self.frames_displayed_label.setStyleSheet(
+            "font-size: 10px; color: #9CA3AF;"
+        )
+        self.frames_card.text_layout.addWidget(
+            self.frames_displayed_label
         )
         self.transmitted_card = self.create_stat_card(
             "Transmitted Frames", "0", "transmit"
