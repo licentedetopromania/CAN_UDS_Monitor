@@ -2129,6 +2129,7 @@ class MainWindow(QMainWindow):
     def toggle_dashboard_chart(self):
         chart_hidden = self.dashboard_chart_view.isHidden()
         self.dashboard_chart_view.setVisible(chart_hidden)
+        self.dashboard_help_label.setVisible(chart_hidden)
         self.dashboard_chart_toggle_button.setText(
             "Hide chart" if chart_hidden else "Show chart"
         )
@@ -2232,7 +2233,7 @@ class MainWindow(QMainWindow):
                 minutes = elapsed // 60
                 ago = f"{minutes} minutes ago"
 
-            activity_text = f"Last activity: {ago}"
+            activity_text = f"Last activity: {ago}."
 
         self.dashboard_last_activity_label.setText(activity_text)
 
@@ -2865,6 +2866,7 @@ class MainWindow(QMainWindow):
             "color: #9CA3AF; font-size: 11px;"
         )
         activity_layout.addWidget(self.dashboard_help_label)
+        self.dashboard_help_label.setVisible(not self.dashboard_chart_view.isHidden())
 
         layout.addWidget(activity_panel)
 
