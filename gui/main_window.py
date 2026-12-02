@@ -2875,6 +2875,12 @@ class MainWindow(QMainWindow):
             )
         )
 
+        actions_card = QFrame()
+        actions_card.setObjectName("udsCard")
+        actions_card_layout = QVBoxLayout(actions_card)
+        actions_card_layout.setContentsMargins(12, 12, 12, 12)
+        actions_card_layout.setSpacing(8)
+
         actions_row = QHBoxLayout()
         for caption, action in (
             ("Read VIN", "vin"),
@@ -2891,7 +2897,40 @@ class MainWindow(QMainWindow):
             actions_row.addWidget(button)
 
         actions_row.addStretch()
-        uds_layout.addLayout(actions_row)
+        actions_card_layout.addLayout(actions_row)
+
+        clear_confirm_row = QHBoxLayout()
+        self.dashboard_uds_clear_prompt = QLabel(
+            "Clear all diagnostic trouble codes?"
+        )
+        self.dashboard_uds_clear_prompt.setWordWrap(True)
+        self.dashboard_uds_clear_confirm_button = QPushButton("Confirm")
+        self.dashboard_uds_clear_cancel_button = QPushButton("Cancel")
+
+        self.dashboard_uds_clear_confirm_button.clicked.connect(
+            lambda: self.run_dashboard_uds_action("clear_confirm")
+        )
+        self.dashboard_uds_clear_cancel_button.clicked.connect(
+            self.cancel_dashboard_uds_clear
+        )
+
+        clear_confirm_row.addWidget(self.dashboard_uds_clear_prompt, 1)
+        clear_confirm_row.addWidget(
+            self.dashboard_uds_clear_confirm_button
+        )
+        clear_confirm_row.addWidget(
+            self.dashboard_uds_clear_cancel_button
+        )
+        actions_card_layout.addLayout(clear_confirm_row)
+
+        for widget in (
+            self.dashboard_uds_clear_prompt,
+            self.dashboard_uds_clear_confirm_button,
+            self.dashboard_uds_clear_cancel_button,
+        ):
+            widget.hide()
+
+        uds_layout.addWidget(actions_card)
 
         uds_layout.addWidget(
             self.create_dashboard_section_heading(
