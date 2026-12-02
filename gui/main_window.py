@@ -2197,6 +2197,7 @@ class MainWindow(QMainWindow):
             )
 
     def update_dashboard_activity(self):
+        self.refresh_dashboard_can_health()
         rx_current = self.can_monitor.received_count
         tx_current = self.transmitted_count
 
@@ -2343,6 +2344,45 @@ class MainWindow(QMainWindow):
             self.dashboard_traffic_status.setStyleSheet(
                 "color: #9CA3AF; font-size: 12px; font-weight: 700;"
             )
+
+    def refresh_dashboard_can_health(self):
+        connected = bool(getattr(self.can_manager, "connected", False))
+        receiver = getattr(self.can_monitor, "can_receiver", None)
+        receiver_running = (
+            receiver is not None
+            and receiver.isRunning()
+        )
+
+        if not connected:
+            status = "DISCONNECTED"
+            color = "#9CA3AF"
+            background = "rgba(156, 163, 175, 20)"
+            border = "rgba(156, 163, 175, 90)"
+        elif receiver_running:
+            status = "CONNECTED"
+            color = "#22C55E"
+            background = "rgba(34, 197, 94, 20)"
+            border = "rgba(34, 197, 94, 90)"
+        else:
+            status = "RECEIVER STOPPED"
+            color = "#F59E0B"
+            background = "rgba(245, 158, 11, 20)"
+            border = "rgba(245, 158, 11, 90)"
+
+        self.dashboard_can_health_label.setText(
+            f"CAN LINK: {status}"
+        )
+        self.dashboard_can_health_label.setStyleSheet(f"""
+            QLabel {{
+                color: {color};
+                background-color: {background};
+                border: 1px solid {border};
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }}
+        """)
 
     def compare_dashboard_intervals(self):
         intervals = (
@@ -3141,7 +3181,24 @@ class MainWindow(QMainWindow):
 
         activity_rates.addWidget(self.dashboard_rx_rate_label)
         activity_rates.addWidget(self.dashboard_tx_rate_label)
+        self.dashboard_can_health_label = QLabel("CAN LINK: DISCONNECTED")
+        self.dashboard_can_health_label.setToolTip(
+            "Shows CAN manager connection and receiver thread state. "
+            "Does not indicate physical bus health."
+        )
+        self.dashboard_can_health_label.setStyleSheet("""
+            QLabel {
+                color: #9CA3AF;
+                background-color: rgba(156, 163, 175, 20);
+                border: 1px solid rgba(156, 163, 175, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
         activity_rates.addWidget(self.dashboard_bus_load_label)
+        activity_rates.addWidget(self.dashboard_can_health_label)
         activity_rates.addStretch()
 
         activity_layout.addLayout(activity_rates)
