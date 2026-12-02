@@ -72,16 +72,38 @@ class NoFocusDelegate(QStyledItemDelegate):
 class DashboardInteractiveChartView(QChartView):
     def wheelEvent(self, event):
         chart = self.chart()
-        if chart is None:
+        if chart is None or not hasattr(self, "x_axis"):
             super().wheelEvent(event)
             return
 
         delta = event.angleDelta().y()
-        if delta > 0:
-            chart.zoom(1.15)
-        elif delta < 0:
-            chart.zoom(1 / 1.15)
+        if delta == 0:
+            event.accept()
+            return
 
+        axis = self.x_axis
+        old_min = axis.min()
+        old_max = axis.max()
+        span = old_max - old_min
+
+        if span <= 0:
+            event.accept()
+            return
+
+        factor = 0.85 if delta > 0 else 1 / 0.85
+        new_span = max(5.0, min(59.0, span * factor))
+        center = (old_min + old_max) / 2
+        new_min = center - new_span / 2
+        new_max = center + new_span / 2
+
+        if new_min < 0:
+            new_max -= new_min
+            new_min = 0.0
+        if new_max > 59:
+            new_min -= new_max - 59
+            new_max = 59.0
+
+        axis.setRange(max(0.0, new_min), min(59.0, new_max))
         event.accept()
 
     def mouseMoveEvent(self, event):
@@ -110,7 +132,7 @@ class DashboardInteractiveChartView(QChartView):
 
         QToolTip.showText(
             event.globalPosition().toPoint(),
-            f"{seconds_ago}s ago\\nRX: {rx} frames/s\\nTX: {tx} frames/s",
+            f"{seconds_ago} secunde în urmă\nRX: {rx} cadre/s\nTX: {tx} cadre/s",
             self
         )
 
@@ -137,6 +159,8 @@ class DashboardInteractiveChartView(QChartView):
         chart = self.chart()
         if chart is not None:
             chart.zoomReset()
+            if hasattr(self, "x_axis"):
+                self.x_axis.setRange(0, 59)
         event.accept()
 
 
@@ -2042,6 +2066,10 @@ class MainWindow(QMainWindow):
         self.update_dashboard_chart_theme()
         return view
 
+    def reset_dashboard_zoom(self):
+        self.dashboard_x_axis.setRange(0, 59)
+        self.save_dashboard_preferences()
+
     def save_dashboard_preferences(self):
         if not hasattr(self, "dashboard_chart_view"):
             return
@@ -2711,6 +2739,15 @@ class MainWindow(QMainWindow):
             self.dashboard_chart_toggle_button,
             alignment=Qt.AlignmentFlag.AlignRight
         )
+        self.dashboard_reset_zoom_button = QPushButton("Reset zoom")
+        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
+        self.dashboard_reset_zoom_button.clicked.connect(
+            self.reset_dashboard_zoom
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_reset_zoom_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
         activity_heading.addLayout(traffic_controls_layout)
 
         activity_layout.addLayout(activity_heading)
@@ -2806,6 +2843,28 @@ class MainWindow(QMainWindow):
         self.dashboard_chart_view.setMinimumHeight(300)
         activity_layout.addWidget(self.dashboard_chart_view)
         self.restore_dashboard_preferences()
+
+        self.dashboard_zoom_help = QLabel(
+            "ZOOM: folosește rotița mouse-ului pentru apropiere sau "
+            "depărtare pe axa timpului. Trage pe grafic pentru a selecta "
+            "o zonă. Dublu-click sau Reset zoom afișează toate cele "
+            "60 de secunde."
+        )
+        self.dashboard_zoom_help.setWordWrap(True)
+        self.dashboard_zoom_help.setStyleSheet(
+            "color: #9CA3AF; font-size: 11px;"
+        )
+        activity_layout.addWidget(self.dashboard_zoom_help)
+
+        self.dashboard_preferences_label = QLabel(
+            "PREFERINȚE: salvare automată a vizibilității graficului, "
+            "nivelului de zoom și intervalelor comparației RX/TX."
+        )
+        self.dashboard_preferences_label.setWordWrap(True)
+        self.dashboard_preferences_label.setStyleSheet(
+            "color: #9CA3AF; font-size: 11px;"
+        )
+        activity_layout.addWidget(self.dashboard_preferences_label)
 
         layout.addWidget(activity_panel)
 
