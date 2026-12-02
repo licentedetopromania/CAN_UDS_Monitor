@@ -217,6 +217,7 @@ class MainWindow(QMainWindow):
         self.icon_dir = Path(__file__).resolve().parent.parent / "assets" / "icons"
         self.setMinimumSize(950, 650)
 
+        self.dashboard_uds_status = "Not tested"
         self.dashboard_uds_transaction_count = 0
         self.dashboard_uds_positive_count = 0
         self.dashboard_uds_negative_count = 0
@@ -1710,7 +1711,7 @@ class MainWindow(QMainWindow):
         self.system_status_label.setText(
             "Application initialized\n"
             f"{can_status}\n"
-            "UDS: Ready"
+            f"UDS: {self.dashboard_uds_status}"
         )
 
         self.connect_button.setEnabled(not connected)
@@ -3406,6 +3407,11 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_status_label.setText(
             f"Status: {status}"
         )
+        self.dashboard_uds_status = status
+        status_lines = self.system_status_label.text().splitlines()
+        status_lines = [line for line in status_lines if not line.startswith("UDS:")]
+        status_lines.append(f"UDS: {status}")
+        self.system_status_label.setText("\n".join(status_lines))
         self.add_dashboard_uds_history(event)
         self.refresh_dashboard_uds_overview()
 
