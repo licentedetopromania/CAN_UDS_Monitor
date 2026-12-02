@@ -239,7 +239,6 @@ class CANTransmit(QWidget):
         repeat_mode_layout.addWidget(repeat_group)
         self.repeat_status = QLabel("REPEAT STATUS: STOPPED")
         repeat_mode_layout.addWidget(self.repeat_status)
-        repeat_mode_layout.addStretch()
 
         sequence_mode_layout = QVBoxLayout(self.sequence_mode)
         sequence_mode_layout.setSpacing(12)
@@ -480,6 +479,9 @@ class CANTransmit(QWidget):
         self.clear_history_button.setIcon(
             self.load_svg_icon("logs")
         )
+        set_role_svg_icon(
+            self.clear_history_button, "logs", color="#FFFFFF"
+        )
         self.clear_history_button.setIconSize(QSize(16, 16))
         self.clear_history_button.setMinimumHeight(34)
 
@@ -520,21 +522,6 @@ class CANTransmit(QWidget):
     def _apply_transmit_design(self):
         """Polish vizual pentru interfata CAN Transmit; pastreaza tema globala."""
         self.setStyleSheet("""
-            QTabWidget::pane {
-                border: 1px solid palette(mid);
-                border-radius: 9px;
-                top: -1px;
-            }
-            QTabBar::tab {
-                padding: 11px 18px;
-                margin-right: 4px;
-                border: 1px solid palette(mid);
-                border-bottom: none;
-                border-top-left-radius: 7px;
-                border-top-right-radius: 7px;
-                min-width: 105px;
-                font-weight: 700;
-            }
             QGroupBox {
                 border: 1px solid palette(mid);
                 border-radius: 10px;
@@ -592,8 +579,6 @@ class CANTransmit(QWidget):
             }
         """)
 
-        self.transmit_tabs.setDocumentMode(True)
-        self.automatic_modes.setDocumentMode(True)
 
         for table in (self.history_table, self.sequence_table):
             table.setShowGrid(False)
@@ -602,6 +587,32 @@ class CANTransmit(QWidget):
 
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
+
+        # Typography: consistent monospace font from HEX Data.
+        hex_font = self.data_input.font()
+        for widget in (
+            self.repeat_status,
+            self.status_label,
+        ):
+            widget.setFont(hex_font)
+
+        for label in self.findChildren(QLabel):
+            if label.text().strip().startswith("WARNING:"):
+                label.setFont(hex_font)
+
+        # Comfortable inner spacing for all editable fields.
+        self.can_id_input.setTextMargins(16, 0, 16, 0)
+        self.data_input.setTextMargins(16, 0, 16, 0)
+        self.frame_type.setStyleSheet(
+            self.frame_type.styleSheet()
+            + " QComboBox { padding-left: 16px; padding-right: 28px; }"
+        )
+
+        for spin in (self.repeat_interval, self.repeat_count):
+            spin.setStyleSheet(
+                spin.styleSheet()
+                + " QSpinBox { padding-left: 14px; padding-right: 8px; }"
+            )
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
