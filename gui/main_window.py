@@ -1803,7 +1803,7 @@ class MainWindow(QMainWindow):
 
             receiver = self.can_monitor.can_receiver
 
-            if receiver is None or not receiver.isRunning():
+            if receiver is None:
                 raise RuntimeError(
                     "CAN Receiver did not start correctly."
                 )
