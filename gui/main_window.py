@@ -2822,6 +2822,7 @@ class MainWindow(QMainWindow):
     def create_stat_card(self, title, value, icon_name):
         card = QFrame()
         card.setObjectName("statCard")
+        card.setProperty("statType", icon_name)
         card.setMinimumHeight(112)
 
         card_layout = QHBoxLayout(card)
@@ -2830,6 +2831,7 @@ class MainWindow(QMainWindow):
 
         icon_container = QFrame()
         icon_container.setObjectName("statIconContainer")
+        icon_container.setProperty("statType", icon_name)
         icon_container.setFixedSize(52, 52)
 
         icon_layout = QVBoxLayout(icon_container)
@@ -4042,6 +4044,29 @@ class MainWindow(QMainWindow):
 
             QFrame#statCard:hover {{
                 border-color: {COLORS['panel_header']};
+            }}
+
+            QFrame#statCard[statType="receive"] {{
+                border-left: 4px solid #3B82F6;
+            }}
+            QFrame#statCard[statType="transmit"] {{
+                border-left: 4px solid #22C55E;
+            }}
+            QFrame#statCard[statType="error"] {{
+                border-left: 4px solid #F59E0B;
+            }}
+
+            QFrame#statIconContainer[statType="receive"] {{
+                background-color: rgba(59, 130, 246, 28);
+                border: 1px solid rgba(59, 130, 246, 110);
+            }}
+            QFrame#statIconContainer[statType="transmit"] {{
+                background-color: rgba(34, 197, 94, 28);
+                border: 1px solid rgba(34, 197, 94, 110);
+            }}
+            QFrame#statIconContainer[statType="error"] {{
+                background-color: rgba(245, 158, 11, 28);
+                border: 1px solid rgba(245, 158, 11, 110);
             }}
 
             QFrame#statIconContainer {{
