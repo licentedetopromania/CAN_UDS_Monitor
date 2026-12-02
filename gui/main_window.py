@@ -2613,7 +2613,26 @@ class MainWindow(QMainWindow):
             self.animate_dashboard_value(label)
         self.errors_app_comm_value.setText(str(app_comm))
         self.errors_can_frames_value.setText(str(can_errors))
-        self.errors_total_value.setText(str(app_comm + can_errors))
+
+        total_errors = app_comm + can_errors
+        self.errors_total_value.setText(str(total_errors))
+
+        severity_color = (
+            "#22C55E" if total_errors == 0 else "#EF4444"
+        )
+        self.errors_total_value.setStyleSheet(
+            f"color: {severity_color}; "
+            "font-size: 29px; font-weight: 700; padding: 0;"
+        )
+        self.errors_total_value.setToolTip(
+            "No errors reported."
+            if total_errors == 0
+            else (
+                f"{total_errors} total errors: "
+                f"{app_comm} application/communication, "
+                f"{can_errors} CAN error frames."
+            )
+        )
 
     def create_dashboard(self):
         scroll = QScrollArea()
