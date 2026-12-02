@@ -520,66 +520,96 @@ class CANTransmit(QWidget):
 
 
     def _apply_transmit_design(self):
-        """Polish vizual pentru interfata CAN Transmit; pastreaza tema globala."""
-        self.setStyleSheet("""
-            QGroupBox {
-                border: 1px solid palette(mid);
-                border-radius: 10px;
-                margin-top: 13px;
-                padding: 15px 10px 10px 10px;
-                font-weight: 700;
-            }
-            QGroupBox::title {
-                subcontrol-origin: margin;
-                left: 12px;
-                padding: 0 6px;
-            }
-            QLineEdit, QComboBox, QSpinBox {
-                min-height: 38px;
-                padding: 4px 11px;
-                border: 1px solid palette(mid);
+        """Consistent typography, field spacing and role-colored icons."""
+        from PySide6.QtGui import QFont, QPalette
+
+        # Use exactly the HEX Data typography throughout the requested UI.
+        hex_font = QFont(self.data_input.font())
+        hex_font.setFamily("Menlo")
+        hex_font.setPointSize(14)
+
+        for widget in (
+            self.can_id_input,
+            self.frame_type,
+            self.data_input,
+            self.repeat_status,
+            self.sequence_status,
+            self.status_label,
+        ):
+            widget.setFont(hex_font)
+
+        # Warning label uses the same HEX Data font.
+        for label in self.findChildren(QLabel):
+            if label.text().strip().startswith("WARNING:"):
+                label.setFont(hex_font)
+
+        # Real content margins, not only widget outer margins.
+        self.can_id_input.setTextMargins(18, 0, 18, 0)
+        self.data_input.setTextMargins(18, 0, 18, 0)
+
+        field_style = """
+            QLineEdit {
+                padding: 8px 18px;
+                min-height: 42px;
                 border-radius: 7px;
-                font-size: 13px;
             }
-            QPushButton {
-                min-height: 34px;
-                padding: 5px 15px;
+        """
+        self.can_id_input.setStyleSheet(field_style)
+        self.data_input.setStyleSheet(field_style)
+
+        self.frame_type.setStyleSheet("""
+            QComboBox {
+                padding: 8px 34px 8px 18px;
+                min-height: 42px;
                 border-radius: 7px;
-                font-weight: 600;
             }
-            QTableWidget {
-                border: 1px solid palette(mid);
-                border-radius: 8px;
-                alternate-background-color: palette(alternate-base);
-                selection-background-color: palette(highlight);
-                selection-color: palette(highlighted-text);
-                padding: 3px;
-            }
-            QHeaderView::section {
-                padding: 9px 7px;
+            QComboBox::drop-down {
+                width: 28px;
+                subcontrol-origin: padding;
+                subcontrol-position: top right;
                 border: none;
-                border-bottom: 1px solid palette(mid);
-                font-weight: 700;
             }
-            QProgressBar {
-                min-height: 17px;
-                border: 1px solid palette(mid);
-                border-radius: 7px;
-                text-align: center;
-                font-weight: 600;
-            }
-            QProgressBar::chunk {
-                border-radius: 6px;
-            }
-            QLabel#transmitStatus {
-                padding: 10px 14px;
-                border: 1px solid palette(mid);
-                border-radius: 8px;
-                font-weight: 600;
+            QComboBox QAbstractItemView {
+                padding: 5px;
             }
         """)
 
+        spin_style = """
+            QSpinBox {
+                padding: 7px 30px 7px 16px;
+                min-height: 38px;
+                border-radius: 7px;
+            }
+            QSpinBox::up-button,
+            QSpinBox::down-button {
+                width: 22px;
+                subcontrol-origin: border;
+            }
+        """
+        self.repeat_interval.setStyleSheet(spin_style)
+        self.repeat_count.setStyleSheet(spin_style)
 
+        # Consistent spacing around status and warning.
+        self.repeat_status.setContentsMargins(8, 5, 8, 5)
+        self.sequence_status.setContentsMargins(8, 5, 8, 5)
+        self.status_label.setContentsMargins(12, 8, 12, 8)
+
+        # Recolor each role icon to the actual Qt ButtonText palette color.
+        icon_buttons = (
+            (self.transmit_button, "transmit"),
+            (self.repeat_start_button, "transmit"),
+            (self.clear_history_button, "logs"),
+        )
+
+        for button, icon_name in icon_buttons:
+            text_color = button.palette().color(
+                QPalette.ColorRole.ButtonText
+            ).name()
+            set_role_svg_icon(
+                button, icon_name, color=text_color
+            )
+
+        # Preserve table presentation.
         for table in (self.history_table, self.sequence_table):
             table.setShowGrid(False)
             table.setAlternatingRowColors(True)
@@ -587,32 +617,6 @@ class CANTransmit(QWidget):
 
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
-
-        # Typography: consistent monospace font from HEX Data.
-        hex_font = self.data_input.font()
-        for widget in (
-            self.repeat_status,
-            self.status_label,
-        ):
-            widget.setFont(hex_font)
-
-        for label in self.findChildren(QLabel):
-            if label.text().strip().startswith("WARNING:"):
-                label.setFont(hex_font)
-
-        # Comfortable inner spacing for all editable fields.
-        self.can_id_input.setTextMargins(16, 0, 16, 0)
-        self.data_input.setTextMargins(16, 0, 16, 0)
-        self.frame_type.setStyleSheet(
-            self.frame_type.styleSheet()
-            + " QComboBox { padding-left: 16px; padding-right: 28px; }"
-        )
-
-        for spin in (self.repeat_interval, self.repeat_count):
-            spin.setStyleSheet(
-                spin.styleSheet()
-                + " QSpinBox { padding-left: 14px; padding-right: 8px; }"
-            )
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
