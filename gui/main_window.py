@@ -3336,6 +3336,26 @@ class MainWindow(QMainWindow):
         self.dashboard_b_to.setRange(0, 58)
         self.dashboard_b_to.setValue(0)
         self.dashboard_b_to.setSuffix(" s ago")
+        # DASHBOARD INTERVAL FIELD STYLING
+        for widget in (
+            self.dashboard_a_from,
+            self.dashboard_a_to,
+            self.dashboard_b_from,
+            self.dashboard_b_to,
+        ):
+            widget.setMinimumHeight(38)
+            widget.setStyleSheet("""
+                QSpinBox {
+                    font-family: Menlo, monospace;
+                    font-size: 14px;
+                }
+            """)
+            widget.lineEdit().setTextMargins(12, 0, 12, 0)
+            widget.lineEdit().setAlignment(
+                Qt.AlignmentFlag.AlignLeft
+                | Qt.AlignmentFlag.AlignVCenter
+            )
+
         comparison_layout.addWidget(self.dashboard_b_from)
         comparison_layout.addWidget(QLabel("to"))
         comparison_layout.addWidget(self.dashboard_b_to)
