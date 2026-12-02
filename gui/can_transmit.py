@@ -620,10 +620,9 @@ class CANTransmit(QWidget):
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
         self.status_label.setContentsMargins(12, 8, 12, 8)
 
-        # Recolor each role icon to the actual Qt ButtonText palette color.
+        # Recolor role icons to the actual Qt ButtonText palette color.
         icon_buttons = (
             (self.transmit_button, "transmit"),
-            (self.repeat_start_button, "transmit"),
             (self.clear_history_button, "logs"),
         )
 
@@ -634,6 +633,11 @@ class CANTransmit(QWidget):
             set_role_svg_icon(
                 button, icon_name, color=text_color
             )
+
+        # Start Repeat: black SVG on the green success button.
+        set_role_svg_icon(
+            self.repeat_start_button, "transmit", color="#000000"
+        )
 
 
         # Apply HEX Data font and internal spacing to numeric editors too.
