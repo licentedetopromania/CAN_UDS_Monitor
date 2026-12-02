@@ -2110,20 +2110,29 @@ class MainWindow(QMainWindow):
         self.update_dashboard_theme()
 
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(14, 18, 18, 18)
+        layout.setContentsMargins(18, 18, 18, 18)
         layout.setSpacing(16)
 
         # Dashboard heading
         heading_layout = QVBoxLayout()
+        heading_layout.setContentsMargins(0, 0, 0, 0)
         heading_layout.setSpacing(2)
 
         heading = QLabel("Dashboard")
+        heading.setAlignment(
+            Qt.AlignmentFlag.AlignLeft
+            | Qt.AlignmentFlag.AlignVCenter
+        )
         heading.setObjectName("dashboardTitle")
         heading.setStyleSheet(
             "font-size: 23px; font-weight: 700; padding: 2px 0;"
         )
 
         subtitle = QLabel("Real-time CAN bus monitoring and system overview")
+        subtitle.setAlignment(
+            Qt.AlignmentFlag.AlignLeft
+            | Qt.AlignmentFlag.AlignVCenter
+        )
         subtitle.setObjectName("dashboardSubtitle")
         subtitle.setStyleSheet("font-size: 11px;")
 
