@@ -3304,25 +3304,45 @@ class MainWindow(QMainWindow):
 
 
     def refresh_dashboard_uds_overview(self):
-        """Refresh UDS overview from live application state."""
+        """Refresh UDS overview using live CAN and ECU data."""
         if not hasattr(self, "dashboard_uds_ecu_status_label"):
             return
 
         connected = bool(self.can_manager.connected)
-        responded = (
-            getattr(self.uds_diagnostics, "last_ecu_response_at", None)
-            is not None
+
+        # ECU status expires when no response has been received recently.
+        last_response = getattr(
+            self.uds_diagnostics,
+            "last_ecu_response_at",
+            None
         )
+        timeout = float(getattr(
+            self.uds_diagnostics,
+            "ECU_RESPONSE_TIMEOUT_SECONDS",
+            5.0
+        ))
 
         if not connected:
             ecu_status = "Disconnected"
-        elif responded:
-            ecu_status = "Connected — ECU response observed"
-        else:
+        elif last_response is None:
             ecu_status = "CAN connected — waiting for ECU response"
+        else:
+            elapsed = max(
+                0.0,
+                time.monotonic() - last_response
+            )
+            if elapsed <= timeout:
+                ecu_status = (
+                    f"ECU responding — last response {elapsed:.1f}s ago"
+                )
+            else:
+                ecu_status = (
+                    f"No recent ECU response — {elapsed:.1f}s ago"
+                )
 
         self.dashboard_uds_ecu_status_label.setText(ecu_status)
 
+        # Active diagnostic session.
         session = self.uds_diagnostics.active_session
         session_names = {
             0x01: "Default (0x01)",
@@ -3333,30 +3353,62 @@ class MainWindow(QMainWindow):
             session_names.get(session, "Unknown")
         )
 
+        # VIN from the existing UDS diagnostics interface.
         vin_label = getattr(
-            self.uds_diagnostics, "ecu_vin_value_label", None
+            self.uds_diagnostics,
+            "ecu_vin_value_label",
+            None
         )
-        vin_text = vin_label.text() if vin_label is not None else ""
+        vin_text = vin_label.text().strip() if vin_label else ""
+
         if vin_text.startswith("VIN:"):
             vin_text = vin_text[4:].strip()
+
         self.dashboard_uds_vin_label.setText(
             vin_text if vin_text and vin_text != "--" else "Not read"
         )
 
-        dtc_table = getattr(self.uds_diagnostics, "dtc_table", None)
+        # DTC status byte is column 1, not column 2.
+        # Count each status bit independently.
+        dtc_table = getattr(
+            self.uds_diagnostics,
+            "dtc_table",
+            None
+        )
+
         if dtc_table is not None:
-            counts = {"Active": 0, "Pending": 0, "Confirmed": 0}
+            active = 0
+            pending = 0
+            confirmed = 0
+
             for row in range(dtc_table.rowCount()):
-                item = dtc_table.item(row, 2)
-                if item is not None and item.text() in counts:
-                    counts[item.text()] += 1
+                item = dtc_table.item(row, 1)
+                if item is None:
+                    continue
+
+                try:
+                    status = int(
+                        item.text().strip(),
+                        16
+                    )
+                except (ValueError, TypeError):
+                    continue
+
+                if status & 0x01:
+                    active += 1
+                if status & 0x04:
+                    pending += 1
+                if status & 0x08:
+                    confirmed += 1
+
             self.dashboard_uds_dtc_label.setText(
                 f"Total: {dtc_table.rowCount()} | "
-                f"Active: {counts['Active']} | "
-                f"Pending: {counts['Pending']} | "
-                f"Confirmed: {counts['Confirmed']}"
+                f"Active: {active} | "
+                f"Pending: {pending} | "
+                f"Confirmed: {confirmed}"
             )
 
+        # Live CAN counters.
         self.dashboard_uds_rx_count_label.setText(
             f"{self.can_monitor.received_count:,} frames"
         )
@@ -3364,9 +3416,12 @@ class MainWindow(QMainWindow):
             f"{self.transmitted_count:,} frames"
         )
 
+        # Dashboard actions follow the CAN connection state.
         for action in ("vin", "dtc", "tester", "clear"):
             button = getattr(
-                self, f"dashboard_uds_{action}_button", None
+                self,
+                f"dashboard_uds_{action}_button",
+                None
             )
             if button is not None:
                 button.setEnabled(connected)
