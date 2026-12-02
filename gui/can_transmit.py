@@ -544,12 +544,12 @@ class CANTransmit(QWidget):
                 label.setFont(hex_font)
 
         # Real content margins, not only widget outer margins.
-        self.can_id_input.setTextMargins(18, 0, 18, 0)
-        self.data_input.setTextMargins(18, 0, 18, 0)
+        self.can_id_input.setTextMargins(6, 0, 6, 0)
+        self.data_input.setTextMargins(6, 0, 6, 0)
 
         field_style = """
             QLineEdit {
-                padding: 8px 18px;
+                padding: 5px 7px;
                 min-height: 42px;
                 border-radius: 7px;
             }
@@ -622,8 +622,8 @@ class CANTransmit(QWidget):
                 QSpinBox, QDoubleSpinBox {
                     font-family: Menlo;
                     font-size: 14pt;
-                    padding-left: 18px;
-                    padding-right: 30px;
+                    padding-left: 7px;
+                    padding-right: 24px;
                     padding-top: 6px;
                     padding-bottom: 6px;
                     min-height: 42px;
@@ -636,13 +636,13 @@ class CANTransmit(QWidget):
             line_edit = editor.findChild(QLineEdit)
             if line_edit is not None:
                 line_edit.setFont(hex_font)
-                line_edit.setTextMargins(8, 0, 8, 0)
+                line_edit.setTextMargins(0, 0, 0, 0)
                 line_edit.setStyleSheet("""
                     QLineEdit {
                         font-family: Menlo;
                         font-size: 14pt;
-                        padding-left: 8px;
-                        padding-right: 8px;
+                        padding-left: 0px;
+                        padding-right: 0px;
                         border: none;
                         background: transparent;
                     }
@@ -651,15 +651,31 @@ class CANTransmit(QWidget):
         # Apply the same typography to every remaining editable field.
         for editor in self.findChildren(QLineEdit):
             editor.setFont(hex_font)
-            editor.setTextMargins(18, 0, 18, 0)
+            editor.setTextMargins(6, 0, 6, 0)
             editor.setStyleSheet("""
                 QLineEdit {
                     font-family: Menlo;
                     font-size: 14pt;
-                    padding: 7px 18px;
+                    padding: 5px 6px;
                     min-height: 42px;
                 }
             """)
+
+
+        self.sequence_loop_checkbox.setAutoFillBackground(False)
+        self.sequence_loop_checkbox.setStyleSheet("""
+            QCheckBox {
+                background-color: transparent;
+                border: none;
+                padding: 2px 0px;
+                spacing: 7px;
+            }
+            QCheckBox::indicator {
+                background-color: transparent;
+                width: 16px;
+                height: 16px;
+            }
+        """)
 
         # Preserve table presentation.
         for table in (self.history_table, self.sequence_table):
