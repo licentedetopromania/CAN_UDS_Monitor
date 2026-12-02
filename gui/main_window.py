@@ -2118,8 +2118,10 @@ class MainWindow(QMainWindow):
         heading_layout.setSpacing(2)
 
         heading = QLabel("Dashboard")
-        heading.setObjectName("sectionTitle")
-        heading.setStyleSheet("font-size: 23px; font-weight: 700; padding: 2px 0;")
+        heading.setObjectName("dashboardTitle")
+        heading.setStyleSheet(
+            "font-size: 23px; font-weight: 700; padding: 2px 0;"
+        )
 
         subtitle = QLabel("Real-time CAN bus monitoring and system overview")
         subtitle.setObjectName("dashboardSubtitle")
@@ -2572,10 +2574,21 @@ class MainWindow(QMainWindow):
                 border-radius: 12px;
             }}
 
+            QLabel#dashboardTitle {{
+                color: {colors['text']};
+                font-size: 23px;
+                font-weight: 700;
+                padding: 2px 0;
+                background: transparent;
+                border: none;
+            }}
+
             QLabel#dashboardSubtitle {{
-                color: {colors['muted']};
+                color: {colors['text']};
                 font-size: 11px;
                 padding: 0px;
+                background: transparent;
+                border: none;
             }}
 
             QLabel#dashboardSectionTitle {{
