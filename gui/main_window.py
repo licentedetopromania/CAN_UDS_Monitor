@@ -2336,17 +2336,52 @@ class MainWindow(QMainWindow):
                 )
 
         traffic_active = (rx_delta + tx_delta) > 0
+        connected = bool(
+            getattr(self.can_manager, "connected", False)
+        )
+        receiver = getattr(self.can_monitor, "can_receiver", None)
+        receiver_running = (
+            receiver is not None and receiver.isRunning()
+        )
 
-        if traffic_active:
-            self.dashboard_traffic_status.setText("● TRAFFIC ACTIVE")
-            self.dashboard_traffic_status.setStyleSheet(
-                "color: #22C55E; font-size: 12px; font-weight: 700;"
-            )
+        if not connected:
+            status = "DISCONNECTED"
+            color = "#EF4444"
+            background = "rgba(239, 68, 68, 20)"
+            border = "rgba(239, 68, 68, 90)"
+        elif not receiver_running:
+            status = "RECEIVER STOPPED"
+            color = "#F59E0B"
+            background = "rgba(245, 158, 11, 20)"
+            border = "rgba(245, 158, 11, 90)"
+        elif self.can_monitor.is_paused:
+            status = "MONITOR PAUSED"
+            color = "#F59E0B"
+            background = "rgba(245, 158, 11, 20)"
+            border = "rgba(245, 158, 11, 90)"
+        elif traffic_active:
+            status = "TRAFFIC ACTIVE"
+            color = "#22C55E"
+            background = "rgba(34, 197, 94, 20)"
+            border = "rgba(34, 197, 94, 90)"
         else:
-            self.dashboard_traffic_status.setText("● NO TRAFFIC")
-            self.dashboard_traffic_status.setStyleSheet(
-                "color: #9CA3AF; font-size: 12px; font-weight: 700;"
-            )
+            status = "NO TRAFFIC"
+            color = "#9CA3AF"
+            background = "rgba(156, 163, 175, 20)"
+            border = "rgba(156, 163, 175, 90)"
+
+        self.dashboard_traffic_status.setText(f"● {status}")
+        self.dashboard_traffic_status.setStyleSheet(f"""
+            QLabel {{
+                color: {color};
+                background-color: {background};
+                border: 1px solid {border};
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }}
+        """)
 
     def refresh_dashboard_can_health(self):
         connected = bool(getattr(self.can_manager, "connected", False))
@@ -3117,13 +3152,25 @@ class MainWindow(QMainWindow):
         activity_title = QLabel("CAN Bus Activity")
         activity_title.setObjectName("dashboardSectionTitle")
 
-        self.dashboard_traffic_status = QLabel("● NO TRAFFIC")
+        self.dashboard_traffic_status = QLabel("● DISCONNECTED")
         self.dashboard_traffic_status.setObjectName(
             "dashboardTrafficStatus"
         )
-        self.dashboard_traffic_status.setStyleSheet(
-            "color: #9CA3AF; font-size: 12px; font-weight: 700;"
+        self.dashboard_traffic_status.setToolTip(
+            "CAN activity state. MONITOR PAUSED means CAN reception "
+            "continues, but frames are not added to the monitor table."
         )
+        self.dashboard_traffic_status.setStyleSheet("""
+            QLabel {
+                color: #EF4444;
+                background-color: rgba(239, 68, 68, 20);
+                border: 1px solid rgba(239, 68, 68, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
 
         activity_heading.addWidget(activity_title)
         activity_heading.addStretch()
