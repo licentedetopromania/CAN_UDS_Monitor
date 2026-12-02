@@ -5287,6 +5287,15 @@ class MainWindow(QMainWindow):
                 border-radius: 9px;
             }}
 
+            QLabel#statTitle {{
+                color: {COLORS['muted']};
+                font-size: 12px;
+                font-weight: 700;
+                padding: 0px;
+                background: transparent;
+                border: none;
+            }}
+
             QFrame#statCard {{
                 border-radius: 12px;
             }}
