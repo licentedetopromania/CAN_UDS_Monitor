@@ -514,6 +514,94 @@ class CANTransmit(QWidget):
 
         history_layout.addWidget(self.history_table, 1)
         self.history_layout.addWidget(history_group, 1)
+        self._apply_transmit_design()
+
+
+    def _apply_transmit_design(self):
+        """Polish vizual pentru interfata CAN Transmit; pastreaza tema globala."""
+        self.setStyleSheet("""
+            QTabWidget::pane {
+                border: 1px solid palette(mid);
+                border-radius: 9px;
+                top: -1px;
+            }
+            QTabBar::tab {
+                padding: 11px 18px;
+                margin-right: 4px;
+                border: 1px solid palette(mid);
+                border-bottom: none;
+                border-top-left-radius: 7px;
+                border-top-right-radius: 7px;
+                min-width: 105px;
+                font-weight: 700;
+            }
+            QGroupBox {
+                border: 1px solid palette(mid);
+                border-radius: 10px;
+                margin-top: 13px;
+                padding: 15px 10px 10px 10px;
+                font-weight: 700;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 12px;
+                padding: 0 6px;
+            }
+            QLineEdit, QComboBox, QSpinBox {
+                min-height: 38px;
+                padding: 4px 11px;
+                border: 1px solid palette(mid);
+                border-radius: 7px;
+                font-size: 13px;
+            }
+            QPushButton {
+                min-height: 34px;
+                padding: 5px 15px;
+                border-radius: 7px;
+                font-weight: 600;
+            }
+            QTableWidget {
+                border: 1px solid palette(mid);
+                border-radius: 8px;
+                alternate-background-color: palette(alternate-base);
+                selection-background-color: palette(highlight);
+                selection-color: palette(highlighted-text);
+                padding: 3px;
+            }
+            QHeaderView::section {
+                padding: 9px 7px;
+                border: none;
+                border-bottom: 1px solid palette(mid);
+                font-weight: 700;
+            }
+            QProgressBar {
+                min-height: 17px;
+                border: 1px solid palette(mid);
+                border-radius: 7px;
+                text-align: center;
+                font-weight: 600;
+            }
+            QProgressBar::chunk {
+                border-radius: 6px;
+            }
+            QLabel#transmitStatus {
+                padding: 10px 14px;
+                border: 1px solid palette(mid);
+                border-radius: 8px;
+                font-weight: 600;
+            }
+        """)
+
+        self.transmit_tabs.setDocumentMode(True)
+        self.automatic_modes.setDocumentMode(True)
+
+        for table in (self.history_table, self.sequence_table):
+            table.setShowGrid(False)
+            table.setAlternatingRowColors(True)
+            table.verticalHeader().setDefaultSectionSize(38)
+
+        self.history_table.horizontalHeader().setHighlightSections(False)
+        self.sequence_table.horizontalHeader().setHighlightSections(False)
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
