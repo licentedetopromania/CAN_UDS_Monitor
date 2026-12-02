@@ -2110,7 +2110,7 @@ class MainWindow(QMainWindow):
         self.update_dashboard_theme()
 
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setContentsMargins(14, 18, 18, 18)
         layout.setSpacing(16)
 
         # Dashboard heading
