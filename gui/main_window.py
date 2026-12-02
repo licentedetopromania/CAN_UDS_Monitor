@@ -4,7 +4,7 @@ import platform
 import json
 import can
 
-from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize
+from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis
@@ -32,6 +32,8 @@ from PySide6.QtWidgets import (
     QStyledItemDelegate,
     QStyle,
     QStyleOptionViewItem,
+    QGraphicsLineItem,
+    QToolTip,
 )
 
 from config.settings import (
@@ -79,6 +81,55 @@ class DashboardInteractiveChartView(QChartView):
             chart.zoom(1 / 1.15)
 
         event.accept()
+
+    def mouseMoveEvent(self, event):
+        chart = self.chart()
+        if chart is None or not hasattr(self, "sample_provider"):
+            super().mouseMoveEvent(event)
+            return
+
+        chart_pos = chart.mapFromScene(
+            self.mapToScene(event.position().toPoint())
+        )
+        value = chart.mapToValue(
+            chart_pos, self.rx_series
+        )
+        index = int(round(value.x()))
+
+        rx_samples, tx_samples = self.sample_provider()
+        if not rx_samples or not tx_samples:
+            super().mouseMoveEvent(event)
+            return
+
+        index = max(0, min(index, min(len(rx_samples), len(tx_samples)) - 1))
+        rx = rx_samples[index]
+        tx = tx_samples[index]
+        seconds_ago = len(rx_samples) - 1 - index
+
+        QToolTip.showText(
+            event.globalPosition().toPoint(),
+            f"{seconds_ago}s ago\\nRX: {rx} frames/s\\nTX: {tx} frames/s",
+            self
+        )
+
+        plot = chart.plotArea()
+        x_min = self.x_axis.min()
+        x_max = self.x_axis.max()
+        if x_max > x_min:
+            x = plot.left() + (
+                (index - x_min) / (x_max - x_min)
+            ) * plot.width()
+            self.crosshair.setLine(
+                x, plot.top(), x, plot.bottom()
+            )
+            self.crosshair.show()
+
+        super().mouseMoveEvent(event)
+
+    def leaveEvent(self, event):
+        self.crosshair.hide()
+        QToolTip.hideText()
+        super().leaveEvent(event)
 
     def mouseDoubleClickEvent(self, event):
         chart = self.chart()
@@ -1957,6 +2008,16 @@ class MainWindow(QMainWindow):
         view = DashboardInteractiveChartView(self.dashboard_chart)
         view.setRubberBand(QChartView.RubberBand.RectangleRubberBand)
         view.setRenderHint(QPainter.RenderHint.Antialiasing)
+        view.rx_series = self.dashboard_rx_series
+        view.x_axis = self.dashboard_x_axis
+        view.sample_provider = lambda: (
+            self.dashboard_rx_samples,
+            self.dashboard_tx_samples
+        )
+        view.crosshair = QGraphicsLineItem(self.dashboard_chart)
+        view.crosshair.setPen(QPen(QColor("#9CA3AF"), 1, Qt.PenStyle.DashLine))
+        view.crosshair.setZValue(1000)
+        view.crosshair.hide()
         view.setMinimumHeight(310)
 
         self.update_dashboard_chart_theme()
