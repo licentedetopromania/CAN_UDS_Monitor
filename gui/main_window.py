@@ -2070,7 +2070,7 @@ class MainWindow(QMainWindow):
 
         if can_fd_enabled:
             self.dashboard_bus_load_label.setText(
-                "BUS LOAD  N/A  ·  CAN FD"
+                "ESTIMATED BUS LOAD  N/A  ·  CAN FD"
             )
         else:
             if interface == "virtual":
@@ -2081,13 +2081,15 @@ class MainWindow(QMainWindow):
 
             if not bitrate or bitrate <= 0:
                 self.dashboard_bus_load_label.setText(
-                    "BUS LOAD  N/A  ·  BITRATE UNKNOWN"
+                    "ESTIMATED BUS LOAD  N/A  ·  BITRATE UNKNOWN"
                 )
             else:
                 estimated_bits = rx_bits_delta + tx_bits_delta
                 load_percent = estimated_bits / float(bitrate) * 100
+                bitrate_label = f"{bitrate / 1000:g} kbps"
                 self.dashboard_bus_load_label.setText(
-                    f"BUS LOAD  {load_percent:.3f}%  ·  {mode_label}"
+                    f"ESTIMATED BUS LOAD  {load_percent:.3f}%  ·  "
+                    f"{bitrate_label}  ·  {mode_label}"
                 )
 
         traffic_active = (rx_delta + tx_delta) > 0
@@ -2349,7 +2351,12 @@ class MainWindow(QMainWindow):
 
         self.dashboard_rx_rate_label = QLabel("RX   0 frames/s   |   0 total")
         self.dashboard_tx_rate_label = QLabel("TX   0 frames/s   |   0 total")
-        self.dashboard_bus_load_label = QLabel("BUS LOAD  N/A")
+        self.dashboard_bus_load_label = QLabel("ESTIMATED BUS LOAD  N/A")
+        self.dashboard_bus_load_label.setToolTip(
+            "Approximate CAN bus utilization based on estimated frame bits "
+            "over a one-second interval. This is not a hardware measurement. "
+            "CAN FD data-phase timing and bit stuffing are not included."
+        )
         self.dashboard_bus_load_label.setStyleSheet("""
             QLabel {
                 color: #F0A44B;
