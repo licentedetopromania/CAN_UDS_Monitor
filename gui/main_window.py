@@ -1938,6 +1938,13 @@ class MainWindow(QMainWindow):
         self.update_dashboard_chart_theme()
         return view
 
+    def toggle_dashboard_chart(self):
+        chart_hidden = self.dashboard_chart_view.isHidden()
+        self.dashboard_chart_view.setVisible(chart_hidden)
+        self.dashboard_chart_toggle_button.setText(
+            "Hide chart" if chart_hidden else "Show chart"
+        )
+
     def update_dashboard_chart_theme(self):
         if not hasattr(self, "dashboard_chart"):
             return
@@ -2341,7 +2348,45 @@ class MainWindow(QMainWindow):
 
         activity_heading.addWidget(activity_title)
         activity_heading.addStretch()
-        activity_heading.addWidget(self.dashboard_traffic_status)
+
+        traffic_controls_layout = QVBoxLayout()
+        traffic_controls_layout.setContentsMargins(0, 0, 0, 0)
+        traffic_controls_layout.setSpacing(4)
+        traffic_controls_layout.addWidget(
+            self.dashboard_traffic_status,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+
+        self.dashboard_chart_toggle_button = QPushButton("Hide chart")
+        self.dashboard_chart_toggle_button.setFixedSize(100, 26)
+        self.dashboard_chart_toggle_button.setToolTip(
+            "Collapse or expand the CAN Bus Activity chart"
+        )
+        self.dashboard_chart_toggle_button.setStyleSheet("""
+            QPushButton {
+                color: white;
+                background-color: #0F766E;
+                border: 1px solid #115E59;
+                border-radius: 6px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background-color: #0D9488;
+            }
+            QPushButton:pressed {
+                background-color: #115E59;
+            }
+        """)
+        self.dashboard_chart_toggle_button.clicked.connect(
+            self.toggle_dashboard_chart
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_chart_toggle_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+        activity_heading.addLayout(traffic_controls_layout)
 
         activity_layout.addLayout(activity_heading)
 
