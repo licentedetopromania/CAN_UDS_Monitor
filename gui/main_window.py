@@ -3519,7 +3519,7 @@ class MainWindow(QMainWindow):
         elif response.get("positive"):
             result = "PASS"
         else:
-            result = "NEGATIVE RESPONSE"
+            result = "FAIL"
 
         elapsed = float(event.get("response_time_ms") or 0.0)
 
@@ -3545,7 +3545,7 @@ class MainWindow(QMainWindow):
             if column == 2:
                 status_styles = {
                     "PASS": ("#16A34A", "#FFFFFF"),
-                    "NEGATIVE RESPONSE": ("#D97706", "#FFFFFF"),
+                    "FAIL": ("#D97706", "#FFFFFF"),
                     "TIMEOUT / ERROR": ("#DC2626", "#FFFFFF"),
                 }
                 foreground, background = status_styles.get(
