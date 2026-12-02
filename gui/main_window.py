@@ -65,6 +65,28 @@ class NoFocusDelegate(QStyledItemDelegate):
         super().paint(painter, option, index)
 
 
+class DashboardInteractiveChartView(QChartView):
+    def wheelEvent(self, event):
+        chart = self.chart()
+        if chart is None:
+            super().wheelEvent(event)
+            return
+
+        delta = event.angleDelta().y()
+        if delta > 0:
+            chart.zoom(1.15)
+        elif delta < 0:
+            chart.zoom(1 / 1.15)
+
+        event.accept()
+
+    def mouseDoubleClickEvent(self, event):
+        chart = self.chart()
+        if chart is not None:
+            chart.zoomReset()
+        event.accept()
+
+
 class MainWindow(QMainWindow):
 
     def __init__(self):
@@ -1932,7 +1954,8 @@ class MainWindow(QMainWindow):
         self.dashboard_tx_series.attachAxis(self.dashboard_x_axis)
         self.dashboard_tx_series.attachAxis(self.dashboard_y_axis)
 
-        view = QChartView(self.dashboard_chart)
+        view = DashboardInteractiveChartView(self.dashboard_chart)
+        view.setRubberBand(QChartView.RubberBand.RectangleRubberBand)
         view.setRenderHint(QPainter.RenderHint.Antialiasing)
         view.setMinimumHeight(310)
 
