@@ -2685,7 +2685,7 @@ class MainWindow(QMainWindow):
 
         # Three equal dashboard statistic cards.
         summary_layout = QHBoxLayout()
-        summary_layout.setSpacing(14)
+        summary_layout.setSpacing(16)
 
         self.frames_card = self.create_stat_card(
             "Received Frames", "0", "receive"
@@ -3010,7 +3010,7 @@ class MainWindow(QMainWindow):
         # Extended UDS Dashboard
 
         overview_row = QHBoxLayout()
-        overview_row.setSpacing(14)
+        overview_row.setSpacing(16)
 
         overview_fields = [
             ("ECU STATUS", "dashboard_uds_ecu_status_label", "Disconnected"),
@@ -3425,7 +3425,7 @@ class MainWindow(QMainWindow):
 
         # System and ECU information
         bottom_layout = QHBoxLayout()
-        bottom_layout.setSpacing(14)
+        bottom_layout.setSpacing(16)
 
         system_panel = self.create_info_panel(
             "System Status",
