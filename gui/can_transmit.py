@@ -632,8 +632,18 @@ class CANTransmit(QWidget):
         set_role_svg_icon(
             self.repeat_start_button, "transmit", color="#000000"
         )
+        # Clear History SVG follows the active application theme.
+        theme_colors = getattr(self.window(), "theme_colors", {})
+        is_light_theme = (
+            theme_colors.get("background", "").lower() == "#eef2f7"
+        )
+        clear_history_icon_color = (
+            "#FFFFFF" if is_light_theme else "#000000"
+        )
         set_role_svg_icon(
-            self.clear_history_button, "logs", color="#000000"
+            self.clear_history_button,
+            "logs",
+            color=clear_history_icon_color,
         )
 
 
