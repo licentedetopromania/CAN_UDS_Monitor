@@ -2491,7 +2491,7 @@ class MainWindow(QMainWindow):
             if column == 0:
                 item.setData(Qt.ItemDataRole.UserRole, received_at)
 
-            if column in (1, 3):
+            if column in (0, 1, 3):
                 item.setFont(QFont("Menlo", 10))
 
             if column in (1, 2, 4):
