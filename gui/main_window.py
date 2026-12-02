@@ -3359,7 +3359,7 @@ class MainWindow(QMainWindow):
             "System Status",
             "Application initialized\n"
             "CAN interface: Not connected\n"
-            "UDS: Ready",
+            f"UDS: {self.dashboard_uds_status}",
         )
 
         self.system_status_label = system_panel.findChild(
