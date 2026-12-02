@@ -1914,6 +1914,7 @@ class MainWindow(QMainWindow):
 
         self.dashboard_y_axis = QValueAxis()
         self.dashboard_y_axis.setRange(0, 5)
+        self.dashboard_y_axis.setTickCount(6)
         self.dashboard_y_axis.setLabelFormat("%d")
         self.dashboard_y_axis.setTitleText("Frames / second")
 
@@ -1973,7 +1974,13 @@ class MainWindow(QMainWindow):
             axis.setLabelsColor(QColor(text_color))
             axis.setTitleBrush(QBrush(QColor(text_color)))
             axis.setLinePenColor(QColor(colors["secondary"]))
-            axis.setGridLineColor(QColor(colors["secondary"]))
+            grid_pen = QPen(QColor(colors["secondary"]))
+            grid_pen.setStyle(Qt.PenStyle.DotLine)
+            grid_pen.setWidthF(1.0)
+            grid_color = grid_pen.color()
+            grid_color.setAlpha(110)
+            grid_pen.setColor(grid_color)
+            axis.setGridLinePen(grid_pen)
 
         # Restore original RX/TX series colors
         self.dashboard_rx_series.setPen(
@@ -2060,7 +2067,9 @@ class MainWindow(QMainWindow):
             self.dashboard_rx_samples + self.dashboard_tx_samples,
             default=0
         )
-        self.dashboard_y_axis.setRange(0, max(5, peak + 1))
+        self.dashboard_y_axis.setRange(
+            0, max(5, ((peak + 5) // 5) * 5)
+        )
 
         self.dashboard_rx_rate_label.setText(
             f"RX   {rx_delta} frames/s   |   {rx_current} total"
