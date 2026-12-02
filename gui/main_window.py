@@ -408,9 +408,15 @@ class MainWindow(QMainWindow):
             "Bitrate: —"
         )
 
+        self.can_fd_label = QLabel("CAN FD: N/A")
+        self.can_fd_label.setToolTip(
+            "CAN FD configuration requested for the active connection"
+        )
+
         connection_layout.addWidget(self.interface_label)
         connection_layout.addWidget(self.channel_label)
         connection_layout.addWidget(self.bitrate_label)
+        connection_layout.addWidget(self.can_fd_label)
         connection_layout.addStretch()
 
         main_layout.addWidget(connection_bar)
@@ -1540,6 +1546,19 @@ class MainWindow(QMainWindow):
             self.interface_label.setText("Interface: Not configured")
             self.channel_label.setText("Channel: —")
             self.bitrate_label.setText("Bitrate: —")
+
+        if not connected or str(
+            getattr(self.can_manager, "interface", "") or ""
+        ).lower() == "virtual":
+            self.can_fd_label.setText("CAN FD: N/A")
+        else:
+            fd_enabled = bool(
+                getattr(self.can_manager, "can_fd_enabled", False)
+            )
+            self.can_fd_label.setText(
+                "CAN FD: ENABLED" if fd_enabled
+                else "CAN FD: DISABLED"
+            )
 
         interface = self.can_manager.interface or "virtual"
         channel = self.can_manager.channel or "can_test"
