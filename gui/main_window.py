@@ -2740,7 +2740,20 @@ class MainWindow(QMainWindow):
             alignment=Qt.AlignmentFlag.AlignRight
         )
         self.dashboard_reset_zoom_button = QPushButton("Reset zoom")
-        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
+        self.dashboard_reset_zoom_button.setFixedSize(124, 30)
+        self.dashboard_reset_zoom_button.setStyleSheet("""
+            QPushButton {
+                color: white;
+                background-color: #2563EB;
+                border: 1px solid #1D4ED8;
+                border-radius: 6px;
+                padding: 4px 10px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover { background-color: #1D4ED8; }
+            QPushButton:pressed { background-color: #1E40AF; }
+        """)
         self.dashboard_reset_zoom_button.clicked.connect(
             self.reset_dashboard_zoom
         )
@@ -2844,27 +2857,15 @@ class MainWindow(QMainWindow):
         activity_layout.addWidget(self.dashboard_chart_view)
         self.restore_dashboard_preferences()
 
-        self.dashboard_zoom_help = QLabel(
-            "ZOOM: folosește rotița mouse-ului pentru apropiere sau "
-            "depărtare pe axa timpului. Trage pe grafic pentru a selecta "
-            "o zonă. Dublu-click sau Reset zoom afișează toate cele "
-            "60 de secunde."
+        self.dashboard_help_label = QLabel(
+            "Rotița apropie, tragerea selectează, dublu-click revine la 60 s; "
+            "setările se salvează automat."
         )
-        self.dashboard_zoom_help.setWordWrap(True)
-        self.dashboard_zoom_help.setStyleSheet(
+        self.dashboard_help_label.setWordWrap(True)
+        self.dashboard_help_label.setStyleSheet(
             "color: #9CA3AF; font-size: 11px;"
         )
-        activity_layout.addWidget(self.dashboard_zoom_help)
-
-        self.dashboard_preferences_label = QLabel(
-            "PREFERINȚE: salvare automată a vizibilității graficului, "
-            "nivelului de zoom și intervalelor comparației RX/TX."
-        )
-        self.dashboard_preferences_label.setWordWrap(True)
-        self.dashboard_preferences_label.setStyleSheet(
-            "color: #9CA3AF; font-size: 11px;"
-        )
-        activity_layout.addWidget(self.dashboard_preferences_label)
+        activity_layout.addWidget(self.dashboard_help_label)
 
         layout.addWidget(activity_panel)
 
