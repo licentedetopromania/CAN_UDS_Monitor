@@ -620,23 +620,20 @@ class CANTransmit(QWidget):
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
         self.status_label.setContentsMargins(12, 8, 12, 8)
 
-        # Recolor role icons to the actual Qt ButtonText palette color.
-        icon_buttons = (
-            (self.transmit_button, "transmit"),
-            (self.clear_history_button, "logs"),
+        # Recolor standard icons using the Qt ButtonText palette.
+        text_color = self.transmit_button.palette().color(
+            QPalette.ColorRole.ButtonText
+        ).name()
+        set_role_svg_icon(
+            self.transmit_button, "transmit", color=text_color
         )
 
-        for button, icon_name in icon_buttons:
-            text_color = button.palette().color(
-                QPalette.ColorRole.ButtonText
-            ).name()
-            set_role_svg_icon(
-                button, icon_name, color=text_color
-            )
-
-        # Start Repeat: black SVG on the green success button.
+        # Green success buttons: black text and black SVG icons.
         set_role_svg_icon(
             self.repeat_start_button, "transmit", color="#000000"
+        )
+        set_role_svg_icon(
+            self.clear_history_button, "logs", color="#000000"
         )
 
 
