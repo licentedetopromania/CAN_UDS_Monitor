@@ -224,6 +224,7 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_response_times = []
 
         self.setup_ui()
+        self.refresh_dashboard_uds_overview()
         self.uds_diagnostics.uds_transaction_completed.connect(
             self.update_dashboard_uds_monitor
         )
@@ -245,6 +246,12 @@ class MainWindow(QMainWindow):
             self.update_dashboard_activity
         )
         self.dashboard_activity_timer.start()
+        self.dashboard_uds_overview_timer = QTimer(self)
+        self.dashboard_uds_overview_timer.setInterval(1000)
+        self.dashboard_uds_overview_timer.timeout.connect(
+            self.refresh_dashboard_uds_overview
+        )
+        self.dashboard_uds_overview_timer.start()
 
         self.theme_timer = QTimer(self)
         self.theme_timer.setInterval(60000)
@@ -527,11 +534,6 @@ class MainWindow(QMainWindow):
         self.tabs.setElideMode(Qt.TextElideMode.ElideNone)
         self.tabs.setIconSize(QSize(16, 16))
 
-        self.tabs.addTab(
-            self.create_dashboard(),
-            self.get_icon("dashboard"),
-            "Dashboard"
-        )
 
         self.can_monitor = CANMonitor(
             receiver_callback=self.can_manager.set_receiver
@@ -550,6 +552,12 @@ class MainWindow(QMainWindow):
             lambda message: self.add_dashboard_traffic(message, "RX")
         )
 
+
+        self.tabs.addTab(
+            self.create_dashboard(),
+            self.get_icon("dashboard"),
+            "Dashboard"
+        )
         self.tabs.addTab(
             self.can_monitor,
             self.get_icon("monitor"),
@@ -3005,6 +3013,87 @@ class MainWindow(QMainWindow):
 
         content_layout.addLayout(left_column, 5)
         content_layout.addLayout(right_column, 6)
+
+        # Extended UDS Dashboard
+        overview_title = QLabel("ECU Diagnostic Overview")
+        overview_title.setObjectName("dashboardSectionTitle")
+        uds_layout.addWidget(overview_title)
+
+        overview_row = QHBoxLayout()
+        overview_row.setSpacing(14)
+
+        overview_fields = [
+            ("ECU STATUS", "dashboard_uds_ecu_status_label", "Disconnected"),
+            ("DIAGNOSTIC SESSION", "dashboard_uds_session_label", "Unknown"),
+            ("VIN", "dashboard_uds_vin_label", "Not read"),
+            ("DTC SUMMARY", "dashboard_uds_dtc_label", "Not read"),
+            ("CAN RX", "dashboard_uds_rx_count_label", "0 frames"),
+            ("CAN TX", "dashboard_uds_tx_count_label", "0 frames"),
+        ]
+
+        for caption, attribute, initial in overview_fields:
+            field = QVBoxLayout()
+            heading = QLabel(caption)
+            heading.setStyleSheet(
+                "font-size: 10px; font-weight: 700; color: #9CA3AF;"
+            )
+            value = QLabel(initial)
+            value.setWordWrap(True)
+            value.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+            value.setMinimumWidth(0)
+            value.setStyleSheet("font-size: 12px; font-weight: 600;")
+            setattr(self, attribute, value)
+            field.addWidget(heading)
+            field.addWidget(value)
+            overview_row.addLayout(field, 1)
+
+        uds_layout.addLayout(overview_row)
+
+        actions_title = QLabel("Quick UDS Actions")
+        actions_title.setObjectName("dashboardSectionTitle")
+        uds_layout.addWidget(actions_title)
+
+        actions_row = QHBoxLayout()
+        for caption, action in (
+            ("Read VIN", "vin"),
+            ("Read DTC", "dtc"),
+            ("Tester Present", "tester"),
+            ("Clear DTC", "clear"),
+        ):
+            button = QPushButton(caption)
+            button.clicked.connect(
+                lambda checked=False, selected=action:
+                    self.run_dashboard_uds_action(selected)
+            )
+            setattr(self, f"dashboard_uds_{action}_button", button)
+            actions_row.addWidget(button)
+
+        actions_row.addStretch()
+        uds_layout.addLayout(actions_row)
+
+        history_title = QLabel("Recent UDS Operations")
+        history_title.setObjectName("dashboardSectionTitle")
+        uds_layout.addWidget(history_title)
+
+        self.dashboard_uds_history_table = QTableWidget(0, 4)
+        self.dashboard_uds_history_table.setHorizontalHeaderLabels([
+            "Time", "Operation", "Result", "Response Time"
+        ])
+        self.dashboard_uds_history_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self.dashboard_uds_history_table.verticalHeader().setVisible(False)
+        self.dashboard_uds_history_table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+        self.dashboard_uds_history_table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+        self.dashboard_uds_history_table.setMaximumHeight(230)
+        uds_layout.addWidget(self.dashboard_uds_history_table)
+
         uds_layout.addLayout(content_layout)
 
         layout.addWidget(uds_panel)
@@ -3186,6 +3275,152 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_status_label.setText(
             f"Status: {status}"
         )
+        self.add_dashboard_uds_history(event)
+        self.refresh_dashboard_uds_overview()
+
+
+    def refresh_dashboard_uds_overview(self):
+        """Refresh UDS overview from live application state."""
+        if not hasattr(self, "dashboard_uds_ecu_status_label"):
+            return
+
+        connected = bool(self.can_manager.connected)
+        responded = (
+            getattr(self.uds_diagnostics, "last_ecu_response_at", None)
+            is not None
+        )
+
+        if not connected:
+            ecu_status = "Disconnected"
+        elif responded:
+            ecu_status = "Connected — ECU response observed"
+        else:
+            ecu_status = "CAN connected — waiting for ECU response"
+
+        self.dashboard_uds_ecu_status_label.setText(ecu_status)
+
+        session = self.uds_diagnostics.active_session
+        session_names = {
+            0x01: "Default (0x01)",
+            0x02: "Programming (0x02)",
+            0x03: "Extended (0x03)",
+        }
+        self.dashboard_uds_session_label.setText(
+            session_names.get(session, "Unknown")
+        )
+
+        vin_label = getattr(
+            self.uds_diagnostics, "ecu_vin_value_label", None
+        )
+        vin_text = vin_label.text() if vin_label is not None else ""
+        if vin_text.startswith("VIN:"):
+            vin_text = vin_text[4:].strip()
+        self.dashboard_uds_vin_label.setText(
+            vin_text if vin_text and vin_text != "--" else "Not read"
+        )
+
+        dtc_table = getattr(self.uds_diagnostics, "dtc_table", None)
+        if dtc_table is not None:
+            counts = {"Active": 0, "Pending": 0, "Confirmed": 0}
+            for row in range(dtc_table.rowCount()):
+                item = dtc_table.item(row, 2)
+                if item is not None and item.text() in counts:
+                    counts[item.text()] += 1
+            self.dashboard_uds_dtc_label.setText(
+                f"Total: {dtc_table.rowCount()} | "
+                f"Active: {counts['Active']} | "
+                f"Pending: {counts['Pending']} | "
+                f"Confirmed: {counts['Confirmed']}"
+            )
+
+        self.dashboard_uds_rx_count_label.setText(
+            f"{self.can_monitor.received_count:,} frames"
+        )
+        self.dashboard_uds_tx_count_label.setText(
+            f"{self.transmitted_count:,} frames"
+        )
+
+        for action in ("vin", "dtc", "tester", "clear"):
+            button = getattr(
+                self, f"dashboard_uds_{action}_button", None
+            )
+            if button is not None:
+                button.setEnabled(connected)
+
+    def run_dashboard_uds_action(self, action):
+        """Use existing UDS diagnostic methods from the Dashboard."""
+        if not self.can_manager.connected:
+            QMessageBox.warning(
+                self, "UDS Diagnostics",
+                "Connect to CAN before running a UDS operation."
+            )
+            return
+
+        try:
+            if action == "vin":
+                self.uds_diagnostics.read_did(0xF190, "Read VIN")
+            elif action == "dtc":
+                self.uds_diagnostics.read_dtcs()
+            elif action == "tester":
+                self.uds_diagnostics.tester_present()
+            elif action == "clear":
+                self.uds_diagnostics.clear_dtcs()
+        except Exception as error:
+            QMessageBox.warning(
+                self, "UDS Operation Error", str(error)
+            )
+        finally:
+            self.refresh_dashboard_uds_overview()
+
+    def add_dashboard_uds_history(self, event):
+        """Record the latest real UDS transaction."""
+        table = getattr(self, "dashboard_uds_history_table", None)
+        if table is None:
+            return
+
+        request = bytes(event.get("request") or b"")
+        response = event.get("response")
+
+        service_names = {
+            0x10: "Diagnostic Session Control",
+            0x14: "Clear Diagnostic Information",
+            0x19: "Read DTC Information",
+            0x22: "Read Data By Identifier",
+            0x27: "Security Access",
+            0x3E: "Tester Present",
+        }
+
+        operation = (
+            service_names.get(
+                request[0], f"UDS Service 0x{request[0]:02X}"
+            )
+            if request else "Unknown operation"
+        )
+
+        if response is None:
+            result = "TIMEOUT / ERROR"
+        elif response.get("positive"):
+            result = "PASS"
+        else:
+            result = "NEGATIVE RESPONSE"
+
+        elapsed = float(event.get("response_time_ms") or 0.0)
+
+        if table.rowCount() >= 10:
+            table.removeRow(0)
+
+        row = table.rowCount()
+        table.insertRow(row)
+        values = (
+            time.strftime("%H:%M:%S"),
+            operation,
+            result,
+            f"{elapsed:.2f} ms",
+        )
+        for column, value in enumerate(values):
+            table.setItem(row, column, QTableWidgetItem(value))
+
+        table.scrollToBottom()
 
     def update_dashboard_uds_chart_theme(self):
         """Aplică tema curentă graficului UDS."""
