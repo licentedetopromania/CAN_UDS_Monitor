@@ -5,7 +5,7 @@ import json
 import can
 
 from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize
-from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen
+from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis
 from PySide6.QtWidgets import (
@@ -2131,16 +2131,40 @@ class MainWindow(QMainWindow):
         row = table.rowCount()
         table.insertRow(row)
 
+        can_id = (
+            f"0x{message.arbitration_id:08X}"
+            if message.is_extended_id
+            else f"0x{message.arbitration_id:03X}"
+        )
+
         values = [
             f"{message.timestamp:.3f}",
-            f"{message.arbitration_id:08X}",
+            can_id,
             str(message.dlc),
             message.data.hex(" ").upper(),
             direction,
         ]
 
         for column, value in enumerate(values):
-            table.setItem(row, column, QTableWidgetItem(value))
+            item = QTableWidgetItem(value)
+
+            if column in (1, 3):
+                item.setFont(QFont("Menlo", 10))
+
+            if column in (1, 2, 4):
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            if column == 4:
+                if direction == "RX":
+                    item.setForeground(QBrush(QColor("#3B82F6")))
+                    item.setBackground(QBrush(QColor(59, 130, 246, 24)))
+                else:
+                    item.setForeground(QBrush(QColor("#22C55E")))
+                    item.setBackground(QBrush(QColor(34, 197, 94, 24)))
+
+                item.setFont(QFont("Arial", 10, QFont.Weight.Bold))
+
+            table.setItem(row, column, item)
 
         table.scrollToBottom()
 
@@ -2605,10 +2629,19 @@ class MainWindow(QMainWindow):
         )
         self.traffic_table.verticalHeader().setVisible(False)
         self.traffic_table.setAlternatingRowColors(True)
+        self.traffic_table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+        self.traffic_table.setSelectionMode(
+            QTableWidget.SelectionMode.SingleSelection
+        )
+        self.traffic_table.setShowGrid(False)
         self.traffic_table.setEditTriggers(
             QTableWidget.EditTrigger.NoEditTriggers
         )
         self.traffic_table.setMinimumHeight(230)
+        self.traffic_table.verticalHeader().setDefaultSectionSize(32)
+        self.traffic_table.horizontalHeader().setMinimumHeight(34)
 
         traffic_layout.addWidget(self.traffic_table)
         layout.addWidget(traffic_panel)
