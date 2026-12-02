@@ -2119,9 +2119,11 @@ class MainWindow(QMainWindow):
 
         heading = QLabel("Dashboard")
         heading.setObjectName("sectionTitle")
+        heading.setStyleSheet("font-size: 23px; font-weight: 700; padding: 2px 0;")
 
         subtitle = QLabel("Real-time CAN bus monitoring and system overview")
         subtitle.setObjectName("dashboardSubtitle")
+        subtitle.setStyleSheet("font-size: 11px;")
 
         heading_layout.addWidget(heading)
         heading_layout.addWidget(subtitle)
@@ -3110,6 +3112,37 @@ class MainWindow(QMainWindow):
 
     def apply_styles(self):
         COLORS = self.theme_colors
+        is_light_theme = (
+            COLORS["background"].lower() == "#eef2f7"
+        )
+        warning_role_styles = ""
+        if is_light_theme:
+            warning_role_styles = """
+                QPushButton[canRole="warning"] {
+                    background-color: #B96B12;
+                    color: #FFFFFF;
+                    border: 1px solid #B96B12;
+                }
+                QPushButton[canRole="warning"]:hover:!disabled {
+                    background-color: #9C570B;
+                    color: #FFFFFF;
+                    border-color: #9C570B;
+                }
+                QPushButton[canRole="warning"]:pressed {
+                    background-color: #804608;
+                    color: #FFFFFF;
+                    border-color: #804608;
+                }
+                QPushButton[canRole="warning"]:disabled {
+                    background-color: #D8C2AA;
+                    color: #FFFFFF;
+                    border-color: #D8C2AA;
+                }
+                QPushButton[canRole="warning"]:focus {
+                    border: 2px solid #6B3D0A;
+                }
+            """
+
         uds_success_text = (
             "#102033" if COLORS["success"].lower() == "#4ade80"
             else "#ffffff"
@@ -3270,6 +3303,8 @@ class MainWindow(QMainWindow):
             QPushButton:focus {{
                 border: 1px solid {COLORS['panel_header']};
             }}
+
+            {warning_role_styles}
 
             QLineEdit {{
                 background-color: {COLORS['header']};
