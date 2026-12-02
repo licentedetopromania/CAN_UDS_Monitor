@@ -2103,15 +2103,16 @@ class MainWindow(QMainWindow):
         self.refresh_dashboard_error_breakdown()
 
     def refresh_dashboard_error_breakdown(self):
-        if not hasattr(self, "errors_card"):
+        if not hasattr(self, "errors_app_comm_value"):
             return
 
-        self.errors_card.value_label.setText(
-            f"APP/COMM: {self.errors_count}\n"
-            f"CAN ERROR FRAMES: {self.can_error_frames_count}\n"
-            f"UDS ERRORS: {self.dashboard_uds_error_count}"
+        self.errors_app_comm_value.setText(str(self.errors_count))
+        self.errors_can_frames_value.setText(
+            str(self.can_error_frames_count)
         )
-
+        self.errors_uds_value.setText(
+            str(self.dashboard_uds_error_count)
+        )
 
     def create_dashboard(self):
         scroll = QScrollArea()
@@ -2168,20 +2169,55 @@ class MainWindow(QMainWindow):
         self.transmitted_card = self.create_stat_card(
             "Transmitted Frames", "0", "transmit"
         )
-        self.errors_card = self.create_stat_card(
-            "Error Breakdown",
-            "APP/COMM: 0\nCAN ERROR FRAMES: 0\nUDS ERRORS: 0",
-            "error"
-        )
-        self.errors_card.value_label.setWordWrap(True)
-        self.errors_card.value_label.setStyleSheet(
-            "font-size: 11px; font-weight: 700; padding: 0;"
-        )
-
         summary_layout.addWidget(self.frames_card)
         summary_layout.addWidget(self.transmitted_card)
-        summary_layout.addWidget(self.errors_card)
         layout.addLayout(summary_layout)
+
+        # Full-width Error Breakdown panel.
+        self.errors_card = QFrame()
+        self.errors_card.setObjectName("statCard")
+
+        errors_layout = QVBoxLayout(self.errors_card)
+        errors_layout.setContentsMargins(18, 14, 18, 14)
+        errors_layout.setSpacing(12)
+
+        errors_title = QLabel("Error Breakdown")
+        errors_title.setObjectName("dashboardSectionTitle")
+        errors_layout.addWidget(errors_title)
+
+        errors_metrics = QHBoxLayout()
+        errors_metrics.setSpacing(24)
+
+        error_metrics = (
+            ("APP/COMM", "errors_app_comm_value", self.errors_count),
+            ("CAN ERROR FRAMES", "errors_can_frames_value",
+             self.can_error_frames_count),
+            ("UDS ERRORS", "errors_uds_value",
+             self.dashboard_uds_error_count),
+        )
+
+        for label_text, attribute_name, initial_value in error_metrics:
+            metric_layout = QVBoxLayout()
+            metric_layout.setSpacing(5)
+
+            metric_title = QLabel(label_text)
+            metric_title.setStyleSheet(
+                "font-size: 11px; font-weight: 600; padding: 0;"
+            )
+
+            metric_value = QLabel(str(initial_value))
+            metric_value.setStyleSheet(
+                "font-size: 24px; font-weight: 700; padding: 0;"
+                "color: #F59E0B;"
+            )
+
+            setattr(self, attribute_name, metric_value)
+            metric_layout.addWidget(metric_title)
+            metric_layout.addWidget(metric_value)
+            errors_metrics.addLayout(metric_layout, 1)
+
+        errors_layout.addLayout(errors_metrics)
+        layout.addWidget(self.errors_card)
 
         # CAN Bus Activity section
         activity_panel = QFrame()
