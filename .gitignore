@@ -74,3 +74,4 @@ backups/
 *.blf
 *.mf4
 *.log
+/CAN_UDS_Monitor/
