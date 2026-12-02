@@ -2740,15 +2740,15 @@ class MainWindow(QMainWindow):
             alignment=Qt.AlignmentFlag.AlignRight
         )
         self.dashboard_reset_zoom_button = QPushButton("Reset zoom")
-        self.dashboard_reset_zoom_button.setFixedSize(124, 30)
+        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
         self.dashboard_reset_zoom_button.setStyleSheet("""
             QPushButton {
                 color: white;
                 background-color: #2563EB;
                 border: 1px solid #1D4ED8;
                 border-radius: 6px;
-                padding: 4px 10px;
-                font-size: 11px;
+                padding: 1px 3px;
+                font-size: 10px;
                 font-weight: 600;
             }
             QPushButton:hover { background-color: #1D4ED8; }
