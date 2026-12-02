@@ -77,8 +77,10 @@ class CANTransmit(QWidget):
     def add_section_header(self, layout, title, icon_name):
         header = QWidget()
         header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(2, 2, 2, 8)
+        header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(10)
+        header.setFixedHeight(30)
+        header.setContentsMargins(0, 0, 0, 0)
 
         icon_label = QLabel()
         icon_label.setFixedSize(24, 24)
@@ -189,13 +191,15 @@ class CANTransmit(QWidget):
         self.sequence_mode = QWidget()
 
         repeat_mode_layout = QVBoxLayout(self.repeat_mode)
+        repeat_mode_layout.setContentsMargins(0, 0, 0, 0)
         repeat_mode_layout.setSpacing(12)
         self.add_section_header(
-            repeat_mode_layout, "REPEAT FRAME", "transmit"
+            repeat_mode_layout, "REPEAT SETTINGS", "transmit"
         )
 
-        repeat_group = QGroupBox("PERIODIC FRAME TRANSMISSION")
+        repeat_group = QGroupBox()
         repeat_layout = QVBoxLayout(repeat_group)
+        repeat_layout.setContentsMargins(16, 8, 16, 16)
         repeat_info = QLabel(
             "Repeats the frame configured in MANUAL TRANSMIT."
         )
@@ -241,13 +245,15 @@ class CANTransmit(QWidget):
         repeat_mode_layout.addWidget(self.repeat_status)
 
         sequence_mode_layout = QVBoxLayout(self.sequence_mode)
+        sequence_mode_layout.setContentsMargins(0, 0, 0, 0)
         sequence_mode_layout.setSpacing(12)
         self.add_section_header(
-            sequence_mode_layout, "FRAME SEQUENCE", "logs"
+            sequence_mode_layout, "SEQUENCE CONFIGURATION", "logs"
         )
 
-        sequence_group = QGroupBox("CAN FRAME SEQUENCE")
+        sequence_group = QGroupBox()
         sequence_layout = QVBoxLayout(sequence_group)
+        sequence_layout.setContentsMargins(16, 8, 16, 16)
         sequence_note = QLabel(
             "Add frames using the values in MANUAL TRANSMIT. "
             "Each frame has its own delay."
@@ -296,6 +302,14 @@ class CANTransmit(QWidget):
 
         sequence_run = QHBoxLayout()
         self.sequence_loop_checkbox = QCheckBox("Loop continuously")
+        self.sequence_loop_checkbox.setObjectName("sequenceLoopCheckbox")
+        self.sequence_loop_checkbox.setCheckable(True)
+        self.sequence_loop_checkbox.setTristate(False)
+        self.sequence_loop_checkbox.setEnabled(True)
+        self.sequence_loop_checkbox.setStyleSheet("")
+        self.sequence_loop_checkbox.setAttribute(
+            Qt.WidgetAttribute.WA_TransparentForMouseEvents, False
+        )
         sequence_run.addWidget(self.sequence_loop_checkbox)
         sequence_run.addStretch()
 
@@ -366,9 +380,16 @@ class CANTransmit(QWidget):
         self.tx_stats_timer.start(1000)
 
         # FRAME CONFIGURATION
-        transmit_group = QGroupBox("  FRAME CONFIGURATION  ")
+        self.manual_layout.setContentsMargins(0, 0, 0, 0)
+        self.manual_layout.setSpacing(12)
+        self.add_section_header(
+            self.manual_layout,
+            "FRAME CONFIGURATION",
+            "transmit"
+        )
+        transmit_group = QGroupBox()
         transmit_layout = QGridLayout(transmit_group)
-        transmit_layout.setContentsMargins(16, 22, 16, 16)
+        transmit_layout.setContentsMargins(16, 8, 16, 16)
         transmit_layout.setHorizontalSpacing(16)
         transmit_layout.setVerticalSpacing(8)
 
@@ -459,7 +480,12 @@ class CANTransmit(QWidget):
         self.manual_layout.addWidget(self.status_label)
 
         # TRANSMISSION HISTORY
-        history_group = QGroupBox("  TRANSMISSION HISTORY  ")
+        self.add_section_header(
+            self.history_layout,
+            "TRANSMISSION HISTORY",
+            "logs"
+        )
+        history_group = QGroupBox()
         history_layout = QVBoxLayout(history_group)
         history_layout.setContentsMargins(12, 18, 12, 12)
         history_layout.setSpacing(10)
@@ -663,19 +689,37 @@ class CANTransmit(QWidget):
 
 
         self.sequence_loop_checkbox.setAutoFillBackground(False)
+        self.sequence_loop_checkbox.setAttribute(
+            Qt.WidgetAttribute.WA_StyledBackground, False
+        )
         self.sequence_loop_checkbox.setStyleSheet("""
             QCheckBox {
                 background-color: transparent;
                 border: none;
+                spacing: 8px;
                 padding: 2px 0px;
-                spacing: 7px;
             }
             QCheckBox::indicator {
-                background-color: transparent;
                 width: 16px;
                 height: 16px;
+                border: 1px solid #94A3B8;
+                border-radius: 3px;
+                background-color: transparent;
+            }
+            QCheckBox::indicator:hover {
+                border: 1px solid #3B82F6;
+            }
+            QCheckBox::indicator:checked {
+                background-color: #2563EB;
+                border: 1px solid #2563EB;
             }
         """)
+        self.sequence_loop_checkbox.setEnabled(True)
+        self.sequence_loop_checkbox.setCheckable(True)
+        self.sequence_loop_checkbox.setTristate(False)
+        self.sequence_loop_checkbox.setAttribute(
+            Qt.WidgetAttribute.WA_TransparentForMouseEvents, False
+        )
 
         # Preserve table presentation.
         for table in (self.history_table, self.sequence_table):
