@@ -2,6 +2,7 @@
 from pathlib import Path
 import platform
 import json
+import time
 import can
 
 from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF
@@ -207,6 +208,8 @@ class MainWindow(QMainWindow):
         self._dashboard_tx_last = self.transmitted_count
         self.dashboard_rx_samples = [0] * 60
         self.dashboard_tx_samples = [0] * 60
+        self.dashboard_sample_windows = [None] * 60
+        self._dashboard_last_sample_time = time.time()
 
         self._dashboard_rx_bits_last = self.can_monitor.bus_load_rx_bits
         self._dashboard_tx_bits_last = self.dashboard_tx_bits
@@ -2012,6 +2015,9 @@ class MainWindow(QMainWindow):
         self.dashboard_tx_series.attachAxis(self.dashboard_y_axis)
         self.dashboard_peak_series.attachAxis(self.dashboard_x_axis)
         self.dashboard_peak_series.attachAxis(self.dashboard_y_axis)
+        self.dashboard_peak_series.clicked.connect(
+            self.select_dashboard_peak_frames
+        )
 
         view = DashboardInteractiveChartView(self.dashboard_chart)
         view.setRubberBand(QChartView.RubberBand.RectangleRubberBand)
@@ -2140,11 +2146,16 @@ class MainWindow(QMainWindow):
 
         self.dashboard_last_activity_label.setText(activity_text)
 
+        sample_end = time.time()
+        sample_start = self._dashboard_last_sample_time
+        self._dashboard_last_sample_time = sample_end
         self.dashboard_rx_samples.append(rx_delta)
         self.dashboard_tx_samples.append(tx_delta)
+        self.dashboard_sample_windows.append((sample_start, sample_end))
 
         self.dashboard_rx_samples = self.dashboard_rx_samples[-60:]
         self.dashboard_tx_samples = self.dashboard_tx_samples[-60:]
+        self.dashboard_sample_windows = self.dashboard_sample_windows[-60:]
 
         self.dashboard_rx_series.clear()
         self.dashboard_tx_series.clear()
@@ -2257,8 +2268,11 @@ class MainWindow(QMainWindow):
             direction,
         ]
 
+        received_at = time.time()
         for column, value in enumerate(values):
             item = QTableWidgetItem(value)
+            if column == 0:
+                item.setData(Qt.ItemDataRole.UserRole, received_at)
 
             if column in (1, 3):
                 item.setFont(QFont("Menlo", 10))
@@ -2279,6 +2293,41 @@ class MainWindow(QMainWindow):
             table.setItem(row, column, item)
 
         table.scrollToBottom()
+
+    def select_dashboard_peak_frames(self, point):
+        index = int(round(point.x()))
+        if not 0 <= index < len(self.dashboard_sample_windows):
+            return
+
+        window = self.dashboard_sample_windows[index]
+        if window is None:
+            return
+
+        start_time, end_time = window
+        table = self.traffic_table
+        table.clearSelection()
+        table.setSelectionMode(
+            QTableWidget.SelectionMode.MultiSelection
+        )
+        selected_rows = []
+        for row in range(table.rowCount()):
+            item = table.item(row, 0)
+            if item is None:
+                continue
+            received_at = item.data(Qt.ItemDataRole.UserRole)
+            if received_at is not None and start_time <= received_at <= end_time:
+                table.selectRow(row)
+                selected_rows.append(row)
+
+        if selected_rows:
+            table.scrollToItem(table.item(selected_rows[0], 0))
+            self.dashboard_last_activity_label.setText(
+                f"Peak selected: {len(selected_rows)} CAN frames"
+            )
+        else:
+            self.dashboard_last_activity_label.setText(
+                "Peak selected: no frames retained in the traffic table"
+            )
 
     def update_dashboard_can_counters(self, received, displayed):
         self.frames_card.value_label.setText(str(received))
