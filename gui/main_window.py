@@ -2739,7 +2739,7 @@ class MainWindow(QMainWindow):
             self.dashboard_chart_toggle_button,
             alignment=Qt.AlignmentFlag.AlignRight
         )
-        self.dashboard_reset_zoom_button = QPushButton("Reset")
+        self.dashboard_reset_zoom_button = QPushButton("Reset view")
         self.dashboard_reset_zoom_button.setFixedSize(100, 26)
         self.dashboard_reset_zoom_button.setStyleSheet("""
                  QPushButton {
