@@ -2477,7 +2477,7 @@ class MainWindow(QMainWindow):
 
         layout = QVBoxLayout(page)
         layout.setContentsMargins(18, 18, 18, 18)
-        layout.setSpacing(16)
+        layout.setSpacing(16)  # dashboard_spacing_v7
 
         # Dashboard heading
         heading_layout = QVBoxLayout()
@@ -2620,8 +2620,8 @@ class MainWindow(QMainWindow):
         activity_panel = QFrame()
         activity_panel.setObjectName("dashboardSection")
         activity_layout = QVBoxLayout(activity_panel)
-        activity_layout.setContentsMargins(16, 14, 16, 12)
-        activity_layout.setSpacing(10)
+        activity_layout.setContentsMargins(16, 14, 16, 14)
+        activity_layout.setSpacing(12)
 
         activity_heading = QHBoxLayout()
 
@@ -2682,7 +2682,7 @@ class MainWindow(QMainWindow):
 
         activity_rates = QHBoxLayout()
         activity_rates.setContentsMargins(0, 0, 0, 0)
-        activity_rates.setSpacing(24)
+        activity_rates.setSpacing(16)
 
         self.dashboard_rx_rate_label = QLabel("RX   0 frames/s   |   0 total")
         self.dashboard_tx_rate_label = QLabel("TX   0 frames/s   |   0 total")
@@ -2779,19 +2779,19 @@ class MainWindow(QMainWindow):
         uds_panel.setObjectName("dashboardSection")
         uds_layout = QVBoxLayout(uds_panel)
         uds_layout.setContentsMargins(16, 14, 16, 14)
-        uds_layout.setSpacing(10)
+        uds_layout.setSpacing(12)
 
         uds_title = QLabel("UDS Diagnostic Monitor")
         uds_title.setObjectName("dashboardSectionTitle")
         uds_layout.addWidget(uds_title)
 
         content_layout = QHBoxLayout()
-        content_layout.setSpacing(20)
+        content_layout.setSpacing(16)
         content_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
         # Left column: last UDS transaction
         left_column = QVBoxLayout()
-        left_column.setSpacing(10)
+        left_column.setSpacing(12)
 
         left_title = QLabel("Last Transaction")
         left_title.setObjectName("dashboardSectionTitle")
@@ -2831,7 +2831,7 @@ class MainWindow(QMainWindow):
 
         # Right column: response time chart and statistics
         right_column = QVBoxLayout()
-        right_column.setSpacing(10)
+        right_column.setSpacing(12)
 
         chart_title = QLabel("Response Time History")
         chart_title.setObjectName("dashboardSectionTitle")
@@ -2918,7 +2918,7 @@ class MainWindow(QMainWindow):
         traffic_panel.setObjectName("dashboardSection")
         traffic_layout = QVBoxLayout(traffic_panel)
         traffic_layout.setContentsMargins(16, 14, 16, 14)
-        traffic_layout.setSpacing(10)
+        traffic_layout.setSpacing(12)
 
         traffic_title = QLabel("Recent CAN Traffic")
         traffic_title.setObjectName("dashboardSectionTitle")
