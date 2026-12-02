@@ -3396,6 +3396,1053 @@ class MainWindow(QMainWindow):
         traffic_title.setObjectName("dashboardSectionTitle")
         traffic_layout.addWidget(traffic_title)
 
+        # Live Last RX Frame panel
+        last_rx_panel = QFrame()
+        last_rx_panel.setObjectName("dashboardSection")
+        last_rx_layout = QHBoxLayout(last_rx_panel)
+        last_rx_layout.setContentsMargins(10, 8, 10, 8)
+        last_rx_layout.setSpacing(18)
+
+        self.last_rx_frame_labels = {}
+        for field_name in ("CAN ID", "DLC", "DATA", "TIMESTAMP"):
+            field_layout = QVBoxLayout()
+            field_layout.setSpacing(4)
+
+            field_title = QLabel(field_name)
+            field_title.setStyleSheet(
+                "color: #9CA3AF; font-size: 10px; font-weight: 700;"
+            )
+
+            field_value = QLabel("—")
+            field_value.setWordWrap(True)
+            field_value.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+            field_value.setStyleSheet(
+                "font-family: Menlo, monospace; "
+                "font-size: 11px; font-weight: 600;"
+            )
+
+            field_layout.addWidget(field_title)
+            field_layout.addWidget(field_value)
+            last_rx_layout.addLayout(field_layout, 1)
+            self.last_rx_frame_labels[field_name] = field_value
+
+        traffic_layout.addWidget(last_rx_panel)
+
+        self.traffic_table = QTableWidget(0, 5)
+        self.traffic_table.setHorizontalHeaderLabels([
+            "Timestamp", "CAN ID", "DLC", "Data", "Direction"
+        ])
+
+        self.traffic_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self.traffic_table.verticalHeader().setVisible(False)
+        self.traffic_table.setAlternatingRowColors(True)
+        self.traffic_table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+        self.traffic_table.setSelectionMode(
+            QTableWidget.SelectionMode.SingleSelection
+        )
+        self.traffic_table.setShowGrid(False)
+        self.traffic_table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+        self.traffic_table.setMinimumHeight(230)
+        self.traffic_table.verticalHeader().setDefaultSectionSize(32)
+        self.traffic_table.horizontalHeader().setMinimumHeight(34)
+
+        traffic_layout.addWidget(self.traffic_table)
+        layout.addWidget(traffic_panel)
+
+        # System and ECU information
+        bottom_layout = QHBoxLayout()
+        bottom_layout.setSpacing(16)
+
+        system_panel = self.create_info_panel(
+            "System Status",
+            "Application initialized\n"
+            "CAN interface: Not connected\n"
+            f"UDS: {self.dashboard_uds_status}",
+        )
+
+        self.system_status_label = system_panel.findChild(
+            QLabel, "panelContent"
+        )
+
+        ecu_panel = self.create_info_panel(
+            "Active ECU",
+            "Address: 0x7E0\n"
+            "Response ID: 0x7E8\n"
+            "Status: ECU Offline",
+        )
+
+        self.dashboard_ecu_status_label = ecu_panel.findChild(
+            QLabel, "panelContent"
+        )
+
+        bottom_layout.addWidget(system_panel)
+        bottom_layout.addWidget(ecu_panel)
+        layout.addLayout(bottom_layout)
+
+        layout.addStretch()
+        scroll.setWidget(page)
+        return scroll
+
+    # --------------------------------------------------
+    def add_dashboard_traffic(self, message, direction):
+        from PySide6.QtWidgets import QTableWidgetItem
+
+        table = self.traffic_table
+        if table.rowCount() >= 1000:
+            table.removeRow(0)
+
+        row = table.rowCount()
+        table.insertRow(row)
+
+        can_id = (
+            f"0x{message.arbitration_id:08X}"
+            if message.is_extended_id
+            else f"0x{message.arbitration_id:03X}"
+        )
+
+        values = [
+            f"{message.timestamp:.3f}",
+            can_id,
+            str(message.dlc),
+            message.data.hex(" ").upper(),
+            direction,
+        ]
+
+        received_at = time.time()
+        for column, value in enumerate(values):
+            item = QTableWidgetItem(value)
+            if column == 0:
+                item.setData(Qt.ItemDataRole.UserRole, received_at)
+
+            if column in (0, 1, 3):
+                item.setFont(QFont("Menlo", 10))
+
+            if column in (1, 2, 4):
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            if column == 4:
+                if direction == "RX":
+                    item.setForeground(QBrush(QColor("#3B82F6")))
+                    item.setBackground(QBrush(QColor(59, 130, 246, 24)))
+                else:
+                    item.setForeground(QBrush(QColor("#22C55E")))
+                    item.setBackground(QBrush(QColor(34, 197, 94, 24)))
+
+                item.setFont(QFont("Arial", 10, QFont.Weight.Bold))
+
+            table.setItem(row, column, item)
+
+        if direction == "RX":
+            from datetime import datetime
+
+            timestamp_text = datetime.fromtimestamp(
+                float(message.timestamp)
+            ).strftime("%H:%M:%S.%f")[:-3]
+
+            self.last_rx_frame_labels["CAN ID"].setText(can_id)
+            self.last_rx_frame_labels["DLC"].setText(str(message.dlc))
+            self.last_rx_frame_labels["DATA"].setText(
+                message.data.hex(" ").upper() or "(empty)"
+            )
+            self.last_rx_frame_labels["TIMESTAMP"].setText(
+                timestamp_text
+            )
+
+        table.scrollToBottom()
+
+    def select_dashboard_peak_frames(self, point):
+        index = int(round(point.x()))
+        if not 0 <= index < len(self.dashboard_sample_windows):
+            return
+
+        window = self.dashboard_sample_windows[index]
+        if window is None:
+            return
+
+        start_time, end_time = window
+        table = self.traffic_table
+        table.clearSelection()
+        table.setSelectionMode(
+            QTableWidget.SelectionMode.MultiSelection
+        )
+        selected_rows = []
+        for row in range(table.rowCount()):
+            item = table.item(row, 0)
+            if item is None:
+                continue
+            received_at = item.data(Qt.ItemDataRole.UserRole)
+            if received_at is not None and start_time <= received_at <= end_time:
+                table.selectRow(row)
+                selected_rows.append(row)
+
+        if selected_rows:
+            table.scrollToItem(table.item(selected_rows[0], 0))
+            self.dashboard_last_activity_label.setText(
+                f"Peak selected: {len(selected_rows)} CAN frames"
+            )
+        else:
+            self.dashboard_last_activity_label.setText(
+                "Peak selected: no frames retained in the traffic table"
+            )
+
+    def animate_dashboard_value(self, label):
+        if not hasattr(self, "_dashboard_value_animations"):
+            self._dashboard_value_animations = {}
+        effect = label.graphicsEffect()
+        if not isinstance(effect, QGraphicsOpacityEffect):
+            effect = QGraphicsOpacityEffect(label)
+            label.setGraphicsEffect(effect)
+        animation = self._dashboard_value_animations.get(label)
+        if animation is None:
+            animation = QPropertyAnimation(
+                effect, b"opacity", self
+            )
+            self._dashboard_value_animations[label] = animation
+        animation.stop()
+        animation.setDuration(180)
+        animation.setStartValue(0.72)
+        animation.setEndValue(1.0)
+        effect.setOpacity(0.72)
+        animation.start()
+
+    def update_dashboard_can_counters(self, received, displayed):
+        self.animate_dashboard_value(self.frames_card.value_label)
+        self.frames_card.value_label.setText(str(received))
+        self.frames_displayed_label.setText(
+            f"Displayed: {displayed}"
+        )
+
+    def update_dashboard_transmitted(self, message):
+        self.transmitted_count += 1
+
+        # Estimare brută a dimensiunii cadrului TX.
+        frame_overhead_bits = 67 if message.is_extended_id else 47
+        self.dashboard_tx_bits += frame_overhead_bits + (message.dlc * 8)
+
+        self.animate_dashboard_value(
+            self.transmitted_card.value_label
+        )
+        self.transmitted_card.value_label.setText(
+            str(self.transmitted_count)
+        )
+        self.add_dashboard_traffic(message, "TX")
+
+    def update_dashboard_errors(self, message):
+        """Numără erorile raportate de aplicație și comunicație."""
+        self.errors_count += 1
+        self.refresh_dashboard_error_breakdown()
+
+    def update_dashboard_can_error_frames(self, count):
+        """Actualizează numărul cadrelor CAN Error Frame recepționate live."""
+        self.can_error_frames_count = int(count)
+        self.refresh_dashboard_error_breakdown()
+
+    def refresh_dashboard_error_breakdown(self):
+        if not hasattr(self, "errors_total_value"):
+            return
+
+        app_comm = int(self.errors_count)
+        can_errors = int(self.can_error_frames_count)
+
+        for label in (
+            self.errors_app_comm_value,
+            self.errors_can_frames_value,
+            self.errors_total_value,
+        ):
+            self.animate_dashboard_value(label)
+        self.errors_app_comm_value.setText(str(app_comm))
+        self.errors_can_frames_value.setText(str(can_errors))
+
+        total_errors = app_comm + can_errors
+        self.errors_total_value.setText(str(total_errors))
+
+        severity_color = (
+            "#22C55E" if total_errors == 0 else "#EF4444"
+        )
+        self.errors_total_value.setStyleSheet(
+            f"color: {severity_color}; "
+            "font-size: 29px; font-weight: 700; padding: 0;"
+        )
+        self.errors_total_value.setToolTip(
+            "No errors reported."
+            if total_errors == 0
+            else (
+                f"{total_errors} total errors: "
+                f"{app_comm} application/communication, "
+                f"{can_errors} CAN error frames."
+            )
+        )
+
+    def create_dashboard(self):
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+
+        page = QWidget()
+        page.setObjectName("dashboardPage")
+
+        self.dashboard_page = page
+        self.update_dashboard_theme()
+
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(16)  # dashboard_spacing_v7
+
+        # Dashboard heading
+        heading_layout = QVBoxLayout()
+        heading_layout.setContentsMargins(0, 0, 0, 0)
+        heading_layout.setSpacing(2)
+
+        heading = QLabel("Dashboard")
+        heading.setAlignment(
+            Qt.AlignmentFlag.AlignLeft
+            | Qt.AlignmentFlag.AlignVCenter
+        )
+        heading.setObjectName("dashboardTitle")
+        heading.setContentsMargins(0, 0, 0, 0)
+        heading.setIndent(0)
+        heading.setStyleSheet(
+            "font-size: 23px; font-weight: 700; padding: 2px 0;"
+        )
+
+        subtitle = QLabel("Real-time CAN bus monitoring and system overview")
+        subtitle.setAlignment(
+            Qt.AlignmentFlag.AlignLeft
+            | Qt.AlignmentFlag.AlignVCenter
+        )
+        subtitle.setObjectName("dashboardSubtitle")
+        subtitle.setContentsMargins(0, 0, 0, 0)
+        subtitle.setIndent(0)
+        subtitle.setStyleSheet("font-size: 11px;")
+
+        heading_layout.addWidget(heading)
+        heading_layout.addWidget(subtitle)
+        layout.addLayout(heading_layout)
+
+        # Three equal dashboard statistic cards.
+        summary_layout = QHBoxLayout()
+        summary_layout.setSpacing(16)
+
+        self.frames_card = self.create_stat_card(
+            "Received Frames", "0", "receive"
+        )
+
+        # Keep the main counter visible and place details to its right.
+        frames_value = self.frames_card.value_label
+        frames_layout = self.frames_card.text_layout
+
+        frames_row = QWidget()
+        frames_row.setStyleSheet(
+            "background: transparent; border: none;"
+        )
+        frames_row_layout = QHBoxLayout(frames_row)
+        frames_row_layout.setContentsMargins(0, 0, 0, 0)
+        frames_row_layout.setSpacing(10)
+
+        frames_layout.removeWidget(frames_value)
+        frames_value.setParent(frames_row)
+        frames_value.setMinimumWidth(0)
+        frames_row_layout.addWidget(frames_value)
+
+        frames_details = QVBoxLayout()
+        frames_details.setContentsMargins(0, 0, 0, 0)
+        frames_details.setSpacing(3)
+
+        detail_style = (
+            "font-size: 10px; font-weight: 700; "
+            "background: transparent; border: none;"
+        )
+        self.frames_displayed_label = QLabel("Displayed: 0")
+        self.dashboard_paused_frames_label = QLabel("Paused: 0")
+
+        for detail in (
+            self.frames_displayed_label,
+            self.dashboard_paused_frames_label,
+        ):
+            detail.setStyleSheet(detail_style)
+            frames_details.addWidget(detail)
+
+        frames_row_layout.addLayout(frames_details)
+        frames_row_layout.addStretch(1)
+        frames_layout.addWidget(frames_row)
+        self.transmitted_card = self.create_stat_card(
+            "Transmitted Frames", "0", "transmit"
+        )
+        self.errors_card = self.create_stat_card(
+            "Errors", "0", "error"
+        )
+
+        self.errors_total_value = self.errors_card.value_label
+
+        # Place the two error categories to the right of the main total.
+        def find_value_layout(layout, widget):
+            for index in range(layout.count()):
+                item = layout.itemAt(index)
+                if item.widget() is widget:
+                    return layout
+                child = item.layout()
+                if child is not None:
+                    found = find_value_layout(child, widget)
+                    if found is not None:
+                        return found
+            return None
+
+        value_layout = find_value_layout(
+            self.errors_card.layout(),
+            self.errors_total_value
+        )
+        if value_layout is None:
+            raise RuntimeError(
+                "Nu am putut identifica layout-ul valorii Errors."
+            )
+
+        details_container = QWidget()
+        details_container.setStyleSheet(
+            "background: transparent; border: none;"
+        )
+        details_layout = QVBoxLayout(details_container)
+        details_layout.setContentsMargins(0, 0, 0, 0)
+        details_layout.setSpacing(3)
+
+        value_row = QWidget()
+        value_row.setStyleSheet(
+            "background: transparent; border: none;"
+        )
+        value_row_layout = QHBoxLayout(value_row)
+        value_row_layout.setContentsMargins(0, 0, 0, 0)
+        value_row_layout.setSpacing(10)
+
+        value_layout.replaceWidget(
+            self.errors_total_value, value_row
+        )
+        self.errors_total_value.setParent(value_row)
+        value_row_layout.addWidget(self.errors_total_value)
+        value_row_layout.addStretch(1)
+
+        def add_error_detail(label, color):
+            row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
+            row.setSpacing(5)
+
+            name = QLabel(label)
+            name.setStyleSheet(
+                f"color: {color}; font-size: 10px; "
+                "font-weight: 600; background: transparent; border: none;"
+            )
+
+            value = QLabel("0")
+            value.setStyleSheet(
+                f"color: {color}; font-size: 10px; "
+                "font-weight: 700; background: transparent; border: none;"
+            )
+
+            row.addWidget(name)
+            row.addStretch(1)
+            row.addWidget(value)
+            details_layout.addLayout(row)
+            return value
+
+        self.errors_app_comm_value = add_error_detail(
+            "APP / COMM", "#FBBF24"
+        )
+        self.errors_can_frames_value = add_error_detail(
+            "CAN Error Frames", "#F87171"
+        )
+
+        value_row_layout.addWidget(details_container)
+        value_layout.addWidget(value_row)
+
+        for card in (
+            self.frames_card,
+            self.transmitted_card,
+            self.errors_card
+        ):
+            card.setFixedHeight(112)
+
+        summary_layout.addWidget(self.frames_card, 1)
+        summary_layout.addWidget(self.transmitted_card, 1)
+        summary_layout.addWidget(self.errors_card, 1)
+        layout.addLayout(summary_layout)
+
+        # UDS Diagnostic Monitor section
+        uds_panel = QFrame()
+        uds_panel.setObjectName("dashboardSection")
+        uds_layout = QVBoxLayout(uds_panel)
+        uds_layout.setContentsMargins(16, 14, 16, 14)
+        uds_layout.setSpacing(12)
+
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "UDS Diagnostics", "diagnostics"
+            )
+        )
+
+        content_layout = QHBoxLayout()
+        content_layout.setSpacing(16)
+        content_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        # Left column: last UDS transaction
+        left_column = QVBoxLayout()
+        left_column.setSpacing(12)
+
+        left_column.addWidget(
+            self.create_dashboard_section_heading(
+                "Last Transaction", "monitor"
+            )
+        )
+
+        uds_fields = [
+            ("Last Request", "dashboard_uds_request_label"),
+            ("Last Response", "dashboard_uds_response_label"),
+            ("Response Type", "dashboard_uds_type_label"),
+            ("NRC", "dashboard_uds_nrc_label"),
+            ("Response Time", "dashboard_uds_time_label"),
+        ]
+
+        for field_name, attribute_name in uds_fields:
+            field_layout = QHBoxLayout()
+            field_layout.setSpacing(12)
+
+            field_title = QLabel(field_name)
+            field_title.setMinimumWidth(120)
+            field_title.setStyleSheet(
+                "font-weight: 600; color: #9CA3AF;"
+            )
+
+            field_value = QLabel("No UDS transactions yet")
+            field_value.setWordWrap(True)
+            field_value.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+
+            setattr(self, attribute_name, field_value)
+
+            field_layout.addWidget(field_title)
+            field_layout.addWidget(field_value, 1)
+            left_column.addLayout(field_layout)
+
+        left_column.addStretch()
+
+        # Right column: response time chart and statistics
+        right_column = QVBoxLayout()
+        right_column.setSpacing(12)
+
+        right_column.addWidget(
+            self.create_dashboard_section_heading(
+                "Response Time History", "dashboard"
+            )
+        )
+
+        self.dashboard_uds_chart = QChart()
+        self.dashboard_uds_series = QLineSeries()
+        self.dashboard_uds_chart.addSeries(
+            self.dashboard_uds_series
+        )
+        self.dashboard_uds_points = QScatterSeries()
+        self.dashboard_uds_points.setMarkerSize(8.0)
+        self.dashboard_uds_points.setColor(QColor("#60A5FA"))
+        self.dashboard_uds_points.setBorderColor(QColor("#FFFFFF"))
+        self.dashboard_uds_points.hovered.connect(
+            self.show_dashboard_uds_point_tooltip
+        )
+        self.dashboard_uds_chart.addSeries(
+            self.dashboard_uds_points
+        )
+        self.dashboard_uds_chart.legend().setVisible(False)
+        self.dashboard_uds_chart.setTitle("")
+
+        self.dashboard_uds_x_axis = QValueAxis()
+        self.dashboard_uds_x_axis.setRange(1, 20)
+        self.dashboard_uds_x_axis.setTitleText("Transaction")
+        self.dashboard_uds_x_axis.setLabelFormat("%.0f")
+
+        self.dashboard_uds_y_axis = QValueAxis()
+        self.dashboard_uds_y_axis.setRange(0, 1)
+        self.dashboard_uds_y_axis.setTitleText("ms")
+        self.dashboard_uds_y_axis.setLabelFormat("%.2f")
+
+        self.dashboard_uds_chart.addAxis(
+            self.dashboard_uds_x_axis,
+            Qt.AlignmentFlag.AlignBottom
+        )
+        self.dashboard_uds_chart.addAxis(
+            self.dashboard_uds_y_axis,
+            Qt.AlignmentFlag.AlignLeft
+        )
+
+        self.dashboard_uds_series.attachAxis(
+            self.dashboard_uds_x_axis
+        )
+        self.dashboard_uds_series.attachAxis(
+            self.dashboard_uds_y_axis
+        )
+        self.dashboard_uds_points.attachAxis(
+            self.dashboard_uds_x_axis
+        )
+        self.dashboard_uds_points.attachAxis(
+            self.dashboard_uds_y_axis
+        )
+
+        self.dashboard_uds_chart_view = QChartView(
+            self.dashboard_uds_chart
+        )
+        self.dashboard_uds_chart_view.setRenderHint(
+            QPainter.RenderHint.Antialiasing
+        )
+        self.dashboard_uds_chart_view.setMinimumHeight(210)
+        right_column.addWidget(self.dashboard_uds_chart_view)
+        response_metrics_layout = QHBoxLayout()
+        self.dashboard_uds_min_label = QLabel("MIN: —")
+        self.dashboard_uds_avg_label = QLabel("AVG: —")
+        self.dashboard_uds_max_label = QLabel("MAX: —")
+        for metric_label in (
+            self.dashboard_uds_min_label,
+            self.dashboard_uds_avg_label,
+            self.dashboard_uds_max_label,
+        ):
+            metric_label.setStyleSheet(
+                "font-weight: 700; padding: 5px 8px;"
+            )
+            response_metrics_layout.addWidget(metric_label)
+        response_metrics_layout.addStretch()
+        right_column.addLayout(response_metrics_layout)
+
+        stats_layout = QHBoxLayout()
+        self.dashboard_uds_total_label = QLabel("Total: 0")
+        self.dashboard_uds_positive_label = QLabel("Positive: 0")
+        self.dashboard_uds_negative_label = QLabel("Negative: 0")
+        self.dashboard_uds_error_label = QLabel("Errors: 0")
+
+        for stat_label in (
+            self.dashboard_uds_total_label,
+            self.dashboard_uds_positive_label,
+            self.dashboard_uds_negative_label,
+            self.dashboard_uds_error_label,
+        ):
+            stat_label.setStyleSheet(
+                "font-weight: 600; padding: 4px;"
+            )
+            stats_layout.addWidget(stat_label)
+
+        right_column.addLayout(stats_layout)
+
+        self.dashboard_uds_status_label = QLabel(
+            "Status: Waiting for UDS transactions"
+        )
+        self.dashboard_uds_status_label.setObjectName(
+            "dashboardUdsStatus"
+        )
+        self.dashboard_uds_status_label.setToolTip(
+            "Latest UDS diagnostic operation result."
+        )
+        self.set_dashboard_uds_status(
+            "Status: Waiting for UDS transactions"
+        )
+        right_column.addWidget(self.dashboard_uds_status_label)
+
+        content_layout.addLayout(left_column, 5)
+        content_layout.addLayout(right_column, 6)
+
+        # Extended UDS Dashboard
+
+        overview_row = QHBoxLayout()
+        overview_row.setSpacing(16)
+
+        overview_fields = [
+            ("ECU STATUS", "dashboard_uds_ecu_status_label", "Disconnected"),
+            ("DIAGNOSTIC SESSION", "dashboard_uds_session_label", "Unknown"),
+            ("VIN", "dashboard_uds_vin_label", "Not read"),
+            ("DTC SUMMARY", "dashboard_uds_dtc_label", "Not read"),
+            ("CAN RX", "dashboard_uds_rx_count_label", "0 frames"),
+            ("CAN TX", "dashboard_uds_tx_count_label", "0 frames"),
+        ]
+
+        for caption, attribute, initial in overview_fields:
+            field = QVBoxLayout()
+            heading = QLabel(caption)
+            heading.setStyleSheet(
+                "font-size: 10px; font-weight: 700; color: #9CA3AF;"
+            )
+            value = QLabel(initial)
+            value.setWordWrap(True)
+            value.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+            value.setMinimumWidth(0)
+            value.setStyleSheet("font-size: 12px; font-weight: 600;")
+            setattr(self, attribute, value)
+            field.addWidget(heading)
+            field.addWidget(value)
+            overview_row.addLayout(field, 1)
+
+        uds_layout.addLayout(overview_row)
+
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "Quick UDS Actions", "transmit"
+            )
+        )
+
+        actions_card = QFrame()
+        actions_card.setObjectName("udsCard")
+        actions_card_layout = QVBoxLayout(actions_card)
+        actions_card_layout.setContentsMargins(12, 12, 12, 12)
+        actions_card_layout.setSpacing(8)
+
+        action_roles = {
+            "vin": "primary",
+            "dtc": "primary",
+            "tester": "success",
+            "clear": "danger",
+        }
+
+        actions_row = QHBoxLayout()
+        for caption, action in (
+            ("Read VIN", "vin"),
+            ("Read DTC", "dtc"),
+            ("Tester Present", "tester"),
+            ("Clear DTC", "clear"),
+        ):
+            button = QPushButton(caption)
+            button.setProperty("canRole", action_roles[action])
+            button.clicked.connect(
+                lambda checked=False, selected=action:
+                    self.run_dashboard_uds_action(selected)
+            )
+            setattr(self, f"dashboard_uds_{action}_button", button)
+            actions_row.addWidget(button)
+
+        actions_row.addStretch()
+        actions_card_layout.addLayout(actions_row)
+
+        clear_confirm_row = QHBoxLayout()
+        self.dashboard_uds_clear_prompt = QLabel(
+            "Clear all diagnostic trouble codes?"
+        )
+        self.dashboard_uds_clear_prompt.setWordWrap(True)
+        self.dashboard_uds_clear_confirm_button = QPushButton("Confirm")
+        self.dashboard_uds_clear_confirm_button.setProperty(
+            "canRole", "danger"
+        )
+        self.dashboard_uds_clear_cancel_button = QPushButton("Cancel")
+
+        self.dashboard_uds_clear_confirm_button.clicked.connect(
+            lambda: self.run_dashboard_uds_action("clear_confirm")
+        )
+        self.dashboard_uds_clear_cancel_button.clicked.connect(
+            self.cancel_dashboard_uds_clear
+        )
+
+        clear_confirm_row.addWidget(self.dashboard_uds_clear_prompt, 1)
+        clear_confirm_row.addWidget(
+            self.dashboard_uds_clear_confirm_button
+        )
+        clear_confirm_row.addWidget(
+            self.dashboard_uds_clear_cancel_button
+        )
+        actions_card_layout.addLayout(clear_confirm_row)
+
+        for widget in (
+            self.dashboard_uds_clear_prompt,
+            self.dashboard_uds_clear_confirm_button,
+            self.dashboard_uds_clear_cancel_button,
+        ):
+            widget.hide()
+
+        uds_layout.addWidget(actions_card)
+
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "Recent UDS Operations", "logs"
+            )
+        )
+
+        self.dashboard_uds_history_table = QTableWidget(0, 4)
+        self.dashboard_uds_history_table.setObjectName(
+            "dashboardUdsHistoryTable"
+        )
+        self.dashboard_uds_history_table.setHorizontalHeaderLabels([
+            "Time", "Operation", "Result", "Response Time"
+        ])
+        history_header = self.dashboard_uds_history_table.horizontalHeader()
+        history_header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+        history_header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.Stretch
+        )
+        history_header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.ResizeToContents
+        )
+        history_header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.ResizeToContents
+        )
+        history_header.setMinimumHeight(36)
+
+        self.dashboard_uds_history_table.verticalHeader().setVisible(False)
+        self.dashboard_uds_history_table.verticalHeader().setDefaultSectionSize(34)
+        self.dashboard_uds_history_table.setAlternatingRowColors(True)
+        self.dashboard_uds_history_table.setShowGrid(False)
+        self.dashboard_uds_history_table.setWordWrap(False)
+        self.dashboard_uds_history_table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+        self.dashboard_uds_history_table.setSelectionMode(
+            QTableWidget.SelectionMode.SingleSelection
+        )
+        self.dashboard_uds_history_table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+        self.dashboard_uds_history_table.setMinimumHeight(190)
+        self.dashboard_uds_history_table.setMaximumHeight(230)
+        uds_layout.addWidget(self.dashboard_uds_history_table)
+
+        uds_layout.addLayout(content_layout)
+
+        layout.addWidget(uds_panel)
+
+        # CAN Bus Activity section
+        activity_panel = QFrame()
+        activity_panel.setObjectName("dashboardSection")
+        activity_layout = QVBoxLayout(activity_panel)
+        activity_layout.setContentsMargins(16, 14, 16, 14)
+        activity_layout.setSpacing(12)
+
+        activity_heading = QHBoxLayout()
+
+        activity_title = QLabel("CAN Bus Activity")
+        activity_title.setObjectName("dashboardSectionTitle")
+
+        self.dashboard_traffic_status = QLabel("● DISCONNECTED")
+        self.dashboard_traffic_status.setObjectName(
+            "dashboardTrafficStatus"
+        )
+        self.dashboard_traffic_status.setToolTip(
+            "CAN activity state. MONITOR PAUSED means CAN reception "
+            "continues, but frames are not added to the monitor table."
+        )
+        self.dashboard_traffic_status.setStyleSheet("""
+            QLabel {
+                color: #EF4444;
+                background-color: rgba(239, 68, 68, 20);
+                border: 1px solid rgba(239, 68, 68, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
+
+        activity_heading.addWidget(activity_title)
+        activity_heading.addStretch()
+
+        traffic_controls_layout = QVBoxLayout()
+        traffic_controls_layout.setContentsMargins(0, 0, 0, 0)
+        traffic_controls_layout.setSpacing(4)
+        traffic_controls_layout.addWidget(
+            self.dashboard_traffic_status,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+
+        self.dashboard_chart_toggle_button = QPushButton("Hide chart")
+        self.dashboard_chart_toggle_button.setFixedSize(100, 26)
+        self.dashboard_chart_toggle_button.setToolTip(
+            "Collapse or expand the CAN Bus Activity chart"
+        )
+        self.dashboard_chart_toggle_button.setStyleSheet("""
+            QPushButton {
+                color: white;
+                background-color: #0F766E;
+                border: 1px solid #115E59;
+                border-radius: 6px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background-color: #0D9488;
+            }
+            QPushButton:pressed {
+                background-color: #115E59;
+            }
+        """)
+        self.dashboard_chart_toggle_button.clicked.connect(
+            self.toggle_dashboard_chart
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_chart_toggle_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+        self.dashboard_reset_zoom_button = QPushButton("Reset view")
+        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
+        self.dashboard_reset_zoom_button.setStyleSheet("""
+                 QPushButton {
+                color: white;
+                background-color: #2563EB;
+                border: 1px solid #1D4ED8;
+                border-radius: 6px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover { background-color: #1D4ED8; }
+            QPushButton:pressed { background-color: #1E40AF; }    """)
+        self.dashboard_reset_zoom_button.clicked.connect(
+            self.reset_dashboard_zoom
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_reset_zoom_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+        activity_heading.addLayout(traffic_controls_layout)
+
+        activity_layout.addLayout(activity_heading)
+
+        activity_rates = QHBoxLayout()
+        activity_rates.setContentsMargins(0, 0, 0, 0)
+        activity_rates.setSpacing(16)
+
+        self.dashboard_rx_rate_label = QLabel("RX   0 frames/s   |   0 total")
+        self.dashboard_tx_rate_label = QLabel("TX   0 frames/s   |   0 total")
+        self.dashboard_bus_load_label = QLabel("ESTIMATED BUS LOAD  N/A")
+        self.dashboard_bus_load_label.setToolTip(
+            "Approximate CAN bus utilization based on estimated frame bits "
+            "over a one-second interval. This is not a hardware measurement. "
+            "CAN FD data-phase timing and bit stuffing are not included."
+        )
+        self.dashboard_bus_load_label.setStyleSheet("""
+            QLabel {
+                color: #F0A44B;
+                background-color: rgba(240, 164, 75, 20);
+                border: 1px solid rgba(240, 164, 75, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
+
+        activity_rates.addWidget(self.dashboard_rx_rate_label)
+        activity_rates.addWidget(self.dashboard_tx_rate_label)
+        self.dashboard_can_health_label = QLabel("CAN LINK: DISCONNECTED")
+        self.dashboard_can_health_label.setToolTip(
+            "Shows CAN manager connection and receiver thread state. "
+            "Does not indicate physical bus health."
+        )
+        self.dashboard_can_health_label.setStyleSheet("""
+            QLabel {
+                color: #EF4444;
+                background-color: rgba(239, 68, 68, 20);
+                border: 1px solid rgba(239, 68, 68, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
+        activity_rates.addWidget(self.dashboard_bus_load_label)
+        activity_rates.addWidget(self.dashboard_can_health_label)
+        activity_rates.addStretch()
+
+        activity_layout.addLayout(activity_rates)
+
+        comparison_layout = QHBoxLayout()
+        comparison_layout.setSpacing(8)
+
+        comparison_layout.addWidget(QLabel("Interval A:"))
+        self.dashboard_a_from = QSpinBox()
+        self.dashboard_a_from.setRange(1, 59)
+        self.dashboard_a_from.setValue(30)
+        self.dashboard_a_from.setSuffix(" s ago")
+        self.dashboard_a_to = QSpinBox()
+        self.dashboard_a_to.setRange(0, 58)
+        self.dashboard_a_to.setValue(20)
+        self.dashboard_a_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_a_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_a_to)
+
+        comparison_layout.addSpacing(12)
+        comparison_layout.addWidget(QLabel("Interval B:"))
+        self.dashboard_b_from = QSpinBox()
+        self.dashboard_b_from.setRange(1, 59)
+        self.dashboard_b_from.setValue(10)
+        self.dashboard_b_from.setSuffix(" s ago")
+        self.dashboard_b_to = QSpinBox()
+        self.dashboard_b_to.setRange(0, 58)
+        self.dashboard_b_to.setValue(0)
+        self.dashboard_b_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_b_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_b_to)
+
+        self.dashboard_compare_button = QPushButton("Compare")
+        self.dashboard_compare_button.clicked.connect(
+            self.compare_dashboard_intervals
+        )
+        comparison_layout.addWidget(self.dashboard_compare_button)
+        comparison_layout.addStretch()
+        activity_layout.addLayout(comparison_layout)
+
+        self.dashboard_comparison_result = QLabel(
+            "Select two intervals and compare RX/TX traffic"
+        )
+        self.dashboard_comparison_result.setWordWrap(True)
+        self.dashboard_comparison_result.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px;"
+        )
+        activity_layout.addWidget(self.dashboard_comparison_result)
+
+        self.dashboard_last_activity = None
+        self.dashboard_last_activity_label = QLabel(
+            "Last activity: No CAN traffic yet"
+        )
+        self.dashboard_last_activity_label.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px;"
+        )
+        activity_layout.addWidget(self.dashboard_last_activity_label)
+
+        self.dashboard_chart_view = self.create_dashboard_activity_chart()
+        self.dashboard_chart_view.setMinimumHeight(300)
+        activity_layout.addWidget(self.dashboard_chart_view)
+        self.restore_dashboard_preferences()
+
+        self.dashboard_help_label = QLabel(
+            "Rotița apropie, tragerea selectează, dublu-click revine la 60 s; "
+            "setările se salvează automat."
+        )
+        self.dashboard_help_label.setWordWrap(True)
+        self.dashboard_help_label.setStyleSheet(
+            "color: #9CA3AF; font-size: 11px;"
+        )
+        activity_layout.addWidget(self.dashboard_help_label)
+        self.dashboard_help_label.setVisible(not self.dashboard_chart_view.isHidden())
+
+        layout.addWidget(activity_panel)
+
+
+        # Recent CAN Traffic section
+        traffic_panel = QFrame()
+        traffic_panel.setObjectName("dashboardSection")
+        traffic_layout = QVBoxLayout(traffic_panel)
+        traffic_layout.setContentsMargins(16, 14, 16, 14)
+        traffic_layout.setSpacing(12)
+
+        traffic_title = QLabel("Recent CAN Traffic")
+        traffic_title.setObjectName("dashboardSectionTitle")
+        traffic_layout.addWidget(traffic_title)
+
         self.traffic_table = QTableWidget(0, 5)
         self.traffic_table.setHorizontalHeaderLabels([
             "Timestamp", "CAN ID", "DLC", "Data", "Direction"
