@@ -2037,12 +2037,69 @@ class MainWindow(QMainWindow):
         self.update_dashboard_chart_theme()
         return view
 
+    def save_dashboard_preferences(self):
+        if not hasattr(self, "dashboard_chart_view"):
+            return
+        self.settings.setValue(
+            "dashboard/chart_visible",
+            not self.dashboard_chart_view.isHidden()
+        )
+        self.settings.setValue(
+            "dashboard/chart_x_min", self.dashboard_x_axis.min()
+        )
+        self.settings.setValue(
+            "dashboard/chart_x_max", self.dashboard_x_axis.max()
+        )
+        for name, widget in (
+            ("a_from", self.dashboard_a_from),
+            ("a_to", self.dashboard_a_to),
+            ("b_from", self.dashboard_b_from),
+            ("b_to", self.dashboard_b_to),
+        ):
+            self.settings.setValue(
+                f"dashboard/{name}", widget.value()
+            )
+        self.settings.sync()
+
+    def restore_dashboard_preferences(self):
+        visible = self.settings.value(
+            "dashboard/chart_visible", True, type=bool
+        )
+        self.dashboard_chart_view.setVisible(visible)
+        self.dashboard_chart_toggle_button.setText(
+            "Hide chart" if visible else "Show chart"
+        )
+        for name, widget, default in (
+            ("a_from", self.dashboard_a_from, 30),
+            ("a_to", self.dashboard_a_to, 20),
+            ("b_from", self.dashboard_b_from, 10),
+            ("b_to", self.dashboard_b_to, 0),
+        ):
+            widget.setValue(
+                int(self.settings.value(f"dashboard/{name}", default))
+            )
+            widget.valueChanged.connect(
+                self.save_dashboard_preferences
+            )
+        x_min = float(self.settings.value(
+            "dashboard/chart_x_min", 0.0
+        ))
+        x_max = float(self.settings.value(
+            "dashboard/chart_x_max", 59.0
+        ))
+        if x_max > x_min:
+            self.dashboard_x_axis.setRange(x_min, x_max)
+        self.dashboard_x_axis.rangeChanged.connect(
+            self.save_dashboard_preferences
+        )
+
     def toggle_dashboard_chart(self):
         chart_hidden = self.dashboard_chart_view.isHidden()
         self.dashboard_chart_view.setVisible(chart_hidden)
         self.dashboard_chart_toggle_button.setText(
             "Hide chart" if chart_hidden else "Show chart"
         )
+        self.save_dashboard_preferences()
 
     def update_dashboard_chart_theme(self):
         if not hasattr(self, "dashboard_chart"):
@@ -2713,6 +2770,7 @@ class MainWindow(QMainWindow):
         self.dashboard_chart_view = self.create_dashboard_activity_chart()
         self.dashboard_chart_view.setMinimumHeight(300)
         activity_layout.addWidget(self.dashboard_chart_view)
+        self.restore_dashboard_preferences()
 
         layout.addWidget(activity_panel)
 
@@ -4543,4 +4601,5 @@ class MainWindow(QMainWindow):
         if self.can_manager.connected:
             self.can_manager.disconnect()
 
+        self.save_dashboard_preferences()
         event.accept()
