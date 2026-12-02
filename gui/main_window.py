@@ -2688,196 +2688,6 @@ class MainWindow(QMainWindow):
         summary_layout.addWidget(self.errors_card, 1)
         layout.addLayout(summary_layout)
 
-        # CAN Bus Activity section
-        activity_panel = QFrame()
-        activity_panel.setObjectName("dashboardSection")
-        activity_layout = QVBoxLayout(activity_panel)
-        activity_layout.setContentsMargins(16, 14, 16, 14)
-        activity_layout.setSpacing(12)
-
-        activity_heading = QHBoxLayout()
-
-        activity_title = QLabel("CAN Bus Activity")
-        activity_title.setObjectName("dashboardSectionTitle")
-
-        self.dashboard_traffic_status = QLabel("● NO TRAFFIC")
-        self.dashboard_traffic_status.setObjectName(
-            "dashboardTrafficStatus"
-        )
-        self.dashboard_traffic_status.setStyleSheet(
-            "color: #9CA3AF; font-size: 12px; font-weight: 700;"
-        )
-
-        activity_heading.addWidget(activity_title)
-        activity_heading.addStretch()
-
-        traffic_controls_layout = QVBoxLayout()
-        traffic_controls_layout.setContentsMargins(0, 0, 0, 0)
-        traffic_controls_layout.setSpacing(4)
-        traffic_controls_layout.addWidget(
-            self.dashboard_traffic_status,
-            alignment=Qt.AlignmentFlag.AlignRight
-        )
-
-        self.dashboard_chart_toggle_button = QPushButton("Hide chart")
-        self.dashboard_chart_toggle_button.setFixedSize(100, 26)
-        self.dashboard_chart_toggle_button.setToolTip(
-            "Collapse or expand the CAN Bus Activity chart"
-        )
-        self.dashboard_chart_toggle_button.setStyleSheet("""
-            QPushButton {
-                color: white;
-                background-color: #0F766E;
-                border: 1px solid #115E59;
-                border-radius: 6px;
-                padding: 3px 8px;
-                font-size: 11px;
-                font-weight: 600;
-            }
-            QPushButton:hover {
-                background-color: #0D9488;
-            }
-            QPushButton:pressed {
-                background-color: #115E59;
-            }
-        """)
-        self.dashboard_chart_toggle_button.clicked.connect(
-            self.toggle_dashboard_chart
-        )
-        traffic_controls_layout.addWidget(
-            self.dashboard_chart_toggle_button,
-            alignment=Qt.AlignmentFlag.AlignRight
-        )
-        self.dashboard_reset_zoom_button = QPushButton("Reset view")
-        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
-        self.dashboard_reset_zoom_button.setStyleSheet("""
-                 QPushButton {
-                color: white;
-                background-color: #2563EB;
-                border: 1px solid #1D4ED8;
-                border-radius: 6px;
-                padding: 3px 8px;
-                font-size: 11px;
-                font-weight: 600;
-            }
-            QPushButton:hover { background-color: #1D4ED8; }
-            QPushButton:pressed { background-color: #1E40AF; }    """)
-        self.dashboard_reset_zoom_button.clicked.connect(
-            self.reset_dashboard_zoom
-        )
-        traffic_controls_layout.addWidget(
-            self.dashboard_reset_zoom_button,
-            alignment=Qt.AlignmentFlag.AlignRight
-        )
-        activity_heading.addLayout(traffic_controls_layout)
-
-        activity_layout.addLayout(activity_heading)
-
-        activity_rates = QHBoxLayout()
-        activity_rates.setContentsMargins(0, 0, 0, 0)
-        activity_rates.setSpacing(16)
-
-        self.dashboard_rx_rate_label = QLabel("RX   0 frames/s   |   0 total")
-        self.dashboard_tx_rate_label = QLabel("TX   0 frames/s   |   0 total")
-        self.dashboard_bus_load_label = QLabel("ESTIMATED BUS LOAD  N/A")
-        self.dashboard_bus_load_label.setToolTip(
-            "Approximate CAN bus utilization based on estimated frame bits "
-            "over a one-second interval. This is not a hardware measurement. "
-            "CAN FD data-phase timing and bit stuffing are not included."
-        )
-        self.dashboard_bus_load_label.setStyleSheet("""
-            QLabel {
-                color: #F0A44B;
-                background-color: rgba(240, 164, 75, 20);
-                border: 1px solid rgba(240, 164, 75, 90);
-                border-radius: 6px;
-                padding: 6px 10px;
-                font-size: 12px;
-                font-weight: 700;
-            }
-        """)
-
-        activity_rates.addWidget(self.dashboard_rx_rate_label)
-        activity_rates.addWidget(self.dashboard_tx_rate_label)
-        activity_rates.addWidget(self.dashboard_bus_load_label)
-        activity_rates.addStretch()
-
-        activity_layout.addLayout(activity_rates)
-
-        comparison_layout = QHBoxLayout()
-        comparison_layout.setSpacing(8)
-
-        comparison_layout.addWidget(QLabel("Interval A:"))
-        self.dashboard_a_from = QSpinBox()
-        self.dashboard_a_from.setRange(1, 59)
-        self.dashboard_a_from.setValue(30)
-        self.dashboard_a_from.setSuffix(" s ago")
-        self.dashboard_a_to = QSpinBox()
-        self.dashboard_a_to.setRange(0, 58)
-        self.dashboard_a_to.setValue(20)
-        self.dashboard_a_to.setSuffix(" s ago")
-        comparison_layout.addWidget(self.dashboard_a_from)
-        comparison_layout.addWidget(QLabel("to"))
-        comparison_layout.addWidget(self.dashboard_a_to)
-
-        comparison_layout.addSpacing(12)
-        comparison_layout.addWidget(QLabel("Interval B:"))
-        self.dashboard_b_from = QSpinBox()
-        self.dashboard_b_from.setRange(1, 59)
-        self.dashboard_b_from.setValue(10)
-        self.dashboard_b_from.setSuffix(" s ago")
-        self.dashboard_b_to = QSpinBox()
-        self.dashboard_b_to.setRange(0, 58)
-        self.dashboard_b_to.setValue(0)
-        self.dashboard_b_to.setSuffix(" s ago")
-        comparison_layout.addWidget(self.dashboard_b_from)
-        comparison_layout.addWidget(QLabel("to"))
-        comparison_layout.addWidget(self.dashboard_b_to)
-
-        self.dashboard_compare_button = QPushButton("Compare")
-        self.dashboard_compare_button.clicked.connect(
-            self.compare_dashboard_intervals
-        )
-        comparison_layout.addWidget(self.dashboard_compare_button)
-        comparison_layout.addStretch()
-        activity_layout.addLayout(comparison_layout)
-
-        self.dashboard_comparison_result = QLabel(
-            "Select two intervals and compare RX/TX traffic"
-        )
-        self.dashboard_comparison_result.setWordWrap(True)
-        self.dashboard_comparison_result.setStyleSheet(
-            "color: #9CA3AF; font-size: 12px;"
-        )
-        activity_layout.addWidget(self.dashboard_comparison_result)
-
-        self.dashboard_last_activity = None
-        self.dashboard_last_activity_label = QLabel(
-            "Last activity: No CAN traffic yet"
-        )
-        self.dashboard_last_activity_label.setStyleSheet(
-            "color: #9CA3AF; font-size: 12px;"
-        )
-        activity_layout.addWidget(self.dashboard_last_activity_label)
-
-        self.dashboard_chart_view = self.create_dashboard_activity_chart()
-        self.dashboard_chart_view.setMinimumHeight(300)
-        activity_layout.addWidget(self.dashboard_chart_view)
-        self.restore_dashboard_preferences()
-
-        self.dashboard_help_label = QLabel(
-            "Rotița apropie, tragerea selectează, dublu-click revine la 60 s; "
-            "setările se salvează automat."
-        )
-        self.dashboard_help_label.setWordWrap(True)
-        self.dashboard_help_label.setStyleSheet(
-            "color: #9CA3AF; font-size: 11px;"
-        )
-        activity_layout.addWidget(self.dashboard_help_label)
-        self.dashboard_help_label.setVisible(not self.dashboard_chart_view.isHidden())
-
-        layout.addWidget(activity_panel)
-
         # UDS Diagnostic Monitor section
         uds_panel = QFrame()
         uds_panel.setObjectName("dashboardSection")
@@ -3120,6 +2930,197 @@ class MainWindow(QMainWindow):
         uds_layout.addLayout(content_layout)
 
         layout.addWidget(uds_panel)
+
+        # CAN Bus Activity section
+        activity_panel = QFrame()
+        activity_panel.setObjectName("dashboardSection")
+        activity_layout = QVBoxLayout(activity_panel)
+        activity_layout.setContentsMargins(16, 14, 16, 14)
+        activity_layout.setSpacing(12)
+
+        activity_heading = QHBoxLayout()
+
+        activity_title = QLabel("CAN Bus Activity")
+        activity_title.setObjectName("dashboardSectionTitle")
+
+        self.dashboard_traffic_status = QLabel("● NO TRAFFIC")
+        self.dashboard_traffic_status.setObjectName(
+            "dashboardTrafficStatus"
+        )
+        self.dashboard_traffic_status.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px; font-weight: 700;"
+        )
+
+        activity_heading.addWidget(activity_title)
+        activity_heading.addStretch()
+
+        traffic_controls_layout = QVBoxLayout()
+        traffic_controls_layout.setContentsMargins(0, 0, 0, 0)
+        traffic_controls_layout.setSpacing(4)
+        traffic_controls_layout.addWidget(
+            self.dashboard_traffic_status,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+
+        self.dashboard_chart_toggle_button = QPushButton("Hide chart")
+        self.dashboard_chart_toggle_button.setFixedSize(100, 26)
+        self.dashboard_chart_toggle_button.setToolTip(
+            "Collapse or expand the CAN Bus Activity chart"
+        )
+        self.dashboard_chart_toggle_button.setStyleSheet("""
+            QPushButton {
+                color: white;
+                background-color: #0F766E;
+                border: 1px solid #115E59;
+                border-radius: 6px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background-color: #0D9488;
+            }
+            QPushButton:pressed {
+                background-color: #115E59;
+            }
+        """)
+        self.dashboard_chart_toggle_button.clicked.connect(
+            self.toggle_dashboard_chart
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_chart_toggle_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+        self.dashboard_reset_zoom_button = QPushButton("Reset view")
+        self.dashboard_reset_zoom_button.setFixedSize(100, 26)
+        self.dashboard_reset_zoom_button.setStyleSheet("""
+                 QPushButton {
+                color: white;
+                background-color: #2563EB;
+                border: 1px solid #1D4ED8;
+                border-radius: 6px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            QPushButton:hover { background-color: #1D4ED8; }
+            QPushButton:pressed { background-color: #1E40AF; }    """)
+        self.dashboard_reset_zoom_button.clicked.connect(
+            self.reset_dashboard_zoom
+        )
+        traffic_controls_layout.addWidget(
+            self.dashboard_reset_zoom_button,
+            alignment=Qt.AlignmentFlag.AlignRight
+        )
+        activity_heading.addLayout(traffic_controls_layout)
+
+        activity_layout.addLayout(activity_heading)
+
+        activity_rates = QHBoxLayout()
+        activity_rates.setContentsMargins(0, 0, 0, 0)
+        activity_rates.setSpacing(16)
+
+        self.dashboard_rx_rate_label = QLabel("RX   0 frames/s   |   0 total")
+        self.dashboard_tx_rate_label = QLabel("TX   0 frames/s   |   0 total")
+        self.dashboard_bus_load_label = QLabel("ESTIMATED BUS LOAD  N/A")
+        self.dashboard_bus_load_label.setToolTip(
+            "Approximate CAN bus utilization based on estimated frame bits "
+            "over a one-second interval. This is not a hardware measurement. "
+            "CAN FD data-phase timing and bit stuffing are not included."
+        )
+        self.dashboard_bus_load_label.setStyleSheet("""
+            QLabel {
+                color: #F0A44B;
+                background-color: rgba(240, 164, 75, 20);
+                border: 1px solid rgba(240, 164, 75, 90);
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        """)
+
+        activity_rates.addWidget(self.dashboard_rx_rate_label)
+        activity_rates.addWidget(self.dashboard_tx_rate_label)
+        activity_rates.addWidget(self.dashboard_bus_load_label)
+        activity_rates.addStretch()
+
+        activity_layout.addLayout(activity_rates)
+
+        comparison_layout = QHBoxLayout()
+        comparison_layout.setSpacing(8)
+
+        comparison_layout.addWidget(QLabel("Interval A:"))
+        self.dashboard_a_from = QSpinBox()
+        self.dashboard_a_from.setRange(1, 59)
+        self.dashboard_a_from.setValue(30)
+        self.dashboard_a_from.setSuffix(" s ago")
+        self.dashboard_a_to = QSpinBox()
+        self.dashboard_a_to.setRange(0, 58)
+        self.dashboard_a_to.setValue(20)
+        self.dashboard_a_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_a_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_a_to)
+
+        comparison_layout.addSpacing(12)
+        comparison_layout.addWidget(QLabel("Interval B:"))
+        self.dashboard_b_from = QSpinBox()
+        self.dashboard_b_from.setRange(1, 59)
+        self.dashboard_b_from.setValue(10)
+        self.dashboard_b_from.setSuffix(" s ago")
+        self.dashboard_b_to = QSpinBox()
+        self.dashboard_b_to.setRange(0, 58)
+        self.dashboard_b_to.setValue(0)
+        self.dashboard_b_to.setSuffix(" s ago")
+        comparison_layout.addWidget(self.dashboard_b_from)
+        comparison_layout.addWidget(QLabel("to"))
+        comparison_layout.addWidget(self.dashboard_b_to)
+
+        self.dashboard_compare_button = QPushButton("Compare")
+        self.dashboard_compare_button.clicked.connect(
+            self.compare_dashboard_intervals
+        )
+        comparison_layout.addWidget(self.dashboard_compare_button)
+        comparison_layout.addStretch()
+        activity_layout.addLayout(comparison_layout)
+
+        self.dashboard_comparison_result = QLabel(
+            "Select two intervals and compare RX/TX traffic"
+        )
+        self.dashboard_comparison_result.setWordWrap(True)
+        self.dashboard_comparison_result.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px;"
+        )
+        activity_layout.addWidget(self.dashboard_comparison_result)
+
+        self.dashboard_last_activity = None
+        self.dashboard_last_activity_label = QLabel(
+            "Last activity: No CAN traffic yet"
+        )
+        self.dashboard_last_activity_label.setStyleSheet(
+            "color: #9CA3AF; font-size: 12px;"
+        )
+        activity_layout.addWidget(self.dashboard_last_activity_label)
+
+        self.dashboard_chart_view = self.create_dashboard_activity_chart()
+        self.dashboard_chart_view.setMinimumHeight(300)
+        activity_layout.addWidget(self.dashboard_chart_view)
+        self.restore_dashboard_preferences()
+
+        self.dashboard_help_label = QLabel(
+            "Rotița apropie, tragerea selectează, dublu-click revine la 60 s; "
+            "setările se salvează automat."
+        )
+        self.dashboard_help_label.setWordWrap(True)
+        self.dashboard_help_label.setStyleSheet(
+            "color: #9CA3AF; font-size: 11px;"
+        )
+        activity_layout.addWidget(self.dashboard_help_label)
+        self.dashboard_help_label.setVisible(not self.dashboard_chart_view.isHidden())
+
+        layout.addWidget(activity_panel)
+
 
         # Recent CAN Traffic section
         traffic_panel = QFrame()
