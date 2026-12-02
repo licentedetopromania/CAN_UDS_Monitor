@@ -1507,6 +1507,36 @@ class MainWindow(QMainWindow):
             else "Connect Virtual CAN"
         )
 
+
+        if hasattr(self, "system_status_label"):
+            if connected:
+                active_interface = str(
+                    getattr(self.can_manager, "interface", "") or ""
+                ).strip().lower()
+
+                if active_interface == "virtual":
+                    mode_label = "Virtual CAN"
+                elif active_interface:
+                    mode_label = "Real CAN"
+                else:
+                    mode_label = self.can_mode_selector.currentText()
+            else:
+                mode_label = self.can_mode_selector.currentText()
+
+            status_lines = [
+                line
+                for line in self.system_status_label.text().splitlines()
+                if not line.startswith("CAN mode:")
+            ]
+
+            insert_at = (
+                1 if status_lines
+                and status_lines[0] == "Application initialized"
+                else 0
+            )
+            status_lines.insert(insert_at, f"CAN mode: {mode_label}")
+            self.system_status_label.setText("\n".join(status_lines))
+
     def update_connection_ui(self, connected):
         if connected:
             self.connection_status.setText("● Connected")
