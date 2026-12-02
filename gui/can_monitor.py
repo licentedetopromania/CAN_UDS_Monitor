@@ -93,11 +93,11 @@ class CANDataDelegate(QStyledItemDelegate):
         metrics = painter.fontMetrics()
         tokens = text.split()
         widths = [
-            metrics.horizontalAdvance(token) + 10
+            metrics.horizontalAdvance(token) + 4
             for token in tokens
         ]
         total_width = (
-            sum(widths) + max(0, len(tokens) - 1) * 5
+            sum(widths) + max(0, len(tokens) - 1) * 3
         )
 
         x = option.rect.x() + max(
@@ -122,7 +122,7 @@ class CANDataDelegate(QStyledItemDelegate):
                 Qt.AlignmentFlag.AlignCenter,
                 token
             )
-            x += width + 5
+            x += width + 3
 
         painter.restore()
 
