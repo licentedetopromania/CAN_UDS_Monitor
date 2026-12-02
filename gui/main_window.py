@@ -2393,9 +2393,9 @@ class MainWindow(QMainWindow):
 
         if not connected:
             status = "DISCONNECTED"
-            color = "#9CA3AF"
-            background = "rgba(156, 163, 175, 20)"
-            border = "rgba(156, 163, 175, 90)"
+            color = "#EF4444"
+            background = "rgba(239, 68, 68, 20)"
+            border = "rgba(239, 68, 68, 90)"
         elif receiver_running:
             status = "CONNECTED"
             color = "#22C55E"
@@ -2993,8 +2993,14 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_status_label = QLabel(
             "Status: Waiting for UDS transactions"
         )
-        self.dashboard_uds_status_label.setStyleSheet(
-            "font-weight: 600; padding: 4px;"
+        self.dashboard_uds_status_label.setObjectName(
+            "dashboardUdsStatus"
+        )
+        self.dashboard_uds_status_label.setToolTip(
+            "Latest UDS diagnostic operation result."
+        )
+        self.set_dashboard_uds_status(
+            "Status: Waiting for UDS transactions"
         )
         right_column.addWidget(self.dashboard_uds_status_label)
 
@@ -3289,9 +3295,9 @@ class MainWindow(QMainWindow):
         )
         self.dashboard_can_health_label.setStyleSheet("""
             QLabel {
-                color: #9CA3AF;
-                background-color: rgba(156, 163, 175, 20);
-                border: 1px solid rgba(156, 163, 175, 90);
+                color: #EF4444;
+                background-color: rgba(239, 68, 68, 20);
+                border: 1px solid rgba(239, 68, 68, 90);
                 border-radius: 6px;
                 padding: 6px 10px;
                 font-size: 12px;
@@ -3572,7 +3578,7 @@ class MainWindow(QMainWindow):
             f"Errors: {self.dashboard_uds_error_count}"
         )
         self.refresh_dashboard_error_breakdown()
-        self.dashboard_uds_status_label.setText(
+        self.set_dashboard_uds_status(
             f"Status: {status}"
         )
         self.dashboard_uds_status = status
@@ -3597,6 +3603,48 @@ class MainWindow(QMainWindow):
             f"Response time: {point.y():.2f} ms",
             self.dashboard_uds_chart_view
         )
+
+    def set_dashboard_uds_status(self, text):
+        """Display UDS results using the shared Dashboard badge style."""
+        self.dashboard_uds_status_label.setText(text)
+        normalized = text.lower()
+
+        if any(word in normalized for word in (
+            "successful", "positive response"
+        )):
+            color = "#22C55E"
+            background = "rgba(34, 197, 94, 20)"
+            border = "rgba(34, 197, 94, 90)"
+        elif any(word in normalized for word in (
+            "failed", "error", "disconnected",
+            "no ecu response", "invalid response"
+        )):
+            color = "#EF4444"
+            background = "rgba(239, 68, 68, 20)"
+            border = "rgba(239, 68, 68, 90)"
+        elif any(word in normalized for word in (
+            "negative response", "rejected",
+            "confirm", "cancelled", "not configured"
+        )):
+            color = "#F59E0B"
+            background = "rgba(245, 158, 11, 20)"
+            border = "rgba(245, 158, 11, 90)"
+        else:
+            color = "#9CA3AF"
+            background = "rgba(156, 163, 175, 20)"
+            border = "rgba(156, 163, 175, 90)"
+
+        self.dashboard_uds_status_label.setStyleSheet(f"""
+            QLabel {{
+                color: {color};
+                background-color: {background};
+                border: 1px solid {border};
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-size: 12px;
+                font-weight: 700;
+            }}
+        """)
 
     def create_dashboard_section_heading(self, text, icon_name):
         """Create a consistent Dashboard heading with an SVG icon."""
@@ -3751,7 +3799,7 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_clear_prompt.hide()
         self.dashboard_uds_clear_confirm_button.hide()
         self.dashboard_uds_clear_cancel_button.hide()
-        self.dashboard_uds_status_label.setText(
+        self.set_dashboard_uds_status(
             "Status: DTC clear cancelled"
         )
 
@@ -3761,7 +3809,7 @@ class MainWindow(QMainWindow):
             self.dashboard_uds_clear_prompt.show()
             self.dashboard_uds_clear_confirm_button.show()
             self.dashboard_uds_clear_cancel_button.show()
-            self.dashboard_uds_status_label.setText(
+            self.set_dashboard_uds_status(
                 "Status: Confirm before clearing DTCs"
             )
             return
@@ -3772,13 +3820,13 @@ class MainWindow(QMainWindow):
             self.dashboard_uds_clear_cancel_button.hide()
 
         if not self.can_manager.connected:
-            self.dashboard_uds_status_label.setText(
+            self.set_dashboard_uds_status(
                 "Status: CAN is disconnected"
             )
             return
 
         if self.can_manager.receiver is None:
-            self.dashboard_uds_status_label.setText(
+            self.set_dashboard_uds_status(
                 "Status: CAN receiver is not configured"
             )
             return
@@ -3793,18 +3841,18 @@ class MainWindow(QMainWindow):
                     show_error=False
                 )
                 if response is None:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Read VIN failed - no ECU response"
                     )
                 elif not response["positive"]:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Read VIN rejected - "
                         + response["description"]
                     )
                 else:
                     payload = response["payload"]
                     if len(payload) < 3 or payload[:2] != bytes([0xF1, 0x90]):
-                        self.dashboard_uds_status_label.setText(
+                        self.set_dashboard_uds_status(
                             "Status: Read VIN failed - invalid response"
                         )
                     else:
@@ -3815,7 +3863,7 @@ class MainWindow(QMainWindow):
                         self.dashboard_uds_vin_label.setText(
                             vin if vin else "Empty VIN"
                         )
-                        self.dashboard_uds_status_label.setText(
+                        self.set_dashboard_uds_status(
                             "Status: Read VIN successful - " + vin
                         )
 
@@ -3829,20 +3877,20 @@ class MainWindow(QMainWindow):
                     show_error=False
                 )
                 if response is None:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Tester Present failed - no ECU response"
                     )
                 elif not response["positive"]:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Tester Present rejected - "
                         + response["description"]
                     )
                 elif response["payload"] != bytes([0x00]):
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Tester Present failed - invalid response"
                     )
                 else:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Tester Present successful - ECU responding"
                     )
 
@@ -3853,22 +3901,22 @@ class MainWindow(QMainWindow):
                     show_error=False
                 )
                 if response is None:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Clear DTC failed - no ECU response"
                     )
                 elif response["positive"]:
                     uds.dtc_table.setRowCount(0)
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Clear DTC successful"
                     )
                 else:
-                    self.dashboard_uds_status_label.setText(
+                    self.set_dashboard_uds_status(
                         "Status: Clear DTC rejected - "
                         + response["description"]
                     )
 
         except Exception as error:
-            self.dashboard_uds_status_label.setText(
+            self.set_dashboard_uds_status(
                 "Status: UDS operation error - " + str(error)
             )
         finally:
