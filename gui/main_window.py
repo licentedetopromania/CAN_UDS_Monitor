@@ -7,7 +7,7 @@ import can
 from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
-from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis
+from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis, QScatterSeries
 from PySide6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -1967,6 +1967,11 @@ class MainWindow(QMainWindow):
 
         self.dashboard_tx_series = QLineSeries()
         self.dashboard_tx_series.setName("TX")
+        self.dashboard_peak_series = QScatterSeries()
+        self.dashboard_peak_series.setName("Traffic peaks")
+        self.dashboard_peak_series.setMarkerSize(11)
+        self.dashboard_peak_series.setColor(QColor("#F59E0B"))
+        self.dashboard_peak_series.setBorderColor(QColor("#FFFFFF"))
         self.dashboard_tx_series.setPen(
             QPen(QColor("#22C55E"), 3)
         )
@@ -1974,6 +1979,7 @@ class MainWindow(QMainWindow):
         self.dashboard_chart = QChart()
         self.dashboard_chart.addSeries(self.dashboard_rx_series)
         self.dashboard_chart.addSeries(self.dashboard_tx_series)
+        self.dashboard_chart.addSeries(self.dashboard_peak_series)
         self.dashboard_chart.legend().setVisible(True)
         self.dashboard_chart.legend().setAlignment(
             Qt.AlignmentFlag.AlignBottom
@@ -2004,6 +2010,8 @@ class MainWindow(QMainWindow):
         self.dashboard_rx_series.attachAxis(self.dashboard_y_axis)
         self.dashboard_tx_series.attachAxis(self.dashboard_x_axis)
         self.dashboard_tx_series.attachAxis(self.dashboard_y_axis)
+        self.dashboard_peak_series.attachAxis(self.dashboard_x_axis)
+        self.dashboard_peak_series.attachAxis(self.dashboard_y_axis)
 
         view = DashboardInteractiveChartView(self.dashboard_chart)
         view.setRubberBand(QChartView.RubberBand.RectangleRubberBand)
@@ -2146,6 +2154,26 @@ class MainWindow(QMainWindow):
 
         for index, value in enumerate(self.dashboard_tx_samples):
             self.dashboard_tx_series.append(index, value)
+
+        self.dashboard_peak_series.clear()
+        activity_samples = [
+            max(rx, tx)
+            for rx, tx in zip(
+                self.dashboard_rx_samples,
+                self.dashboard_tx_samples
+            )
+        ]
+        activity_threshold = max(
+            3, max(activity_samples, default=0) * 0.6
+        )
+        for index in range(1, len(activity_samples) - 1):
+            value = activity_samples[index]
+            if (
+                value >= activity_threshold
+                and value > activity_samples[index - 1]
+                and value >= activity_samples[index + 1]
+            ):
+                self.dashboard_peak_series.append(index, value)
 
         peak = max(
             self.dashboard_rx_samples + self.dashboard_tx_samples,
