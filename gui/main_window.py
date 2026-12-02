@@ -3464,27 +3464,129 @@ class MainWindow(QMainWindow):
             if button is not None:
                 button.setEnabled(connected)
 
+    def cancel_dashboard_uds_clear(self):
+        self.dashboard_uds_clear_prompt.hide()
+        self.dashboard_uds_clear_confirm_button.hide()
+        self.dashboard_uds_clear_cancel_button.hide()
+        self.dashboard_uds_status_label.setText(
+            "Status: DTC clear cancelled"
+        )
+
     def run_dashboard_uds_action(self, action):
-        """Use existing UDS diagnostic methods from the Dashboard."""
+        """Run Dashboard UDS actions and show results inline."""
+        if action == "clear":
+            self.dashboard_uds_clear_prompt.show()
+            self.dashboard_uds_clear_confirm_button.show()
+            self.dashboard_uds_clear_cancel_button.show()
+            self.dashboard_uds_status_label.setText(
+                "Status: Confirm before clearing DTCs"
+            )
+            return
+
+        if action == "clear_confirm":
+            self.dashboard_uds_clear_prompt.hide()
+            self.dashboard_uds_clear_confirm_button.hide()
+            self.dashboard_uds_clear_cancel_button.hide()
+
         if not self.can_manager.connected:
-            QMessageBox.warning(
-                self, "UDS Diagnostics",
-                "Connect to CAN before running a UDS operation."
+            self.dashboard_uds_status_label.setText(
+                "Status: CAN is disconnected"
+            )
+            return
+
+        if self.can_manager.receiver is None:
+            self.dashboard_uds_status_label.setText(
+                "Status: CAN receiver is not configured"
             )
             return
 
         try:
+            uds = self.uds_diagnostics
+
             if action == "vin":
-                self.uds_diagnostics.read_did(0xF190, "Read VIN")
+                response = uds.execute_request(
+                    bytes([0x22, 0xF1, 0x90]),
+                    "Read VIN",
+                    show_error=False
+                )
+                if response is None:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Read VIN failed - no ECU response"
+                    )
+                elif not response["positive"]:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Read VIN rejected - "
+                        + response["description"]
+                    )
+                else:
+                    payload = response["payload"]
+                    if len(payload) < 3 or payload[:2] != bytes([0xF1, 0x90]):
+                        self.dashboard_uds_status_label.setText(
+                            "Status: Read VIN failed - invalid response"
+                        )
+                    else:
+                        vin = payload[2:].decode(
+                            "ascii", errors="replace"
+                        ).strip()
+                        uds.ecu_vin_value_label.setText("VIN: " + vin)
+                        self.dashboard_uds_vin_label.setText(
+                            vin if vin else "Empty VIN"
+                        )
+                        self.dashboard_uds_status_label.setText(
+                            "Status: Read VIN successful - " + vin
+                        )
+
             elif action == "dtc":
-                self.uds_diagnostics.read_dtcs()
+                uds.read_dtcs()
+
             elif action == "tester":
-                self.uds_diagnostics.tester_present()
-            elif action == "clear":
-                self.uds_diagnostics.clear_dtcs()
+                response = uds.execute_request(
+                    bytes([0x3E, 0x00]),
+                    "Tester Present",
+                    show_error=False
+                )
+                if response is None:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Tester Present failed - no ECU response"
+                    )
+                elif not response["positive"]:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Tester Present rejected - "
+                        + response["description"]
+                    )
+                elif response["payload"] != bytes([0x00]):
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Tester Present failed - invalid response"
+                    )
+                else:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Tester Present successful - ECU responding"
+                    )
+
+            elif action == "clear_confirm":
+                response = uds.execute_request(
+                    bytes([0x14, 0xFF, 0xFF, 0xFF]),
+                    "Clear Diagnostic Information",
+                    show_error=False
+                )
+                if response is None:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Clear DTC failed - no ECU response"
+                    )
+                elif response["positive"]:
+                    uds.dtc_table.setRowCount(0)
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Clear DTC successful"
+                    )
+                else:
+                    self.dashboard_uds_status_label.setText(
+                        "Status: Clear DTC rejected - "
+                        + response["description"]
+                    )
+
         except Exception as error:
-            QMessageBox.warning(
-                self, "UDS Operation Error", str(error)
+            self.dashboard_uds_status_label.setText(
+                "Status: UDS operation error - " + str(error)
             )
         finally:
             self.refresh_dashboard_uds_overview()
