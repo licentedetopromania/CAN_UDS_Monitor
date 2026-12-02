@@ -81,6 +81,7 @@ class MainWindow(QMainWindow):
         self.transmitted_count = 0
         self.dashboard_tx_bits = 0
         self.errors_count = 0
+        self.can_error_frames_count = 0
 
         self.can_transmit.frame_transmitted.connect(
             self.update_dashboard_transmitted
@@ -434,6 +435,9 @@ class MainWindow(QMainWindow):
         )
         self.can_monitor.error_reported.connect(
             self.update_dashboard_errors
+        )
+        self.can_monitor.error_frame_count_updated.connect(
+            self.update_dashboard_can_error_frames
         )
         self.can_monitor.dashboard_message.connect(
             lambda message: self.add_dashboard_traffic(message, "RX")
@@ -2089,9 +2093,23 @@ class MainWindow(QMainWindow):
         self.add_dashboard_traffic(message, "TX")
 
     def update_dashboard_errors(self, message):
+        """Numără erorile raportate de aplicație și comunicație."""
         self.errors_count += 1
+        self.refresh_dashboard_error_breakdown()
+
+    def update_dashboard_can_error_frames(self, count):
+        """Actualizează numărul cadrelor CAN Error Frame recepționate live."""
+        self.can_error_frames_count = int(count)
+        self.refresh_dashboard_error_breakdown()
+
+    def refresh_dashboard_error_breakdown(self):
+        if not hasattr(self, "errors_card"):
+            return
+
         self.errors_card.value_label.setText(
-            str(self.errors_count)
+            f"APP/COMM: {self.errors_count}\\n"
+            f"CAN ERROR FRAMES: {self.can_error_frames_count}\\n"
+            f"UDS ERRORS: {self.dashboard_uds_error_count}"
         )
 
 
@@ -2151,7 +2169,13 @@ class MainWindow(QMainWindow):
             "Transmitted Frames", "0", "transmit"
         )
         self.errors_card = self.create_stat_card(
-            "Errors", "0", "error"
+            "Error Breakdown",
+            "APP/COMM: 0\\nCAN ERROR FRAMES: 0\\nUDS ERRORS: 0",
+            "error"
+        )
+        self.errors_card.value_label.setWordWrap(True)
+        self.errors_card.value_label.setStyleSheet(
+            "font-size: 11px; font-weight: 700; padding: 0;"
         )
 
         summary_layout.addWidget(self.frames_card)
@@ -2529,6 +2553,7 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_error_label.setText(
             f"Errors: {self.dashboard_uds_error_count}"
         )
+        self.refresh_dashboard_error_breakdown()
         self.dashboard_uds_status_label.setText(
             f"Status: {status}"
         )

@@ -133,6 +133,7 @@ class CANMonitor(QWidget):
     counters_updated = Signal(int, int)
     dashboard_message = Signal(object)
     error_reported = Signal(str)
+    error_frame_count_updated = Signal(int)
 
     MAX_TABLE_ROWS = 1000
 
@@ -152,6 +153,7 @@ class CANMonitor(QWidget):
         self.receiver_manually_stopped = False
 
         self.received_count = 0
+        self.error_frame_count = 0
         self.displayed_count = 0
         self.paused_count = 0
         self._previous_can_data = {}
@@ -2006,6 +2008,11 @@ class CANMonitor(QWidget):
 
         if is_live:
             self.received_count += 1
+            if getattr(message, "is_error_frame", False):
+                self.error_frame_count += 1
+                self.error_frame_count_updated.emit(
+                    self.error_frame_count
+                )
             self._record_can_statistics(message)
         import time
         if not hasattr(self, "_playback_perf"):
