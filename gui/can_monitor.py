@@ -622,6 +622,11 @@ class CANMonitor(QWidget):
         self.traffic_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
+        # Reserve enough horizontal space for highlighted CAN data bytes.
+        self.traffic_table.horizontalHeader().setSectionResizeMode(
+            4, QHeaderView.ResizeMode.Fixed
+        )
+        self.traffic_table.setColumnWidth(4, 230)
         self.traffic_table.verticalHeader().setVisible(False)
         self.traffic_table.verticalHeader().setDefaultSectionSize(34)
         self.traffic_table.setEditTriggers(
