@@ -926,8 +926,13 @@ class CANMonitor(QWidget):
             "SEVERITY", "DETAILS", "FIRST DETECTED",
             "STATUS", "ACK"
         ])
-        self.anomalies_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+        anomaly_header = self.anomalies_table.horizontalHeader()
+        for column in (0, 1, 2, 3, 5, 6, 7):
+            anomaly_header.setSectionResizeMode(
+                column, QHeaderView.ResizeMode.ResizeToContents
+            )
+        anomaly_header.setSectionResizeMode(
+            4, QHeaderView.ResizeMode.Stretch
         )
         self.anomalies_table.verticalHeader().setVisible(False)
         self.anomalies_table.setEditTriggers(
@@ -3680,6 +3685,7 @@ class CANMonitor(QWidget):
 
                 self.anomalies_table.setItem(row, column, item)
 
+        self.anomalies_table.resizeRowsToContents()
         # Restaureaza selectia dupa reconstruirea randurilor.
         if selected_anomaly_id in self._anomaly_row_ids:
             restored_row = self._anomaly_row_ids.index(
