@@ -2695,9 +2695,11 @@ class MainWindow(QMainWindow):
         uds_layout.setContentsMargins(16, 14, 16, 14)
         uds_layout.setSpacing(12)
 
-        uds_title = QLabel("UDS Diagnostic Monitor")
-        uds_title.setObjectName("dashboardSectionTitle")
-        uds_layout.addWidget(uds_title)
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "UDS Diagnostics", "diagnostics"
+            )
+        )
 
         content_layout = QHBoxLayout()
         content_layout.setSpacing(16)
@@ -2707,9 +2709,11 @@ class MainWindow(QMainWindow):
         left_column = QVBoxLayout()
         left_column.setSpacing(12)
 
-        left_title = QLabel("Last Transaction")
-        left_title.setObjectName("dashboardSectionTitle")
-        left_column.addWidget(left_title)
+        left_column.addWidget(
+            self.create_dashboard_section_heading(
+                "Last Transaction", "monitor"
+            )
+        )
 
         uds_fields = [
             ("Last Request", "dashboard_uds_request_label"),
@@ -2747,9 +2751,11 @@ class MainWindow(QMainWindow):
         right_column = QVBoxLayout()
         right_column.setSpacing(12)
 
-        chart_title = QLabel("Response Time History")
-        chart_title.setObjectName("dashboardSectionTitle")
-        right_column.addWidget(chart_title)
+        right_column.addWidget(
+            self.create_dashboard_section_heading(
+                "Response Time History", "dashboard"
+            )
+        )
 
         self.dashboard_uds_chart = QChart()
         self.dashboard_uds_series = QLineSeries()
@@ -2825,9 +2831,11 @@ class MainWindow(QMainWindow):
         content_layout.addLayout(right_column, 6)
 
         # Extended UDS Dashboard
-        overview_title = QLabel("ECU Diagnostic Overview")
-        overview_title.setObjectName("dashboardSectionTitle")
-        uds_layout.addWidget(overview_title)
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "ECU & CAN Status", "ecu"
+            )
+        )
 
         overview_row = QHBoxLayout()
         overview_row.setSpacing(14)
@@ -2861,9 +2869,11 @@ class MainWindow(QMainWindow):
 
         uds_layout.addLayout(overview_row)
 
-        actions_title = QLabel("Quick UDS Actions")
-        actions_title.setObjectName("dashboardSectionTitle")
-        uds_layout.addWidget(actions_title)
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "Quick UDS Actions", "transmit"
+            )
+        )
 
         actions_row = QHBoxLayout()
         for caption, action in (
@@ -2883,9 +2893,11 @@ class MainWindow(QMainWindow):
         actions_row.addStretch()
         uds_layout.addLayout(actions_row)
 
-        history_title = QLabel("Recent UDS Operations")
-        history_title.setObjectName("dashboardSectionTitle")
-        uds_layout.addWidget(history_title)
+        uds_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "Recent UDS Operations", "logs"
+            )
+        )
 
         self.dashboard_uds_history_table = QTableWidget(0, 4)
         self.dashboard_uds_history_table.setObjectName(
@@ -3302,6 +3314,32 @@ class MainWindow(QMainWindow):
         self.add_dashboard_uds_history(event)
         self.refresh_dashboard_uds_overview()
 
+
+    def create_dashboard_section_heading(self, text, icon_name):
+        """Create a consistent Dashboard heading with an SVG icon."""
+        header = QFrame()
+        header.setObjectName("dashboardSectionHeading")
+
+        header_layout = QHBoxLayout(header)
+        header_layout.setContentsMargins(0, 3, 0, 3)
+        header_layout.setSpacing(10)
+
+        icon_label = QLabel()
+        icon_label.setFixedSize(22, 22)
+        icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        icon = self.get_icon(icon_name)
+        if not icon.isNull():
+            icon_label.setPixmap(icon.pixmap(QSize(20, 20)))
+
+        title_label = QLabel(text)
+        title_label.setObjectName("dashboardSectionTitle")
+
+        header_layout.addWidget(icon_label)
+        header_layout.addWidget(title_label)
+        header_layout.addStretch()
+
+        return header
 
     def refresh_dashboard_uds_overview(self):
         """Refresh UDS overview using live CAN and ECU data."""
