@@ -5,7 +5,7 @@ import json
 import time
 import can
 
-from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF
+from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF, QPropertyAnimation
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis, QScatterSeries
@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QStyledItemDelegate,
     QStyle,
     QStyleOptionViewItem,
+    QGraphicsOpacityEffect,
     QGraphicsLineItem,
     QToolTip,
 )
@@ -1980,6 +1981,10 @@ class MainWindow(QMainWindow):
         )
 
         self.dashboard_chart = QChart()
+        self.dashboard_chart.setAnimationOptions(
+            QChart.AnimationOption.SeriesAnimations
+        )
+        self.dashboard_chart.setAnimationDuration(180)
         self.dashboard_chart.addSeries(self.dashboard_rx_series)
         self.dashboard_chart.addSeries(self.dashboard_tx_series)
         self.dashboard_chart.addSeries(self.dashboard_peak_series)
@@ -2425,7 +2430,28 @@ class MainWindow(QMainWindow):
                 "Peak selected: no frames retained in the traffic table"
             )
 
+    def animate_dashboard_value(self, label):
+        if not hasattr(self, "_dashboard_value_animations"):
+            self._dashboard_value_animations = {}
+        effect = label.graphicsEffect()
+        if not isinstance(effect, QGraphicsOpacityEffect):
+            effect = QGraphicsOpacityEffect(label)
+            label.setGraphicsEffect(effect)
+        animation = self._dashboard_value_animations.get(label)
+        if animation is None:
+            animation = QPropertyAnimation(
+                effect, b"opacity", self
+            )
+            self._dashboard_value_animations[label] = animation
+        animation.stop()
+        animation.setDuration(180)
+        animation.setStartValue(0.72)
+        animation.setEndValue(1.0)
+        effect.setOpacity(0.72)
+        animation.start()
+
     def update_dashboard_can_counters(self, received, displayed):
+        self.animate_dashboard_value(self.frames_card.value_label)
         self.frames_card.value_label.setText(str(received))
 
     def update_dashboard_transmitted(self, message):
@@ -2435,6 +2461,9 @@ class MainWindow(QMainWindow):
         frame_overhead_bits = 67 if message.is_extended_id else 47
         self.dashboard_tx_bits += frame_overhead_bits + (message.dlc * 8)
 
+        self.animate_dashboard_value(
+            self.transmitted_card.value_label
+        )
         self.transmitted_card.value_label.setText(
             str(self.transmitted_count)
         )
@@ -2457,6 +2486,12 @@ class MainWindow(QMainWindow):
         app_comm = int(self.errors_count)
         can_errors = int(self.can_error_frames_count)
 
+        for label in (
+            self.errors_app_comm_value,
+            self.errors_can_frames_value,
+            self.errors_total_value,
+        ):
+            self.animate_dashboard_value(label)
         self.errors_app_comm_value.setText(str(app_comm))
         self.errors_can_frames_value.setText(str(can_errors))
         self.errors_total_value.setText(str(app_comm + can_errors))
