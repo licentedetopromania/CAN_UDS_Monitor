@@ -2122,18 +2122,15 @@ class MainWindow(QMainWindow):
         self.refresh_dashboard_error_breakdown()
 
     def refresh_dashboard_error_breakdown(self):
-        if not hasattr(self, "errors_app_comm_card"):
+        if not hasattr(self, "errors_total_value"):
             return
 
-        self.errors_app_comm_card.value_label.setText(
-            str(self.errors_count)
-        )
-        self.errors_can_frames_card.value_label.setText(
-            str(self.can_error_frames_count)
-        )
-        self.errors_uds_card.value_label.setText(
-            str(self.dashboard_uds_error_count)
-        )
+        app_comm = int(self.errors_count)
+        can_errors = int(self.can_error_frames_count)
+
+        self.errors_app_comm_value.setText(str(app_comm))
+        self.errors_can_frames_value.setText(str(can_errors))
+        self.errors_total_value.setText(str(app_comm + can_errors))
 
     def create_dashboard(self):
         scroll = QScrollArea()
@@ -2164,6 +2161,8 @@ class MainWindow(QMainWindow):
             | Qt.AlignmentFlag.AlignVCenter
         )
         heading.setObjectName("dashboardTitle")
+        heading.setContentsMargins(0, 0, 0, 0)
+        heading.setIndent(0)
         heading.setStyleSheet(
             "font-size: 23px; font-weight: 700; padding: 2px 0;"
         )
@@ -2174,13 +2173,15 @@ class MainWindow(QMainWindow):
             | Qt.AlignmentFlag.AlignVCenter
         )
         subtitle.setObjectName("dashboardSubtitle")
+        subtitle.setContentsMargins(0, 0, 0, 0)
+        subtitle.setIndent(0)
         subtitle.setStyleSheet("font-size: 11px;")
 
         heading_layout.addWidget(heading)
         heading_layout.addWidget(subtitle)
         layout.addLayout(heading_layout)
 
-        # Existing three statistic cards
+        # Three equal dashboard statistic cards.
         summary_layout = QHBoxLayout()
         summary_layout.setSpacing(14)
 
@@ -2190,29 +2191,101 @@ class MainWindow(QMainWindow):
         self.transmitted_card = self.create_stat_card(
             "Transmitted Frames", "0", "transmit"
         )
-        summary_layout.addWidget(self.frames_card)
-        summary_layout.addWidget(self.transmitted_card)
+        self.errors_card = self.create_stat_card(
+            "Errors", "0", "error"
+        )
+
+        self.errors_total_value = self.errors_card.value_label
+
+        # Place the two error categories to the right of the main total.
+        def find_value_layout(layout, widget):
+            for index in range(layout.count()):
+                item = layout.itemAt(index)
+                if item.widget() is widget:
+                    return layout
+                child = item.layout()
+                if child is not None:
+                    found = find_value_layout(child, widget)
+                    if found is not None:
+                        return found
+            return None
+
+        value_layout = find_value_layout(
+            self.errors_card.layout(),
+            self.errors_total_value
+        )
+        if value_layout is None:
+            raise RuntimeError(
+                "Nu am putut identifica layout-ul valorii Errors."
+            )
+
+        details_container = QWidget()
+        details_container.setStyleSheet(
+            "background: transparent; border: none;"
+        )
+        details_layout = QVBoxLayout(details_container)
+        details_layout.setContentsMargins(0, 0, 0, 0)
+        details_layout.setSpacing(3)
+
+        value_row = QWidget()
+        value_row.setStyleSheet(
+            "background: transparent; border: none;"
+        )
+        value_row_layout = QHBoxLayout(value_row)
+        value_row_layout.setContentsMargins(0, 0, 0, 0)
+        value_row_layout.setSpacing(10)
+
+        value_layout.replaceWidget(
+            self.errors_total_value, value_row
+        )
+        self.errors_total_value.setParent(value_row)
+        value_row_layout.addWidget(self.errors_total_value)
+        value_row_layout.addStretch(1)
+
+        def add_error_detail(label, color):
+            row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
+            row.setSpacing(5)
+
+            name = QLabel(label)
+            name.setStyleSheet(
+                f"color: {color}; font-size: 10px; "
+                "font-weight: 600; background: transparent; border: none;"
+            )
+
+            value = QLabel("0")
+            value.setStyleSheet(
+                f"color: {color}; font-size: 10px; "
+                "font-weight: 700; background: transparent; border: none;"
+            )
+
+            row.addWidget(name)
+            row.addStretch(1)
+            row.addWidget(value)
+            details_layout.addLayout(row)
+            return value
+
+        self.errors_app_comm_value = add_error_detail(
+            "APP / COMM", "#FBBF24"
+        )
+        self.errors_can_frames_value = add_error_detail(
+            "CAN Error Frames", "#F87171"
+        )
+
+        value_row_layout.addWidget(details_container)
+        value_layout.addWidget(value_row)
+
+        for card in (
+            self.frames_card,
+            self.transmitted_card,
+            self.errors_card
+        ):
+            card.setFixedHeight(112)
+
+        summary_layout.addWidget(self.frames_card, 1)
+        summary_layout.addWidget(self.transmitted_card, 1)
+        summary_layout.addWidget(self.errors_card, 1)
         layout.addLayout(summary_layout)
-
-        # Error cards use the same component, SVG icons,
-        # typography, theme and colors as the existing statistics.
-        errors_layout = QHBoxLayout()
-        errors_layout.setSpacing(14)
-
-        self.errors_app_comm_card = self.create_stat_card(
-            "APP/COMM", "0", "error"
-        )
-        self.errors_can_frames_card = self.create_stat_card(
-            "CAN ERROR FRAMES", "0", "error"
-        )
-        self.errors_uds_card = self.create_stat_card(
-            "UDS ERRORS", "0", "error"
-        )
-
-        errors_layout.addWidget(self.errors_app_comm_card)
-        errors_layout.addWidget(self.errors_can_frames_card)
-        errors_layout.addWidget(self.errors_uds_card)
-        layout.addLayout(errors_layout)
 
         # CAN Bus Activity section
         activity_panel = QFrame()
@@ -2714,6 +2787,7 @@ class MainWindow(QMainWindow):
         card_layout.addStretch()
 
         card.value_label = value_label
+        card.text_layout = text_layout
         return card
 
     def create_info_panel(self, title, content):
