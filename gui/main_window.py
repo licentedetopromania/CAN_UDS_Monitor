@@ -2762,6 +2762,16 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_chart.addSeries(
             self.dashboard_uds_series
         )
+        self.dashboard_uds_points = QScatterSeries()
+        self.dashboard_uds_points.setMarkerSize(8.0)
+        self.dashboard_uds_points.setColor(QColor("#60A5FA"))
+        self.dashboard_uds_points.setBorderColor(QColor("#FFFFFF"))
+        self.dashboard_uds_points.hovered.connect(
+            self.show_dashboard_uds_point_tooltip
+        )
+        self.dashboard_uds_chart.addSeries(
+            self.dashboard_uds_points
+        )
         self.dashboard_uds_chart.legend().setVisible(False)
         self.dashboard_uds_chart.setTitle("")
 
@@ -2790,6 +2800,12 @@ class MainWindow(QMainWindow):
         self.dashboard_uds_series.attachAxis(
             self.dashboard_uds_y_axis
         )
+        self.dashboard_uds_points.attachAxis(
+            self.dashboard_uds_x_axis
+        )
+        self.dashboard_uds_points.attachAxis(
+            self.dashboard_uds_y_axis
+        )
 
         self.dashboard_uds_chart_view = QChartView(
             self.dashboard_uds_chart
@@ -2799,6 +2815,21 @@ class MainWindow(QMainWindow):
         )
         self.dashboard_uds_chart_view.setMinimumHeight(210)
         right_column.addWidget(self.dashboard_uds_chart_view)
+        response_metrics_layout = QHBoxLayout()
+        self.dashboard_uds_min_label = QLabel("MIN: —")
+        self.dashboard_uds_avg_label = QLabel("AVG: —")
+        self.dashboard_uds_max_label = QLabel("MAX: —")
+        for metric_label in (
+            self.dashboard_uds_min_label,
+            self.dashboard_uds_avg_label,
+            self.dashboard_uds_max_label,
+        ):
+            metric_label.setStyleSheet(
+                "font-weight: 700; padding: 5px 8px;"
+            )
+            response_metrics_layout.addWidget(metric_label)
+        response_metrics_layout.addStretch()
+        right_column.addLayout(response_metrics_layout)
 
         stats_layout = QHBoxLayout()
         self.dashboard_uds_total_label = QLabel("Total: 0")
@@ -3325,12 +3356,31 @@ class MainWindow(QMainWindow):
         )
 
         self.dashboard_uds_series.clear()
+        self.dashboard_uds_points.clear()
         for index, value in enumerate(
             self.dashboard_uds_response_times, start=1
         ):
             self.dashboard_uds_series.append(
                 float(index), float(value)
             )
+            self.dashboard_uds_points.append(
+                float(index), float(value)
+            )
+        values = self.dashboard_uds_response_times
+        if values:
+            self.dashboard_uds_min_label.setText(
+                f"MIN: {min(values):.2f} ms"
+            )
+            self.dashboard_uds_avg_label.setText(
+                f"AVG: {sum(values) / len(values):.2f} ms"
+            )
+            self.dashboard_uds_max_label.setText(
+                f"MAX: {max(values):.2f} ms"
+            )
+        else:
+            self.dashboard_uds_min_label.setText("MIN: —")
+            self.dashboard_uds_avg_label.setText("AVG: —")
+            self.dashboard_uds_max_label.setText("MAX: —")
 
         maximum_ms = max(
             self.dashboard_uds_response_times,
@@ -3359,6 +3409,20 @@ class MainWindow(QMainWindow):
         self.add_dashboard_uds_history(event)
         self.refresh_dashboard_uds_overview()
 
+
+    def show_dashboard_uds_point_tooltip(self, point, state):
+        if not state:
+            QToolTip.hideText()
+            return
+
+        QToolTip.showText(
+            self.dashboard_uds_chart_view.mapToGlobal(
+                self.dashboard_uds_chart_view.rect().center()
+            ),
+            f"Transaction {int(point.x())}\n"
+            f"Response time: {point.y():.2f} ms",
+            self.dashboard_uds_chart_view
+        )
 
     def create_dashboard_section_heading(self, text, icon_name):
         """Create a consistent Dashboard heading with an SVG icon."""
