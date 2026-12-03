@@ -449,6 +449,22 @@ class CANTransmit(QWidget):
             QCheckBox {
                 background-color: transparent;
                 border: none;
+                spacing: 8px;
+                padding: 2px 0px;
+            }
+            QCheckBox::indicator {
+                width: 16px;
+                height: 16px;
+                border: 1px solid #94A3B8;
+                border-radius: 3px;
+                background-color: transparent;
+            }
+            QCheckBox::indicator:hover {
+                border: 1px solid #3B82F6;
+            }
+            QCheckBox::indicator:checked {
+                background-color: #2563EB;
+                border: 1px solid #2563EB;
             }
         """)
 
@@ -631,6 +647,8 @@ class CANTransmit(QWidget):
 
         self.frame_type.setStyleSheet("""
             QComboBox {
+                font-family: Menlo, monospace;
+                font-size: 14px;
                 padding: 8px 34px 8px 18px;
                 min-height: 42px;
                 border-radius: 7px;

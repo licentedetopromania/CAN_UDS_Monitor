@@ -1,6 +1,6 @@
 {
   "profile": "Custom",
-  "rate_deviation": 0.45,
+  "rate_deviation": 0.4,
   "jitter_multiplier": 0.5,
   "missing_multiplier": 2.5,
   "escalation_seconds": 0.5,
