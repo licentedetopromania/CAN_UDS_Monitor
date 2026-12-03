@@ -769,25 +769,25 @@ class CANTransmit(QWidget):
         self.sequence_table.horizontalHeader().setHighlightSections(False)
 
     def eventFilter(self, watched, event):
-        """Actualizează pictogramele la hover în tema Light."""
-        buttons = (
-            self.transmit_button,
-            self.repeat_start_button,
-        )
+        """Actualizează pictogramele la hover în funcție de temă."""
+        is_light = getattr(self, "_transmit_light_mode", False)
 
-        if watched in buttons:
-            is_light = getattr(self, "_transmit_light_mode", False)
+        if watched is self.transmit_button:
+            if event.type() == QEvent.Type.Enter:
+                color = "#000000" if is_light else "#FFFFFF"
+                set_role_svg_icon(watched, "transmit", color=color)
+            elif event.type() == QEvent.Type.Leave:
+                set_role_svg_icon(watched, "transmit", color="#FFFFFF")
 
+        elif watched is self.repeat_start_button:
             if event.type() == QEvent.Type.Enter:
                 set_role_svg_icon(watched, "transmit", color="#000000")
-
             elif event.type() == QEvent.Type.Leave:
-                normal_color = "#FFFFFF" if is_light else "#000000"
-                set_role_svg_icon(
-                    watched, "transmit", color=normal_color
-                )
+                color = "#FFFFFF" if is_light else "#000000"
+                set_role_svg_icon(watched, "transmit", color=color)
 
         return super().eventFilter(watched, event)
+
     def apply_theme(self, colors):
         """Actualizează pictogramele în funcție de tema activă."""
         background = str(colors.get("background", "")).strip().lstrip("#")
@@ -804,17 +804,26 @@ class CANTransmit(QWidget):
         except (ValueError, IndexError):
             self._transmit_light_mode = False
 
-        normal_color = (
-            "#FFFFFF" if self._transmit_light_mode else "#000000"
+        transmit_color = (
+            "#000000"
+            if self._transmit_light_mode and self.transmit_button.underMouse()
+            else "#FFFFFF"
+        )
+        set_role_svg_icon(
+            self.transmit_button, "transmit", color=transmit_color
         )
 
-        for button in (self.transmit_button, self.repeat_start_button):
-            color = (
-                "#000000" if button.underMouse() else normal_color
-            )
-            set_role_svg_icon(button, "transmit", color=color)
+        repeat_color = (
+            "#000000"
+            if self.repeat_start_button.underMouse()
+            else ("#FFFFFF" if self._transmit_light_mode else "#000000")
+        )
+        set_role_svg_icon(
+            self.repeat_start_button, "transmit", color=repeat_color
+        )
 
         set_role_svg_icon(self.clear_history_button, "logs")
+
     def connect_signals(self):
         self.transmit_button.clicked.connect(
             self.transmit_frame
