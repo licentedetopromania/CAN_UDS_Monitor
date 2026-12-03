@@ -781,7 +781,8 @@ class CANTransmit(QWidget):
 
         elif watched is self.repeat_start_button:
             if event.type() == QEvent.Type.Enter:
-                set_role_svg_icon(watched, "transmit", color="#000000")
+                color = "#000000" if is_light else "#FFFFFF"
+                set_role_svg_icon(watched, "transmit", color=color)
             elif event.type() == QEvent.Type.Leave:
                 color = "#FFFFFF" if is_light else "#000000"
                 set_role_svg_icon(watched, "transmit", color=color)
@@ -814,7 +815,7 @@ class CANTransmit(QWidget):
         )
 
         repeat_color = (
-            "#000000"
+            ("#000000" if self._transmit_light_mode else "#FFFFFF")
             if self.repeat_start_button.underMouse()
             else ("#FFFFFF" if self._transmit_light_mode else "#000000")
         )
