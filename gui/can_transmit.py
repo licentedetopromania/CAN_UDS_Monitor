@@ -272,7 +272,7 @@ class CANTransmit(QWidget):
         )
         self.sequence_table.verticalHeader().setVisible(False)
         self.sequence_table.setAlternatingRowColors(True)
-        self.sequence_table.setMinimumHeight(180)
+        self.sequence_table.setMinimumHeight(145)
         sequence_layout.addWidget(self.sequence_table)
 
         sequence_toolbar = QHBoxLayout()
@@ -538,9 +538,10 @@ class CANTransmit(QWidget):
             self.load_svg_icon("logs")
         )
         set_role_svg_icon(
-            self.clear_history_button, "logs", color="#FFFFFF"
+            self.clear_history_button, "logs", color=("#FFFFFF" if getattr(self, "_transmit_light_mode", False) else "#000000")
         )
         self.clear_history_button.setIconSize(QSize(16, 16))
+        self.clear_history_button.installEventFilter(self)
         self.clear_history_button.setMinimumHeight(34)
 
         history_toolbar.addWidget(self.clear_history_button)
@@ -560,7 +561,7 @@ class CANTransmit(QWidget):
         )
 
         self.history_table.verticalHeader().setVisible(False)
-        self.history_table.verticalHeader().setDefaultSectionSize(34)
+        self.history_table.verticalHeader().setDefaultSectionSize(26)
 
         self.history_table.setEditTriggers(
             QTableWidget.EditTrigger.NoEditTriggers
@@ -570,7 +571,7 @@ class CANTransmit(QWidget):
         )
         self.history_table.setAlternatingRowColors(True)
         self.history_table.setShowGrid(False)
-        self.history_table.setMinimumHeight(220)
+        self.history_table.setMinimumHeight(170)
 
         history_layout.addWidget(self.history_table, 1)
         self.history_layout.addWidget(history_group, 1)
@@ -680,14 +681,16 @@ class CANTransmit(QWidget):
         self.repeat_count.setStyleSheet(spin_style)
 
         # Consistent spacing around status and warning.
-        self.repeat_status.setContentsMargins(8, 0, 8, 0)
-        self.repeat_status.setMinimumHeight(34)
+        self.repeat_status.setContentsMargins(0, 0, 0, 0)
+        self.repeat_status.setMinimumHeight(24)
+        repeat_mode_layout.setSpacing(4)
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
-        self.status_label.setContentsMargins(12, 8, 12, 8)
+        self.status_label.setContentsMargins(8, 4, 8, 4)
+        self.status_label.setMinimumHeight(32)
 
         # Folosește culorile standard definite de rolurile CAN.
         set_role_svg_icon(self.transmit_button, "transmit")
-        set_role_svg_icon(self.clear_history_button, "logs", color="#FFFFFF")
+        set_role_svg_icon(self.clear_history_button, "logs", color=("#FFFFFF" if getattr(self, "_transmit_light_mode", False) else "#000000"))
         set_role_svg_icon(
             self.repeat_start_button, "transmit", color="#FFFFFF"
         )
@@ -781,7 +784,7 @@ class CANTransmit(QWidget):
         for table in (self.history_table, self.sequence_table):
             table.setShowGrid(False)
             table.setAlternatingRowColors(True)
-            table.verticalHeader().setDefaultSectionSize(38)
+            table.verticalHeader().setDefaultSectionSize(26)
 
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
@@ -804,6 +807,13 @@ class CANTransmit(QWidget):
             elif event.type() == QEvent.Type.Leave:
                 color = "#FFFFFF" if is_light else "#000000"
                 set_role_svg_icon(watched, "transmit", color=color)
+
+        elif watched is self.clear_history_button:
+            if event.type() == QEvent.Type.Enter:
+                set_role_svg_icon(watched, "logs", color="#FFFFFF")
+            elif event.type() == QEvent.Type.Leave:
+                color = "#FFFFFF" if is_light else "#000000"
+                set_role_svg_icon(watched, "logs", color=color)
 
         return super().eventFilter(watched, event)
 
@@ -841,7 +851,7 @@ class CANTransmit(QWidget):
             self.repeat_start_button, "transmit", color=repeat_color
         )
 
-        set_role_svg_icon(self.clear_history_button, "logs", color="#FFFFFF")
+        set_role_svg_icon(self.clear_history_button, "logs", color=("#FFFFFF" if getattr(self, "_transmit_light_mode", False) else "#000000"))
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
@@ -952,7 +962,8 @@ class CANTransmit(QWidget):
             )
 
             self.status_label.setStyleSheet(
-                "color: #4CAF50; padding: 8px; font-weight: bold;"
+                "font-family: Menlo, monospace; font-size: 14px; "
+                "color: #4CAF50; padding: 4px 8px; font-weight: 600;"
             )
             return True
 
@@ -1179,7 +1190,8 @@ class CANTransmit(QWidget):
         self.error_reported.emit(str(message))
         self.status_label.setText(message)
         self.status_label.setStyleSheet(
-            "color: #F44336; padding: 8px; font-weight: bold;"
+            "font-family: Menlo, monospace; font-size: 14px; "
+            "color: #F44336; padding: 4px 8px; font-weight: 600;"
         )
 
         QMessageBox.warning(
