@@ -199,13 +199,14 @@ class CANTransmit(QWidget):
 
         repeat_group = QGroupBox()
         repeat_layout = QVBoxLayout(repeat_group)
-        repeat_layout.setContentsMargins(16, 8, 16, 16)
+        repeat_layout.setContentsMargins(16, 8, 16, 6)
         repeat_info = QLabel(
             "Repeats the frame configured in MANUAL TRANSMIT."
         )
         repeat_layout.addWidget(repeat_info)
 
         repeat_controls = QHBoxLayout()
+        repeat_controls.setSpacing(10)
         repeat_controls.addWidget(QLabel("INTERVAL (ms)"))
         self.repeat_interval = QSpinBox()
         self.repeat_interval.setRange(10, 60000)
@@ -224,6 +225,7 @@ class CANTransmit(QWidget):
         repeat_layout.addLayout(repeat_controls)
 
         repeat_buttons = QHBoxLayout()
+        repeat_buttons.setSpacing(8)
         self.repeat_start_button = QPushButton("Start Repeat")
         self.repeat_start_button.setProperty("canRole", "success")
         self.repeat_start_button.setIcon(
@@ -242,8 +244,9 @@ class CANTransmit(QWidget):
         repeat_layout.addLayout(repeat_buttons)
         repeat_mode_layout.addWidget(repeat_group)
         self.repeat_status = QLabel("REPEAT STATUS: STOPPED")
+        self.repeat_status.setContentsMargins(0, 0, 0, 0)
+        self.repeat_status.setStyleSheet("padding: 0px; margin: 0px;")
         repeat_mode_layout.addWidget(self.repeat_status)
-
         sequence_mode_layout = QVBoxLayout(self.sequence_mode)
         sequence_mode_layout.setContentsMargins(0, 0, 0, 0)
         sequence_mode_layout.setSpacing(12)
@@ -438,6 +441,16 @@ class CANTransmit(QWidget):
         self.can_fd_checkbox.setToolTip(
             "Enable only when the connected CAN adapter and bus support CAN-FD."
         )
+        self.can_fd_checkbox.setAutoFillBackground(False)
+        self.can_fd_checkbox.setAttribute(
+            Qt.WidgetAttribute.WA_StyledBackground, False
+        )
+        self.can_fd_checkbox.setStyleSheet("""
+            QCheckBox {
+                background-color: transparent;
+                border: none;
+            }
+        """)
 
         transmit_layout.addWidget(self.can_id_input, 1, 0)
         transmit_layout.addWidget(self.frame_type, 1, 1)
@@ -545,6 +558,20 @@ class CANTransmit(QWidget):
         self._apply_transmit_design()
 
 
+    def apply_theme(self, colors):
+        is_light = colors.get("background", "").lower() == "#eef2f7"
+
+        if is_light:
+            set_role_svg_icon(
+                self.clear_history_button, "logs", color="#FFFFFF"
+            )
+            self.clear_history_button.setStyleSheet(
+                "QPushButton { color: #FFFFFF; }"
+            )
+        else:
+            self.clear_history_button.setStyleSheet("")
+
+
     def _apply_transmit_design(self):
         """Consistent typography, field spacing and role-colored icons."""
         from PySide6.QtGui import QFont, QPalette
@@ -553,6 +580,10 @@ class CANTransmit(QWidget):
         hex_font = QFont(self.data_input.font())
         hex_font.setFamily("Menlo")
         hex_font.setPointSize(14)
+
+        # Aceeași tipografie ca HEX Data pentru toate taburile.
+        for tab_widget in self.findChildren(QTabWidget):
+            tab_widget.tabBar().setFont(hex_font)
 
         for widget in (
             self.can_id_input,
@@ -568,6 +599,26 @@ class CANTransmit(QWidget):
         for label in self.findChildren(QLabel):
             if label.text().strip().startswith("WARNING:"):
                 label.setFont(hex_font)
+
+        # Match the exact HEX Data typography: Menlo, 14px.
+        status_style = (
+            "font-family: Menlo, monospace; "
+            "font-size: 14px; font-weight: 600;"
+        )
+        for status in (
+            self.repeat_status,
+            self.sequence_status,
+            self.status_label,
+        ):
+            status.setStyleSheet(status_style)
+
+        for label in self.findChildren(QLabel):
+            if label.text().strip().startswith("WARNING:"):
+                label.setStyleSheet(
+                    "font-family: Menlo, monospace; "
+                    "font-size: 14px; font-weight: 600; "
+                    "color: #D97706; padding: 6px;"
+                )
 
         # Real content margins, not only widget outer margins.
         self.can_id_input.setTextMargins(6, 0, 6, 0)
@@ -616,7 +667,7 @@ class CANTransmit(QWidget):
         self.repeat_count.setStyleSheet(spin_style)
 
         # Consistent spacing around status and warning.
-        self.repeat_status.setContentsMargins(8, 5, 8, 5)
+        self.repeat_status.setContentsMargins(8, 0, 8, 0)
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
         self.status_label.setContentsMargins(12, 8, 12, 8)
 
@@ -630,22 +681,25 @@ class CANTransmit(QWidget):
 
         # Green success buttons: black text and black SVG icons.
         set_role_svg_icon(
-            self.repeat_start_button, "transmit", color="#000000"
-        )
-        # Clear History SVG follows the active application theme.
+            self.repeat_start_button, "transmit", color="#000000")
+        # Clear History SVG: adaptare robustă la tema activă.
         theme_colors = getattr(self.window(), "theme_colors", {})
-        is_light_theme = (
-            theme_colors.get("background", "").lower() == "#eef2f7"
-        )
-        clear_history_icon_color = (
-            "#FFFFFF" if is_light_theme else "#000000"
-        )
+        background = str(theme_colors.get("background", "")).strip().lstrip("#")
+        try:
+            r, g, b = (
+                int(background[0:2], 16),
+                int(background[2:4], 16),
+                int(background[4:6], 16),
+            )
+            is_light_theme = (0.2126 * r + 0.7152 * g + 0.0722 * b) > 127
+        except (ValueError, IndexError):
+            is_light_theme = False
+
         set_role_svg_icon(
             self.clear_history_button,
             "logs",
-            color=clear_history_icon_color,
+            color="#FFFFFF" if is_light_theme else "#000000",
         )
-
 
         # Apply HEX Data font and internal spacing to numeric editors too.
         from PySide6.QtWidgets import QSpinBox, QDoubleSpinBox, QLineEdit
@@ -740,6 +794,26 @@ class CANTransmit(QWidget):
 
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
+
+    def apply_theme(self, colors):
+        """Actualizează pictograma Clear History în funcție de temă."""
+        is_light = (
+            colors.get("background", "").lower() == "#eef2f7"
+        )
+        icon_color = "#FFFFFF" if is_light else "#000000"
+        set_role_svg_icon(
+            self.clear_history_button,
+            "logs",
+            color=icon_color,
+        )
+
+    def apply_theme(self, colors):
+        is_light = colors.get("background", "").lower() == "#eef2f7"
+        set_role_svg_icon(
+            self.repeat_start_button,
+            "transmit",
+            color="#FFFFFF" if is_light else "#000000",
+        )
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
@@ -864,6 +938,32 @@ class CANTransmit(QWidget):
         if self.can_manager is None or not self.can_manager.connected:
             self.show_error("Conecteaza magistrala CAN inainte de transmitere.")
             return
+
+        can_id_text = self.can_id_input.text().strip()
+        if can_id_text.lower().startswith("0x"):
+            can_id_text = can_id_text[2:]
+
+        try:
+            if not can_id_text:
+                raise ValueError
+            arbitration_id = int(can_id_text, 16)
+            is_extended = bool(self.frame_type.currentData())
+            max_id = 0x1FFFFFFF if is_extended else 0x7FF
+            if not 0 <= arbitration_id <= max_id:
+                raise ValueError
+        except ValueError:
+            self.transmit_tabs.setCurrentWidget(self.manual_tab)
+            self.can_id_input.setFocus()
+            self.can_id_input.selectAll()
+            self.show_error(
+                "CAN ID invalid sau necompletat. Introdu CAN ID în "
+                "câmpul CAN IDENTIFIER din Manual Transmit "
+                "(exemplu: 7E0), apoi încearcă din nou."
+            )
+            self.can_id_input.setFocus()
+            self.can_id_input.selectAll()
+            return
+
         self.stop_automatic_tx()
         self.repeat_remaining = self.repeat_count.value()
         self.repeat_timer.setInterval(self.repeat_interval.value())

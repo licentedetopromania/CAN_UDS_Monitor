@@ -4653,6 +4653,8 @@ class MainWindow(QMainWindow):
 
         self.theme_colors = THEMES[theme_name]
         self.apply_styles()
+        if hasattr(self, "can_transmit"):
+            self.can_transmit.apply_theme(self.theme_colors)
         if hasattr(self, "can_monitor"):
             self.can_monitor.apply_theme(self.theme_colors)
 
