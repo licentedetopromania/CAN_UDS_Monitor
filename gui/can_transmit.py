@@ -683,7 +683,7 @@ class CANTransmit(QWidget):
         # Consistent spacing around status and warning.
         self.repeat_status.setContentsMargins(0, 0, 0, 0)
         self.repeat_status.setMinimumHeight(24)
-        repeat_mode_layout.setSpacing(4)
+        self.repeat_mode.layout().setSpacing(4)
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
         self.status_label.setContentsMargins(8, 4, 8, 4)
         self.status_label.setMinimumHeight(32)
