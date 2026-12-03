@@ -669,7 +669,7 @@ class CANTransmit(QWidget):
 
         # Folosește culorile standard definite de rolurile CAN.
         set_role_svg_icon(self.transmit_button, "transmit")
-        set_role_svg_icon(self.clear_history_button, "logs")
+        set_role_svg_icon(self.clear_history_button, "logs", color="#000000")
         set_role_svg_icon(
             self.repeat_start_button, "transmit", color="#FFFFFF"
         )
@@ -823,7 +823,7 @@ class CANTransmit(QWidget):
             self.repeat_start_button, "transmit", color=repeat_color
         )
 
-        set_role_svg_icon(self.clear_history_button, "logs")
+        set_role_svg_icon(self.clear_history_button, "logs", color="#000000")
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
