@@ -1,7 +1,7 @@
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QSize, Signal, QTimer
+from PySide6.QtCore import Qt, QSize, Signal, QTimer, QEvent
 from PySide6.QtGui import QPixmap, QPainter, QIcon
 from PySide6.QtSvg import QSvgRenderer
 from can_module.role_icons import set_role_svg_icon
@@ -467,6 +467,9 @@ class CANTransmit(QWidget):
         self.transmit_button.setIconSize(QSize(19, 19))
         self.transmit_button.setMinimumHeight(44)
         self.transmit_button.setMinimumWidth(200)
+        self.transmit_button.installEventFilter(self)
+        self.repeat_start_button.installEventFilter(self)
+
 
         transmit_layout.addWidget(
             self.can_fd_checkbox, 2, 0, 1, 3
@@ -667,7 +670,9 @@ class CANTransmit(QWidget):
         # Folosește culorile standard definite de rolurile CAN.
         set_role_svg_icon(self.transmit_button, "transmit")
         set_role_svg_icon(self.clear_history_button, "logs")
-        set_role_svg_icon(self.repeat_start_button, "transmit")
+        set_role_svg_icon(
+            self.repeat_start_button, "transmit", color="#FFFFFF"
+        )
 
         # Apply HEX Data font and internal spacing to numeric editors too.
         from PySide6.QtWidgets import QSpinBox, QDoubleSpinBox, QLineEdit
@@ -763,12 +768,53 @@ class CANTransmit(QWidget):
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
 
-    def apply_theme(self, colors):
-        """Actualizează pictogramele conform rolurilor butoanelor."""
-        set_role_svg_icon(self.transmit_button, "transmit")
-        set_role_svg_icon(self.clear_history_button, "logs")
-        set_role_svg_icon(self.repeat_start_button, "transmit")
+    def eventFilter(self, watched, event):
+        """Actualizează pictogramele la hover în tema Light."""
+        buttons = (
+            self.transmit_button,
+            self.repeat_start_button,
+        )
 
+        if watched in buttons:
+            is_light = getattr(self, "_transmit_light_mode", False)
+
+            if event.type() == QEvent.Type.Enter:
+                set_role_svg_icon(watched, "transmit", color="#000000")
+
+            elif event.type() == QEvent.Type.Leave:
+                normal_color = "#FFFFFF" if is_light else "#000000"
+                set_role_svg_icon(
+                    watched, "transmit", color=normal_color
+                )
+
+        return super().eventFilter(watched, event)
+    def apply_theme(self, colors):
+        """Actualizează pictogramele în funcție de tema activă."""
+        background = str(colors.get("background", "")).strip().lstrip("#")
+
+        try:
+            r, g, b = (
+                int(background[0:2], 16),
+                int(background[2:4], 16),
+                int(background[4:6], 16),
+            )
+            self._transmit_light_mode = (
+                0.2126 * r + 0.7152 * g + 0.0722 * b
+            ) > 127
+        except (ValueError, IndexError):
+            self._transmit_light_mode = False
+
+        normal_color = (
+            "#FFFFFF" if self._transmit_light_mode else "#000000"
+        )
+
+        for button in (self.transmit_button, self.repeat_start_button):
+            color = (
+                "#000000" if button.underMouse() else normal_color
+            )
+            set_role_svg_icon(button, "transmit", color=color)
+
+        set_role_svg_icon(self.clear_history_button, "logs")
     def connect_signals(self):
         self.transmit_button.clicked.connect(
             self.transmit_frame
