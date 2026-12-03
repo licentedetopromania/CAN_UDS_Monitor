@@ -558,28 +558,20 @@ class CANTransmit(QWidget):
         self._apply_transmit_design()
 
 
-    def apply_theme(self, colors):
-        is_light = colors.get("background", "").lower() == "#eef2f7"
-
-        if is_light:
-            set_role_svg_icon(
-                self.clear_history_button, "logs", color="#FFFFFF"
-            )
-            self.clear_history_button.setStyleSheet(
-                "QPushButton { color: #FFFFFF; }"
-            )
-        else:
-            self.clear_history_button.setStyleSheet("")
-
-
     def _apply_transmit_design(self):
         """Consistent typography, field spacing and role-colored icons."""
-        from PySide6.QtGui import QFont, QPalette
+        from PySide6.QtGui import QFont
 
         # Use exactly the HEX Data typography throughout the requested UI.
         hex_font = QFont(self.data_input.font())
         hex_font.setFamily("Menlo")
         hex_font.setPointSize(14)
+
+        self.tx_frames_value.setFont(hex_font)
+        self.tx_frames_value.setStyleSheet(
+            "font-family: Menlo, monospace; "
+            "font-size: 14px; font-weight: 600;"
+        )
 
         # Aceeași tipografie ca HEX Data pentru toate taburile.
         for tab_widget in self.findChildren(QTabWidget):
@@ -668,38 +660,14 @@ class CANTransmit(QWidget):
 
         # Consistent spacing around status and warning.
         self.repeat_status.setContentsMargins(8, 0, 8, 0)
+        self.repeat_status.setMinimumHeight(34)
         self.sequence_status.setContentsMargins(8, 5, 8, 5)
         self.status_label.setContentsMargins(12, 8, 12, 8)
 
-        # Recolor standard icons using the Qt ButtonText palette.
-        text_color = self.transmit_button.palette().color(
-            QPalette.ColorRole.ButtonText
-        ).name()
-        set_role_svg_icon(
-            self.transmit_button, "transmit", color=text_color
-        )
-
-        # Green success buttons: black text and black SVG icons.
-        set_role_svg_icon(
-            self.repeat_start_button, "transmit", color="#000000")
-        # Clear History SVG: adaptare robustă la tema activă.
-        theme_colors = getattr(self.window(), "theme_colors", {})
-        background = str(theme_colors.get("background", "")).strip().lstrip("#")
-        try:
-            r, g, b = (
-                int(background[0:2], 16),
-                int(background[2:4], 16),
-                int(background[4:6], 16),
-            )
-            is_light_theme = (0.2126 * r + 0.7152 * g + 0.0722 * b) > 127
-        except (ValueError, IndexError):
-            is_light_theme = False
-
-        set_role_svg_icon(
-            self.clear_history_button,
-            "logs",
-            color="#FFFFFF" if is_light_theme else "#000000",
-        )
+        # Folosește culorile standard definite de rolurile CAN.
+        set_role_svg_icon(self.transmit_button, "transmit")
+        set_role_svg_icon(self.clear_history_button, "logs")
+        set_role_svg_icon(self.repeat_start_button, "transmit")
 
         # Apply HEX Data font and internal spacing to numeric editors too.
         from PySide6.QtWidgets import QSpinBox, QDoubleSpinBox, QLineEdit
@@ -796,24 +764,10 @@ class CANTransmit(QWidget):
         self.sequence_table.horizontalHeader().setHighlightSections(False)
 
     def apply_theme(self, colors):
-        """Actualizează pictograma Clear History în funcție de temă."""
-        is_light = (
-            colors.get("background", "").lower() == "#eef2f7"
-        )
-        icon_color = "#FFFFFF" if is_light else "#000000"
-        set_role_svg_icon(
-            self.clear_history_button,
-            "logs",
-            color=icon_color,
-        )
-
-    def apply_theme(self, colors):
-        is_light = colors.get("background", "").lower() == "#eef2f7"
-        set_role_svg_icon(
-            self.repeat_start_button,
-            "transmit",
-            color="#FFFFFF" if is_light else "#000000",
-        )
+        """Actualizează pictogramele conform rolurilor butoanelor."""
+        set_role_svg_icon(self.transmit_button, "transmit")
+        set_role_svg_icon(self.clear_history_button, "logs")
+        set_role_svg_icon(self.repeat_start_button, "transmit")
 
     def connect_signals(self):
         self.transmit_button.clicked.connect(
