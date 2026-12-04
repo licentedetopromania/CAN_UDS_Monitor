@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from gui.brand_dialogs import QMessageBox
 import os
 import json
 import csv
@@ -28,7 +29,6 @@ from PySide6.QtWidgets import (
     QStyledItemDelegate,
     QStyle,
     QListWidget,
-    QMessageBox,
     QFileDialog,
     QHeaderView,
     QSizePolicy,

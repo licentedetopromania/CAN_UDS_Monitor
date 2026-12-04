@@ -2,6 +2,7 @@
 import time
 
 from pathlib import Path
+from gui.brand_dialogs import QMessageBox
 
 from can_module.section_icons import render_section_svg, SvgIconLabel
 from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF
@@ -19,7 +20,6 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QHeaderView,
     QPlainTextEdit,
-    QMessageBox,
     QScrollArea,
     QFrame,
     QSizePolicy,

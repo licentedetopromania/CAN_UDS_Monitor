@@ -2,6 +2,7 @@ from datetime import datetime
 import csv
 import json
 from pathlib import Path
+from gui.brand_dialogs import QMessageBox
 
 from PySide6.QtCore import Qt, QSize, Signal, QTimer, QEvent, QRectF
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QPalette, QColor
@@ -22,7 +23,6 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QMessageBox,
     QFileDialog,
     QTabWidget,
     QSpinBox,

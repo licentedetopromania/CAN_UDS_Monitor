@@ -1,6 +1,7 @@
 import os
 
 from pathlib import Path
+from gui.brand_dialogs import QMessageBox
 import platform
 import json
 import time
@@ -24,7 +25,6 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QMessageBox,
     QFileDialog,
     QComboBox,
     QLineEdit,
