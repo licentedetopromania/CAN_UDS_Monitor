@@ -1,0 +1,43 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1974,9 +1974,8 @@
+         self.response_log.setLineWrapMode(
+             QTextEdit.LineWrapMode.WidgetWidth
+         )
+-        self.response_log.setPlaceholderText(
+-            "UDS traffic and ROE notifications appear here."
+-        )
++        # Mesajul pentru starea goală este afișat prin HTML.
++        self.response_log.setPlaceholderText("")
+ 
+         log_card_layout.addWidget(self.response_log)
+ 
+@@ -5700,11 +5699,27 @@
+                 '</div>'
+             )
+ 
++        if not lines:
++            empty_message = (
++                "No log entries match the selected filters."
++                if self._response_log_entries
++                else "UDS traffic and ROE notifications appear here."
++            )
++            lines.append(
++                '<p style="margin:0;padding:14px 8px;'
++                f'color:{theme["muted"]};'
++                'font-family:Menlo,monospace;font-size:10pt;'
++                'line-height:1.6;">'
++                f'{html_escape(empty_message)}'
++                '</p>'
++            )
++
+         self.response_log.setHtml(
+             '<html><body style="'
+             f'background-color:{theme["panel"]};'
+             f'color:{theme["text"]};'
+-            'font-family:Menlo,monospace;font-size:10pt;">'
++            'font-family:Menlo,monospace;font-size:10pt;'
++            'margin:8px;">'
+             + "".join(lines)
+             + '</body></html>'
+         )

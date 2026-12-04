@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 
 from uds.uds_manager import UDSManager
 from uds.uds_services import UdsServices
+from uds.did_database import DIDDatabase
 
 
 
@@ -372,6 +373,7 @@ class UDSDiagnostics(QWidget):
         super().__init__(parent)
 
         self.can_manager = can_manager
+        self.did_database = DIDDatabase()
         self.dtc_database = dtc_database
         self.get_dtc_manufacturer = get_dtc_manufacturer
         self.get_dtc_vin = get_dtc_vin
@@ -1509,6 +1511,91 @@ class UDSDiagnostics(QWidget):
 
         write_did_card_layout.addLayout(write_did_layout)
 
+        # LOCAL DID DATABASE AND EDITOR
+        did_db_layout = self.create_section_card(
+            self._uds_tab_layouts["data_memory"],
+            "DID Database & Editor",
+            "dashboard",
+        )
+
+        self.did_database_table = QTableWidget(0, 6)
+        self.did_database_table.setHorizontalHeaderLabels([
+            "DID", "Name", "Length", "Format", "Access", "Origin"
+        ])
+        self.did_database_table.setSelectionBehavior(
+            QTableWidget.SelectionBehavior.SelectRows
+        )
+        self.did_database_table.setSelectionMode(
+            QTableWidget.SelectionMode.SingleSelection
+        )
+        self.did_database_table.setEditTriggers(
+            QTableWidget.EditTrigger.NoEditTriggers
+        )
+        self.did_database_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+        self.did_database_table.horizontalHeader().setStretchLastSection(True)
+        self.did_database_table.setMinimumHeight(190)
+        self.did_database_table.itemSelectionChanged.connect(
+            self._did_editor_selection_changed
+        )
+        did_db_layout.addWidget(self.did_database_table)
+
+        did_editor_grid = QGridLayout()
+        did_editor_grid.addWidget(QLabel("DID (HEX):"), 0, 0)
+        self.did_editor_id = QLineEdit()
+        self.did_editor_id.setPlaceholderText("F123")
+        did_editor_grid.addWidget(self.did_editor_id, 0, 1)
+
+        did_editor_grid.addWidget(QLabel("Name:"), 0, 2)
+        self.did_editor_name = QLineEdit()
+        self.did_editor_name.setPlaceholderText("Custom parameter")
+        did_editor_grid.addWidget(self.did_editor_name, 0, 3)
+
+        did_editor_grid.addWidget(QLabel("Length (bytes):"), 1, 0)
+        self.did_editor_length = QSpinBox()
+        self.did_editor_length.setRange(1, 4095)
+        self.did_editor_length.setValue(1)
+        did_editor_grid.addWidget(self.did_editor_length, 1, 1)
+
+        did_editor_grid.addWidget(QLabel("Format:"), 1, 2)
+        self.did_editor_format = QComboBox()
+        self.did_editor_format.addItems(DIDDatabase.FORMATS)
+        did_editor_grid.addWidget(self.did_editor_format, 1, 3)
+
+        did_editor_grid.addWidget(QLabel("Access:"), 2, 0)
+        self.did_editor_access = QComboBox()
+        self.did_editor_access.addItems(DIDDatabase.ACCESS)
+        did_editor_grid.addWidget(self.did_editor_access, 2, 1)
+
+        did_db_layout.addLayout(did_editor_grid)
+
+        did_editor_buttons = QHBoxLayout()
+        self.did_editor_add_button = QPushButton("Add")
+        self.did_editor_edit_button = QPushButton("Save Changes")
+        self.did_editor_delete_button = QPushButton("Delete")
+        self.did_editor_clear_button = QPushButton("Clear Fields")
+        self.did_editor_read_button = QPushButton("Read Selected DID")
+
+        self.did_editor_add_button.clicked.connect(self.add_did_definition)
+        self.did_editor_edit_button.clicked.connect(self.edit_did_definition)
+        self.did_editor_delete_button.clicked.connect(self.delete_did_definition)
+        self.did_editor_clear_button.clicked.connect(self.clear_did_editor)
+        self.did_editor_read_button.clicked.connect(self.read_selected_did)
+
+        for button in (
+            self.did_editor_add_button,
+            self.did_editor_edit_button,
+            self.did_editor_delete_button,
+            self.did_editor_clear_button,
+            self.did_editor_read_button,
+        ):
+            did_editor_buttons.addWidget(button)
+
+        did_db_layout.addLayout(did_editor_buttons)
+        self.refresh_did_database_table()
+
+
         # SECURITY ACCESS
 
         security_card_layout = self.create_section_card(
@@ -1882,12 +1969,13 @@ class UDSDiagnostics(QWidget):
         self.response_log = QTextEdit()
         self.response_log.setReadOnly(True)
         self.response_log.setAcceptRichText(False)
-        self.response_log.setMinimumHeight(140)
-        self.response_log.setMaximumHeight(220)
-        self.response_log.setPlaceholderText(
-            "UDS requests, ECU responses and ROE notifications "
-            "will appear here."
+        self.response_log.setMinimumHeight(180)
+        self.response_log.setMaximumHeight(280)
+        self.response_log.setLineWrapMode(
+            QTextEdit.LineWrapMode.WidgetWidth
         )
+        # Mesajul pentru starea goală este afișat prin HTML.
+        self.response_log.setPlaceholderText("")
 
         log_card_layout.addWidget(self.response_log)
 
@@ -2128,6 +2216,17 @@ class UDSDiagnostics(QWidget):
             self.rpm_button,
             self.temperature_button,
             self.speed_button,
+            self.did_database_table,
+            self.did_editor_id,
+            self.did_editor_name,
+            self.did_editor_length,
+            self.did_editor_format,
+            self.did_editor_access,
+            self.did_editor_add_button,
+            self.did_editor_edit_button,
+            self.did_editor_delete_button,
+            self.did_editor_clear_button,
+            self.did_editor_read_button,
             self.write_did_combo,
             self.write_did_input,
             self.write_did_button,
@@ -4740,6 +4839,169 @@ class UDSDiagnostics(QWidget):
         self._set_live_data_status(message, state)
         self.log(f"Live Data: {message}")
 
+    # --------------------------------------------------
+    # LOCAL DID DATABASE & EDITOR
+    # --------------------------------------------------
+
+    def refresh_did_database_table(self):
+        table = self.did_database_table
+        table.setRowCount(0)
+
+        for definition in self.did_database.definitions():
+            row = table.rowCount()
+            table.insertRow(row)
+            values = (
+                f"{definition['did']:04X}",
+                definition["name"],
+                str(definition["length"]),
+                definition["format"],
+                definition["access"],
+                definition["origin"],
+            )
+            for column, value in enumerate(values):
+                item = QTableWidgetItem(value)
+                item.setData(Qt.ItemDataRole.UserRole, definition["did"])
+                table.setItem(row, column, item)
+
+        self.did_editor_edit_button.setEnabled(False)
+        self.did_editor_delete_button.setEnabled(False)
+
+    def _did_editor_selection_changed(self):
+        row = self.did_database_table.currentRow()
+        if row < 0:
+            self.did_editor_edit_button.setEnabled(False)
+            self.did_editor_delete_button.setEnabled(False)
+            return
+
+        item = self.did_database_table.item(row, 0)
+        did = item.data(Qt.ItemDataRole.UserRole) if item else None
+        definition = self.did_database.get(did) if did is not None else None
+        if not definition:
+            return
+
+        self.did_editor_id.setText(f"{did:04X}")
+        self.did_editor_name.setText(definition["name"])
+        self.did_editor_length.setValue(definition["length"])
+        self.did_editor_format.setCurrentText(definition["format"])
+        self.did_editor_access.setCurrentText(definition["access"])
+
+        is_custom = definition.get("origin") != "Standard"
+        self.did_editor_edit_button.setEnabled(is_custom)
+        self.did_editor_delete_button.setEnabled(is_custom)
+
+    def clear_did_editor(self):
+        self.did_database_table.clearSelection()
+        self.did_editor_id.clear()
+        self.did_editor_name.clear()
+        self.did_editor_length.setValue(1)
+        self.did_editor_format.setCurrentText("HEX")
+        self.did_editor_access.setCurrentText("Read only")
+        self.did_editor_edit_button.setEnabled(False)
+        self.did_editor_delete_button.setEnabled(False)
+
+    def _did_editor_definition(self):
+        raw_did = self.did_editor_id.text().strip()
+        if raw_did.lower().startswith("0x"):
+            raw_did = raw_did[2:]
+
+        if not raw_did or len(raw_did) > 4:
+            raise ValueError("DID trebuie să conțină 1–4 cifre HEX.")
+
+        try:
+            did = int(raw_did, 16)
+        except ValueError:
+            raise ValueError("DID invalid. Folosește numai cifre HEX.")
+
+        return {
+            "did": did,
+            "name": self.did_editor_name.text().strip(),
+            "length": self.did_editor_length.value(),
+            "format": self.did_editor_format.currentText(),
+            "access": self.did_editor_access.currentText(),
+        }
+
+    def add_did_definition(self):
+        try:
+            self.did_database.add_or_update(self._did_editor_definition())
+        except (ValueError, OSError) as error:
+            QMessageBox.warning(self, "DID Database", str(error))
+            return
+
+        self.refresh_did_database_table()
+        self.clear_did_editor()
+        self.log("Custom DID definition added to local database.")
+
+    def edit_did_definition(self):
+        row = self.did_database_table.currentRow()
+        if row < 0:
+            return
+
+        item = self.did_database_table.item(row, 0)
+        original_did = item.data(Qt.ItemDataRole.UserRole) if item else None
+
+        try:
+            self.did_database.add_or_update(
+                self._did_editor_definition(),
+                original_did=original_did,
+            )
+        except (ValueError, OSError) as error:
+            QMessageBox.warning(self, "DID Database", str(error))
+            return
+
+        self.refresh_did_database_table()
+        self.clear_did_editor()
+        self.log("Custom DID definition updated.")
+
+    def delete_did_definition(self):
+        row = self.did_database_table.currentRow()
+        if row < 0:
+            return
+
+        item = self.did_database_table.item(row, 0)
+        did = item.data(Qt.ItemDataRole.UserRole) if item else None
+        definition = self.did_database.get(did) if did is not None else None
+
+        if not definition or definition.get("origin") == "Standard":
+            QMessageBox.warning(
+                self, "DID Database",
+                "Standard DID definitions are protected."
+            )
+            return
+
+        answer = QMessageBox.question(
+            self,
+            "Delete DID",
+            f"Delete local definition 0x{did:04X} ({definition['name']})?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            self.did_database.delete(did)
+        except (ValueError, OSError) as error:
+            QMessageBox.warning(self, "DID Database", str(error))
+            return
+
+        self.refresh_did_database_table()
+        self.clear_did_editor()
+        self.log(f"Custom DID 0x{did:04X} removed from local database.")
+
+    def read_selected_did(self):
+        row = self.did_database_table.currentRow()
+        if row < 0:
+            QMessageBox.information(
+                self, "Read DID", "Select a DID from the database first."
+            )
+            return
+
+        item = self.did_database_table.item(row, 0)
+        did = item.data(Qt.ItemDataRole.UserRole) if item else None
+        definition = self.did_database.get(did) if did is not None else None
+        if definition:
+            self.read_did(did, definition["name"])
+
     def read_did(self, did, description):
         try:
             request = UdsServices.read_data_by_identifier(did)
@@ -4776,6 +5038,14 @@ class UDSDiagnostics(QWidget):
             return
 
         data = payload[2:]
+        definition = self.did_database.get(did)
+
+        if definition and len(data) != definition["length"]:
+            self.log(
+                f"ERROR: DID 0x{did:04X} length mismatch: "
+                f"expected {definition['length']}, received {len(data)}."
+            )
+            return
 
         if did == 0xF190:
             value = data.decode("ascii", errors="replace")
@@ -4785,6 +5055,10 @@ class UDSDiagnostics(QWidget):
             value = f"{data[0] - 40} °C"
         elif did == 0xF40D and len(data) == 1:
             value = f"{data[0]} km/h"
+        elif definition and definition["format"] == "ASCII":
+            value = data.decode("ascii", errors="replace")
+        elif definition and definition["format"] in ("UINT8", "UINT16", "UINT32"):
+            value = str(int.from_bytes(data, "big"))
         else:
             value = data.hex(" ").upper()
 
@@ -5425,11 +5699,27 @@ class UDSDiagnostics(QWidget):
                 '</div>'
             )
 
+        if not lines:
+            empty_message = (
+                "No log entries match the selected filters."
+                if self._response_log_entries
+                else "UDS traffic and ROE notifications appear here."
+            )
+            lines.append(
+                '<p style="margin:0;padding:14px 8px;'
+                f'color:{theme["muted"]};'
+                'font-family:Menlo,monospace;font-size:10pt;'
+                'line-height:1.6;">'
+                f'{html_escape(empty_message)}'
+                '</p>'
+            )
+
         self.response_log.setHtml(
             '<html><body style="'
             f'background-color:{theme["panel"]};'
             f'color:{theme["text"]};'
-            'font-family:Menlo,monospace;font-size:10pt;">'
+            'font-family:Menlo,monospace;font-size:10pt;'
+            'margin:8px;">'
             + "".join(lines)
             + '</body></html>'
         )

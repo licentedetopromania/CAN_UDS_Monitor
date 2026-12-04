@@ -1,0 +1,478 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -33,6 +33,7 @@
+ 
+ from uds.uds_manager import UDSManager
+ from uds.uds_services import UdsServices
++from uds.did_database import DIDDatabase
+ 
+ 
+ 
+@@ -372,6 +373,7 @@
+         super().__init__(parent)
+ 
+         self.can_manager = can_manager
++        self.did_database = DIDDatabase()
+         self.dtc_database = dtc_database
+         self.get_dtc_manufacturer = get_dtc_manufacturer
+         self.get_dtc_vin = get_dtc_vin
+@@ -1508,6 +1510,91 @@
+         write_did_layout.addWidget(self.write_did_button)
+ 
+         write_did_card_layout.addLayout(write_did_layout)
++
++        # LOCAL DID DATABASE AND EDITOR
++        did_db_layout = self.create_section_card(
++            self._uds_tab_layouts["data_memory"],
++            "DID Database & Editor",
++            "dashboard",
++        )
++
++        self.did_database_table = QTableWidget(0, 6)
++        self.did_database_table.setHorizontalHeaderLabels([
++            "DID", "Name", "Length", "Format", "Access", "Origin"
++        ])
++        self.did_database_table.setSelectionBehavior(
++            QTableWidget.SelectionBehavior.SelectRows
++        )
++        self.did_database_table.setSelectionMode(
++            QTableWidget.SelectionMode.SingleSelection
++        )
++        self.did_database_table.setEditTriggers(
++            QTableWidget.EditTrigger.NoEditTriggers
++        )
++        self.did_database_table.horizontalHeader().setSectionResizeMode(
++            QHeaderView.ResizeMode.ResizeToContents
++        )
++        self.did_database_table.horizontalHeader().setStretchLastSection(True)
++        self.did_database_table.setMinimumHeight(190)
++        self.did_database_table.itemSelectionChanged.connect(
++            self._did_editor_selection_changed
++        )
++        did_db_layout.addWidget(self.did_database_table)
++
++        did_editor_grid = QGridLayout()
++        did_editor_grid.addWidget(QLabel("DID (HEX):"), 0, 0)
++        self.did_editor_id = QLineEdit()
++        self.did_editor_id.setPlaceholderText("F123")
++        did_editor_grid.addWidget(self.did_editor_id, 0, 1)
++
++        did_editor_grid.addWidget(QLabel("Name:"), 0, 2)
++        self.did_editor_name = QLineEdit()
++        self.did_editor_name.setPlaceholderText("Custom parameter")
++        did_editor_grid.addWidget(self.did_editor_name, 0, 3)
++
++        did_editor_grid.addWidget(QLabel("Length (bytes):"), 1, 0)
++        self.did_editor_length = QSpinBox()
++        self.did_editor_length.setRange(1, 4095)
++        self.did_editor_length.setValue(1)
++        did_editor_grid.addWidget(self.did_editor_length, 1, 1)
++
++        did_editor_grid.addWidget(QLabel("Format:"), 1, 2)
++        self.did_editor_format = QComboBox()
++        self.did_editor_format.addItems(DIDDatabase.FORMATS)
++        did_editor_grid.addWidget(self.did_editor_format, 1, 3)
++
++        did_editor_grid.addWidget(QLabel("Access:"), 2, 0)
++        self.did_editor_access = QComboBox()
++        self.did_editor_access.addItems(DIDDatabase.ACCESS)
++        did_editor_grid.addWidget(self.did_editor_access, 2, 1)
++
++        did_db_layout.addLayout(did_editor_grid)
++
++        did_editor_buttons = QHBoxLayout()
++        self.did_editor_add_button = QPushButton("Add")
++        self.did_editor_edit_button = QPushButton("Save Changes")
++        self.did_editor_delete_button = QPushButton("Delete")
++        self.did_editor_clear_button = QPushButton("Clear Fields")
++        self.did_editor_read_button = QPushButton("Read Selected DID")
++
++        self.did_editor_add_button.clicked.connect(self.add_did_definition)
++        self.did_editor_edit_button.clicked.connect(self.edit_did_definition)
++        self.did_editor_delete_button.clicked.connect(self.delete_did_definition)
++        self.did_editor_clear_button.clicked.connect(self.clear_did_editor)
++        self.did_editor_read_button.clicked.connect(self.read_selected_did)
++
++        for button in (
++            self.did_editor_add_button,
++            self.did_editor_edit_button,
++            self.did_editor_delete_button,
++            self.did_editor_clear_button,
++            self.did_editor_read_button,
++        ):
++            did_editor_buttons.addWidget(button)
++
++        did_db_layout.addLayout(did_editor_buttons)
++        self.refresh_did_database_table()
++
+ 
+         # SECURITY ACCESS
+ 
+@@ -2128,6 +2215,17 @@
+             self.rpm_button,
+             self.temperature_button,
+             self.speed_button,
++            self.did_database_table,
++            self.did_editor_id,
++            self.did_editor_name,
++            self.did_editor_length,
++            self.did_editor_format,
++            self.did_editor_access,
++            self.did_editor_add_button,
++            self.did_editor_edit_button,
++            self.did_editor_delete_button,
++            self.did_editor_clear_button,
++            self.did_editor_read_button,
+             self.write_did_combo,
+             self.write_did_input,
+             self.write_did_button,
+@@ -4740,6 +4838,169 @@
+         self._set_live_data_status(message, state)
+         self.log(f"Live Data: {message}")
+ 
++    # --------------------------------------------------
++    # LOCAL DID DATABASE & EDITOR
++    # --------------------------------------------------
++
++    def refresh_did_database_table(self):
++        table = self.did_database_table
++        table.setRowCount(0)
++
++        for definition in self.did_database.definitions():
++            row = table.rowCount()
++            table.insertRow(row)
++            values = (
++                f"{definition['did']:04X}",
++                definition["name"],
++                str(definition["length"]),
++                definition["format"],
++                definition["access"],
++                definition["origin"],
++            )
++            for column, value in enumerate(values):
++                item = QTableWidgetItem(value)
++                item.setData(Qt.ItemDataRole.UserRole, definition["did"])
++                table.setItem(row, column, item)
++
++        self.did_editor_edit_button.setEnabled(False)
++        self.did_editor_delete_button.setEnabled(False)
++
++    def _did_editor_selection_changed(self):
++        row = self.did_database_table.currentRow()
++        if row < 0:
++            self.did_editor_edit_button.setEnabled(False)
++            self.did_editor_delete_button.setEnabled(False)
++            return
++
++        item = self.did_database_table.item(row, 0)
++        did = item.data(Qt.ItemDataRole.UserRole) if item else None
++        definition = self.did_database.get(did) if did is not None else None
++        if not definition:
++            return
++
++        self.did_editor_id.setText(f"{did:04X}")
++        self.did_editor_name.setText(definition["name"])
++        self.did_editor_length.setValue(definition["length"])
++        self.did_editor_format.setCurrentText(definition["format"])
++        self.did_editor_access.setCurrentText(definition["access"])
++
++        is_custom = definition.get("origin") != "Standard"
++        self.did_editor_edit_button.setEnabled(is_custom)
++        self.did_editor_delete_button.setEnabled(is_custom)
++
++    def clear_did_editor(self):
++        self.did_database_table.clearSelection()
++        self.did_editor_id.clear()
++        self.did_editor_name.clear()
++        self.did_editor_length.setValue(1)
++        self.did_editor_format.setCurrentText("HEX")
++        self.did_editor_access.setCurrentText("Read only")
++        self.did_editor_edit_button.setEnabled(False)
++        self.did_editor_delete_button.setEnabled(False)
++
++    def _did_editor_definition(self):
++        raw_did = self.did_editor_id.text().strip()
++        if raw_did.lower().startswith("0x"):
++            raw_did = raw_did[2:]
++
++        if not raw_did or len(raw_did) > 4:
++            raise ValueError("DID trebuie să conțină 1–4 cifre HEX.")
++
++        try:
++            did = int(raw_did, 16)
++        except ValueError:
++            raise ValueError("DID invalid. Folosește numai cifre HEX.")
++
++        return {
++            "did": did,
++            "name": self.did_editor_name.text().strip(),
++            "length": self.did_editor_length.value(),
++            "format": self.did_editor_format.currentText(),
++            "access": self.did_editor_access.currentText(),
++        }
++
++    def add_did_definition(self):
++        try:
++            self.did_database.add_or_update(self._did_editor_definition())
++        except (ValueError, OSError) as error:
++            QMessageBox.warning(self, "DID Database", str(error))
++            return
++
++        self.refresh_did_database_table()
++        self.clear_did_editor()
++        self.log("Custom DID definition added to local database.")
++
++    def edit_did_definition(self):
++        row = self.did_database_table.currentRow()
++        if row < 0:
++            return
++
++        item = self.did_database_table.item(row, 0)
++        original_did = item.data(Qt.ItemDataRole.UserRole) if item else None
++
++        try:
++            self.did_database.add_or_update(
++                self._did_editor_definition(),
++                original_did=original_did,
++            )
++        except (ValueError, OSError) as error:
++            QMessageBox.warning(self, "DID Database", str(error))
++            return
++
++        self.refresh_did_database_table()
++        self.clear_did_editor()
++        self.log("Custom DID definition updated.")
++
++    def delete_did_definition(self):
++        row = self.did_database_table.currentRow()
++        if row < 0:
++            return
++
++        item = self.did_database_table.item(row, 0)
++        did = item.data(Qt.ItemDataRole.UserRole) if item else None
++        definition = self.did_database.get(did) if did is not None else None
++
++        if not definition or definition.get("origin") == "Standard":
++            QMessageBox.warning(
++                self, "DID Database",
++                "Standard DID definitions are protected."
++            )
++            return
++
++        answer = QMessageBox.question(
++            self,
++            "Delete DID",
++            f"Delete local definition 0x{did:04X} ({definition['name']})?",
++            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
++            QMessageBox.StandardButton.No,
++        )
++        if answer != QMessageBox.StandardButton.Yes:
++            return
++
++        try:
++            self.did_database.delete(did)
++        except (ValueError, OSError) as error:
++            QMessageBox.warning(self, "DID Database", str(error))
++            return
++
++        self.refresh_did_database_table()
++        self.clear_did_editor()
++        self.log(f"Custom DID 0x{did:04X} removed from local database.")
++
++    def read_selected_did(self):
++        row = self.did_database_table.currentRow()
++        if row < 0:
++            QMessageBox.information(
++                self, "Read DID", "Select a DID from the database first."
++            )
++            return
++
++        item = self.did_database_table.item(row, 0)
++        did = item.data(Qt.ItemDataRole.UserRole) if item else None
++        definition = self.did_database.get(did) if did is not None else None
++        if definition:
++            self.read_did(did, definition["name"])
++
+     def read_did(self, did, description):
+         try:
+             request = UdsServices.read_data_by_identifier(did)
+@@ -4776,6 +5037,14 @@
+             return
+ 
+         data = payload[2:]
++        definition = self.did_database.get(did)
++
++        if definition and len(data) != definition["length"]:
++            self.log(
++                f"ERROR: DID 0x{did:04X} length mismatch: "
++                f"expected {definition['length']}, received {len(data)}."
++            )
++            return
+ 
+         if did == 0xF190:
+             value = data.decode("ascii", errors="replace")
+@@ -4785,6 +5054,10 @@
+             value = f"{data[0] - 40} °C"
+         elif did == 0xF40D and len(data) == 1:
+             value = f"{data[0]} km/h"
++        elif definition and definition["format"] == "ASCII":
++            value = data.decode("ascii", errors="replace")
++        elif definition and definition["format"] in ("UINT8", "UINT16", "UINT32"):
++            value = str(int.from_bytes(data, "big"))
+         else:
+             value = data.hex(" ").upper()
+ 
+--- /dev/null
++++ b/uds/did_database.py
+@@ -0,0 +1,151 @@
++"""Registru local pentru definițiile DID UDS.
++
++Definițiile locale nu confirmă suportul ECU. Suportul este stabilit
++numai prin răspunsurile ECU la cererile UDS.
++"""
++import json
++from pathlib import Path
++
++
++class DIDDatabase:
++    FORMATS = ("HEX", "ASCII", "UINT8", "UINT16", "UINT32")
++    ACCESS = ("Read only", "Read/Write")
++
++    BUILTINS = (
++        {"did": 0xF190, "name": "VIN", "length": 17,
++         "format": "ASCII", "access": "Read only",
++         "description": "Vehicle Identification Number"},
++        {"did": 0xF40C, "name": "Engine RPM", "length": 2,
++         "format": "UINT16", "access": "Read/Write",
++         "description": "Raw RPM value, encoded as RPM x 4"},
++        {"did": 0xF405, "name": "Coolant Temperature", "length": 1,
++         "format": "UINT8", "access": "Read/Write",
++         "description": "Raw temperature value, offset +40 °C"},
++        {"did": 0xF40D, "name": "Vehicle Speed", "length": 1,
++         "format": "UINT8", "access": "Read/Write",
++         "description": "Vehicle speed in km/h"},
++        {"did": 0xF40F, "name": "Voltage", "length": 2,
++         "format": "UINT16", "access": "Read/Write",
++         "description": "Voltage in millivolts"},
++    )
++
++    def __init__(self, path=None):
++        self.path = Path(path) if path else (
++            Path(__file__).resolve().parent.parent
++            / "config" / "did_database.json"
++        )
++        self.custom = {}
++        self.load_error = None
++        self.load()
++
++    @staticmethod
++    def _validate(definition):
++        did = definition.get("did")
++        if type(did) is not int or not 0 <= did <= 0xFFFF:
++            raise ValueError("DID trebuie să fie între 0000 și FFFF.")
++
++        name = str(definition.get("name", "")).strip()
++        if not name or len(name) > 80:
++            raise ValueError("Numele DID este obligatoriu (max. 80 caractere).")
++
++        length = definition.get("length")
++        if type(length) is not int or not 1 <= length <= 4095:
++            raise ValueError("Lungimea trebuie să fie între 1 și 4095 bytes.")
++
++        fmt = definition.get("format")
++        if fmt not in DIDDatabase.FORMATS:
++            raise ValueError("Format DID necunoscut.")
++
++        access = definition.get("access")
++        if access not in DIDDatabase.ACCESS:
++            raise ValueError("Permisiune DID necunoscută.")
++
++        expected = {"UINT8": 1, "UINT16": 2, "UINT32": 4}
++        if fmt in expected and length != expected[fmt]:
++            raise ValueError(f"{fmt} necesită exact {expected[fmt]} bytes.")
++
++        return {
++            "did": did,
++            "name": name,
++            "length": length,
++            "format": fmt,
++            "access": access,
++            "description": str(definition.get("description", ""))[:240],
++        }
++
++    def load(self):
++        self.custom = {}
++        self.load_error = None
++        if not self.path.exists():
++            return
++
++        try:
++            raw = json.loads(self.path.read_text(encoding="utf-8"))
++            if not isinstance(raw, list):
++                raise ValueError("Fișierul DID trebuie să conțină o listă.")
++
++            for item in raw:
++                entry = self._validate(item)
++                did = entry["did"]
++                if any(x["did"] == did for x in self.BUILTINS):
++                    raise ValueError(f"DID standard duplicat: 0x{did:04X}.")
++                if did in self.custom:
++                    raise ValueError(f"DID duplicat: 0x{did:04X}.")
++                self.custom[did] = entry
++        except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
++            self.custom = {}
++            self.load_error = str(exc)
++
++    def save(self):
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        entries = [self.custom[key] for key in sorted(self.custom)]
++        temp = self.path.with_suffix(self.path.suffix + ".tmp")
++        temp.write_text(
++            json.dumps(entries, indent=2, ensure_ascii=False) + "\n",
++            encoding="utf-8",
++        )
++        temp.replace(self.path)
++
++    def definitions(self):
++        entries = []
++        for item in self.BUILTINS:
++            entry = dict(item)
++            entry["origin"] = "Standard"
++            entries.append(entry)
++        for did in sorted(self.custom):
++            entry = dict(self.custom[did])
++            entry["origin"] = "Custom"
++            entries.append(entry)
++        return entries
++
++    def get(self, did):
++        for item in self.BUILTINS:
++            if item["did"] == did:
++                return dict(item)
++        item = self.custom.get(did)
++        return dict(item) if item else None
++
++    def add_or_update(self, definition, original_did=None):
++        entry = self._validate(definition)
++        did = entry["did"]
++
++        if any(x["did"] == did for x in self.BUILTINS):
++            raise ValueError("DID-urile standard nu pot fi modificate.")
++
++        if original_did is not None and original_did not in self.custom:
++            raise ValueError("Definiția selectată nu mai există.")
++
++        if did in self.custom and did != original_did:
++            raise ValueError(f"DID 0x{did:04X} există deja.")
++
++        if original_did is not None and original_did != did:
++            del self.custom[original_did]
++
++        self.custom[did] = entry
++        self.save()
++
++    def delete(self, did):
++        if did not in self.custom:
++            raise ValueError("Doar definițiile personalizate pot fi șterse.")
++        del self.custom[did]
++        self.save()

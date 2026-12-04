@@ -1,0 +1,20 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1969,11 +1969,13 @@
+         self.response_log = QTextEdit()
+         self.response_log.setReadOnly(True)
+         self.response_log.setAcceptRichText(False)
+-        self.response_log.setMinimumHeight(140)
+-        self.response_log.setMaximumHeight(220)
++        self.response_log.setMinimumHeight(180)
++        self.response_log.setMaximumHeight(280)
++        self.response_log.setLineWrapMode(
++            QTextEdit.LineWrapMode.WidgetWidth
++        )
+         self.response_log.setPlaceholderText(
+-            "UDS requests, ECU responses and ROE notifications "
+-            "will appear here."
++            "UDS traffic and ROE notifications appear here."
+         )
+ 
+         log_card_layout.addWidget(self.response_log)
