@@ -1638,7 +1638,8 @@ class UDSDiagnostics(QWidget):
         self.uds = UDSManager(
             can_manager=self.can_manager,
             tx_id=0x7E0,
-            rx_id=0x7E8
+            rx_id=0x7E8,
+            p2_timeout=self.ECU_RESPONSE_TIMEOUT_SECONDS
         )
 
         return self.uds
@@ -1852,6 +1853,46 @@ class UDSDiagnostics(QWidget):
             )
             return
 
+        # ROE Configure necesită Extended Diagnostic Session (0x03).
+        # Activăm sesiunea numai dacă nu este deja activă.
+        if self.active_session != 0x03:
+            self.log(
+                "ROE Configure: activating Extended Diagnostic Session (0x03)."
+            )
+
+            session_response = self.execute_request(
+                bytes([0x10, 0x03]),
+                "Diagnostic Session Control (automatic for ROE Configure)"
+            )
+
+            if session_response is None:
+                return
+
+            if not session_response.get("positive", False):
+                QMessageBox.warning(
+                    self,
+                    "ROE Configuration",
+                    "Could not activate Extended Diagnostic Session. "
+                    + session_response.get("description", "Unknown error")
+                )
+                return
+
+            session_payload = session_response.get("payload", b"")
+
+            if not session_payload or session_payload[0] != 0x03:
+                self.log(
+                    "ERROR: ECU returned an unexpected session response."
+                )
+                QMessageBox.warning(
+                    self,
+                    "ROE Configuration",
+                    "ECU did not confirm Extended Diagnostic Session (0x03)."
+                )
+                return
+
+            self.update_active_session(0x03)
+            self.log("Extended Diagnostic Session activated for ROE Configure.")
+
         response = self.execute_request(
             request,
             "ROE Configure Event"
@@ -1897,6 +1938,46 @@ class UDSDiagnostics(QWidget):
 
     def execute_roe_control(self, subfunction, description):
         """Execută comenzile Start, Stop, Report și Clear."""
+
+        # ROE Start necesită Extended Diagnostic Session (0x03).
+        # Activăm sesiunea numai dacă nu este deja activă.
+        if subfunction == 0x05 and self.active_session != 0x03:
+            self.log(
+                "ROE Start: activating Extended Diagnostic Session (0x03)."
+            )
+
+            session_response = self.execute_request(
+                bytes([0x10, 0x03]),
+                "Diagnostic Session Control (automatic for ROE Start)"
+            )
+
+            if session_response is None:
+                return
+
+            if not session_response.get("positive", False):
+                QMessageBox.warning(
+                    self,
+                    "ROE Start",
+                    "Could not activate Extended Diagnostic Session. "
+                    + session_response.get("description", "Unknown error")
+                )
+                return
+
+            session_payload = session_response.get("payload", b"")
+
+            if not session_payload or session_payload[0] != 0x03:
+                self.log(
+                    "ERROR: ECU returned an unexpected session response."
+                )
+                QMessageBox.warning(
+                    self,
+                    "ROE Start",
+                    "ECU did not confirm Extended Diagnostic Session (0x03)."
+                )
+                return
+
+            self.update_active_session(0x03)
+            self.log("Extended Diagnostic Session activated for ROE Start.")
 
         try:
             request = UdsServices.response_on_event(

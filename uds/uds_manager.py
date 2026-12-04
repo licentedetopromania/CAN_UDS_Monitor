@@ -7,13 +7,14 @@ from uds.uds_responses import UdsResponses
 class UDSManager:
     """Coordonează comunicarea UDS prin transport ISO-TP."""
 
-    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8):
+    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None):
         self.can_manager = can_manager
 
         self.transport = ISOTPHandler(
             can_manager=can_manager,
             tx_id=tx_id,
             rx_id=rx_id,
+            p2_timeout=p2_timeout,
         )
 
         self.services = UdsServices

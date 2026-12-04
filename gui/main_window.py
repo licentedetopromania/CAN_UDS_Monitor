@@ -5142,6 +5142,16 @@ class MainWindow(QMainWindow):
 
             QTabBar::base {{
                 border: none;
+                background-color: {COLORS['background']};
+            }}
+
+            QTabWidget::tab-bar {{
+                background-color: {COLORS['background']};
+            }}
+
+            QTabBar {{
+                background-color: {COLORS['background']};
+                qproperty-drawBase: false;
             }}
 
             QTabBar::tab {{
