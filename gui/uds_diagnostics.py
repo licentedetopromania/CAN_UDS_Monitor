@@ -1063,6 +1063,52 @@ class UDSDiagnostics(QWidget):
         self.live_data_stop_button = QPushButton("Stop Live Data")
         self.live_data_stop_button.setEnabled(False)
 
+        # LIVE_DATA_INDIVIDUAL_BUTTON_STYLES
+        # Stiluri locale: afectează exclusiv aceste două butoane.
+        self.live_data_start_button.setStyleSheet("""
+            QPushButton {
+                background-color: #16A34A;
+                color: white;
+                font-weight: 700;
+                border: 1px solid #15803D;
+                border-radius: 6px;
+                padding: 8px 14px;
+            }
+            QPushButton:hover {
+                background-color: #15803D;
+            }
+            QPushButton:pressed {
+                background-color: #166534;
+            }
+            QPushButton:disabled {
+                background-color: #166534;
+                color: #E5E7EB;
+                border: 1px solid #14532D;
+            }
+        """)
+
+        self.live_data_stop_button.setStyleSheet("""
+            QPushButton {
+                background-color: #DC2626;
+                color: white;
+                font-weight: 700;
+                border: 1px solid #B91C1C;
+                border-radius: 6px;
+                padding: 8px 14px;
+            }
+            QPushButton:hover {
+                background-color: #B91C1C;
+            }
+            QPushButton:pressed {
+                background-color: #991B1B;
+            }
+            QPushButton:disabled {
+                background-color: #991B1B;
+                color: #E5E7EB;
+                border: 1px solid #7F1D1D;
+            }
+        """)
+
         self.live_data_interval_input = QSpinBox()
         self.live_data_interval_input.setRange(500, 10000)
         self.live_data_interval_input.setSingleStep(500)
