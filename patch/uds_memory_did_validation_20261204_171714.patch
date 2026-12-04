@@ -1,0 +1,100 @@
+--- a/uds/uds_services.py
++++ b/uds/uds_services.py
+@@ -76,6 +76,12 @@
+         ):
+             raise ValueError("Memory size nu este validă.")
+ 
++        address_limit = 1 << (address_length * 8)
++        if address + memory_size > address_limit:
++            raise ValueError(
++                "Intervalul de memorie depășește limita adresei."
++            )
++
+         return (
+             ((address_length - 1) << 4)
+             | (memory_size_length - 1)
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -2922,12 +2922,18 @@
+             )
+             return
+ 
+-        payload = response["payload"]
+-
+-        if payload and payload[0] == 0x63:
+-            data = payload[1:]
+-        else:
+-            data = payload
++        if response.get("service_id") != 0x23:
++            self.log("ERROR: Unexpected service ID in Memory Read response.")
++            QMessageBox.warning(
++                self,
++                "Memory Read",
++                "The ECU returned an unexpected service response."
++            )
++            return
++
++        # UdsResponses.parse_response() has already removed the 0x63 SID.
++        # Every remaining byte belongs to the requested memory data.
++        data = response["payload"]
+ 
+         if len(data) != memory_size:
+             self.log(
+@@ -3025,19 +3031,12 @@
+ 
+         payload = response["payload"]
+ 
+-        expected_response = (
+-            bytes([request[1]])
+-            + address.to_bytes(address_length, byteorder="big")
+-            + memory_size.to_bytes(
+-                memory_size_length,
+-                byteorder="big"
+-            )
+-        )
+-
+-        if payload == bytes([0x7D]) + expected_response:
+-            payload = payload[1:]
+-
+-        if payload != expected_response:
++        expected_response = request[1:]
++
++        if (
++            response.get("service_id") != 0x3D
++            or payload != expected_response
++        ):
+             self.log(
+                 "ERROR: ECU returned an unexpected "
+                 "Write Memory By Address response."
+@@ -3962,11 +3961,15 @@
+         self.log(f"Live Data: {message}")
+ 
+     def read_did(self, did, description):
+-        request = bytes([
+-            0x22,
+-            (did >> 8) & 0xFF,
+-            did & 0xFF,
+-        ])
++        try:
++            request = UdsServices.read_data_by_identifier(did)
++        except (ValueError, TypeError) as error:
++            QMessageBox.warning(
++                self,
++                "Read DID",
++                str(error)
++            )
++            return
+ 
+         response = self.execute_request(
+             request,
+@@ -3974,6 +3977,10 @@
+         )
+ 
+         if response is None or not response["positive"]:
++            return
++
++        if response.get("service_id") != 0x22:
++            self.log("ERROR: Unexpected service ID in Read DID response.")
+             return
+ 
+         payload = response["payload"]

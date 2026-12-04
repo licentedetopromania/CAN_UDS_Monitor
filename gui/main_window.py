@@ -197,6 +197,19 @@ class MainWindow(QMainWindow):
         self.dtc_manufacturer = "AUTO"
         self.ecu_adapter = None
 
+        # Load an optional OEM Security Access key provider.
+        security_key_provider = None
+        try:
+            from uds.security_key_provider import (
+                PROVIDER_CONFIGURED,
+                calculate_key,
+            )
+
+            if PROVIDER_CONFIGURED and callable(calculate_key):
+                security_key_provider = calculate_key
+        except Exception as exc:
+            print(f"Security key provider unavailable: {exc}")
+
         self.uds_diagnostics = UDSDiagnostics(
             self.can_manager,
             dtc_database=self.dtc_database,
@@ -206,6 +219,7 @@ class MainWindow(QMainWindow):
                 else self.dtc_manufacturer
             ),
             get_dtc_vin=lambda: self.ecu_simulator.did_manager.vin,
+            security_key_provider=security_key_provider,
         )
 
         self._disconnecting = False

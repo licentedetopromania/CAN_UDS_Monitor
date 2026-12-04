@@ -1,0 +1,239 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -127,6 +127,8 @@
+     uds_transaction_completed = Signal(object)
+ 
+     SECURITY_KEY_MASK = 0xA5C39E71
++    SECURITY_SEED_LEVEL = 0x01
++    SECURITY_KEY_LEVEL = 0x02
+     TESTER_PRESENT_INTERVAL_MS = 2000
+     MONITOR_INTERVAL_MS = 500
+     ROE_MONITOR_INTERVAL_MS = 100
+@@ -153,6 +155,9 @@
+         dtc_database=None,
+         get_dtc_manufacturer=None,
+         get_dtc_vin=None,
++        security_key_provider=None,
++        security_seed_level=0x01,
++        security_key_level=0x02,
+     ):
+         super().__init__(parent)
+ 
+@@ -167,6 +172,18 @@
+         self._live_data_tester_was_active = False
+         self.security_seed = None
+         self.security_unlocked = False
++        self.security_key_provider = security_key_provider
++        self.security_seed_level = int(security_seed_level)
++        self.security_key_level = int(security_key_level)
++
++        if not 1 <= self.security_seed_level <= 0x7F:
++            raise ValueError('Security Seed level invalid.')
++        if not 1 <= self.security_key_level <= 0x7F:
++            raise ValueError('Security Key level invalid.')
++        if self.security_seed_level == self.security_key_level:
++            raise ValueError('Seed level și Key level trebuie să fie diferite.')
++        if security_key_provider is not None and not callable(security_key_provider):
++            raise TypeError('security_key_provider trebuie să fie callable.')
+ 
+         self.active_session = None
+         self.last_ecu_response_at = None
+@@ -1191,6 +1208,13 @@
+         security_layout = QHBoxLayout()
+         security_layout.setSpacing(10)
+ 
++        self.security_algorithm_combo = QComboBox()
++        self.security_algorithm_combo.setObjectName("udsSecurityAlgorithmCombo")
++        self.security_algorithm_combo.addItem("No provider", "none")
++        self.security_algorithm_combo.addItem("Legacy XOR (demo)", "legacy_xor")
++        if self.security_key_provider is not None:
++            self.security_algorithm_combo.addItem("Custom provider", "custom")
++
+         self.request_seed_button = QPushButton("Request Seed")
+         self.request_seed_button.setObjectName("udsRequestSeedButton")
+         self.request_seed_button.setMinimumHeight(40)
+@@ -1205,6 +1229,7 @@
+             self.send_security_key
+         )
+ 
++        security_layout.addWidget(self.security_algorithm_combo)
+         security_layout.addWidget(self.request_seed_button)
+         security_layout.addWidget(self.send_key_button)
+ 
+@@ -3739,26 +3764,27 @@
+     def request_security_seed(self):
+         self.security_seed = None
+         self.security_unlocked = False
+-        self.security_status_label.setText("Security: Locked")
+-
++        self.set_security_status(False)
++
++        request = bytes([0x27, self.security_seed_level])
+         response = self.execute_request(
+-            bytes([0x27, 0x01]),
++            request,
+             "Security Access - Request Seed"
+         )
+ 
+-        if response is None or not response["positive"]:
+-            return
+-
+-        payload = response["payload"]
+-
+-        if len(payload) != 5 or payload[0] != 0x01:
+-            self.log(
+-                "ERROR: Invalid Security Access seed response."
+-            )
+-            return
+-
+-        self.security_seed = payload[1:5]
+-
++        if response is None or not response.get("positive"):
++            return
++
++        payload = response.get("payload", b"")
++        if (
++            response.get("service_id") != 0x27
++            or len(payload) < 2
++            or payload[0] != self.security_seed_level
++        ):
++            self.log("ERROR: Invalid Security Access seed response.")
++            return
++
++        self.security_seed = bytes(payload[1:])
+         self.log(
+             f"Security Seed received: "
+             f"{self.security_seed.hex(' ').upper()}"
+@@ -3767,9 +3793,9 @@
+         QMessageBox.information(
+             self,
+             "Security Access",
+-            "Seed received successfully.\n"
+-            f"Seed: {self.security_seed.hex(' ').upper()}\n\n"
+-            "Press Send Key to calculate and send the key."
++            "Seed received successfully.\\n"
++            f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
++            "Select the key provider and press Send Key."
+         )
+ 
+     def send_security_key(self):
+@@ -3781,15 +3807,57 @@
+             )
+             return
+ 
+-        seed_value = int.from_bytes(
+-            self.security_seed,
+-            byteorder="big"
+-        )
+-
+-        key_value = seed_value ^ self.SECURITY_KEY_MASK
+-        key = key_value.to_bytes(4, byteorder="big")
+-        request = bytes([0x27, 0x02]) + key
+-
++        algorithm = self.security_algorithm_combo.currentData()
++
++        if algorithm == "none":
++            QMessageBox.warning(
++                self,
++                "Security Access",
++                "No key provider is selected.\\n"
++                "Choose Legacy XOR (demo) or configure a custom provider."
++            )
++            return
++
++        try:
++            if algorithm == "legacy_xor":
++                if len(self.security_seed) != 4:
++                    raise ValueError(
++                        "Legacy XOR (demo) requires a 4-byte Seed."
++                    )
++                seed_value = int.from_bytes(self.security_seed, "big")
++                key_value = seed_value ^ self.SECURITY_KEY_MASK
++                key = key_value.to_bytes(4, "big")
++
++            elif algorithm == "custom":
++                if self.security_key_provider is None:
++                    raise ValueError("Custom key provider is not configured.")
++
++                key = self.security_key_provider(
++                    bytes(self.security_seed),
++                    self.security_key_level
++                )
++
++                if not isinstance(key, (bytes, bytearray, memoryview)):
++                    raise TypeError("Custom provider must return bytes.")
++
++                key = bytes(key)
++                if not key or len(key) > 255:
++                    raise ValueError(
++                        "Custom provider must return between 1 and 255 bytes."
++                    )
++            else:
++                raise ValueError("Unknown Security Access key provider.")
++
++        except Exception as exc:
++            self.log(f"ERROR: Security key generation failed: {exc}")
++            QMessageBox.warning(
++                self,
++                "Security Access",
++                f"Could not generate the security key:\\n{exc}"
++            )
++            return
++
++        request = bytes([0x27, self.security_key_level]) + key
+         response = self.execute_request(
+             request,
+             "Security Access - Send Key"
+@@ -3798,20 +3866,21 @@
+         if response is None:
+             return
+ 
+-        if response["positive"]:
+-            if response["payload"] != bytes([0x02]):
+-                self.log(
+-                    "ERROR: Invalid Security Access response."
+-                )
++        if response.get("positive"):
++            if (
++                response.get("service_id") != 0x27
++                or response.get("payload") != bytes([self.security_key_level])
++            ):
++                self.security_seed = None
++                self.security_unlocked = False
++                self.set_security_status(False)
++                self.log("ERROR: Invalid Security Access positive response.")
+                 return
+ 
+             self.security_seed = None
+             self.security_unlocked = True
+             self.set_security_status(True)
+-
+-            self.log(
+-                "Security Access successfully unlocked."
+-            )
++            self.log("Security Access successfully unlocked.")
+ 
+             QMessageBox.information(
+                 self,
+@@ -3821,17 +3890,14 @@
+         else:
+             self.security_seed = None
+             self.security_unlocked = False
+-            self.security_status_label.setText(
+-                "Security: Locked"
+-            )
++            self.set_security_status(False)
+ 
+             QMessageBox.warning(
+                 self,
+                 "Security Access Rejected",
+-                response["description"]
+-            )
+-
+-    # --------------------------------------------------
++                response.get("description", "ECU rejected the security key.")
++            )
++
+     # READ DATA BY IDENTIFIER
+     # --------------------------------------------------
+ 

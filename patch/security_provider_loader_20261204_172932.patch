@@ -1,0 +1,61 @@
+--- gui/main_window.py
++++ gui/main_window.py
+@@ -197,6 +197,19 @@
+         self.dtc_manufacturer = "AUTO"
+         self.ecu_adapter = None
+ 
++        # Load an optional OEM Security Access key provider.
++        security_key_provider = None
++        try:
++            from uds.security_key_provider import (
++                PROVIDER_CONFIGURED,
++                calculate_key,
++            )
++
++            if PROVIDER_CONFIGURED and callable(calculate_key):
++                security_key_provider = calculate_key
++        except Exception as exc:
++            print(f"Security key provider unavailable: {exc}")
++
+         self.uds_diagnostics = UDSDiagnostics(
+             self.can_manager,
+             dtc_database=self.dtc_database,
+@@ -206,6 +219,7 @@
+                 else self.dtc_manufacturer
+             ),
+             get_dtc_vin=lambda: self.ecu_simulator.did_manager.vin,
++            security_key_provider=security_key_provider,
+         )
+ 
+         self._disconnecting = False
+--- /dev/null
++++ uds/security_key_provider.py
+@@ -0,0 +1,28 @@
++"""
++Optional OEM UDS Security Access key provider.
++
++Implement calculate_key() using the algorithm documented by the ECU
++manufacturer, then set PROVIDER_CONFIGURED = True.
++
++Do not enable this provider with a guessed or generic algorithm.
++"""
++
++PROVIDER_CONFIGURED = False
++
++
++def calculate_key(seed: bytes, level: int) -> bytes:
++    """
++    Calculate the OEM Security Access key.
++
++    Args:
++        seed: Raw ECU seed bytes.
++        level: UDS Security Access key subfunction.
++
++    Returns:
++        Key as bytes.
++
++    Replace this implementation with the OEM-documented algorithm.
++    """
++    raise NotImplementedError(
++        "Configure the OEM Security Access algorithm first."
++    )

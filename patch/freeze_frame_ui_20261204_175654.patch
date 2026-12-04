@@ -1,0 +1,56 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1276,6 +1276,18 @@
+         self.freeze_frame_record_spin.setToolTip(
+             "UDS Snapshot record number (0-255)"
+         )
++        self.freeze_frame_record_spin.setFont(QFont("Menlo", 14))
++        self.freeze_frame_record_spin.setStyleSheet("""
++            QSpinBox {
++                font-family: Menlo, monospace;
++                font-size: 14pt;
++                padding-left: 7px;
++                padding-right: 24px;
++                padding-top: 6px;
++                padding-bottom: 6px;
++                min-height: 42px;
++            }
++        """)
+ 
+         self.read_dtc_freeze_frame_button = QPushButton(
+             "Read Freeze Frame"
+@@ -1283,6 +1295,27 @@
+         self.read_dtc_freeze_frame_button.setObjectName(
+             "udsReadDtcFreezeFrameButton"
+         )
++        self.read_dtc_freeze_frame_button.setStyleSheet("""
++            QPushButton {
++                background-color: #16A34A;
++                color: white;
++                font-weight: 700;
++                border: 1px solid #15803D;
++                border-radius: 6px;
++                padding: 8px 14px;
++            }
++            QPushButton:hover {
++                background-color: #15803D;
++            }
++            QPushButton:pressed {
++                background-color: #166534;
++            }
++            QPushButton:disabled {
++                background-color: #166534;
++                color: #E5E7EB;
++                border: 1px solid #14532D;
++            }
++        """)
+         self.read_dtc_freeze_frame_button.clicked.connect(
+             self.read_dtc_freeze_frame
+         )
+--- a/tests/test_uds.py
++++ b/tests/test_uds.py
+@@ -479,4 +479,3 @@
+         UdsServices.read_dtc_snapshot_by_dtc(
+             0x123456, record_number
+         )
+-

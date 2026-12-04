@@ -127,6 +127,8 @@ class UDSDiagnostics(QWidget):
     uds_transaction_completed = Signal(object)
 
     SECURITY_KEY_MASK = 0xA5C39E71
+    SECURITY_SEED_LEVEL = 0x01
+    SECURITY_KEY_LEVEL = 0x02
     TESTER_PRESENT_INTERVAL_MS = 2000
     MONITOR_INTERVAL_MS = 500
     ROE_MONITOR_INTERVAL_MS = 100
@@ -153,6 +155,9 @@ class UDSDiagnostics(QWidget):
         dtc_database=None,
         get_dtc_manufacturer=None,
         get_dtc_vin=None,
+        security_key_provider=None,
+        security_seed_level=0x01,
+        security_key_level=0x02,
     ):
         super().__init__(parent)
 
@@ -167,6 +172,18 @@ class UDSDiagnostics(QWidget):
         self._live_data_tester_was_active = False
         self.security_seed = None
         self.security_unlocked = False
+        self.security_key_provider = security_key_provider
+        self.security_seed_level = int(security_seed_level)
+        self.security_key_level = int(security_key_level)
+
+        if not 1 <= self.security_seed_level <= 0x7F:
+            raise ValueError('Security Seed level invalid.')
+        if not 1 <= self.security_key_level <= 0x7F:
+            raise ValueError('Security Key level invalid.')
+        if self.security_seed_level == self.security_key_level:
+            raise ValueError('Seed level și Key level trebuie să fie diferite.')
+        if security_key_provider is not None and not callable(security_key_provider):
+            raise TypeError('security_key_provider trebuie să fie callable.')
 
         self.active_session = None
         self.last_ecu_response_at = None
@@ -1191,6 +1208,13 @@ class UDSDiagnostics(QWidget):
         security_layout = QHBoxLayout()
         security_layout.setSpacing(10)
 
+        self.security_algorithm_combo = QComboBox()
+        self.security_algorithm_combo.setObjectName("udsSecurityAlgorithmCombo")
+        self.security_algorithm_combo.addItem("No provider", "none")
+        self.security_algorithm_combo.addItem("Legacy XOR (demo)", "legacy_xor")
+        if self.security_key_provider is not None:
+            self.security_algorithm_combo.addItem("Custom provider", "custom")
+
         self.request_seed_button = QPushButton("Request Seed")
         self.request_seed_button.setObjectName("udsRequestSeedButton")
         self.request_seed_button.setMinimumHeight(40)
@@ -1205,6 +1229,7 @@ class UDSDiagnostics(QWidget):
             self.send_security_key
         )
 
+        security_layout.addWidget(self.security_algorithm_combo)
         security_layout.addWidget(self.request_seed_button)
         security_layout.addWidget(self.send_key_button)
 
@@ -1242,6 +1267,59 @@ class UDSDiagnostics(QWidget):
         self.read_dtc_button = QPushButton("Read DTCs")
         self.clear_dtc_button = QPushButton("Clear DTCs")
 
+        self.freeze_frame_record_spin = QSpinBox()
+        self.freeze_frame_record_spin.setObjectName(
+            "udsFreezeFrameRecordNumber"
+        )
+        self.freeze_frame_record_spin.setRange(0, 255)
+        self.freeze_frame_record_spin.setValue(1)
+        self.freeze_frame_record_spin.setToolTip(
+            "UDS Snapshot record number (0-255)"
+        )
+        self.freeze_frame_record_spin.setFont(QFont("Menlo", 14))
+        self.freeze_frame_record_spin.setStyleSheet("""
+            QSpinBox {
+                font-family: Menlo, monospace;
+                font-size: 14pt;
+                padding-left: 7px;
+                padding-right: 24px;
+                padding-top: 6px;
+                padding-bottom: 6px;
+                min-height: 42px;
+            }
+        """)
+
+        self.read_dtc_freeze_frame_button = QPushButton(
+            "Read Freeze Frame"
+        )
+        self.read_dtc_freeze_frame_button.setObjectName(
+            "udsReadDtcFreezeFrameButton"
+        )
+        self.read_dtc_freeze_frame_button.setStyleSheet("""
+            QPushButton {
+                background-color: #16A34A;
+                color: white;
+                font-weight: 700;
+                border: 1px solid #15803D;
+                border-radius: 6px;
+                padding: 8px 14px;
+            }
+            QPushButton:hover {
+                background-color: #15803D;
+            }
+            QPushButton:pressed {
+                background-color: #166534;
+            }
+            QPushButton:disabled {
+                background-color: #166534;
+                color: #E5E7EB;
+                border: 1px solid #14532D;
+            }
+        """)
+        self.read_dtc_freeze_frame_button.clicked.connect(
+            self.read_dtc_freeze_frame
+        )
+
         self.read_dtc_button.clicked.connect(self.read_dtcs)
         self.clear_dtc_button.clicked.connect(self.clear_dtcs)
 
@@ -1249,6 +1327,9 @@ class UDSDiagnostics(QWidget):
         dtc_controls.addWidget(self.status_mask_combo)
         dtc_controls.addWidget(self.read_dtc_button)
         dtc_controls.addWidget(self.clear_dtc_button)
+        dtc_controls.addWidget(QLabel("Snapshot Record:"))
+        dtc_controls.addWidget(self.freeze_frame_record_spin)
+        dtc_controls.addWidget(self.read_dtc_freeze_frame_button)
         dtc_controls.addStretch()
 
         dtc_card_layout.addLayout(dtc_controls)
@@ -1674,6 +1755,8 @@ class UDSDiagnostics(QWidget):
             self.status_mask_combo,
             self.read_dtc_button,
             self.clear_dtc_button,
+            self.freeze_frame_record_spin,
+            self.read_dtc_freeze_frame_button,
 
             # ROE controls
             self.roe_type_combo,
@@ -2922,12 +3005,18 @@ class UDSDiagnostics(QWidget):
             )
             return
 
-        payload = response["payload"]
+        if response.get("service_id") != 0x23:
+            self.log("ERROR: Unexpected service ID in Memory Read response.")
+            QMessageBox.warning(
+                self,
+                "Memory Read",
+                "The ECU returned an unexpected service response."
+            )
+            return
 
-        if payload and payload[0] == 0x63:
-            data = payload[1:]
-        else:
-            data = payload
+        # UdsResponses.parse_response() has already removed the 0x63 SID.
+        # Every remaining byte belongs to the requested memory data.
+        data = response["payload"]
 
         if len(data) != memory_size:
             self.log(
@@ -3025,19 +3114,12 @@ class UDSDiagnostics(QWidget):
 
         payload = response["payload"]
 
-        expected_response = (
-            bytes([request[1]])
-            + address.to_bytes(address_length, byteorder="big")
-            + memory_size.to_bytes(
-                memory_size_length,
-                byteorder="big"
-            )
-        )
+        expected_response = request[1:]
 
-        if payload == bytes([0x7D]) + expected_response:
-            payload = payload[1:]
-
-        if payload != expected_response:
+        if (
+            response.get("service_id") != 0x3D
+            or payload != expected_response
+        ):
             self.log(
                 "ERROR: ECU returned an unexpected "
                 "Write Memory By Address response."
@@ -3740,26 +3822,27 @@ class UDSDiagnostics(QWidget):
     def request_security_seed(self):
         self.security_seed = None
         self.security_unlocked = False
-        self.security_status_label.setText("Security: Locked")
+        self.set_security_status(False)
 
+        request = bytes([0x27, self.security_seed_level])
         response = self.execute_request(
-            bytes([0x27, 0x01]),
+            request,
             "Security Access - Request Seed"
         )
 
-        if response is None or not response["positive"]:
+        if response is None or not response.get("positive"):
             return
 
-        payload = response["payload"]
-
-        if len(payload) != 5 or payload[0] != 0x01:
-            self.log(
-                "ERROR: Invalid Security Access seed response."
-            )
+        payload = response.get("payload", b"")
+        if (
+            response.get("service_id") != 0x27
+            or len(payload) < 2
+            or payload[0] != self.security_seed_level
+        ):
+            self.log("ERROR: Invalid Security Access seed response.")
             return
 
-        self.security_seed = payload[1:5]
-
+        self.security_seed = bytes(payload[1:])
         self.log(
             f"Security Seed received: "
             f"{self.security_seed.hex(' ').upper()}"
@@ -3768,9 +3851,9 @@ class UDSDiagnostics(QWidget):
         QMessageBox.information(
             self,
             "Security Access",
-            "Seed received successfully.\n"
-            f"Seed: {self.security_seed.hex(' ').upper()}\n\n"
-            "Press Send Key to calculate and send the key."
+            "Seed received successfully.\\n"
+            f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
+            "Select the key provider and press Send Key."
         )
 
     def send_security_key(self):
@@ -3782,15 +3865,57 @@ class UDSDiagnostics(QWidget):
             )
             return
 
-        seed_value = int.from_bytes(
-            self.security_seed,
-            byteorder="big"
-        )
+        algorithm = self.security_algorithm_combo.currentData()
 
-        key_value = seed_value ^ self.SECURITY_KEY_MASK
-        key = key_value.to_bytes(4, byteorder="big")
-        request = bytes([0x27, 0x02]) + key
+        if algorithm == "none":
+            QMessageBox.warning(
+                self,
+                "Security Access",
+                "No key provider is selected.\\n"
+                "Choose Legacy XOR (demo) or configure a custom provider."
+            )
+            return
 
+        try:
+            if algorithm == "legacy_xor":
+                if len(self.security_seed) != 4:
+                    raise ValueError(
+                        "Legacy XOR (demo) requires a 4-byte Seed."
+                    )
+                seed_value = int.from_bytes(self.security_seed, "big")
+                key_value = seed_value ^ self.SECURITY_KEY_MASK
+                key = key_value.to_bytes(4, "big")
+
+            elif algorithm == "custom":
+                if self.security_key_provider is None:
+                    raise ValueError("Custom key provider is not configured.")
+
+                key = self.security_key_provider(
+                    bytes(self.security_seed),
+                    self.security_key_level
+                )
+
+                if not isinstance(key, (bytes, bytearray, memoryview)):
+                    raise TypeError("Custom provider must return bytes.")
+
+                key = bytes(key)
+                if not key or len(key) > 255:
+                    raise ValueError(
+                        "Custom provider must return between 1 and 255 bytes."
+                    )
+            else:
+                raise ValueError("Unknown Security Access key provider.")
+
+        except Exception as exc:
+            self.log(f"ERROR: Security key generation failed: {exc}")
+            QMessageBox.warning(
+                self,
+                "Security Access",
+                f"Could not generate the security key:\\n{exc}"
+            )
+            return
+
+        request = bytes([0x27, self.security_key_level]) + key
         response = self.execute_request(
             request,
             "Security Access - Send Key"
@@ -3799,20 +3924,21 @@ class UDSDiagnostics(QWidget):
         if response is None:
             return
 
-        if response["positive"]:
-            if response["payload"] != bytes([0x02]):
-                self.log(
-                    "ERROR: Invalid Security Access response."
-                )
+        if response.get("positive"):
+            if (
+                response.get("service_id") != 0x27
+                or response.get("payload") != bytes([self.security_key_level])
+            ):
+                self.security_seed = None
+                self.security_unlocked = False
+                self.set_security_status(False)
+                self.log("ERROR: Invalid Security Access positive response.")
                 return
 
             self.security_seed = None
             self.security_unlocked = True
             self.set_security_status(True)
-
-            self.log(
-                "Security Access successfully unlocked."
-            )
+            self.log("Security Access successfully unlocked.")
 
             QMessageBox.information(
                 self,
@@ -3822,17 +3948,14 @@ class UDSDiagnostics(QWidget):
         else:
             self.security_seed = None
             self.security_unlocked = False
-            self.security_status_label.setText(
-                "Security: Locked"
-            )
+            self.set_security_status(False)
 
             QMessageBox.warning(
                 self,
                 "Security Access Rejected",
-                response["description"]
+                response.get("description", "ECU rejected the security key.")
             )
 
-    # --------------------------------------------------
     # READ DATA BY IDENTIFIER
     # --------------------------------------------------
 
@@ -3962,11 +4085,15 @@ class UDSDiagnostics(QWidget):
         self.log(f"Live Data: {message}")
 
     def read_did(self, did, description):
-        request = bytes([
-            0x22,
-            (did >> 8) & 0xFF,
-            did & 0xFF,
-        ])
+        try:
+            request = UdsServices.read_data_by_identifier(did)
+        except (ValueError, TypeError) as error:
+            QMessageBox.warning(
+                self,
+                "Read DID",
+                str(error)
+            )
+            return
 
         response = self.execute_request(
             request,
@@ -3974,6 +4101,10 @@ class UDSDiagnostics(QWidget):
         )
 
         if response is None or not response["positive"]:
+            return
+
+        if response.get("service_id") != 0x22:
+            self.log("ERROR: Unexpected service ID in Read DID response.")
             return
 
         payload = response["payload"]
@@ -4365,6 +4496,145 @@ class UDSDiagnostics(QWidget):
         self.log(
             f"DTC read completed. Found {dtc_count} code(s), "
             f"status availability mask 0x{returned_mask:02X}."
+        )
+
+    # --------------------------------------------------
+    # READ DTC FREEZE FRAME - SERVICE 0x19 / SUBFUNCTION 0x04
+    # --------------------------------------------------
+
+    def read_dtc_freeze_frame(self):
+        selected_rows = self.dtc_table.selectionModel().selectedRows()
+
+        if not selected_rows:
+            QMessageBox.warning(
+                self,
+                "Read Freeze Frame",
+                "Select a DTC from the table first."
+            )
+            return
+
+        row = selected_rows[0].row()
+        code_item = self.dtc_table.item(row, 0)
+
+        if code_item is None:
+            QMessageBox.warning(
+                self,
+                "Read Freeze Frame",
+                "The selected DTC row is incomplete."
+            )
+            return
+
+        try:
+            dtc = int(code_item.text().strip(), 16)
+            record_number = self.freeze_frame_record_spin.value()
+            request = UdsServices.read_dtc_snapshot_by_dtc(
+                dtc,
+                record_number
+            )
+        except (TypeError, ValueError) as error:
+            QMessageBox.warning(
+                self,
+                "Read Freeze Frame",
+                str(error)
+            )
+            return
+
+        response = self.execute_request(
+            request,
+            "Read DTC Freeze Frame"
+        )
+
+        if response is None:
+            return
+
+        if not response.get("positive", False):
+            if response.get("nrc") == 0x12:
+                QMessageBox.information(
+                    self,
+                    "Freeze Frame Not Supported",
+                    "The ECU does not support ReadDTCInformation "
+                    "subfunction 0x04."
+                )
+            else:
+                QMessageBox.warning(
+                    self,
+                    "Freeze Frame Rejected",
+                    response.get("description", "The ECU rejected the request.")
+                )
+            return
+
+        if response.get("service_id") != 0x19:
+            self.log("ERROR: Unexpected service ID in Freeze Frame response.")
+            QMessageBox.warning(
+                self,
+                "Invalid Freeze Frame Response",
+                "The ECU returned an unexpected positive service ID."
+            )
+            return
+
+        payload = response.get("payload", b"")
+        if not isinstance(payload, (bytes, bytearray, memoryview)):
+            self.log("ERROR: Invalid Freeze Frame payload type.")
+            return
+
+        payload = bytes(payload)
+
+        # Payload after positive SID 0x59:
+        # subfunction, DTC(3), status, record number,
+        # number of identifiers, identifier/data records.
+        if len(payload) < 7 or payload[0] != 0x04:
+            self.log("ERROR: Invalid or incomplete Freeze Frame response.")
+            QMessageBox.warning(
+                self,
+                "Invalid Freeze Frame Response",
+                "The response is too short or has an unexpected subfunction."
+            )
+            return
+
+        returned_dtc = int.from_bytes(payload[1:4], "big")
+        returned_status = payload[4]
+        returned_record = payload[5]
+        identifier_count = payload[6]
+        record_data = payload[7:]
+
+        if returned_dtc != dtc:
+            self.log(
+                "ERROR: Freeze Frame response DTC does not match request."
+            )
+            QMessageBox.warning(
+                self,
+                "Invalid Freeze Frame Response",
+                "The ECU returned a different DTC than requested."
+            )
+            return
+
+        if returned_record != record_number:
+            self.log(
+                "ERROR: Freeze Frame response record number mismatch."
+            )
+            QMessageBox.warning(
+                self,
+                "Invalid Freeze Frame Response",
+                "The ECU returned a different Snapshot record number."
+            )
+            return
+
+        raw_hex = record_data.hex(" ").upper() if record_data else "(empty)"
+
+        self.log(
+            f"Freeze Frame received: DTC 0x{dtc:06X}, "
+            f"record 0x{returned_record:02X}, "
+            f"identifiers: {identifier_count}."
+        )
+
+        QMessageBox.information(
+            self,
+            "DTC Freeze Frame",
+            f"DTC: 0x{dtc:06X}\n"
+            f"Status: 0x{returned_status:02X}\n"
+            f"Snapshot record: 0x{returned_record:02X}\n"
+            f"Number of identifiers: {identifier_count}\n\n"
+            f"Raw Snapshot data:\n{raw_hex}"
         )
 
     # --------------------------------------------------

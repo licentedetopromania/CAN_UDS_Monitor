@@ -460,3 +460,22 @@ def test_manager_send_request_rejects_invalid_types(payload):
         uds.send_request(payload)
 
     uds.transport.send.assert_not_called()
+
+def test_read_dtc_snapshot_by_dtc():
+    assert UdsServices.read_dtc_snapshot_by_dtc(
+        0x123456, 0x01
+    ) == bytes([0x19, 0x04, 0x12, 0x34, 0x56, 0x01])
+
+
+@pytest.mark.parametrize("dtc", [-1, 0x1000000, True, "123456", None])
+def test_read_dtc_snapshot_rejects_invalid_dtc(dtc):
+    with pytest.raises(ValueError):
+        UdsServices.read_dtc_snapshot_by_dtc(dtc)
+
+
+@pytest.mark.parametrize("record_number", [-1, 256, True, "1", None])
+def test_read_dtc_snapshot_rejects_invalid_record_number(record_number):
+    with pytest.raises(ValueError):
+        UdsServices.read_dtc_snapshot_by_dtc(
+            0x123456, record_number
+        )

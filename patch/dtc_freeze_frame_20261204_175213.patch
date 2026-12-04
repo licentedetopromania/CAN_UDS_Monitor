@@ -1,0 +1,246 @@
+--- a/uds/uds_services.py
++++ b/uds/uds_services.py
+@@ -205,6 +205,23 @@
+         ])
+ 
+     @classmethod
++    def read_dtc_snapshot_by_dtc(cls, dtc, record_number=0x01):
++        """Construiește cererea UDS 0x19/0x04 pentru un DTC și Snapshot record."""
++        if type(dtc) is not int or not 0 <= dtc <= 0xFFFFFF:
++            raise ValueError("DTC trebuie să fie între 0x000000 și 0xFFFFFF.")
++
++        cls._validate_byte(record_number, "Snapshot record number")
++
++        return bytes([
++            cls.READ_DTC_INFORMATION,
++            0x04,
++            (dtc >> 16) & 0xFF,
++            (dtc >> 8) & 0xFF,
++            dtc & 0xFF,
++            record_number,
++        ])
++
++    @classmethod
+     def security_access_request_seed(cls, level=0x01):
+         cls._validate_byte(level, "Security level")
+ 
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1267,6 +1267,26 @@
+         self.read_dtc_button = QPushButton("Read DTCs")
+         self.clear_dtc_button = QPushButton("Clear DTCs")
+ 
++        self.freeze_frame_record_spin = QSpinBox()
++        self.freeze_frame_record_spin.setObjectName(
++            "udsFreezeFrameRecordNumber"
++        )
++        self.freeze_frame_record_spin.setRange(0, 255)
++        self.freeze_frame_record_spin.setValue(1)
++        self.freeze_frame_record_spin.setToolTip(
++            "UDS Snapshot record number (0-255)"
++        )
++
++        self.read_dtc_freeze_frame_button = QPushButton(
++            "Read Freeze Frame"
++        )
++        self.read_dtc_freeze_frame_button.setObjectName(
++            "udsReadDtcFreezeFrameButton"
++        )
++        self.read_dtc_freeze_frame_button.clicked.connect(
++            self.read_dtc_freeze_frame
++        )
++
+         self.read_dtc_button.clicked.connect(self.read_dtcs)
+         self.clear_dtc_button.clicked.connect(self.clear_dtcs)
+ 
+@@ -1274,6 +1294,9 @@
+         dtc_controls.addWidget(self.status_mask_combo)
+         dtc_controls.addWidget(self.read_dtc_button)
+         dtc_controls.addWidget(self.clear_dtc_button)
++        dtc_controls.addWidget(QLabel("Snapshot Record:"))
++        dtc_controls.addWidget(self.freeze_frame_record_spin)
++        dtc_controls.addWidget(self.read_dtc_freeze_frame_button)
+         dtc_controls.addStretch()
+ 
+         dtc_card_layout.addLayout(dtc_controls)
+@@ -1699,6 +1722,8 @@
+             self.status_mask_combo,
+             self.read_dtc_button,
+             self.clear_dtc_button,
++            self.freeze_frame_record_spin,
++            self.read_dtc_freeze_frame_button,
+ 
+             # ROE controls
+             self.roe_type_combo,
+@@ -4441,6 +4466,145 @@
+         )
+ 
+     # --------------------------------------------------
++    # READ DTC FREEZE FRAME - SERVICE 0x19 / SUBFUNCTION 0x04
++    # --------------------------------------------------
++
++    def read_dtc_freeze_frame(self):
++        selected_rows = self.dtc_table.selectionModel().selectedRows()
++
++        if not selected_rows:
++            QMessageBox.warning(
++                self,
++                "Read Freeze Frame",
++                "Select a DTC from the table first."
++            )
++            return
++
++        row = selected_rows[0].row()
++        code_item = self.dtc_table.item(row, 0)
++
++        if code_item is None:
++            QMessageBox.warning(
++                self,
++                "Read Freeze Frame",
++                "The selected DTC row is incomplete."
++            )
++            return
++
++        try:
++            dtc = int(code_item.text().strip(), 16)
++            record_number = self.freeze_frame_record_spin.value()
++            request = UdsServices.read_dtc_snapshot_by_dtc(
++                dtc,
++                record_number
++            )
++        except (TypeError, ValueError) as error:
++            QMessageBox.warning(
++                self,
++                "Read Freeze Frame",
++                str(error)
++            )
++            return
++
++        response = self.execute_request(
++            request,
++            "Read DTC Freeze Frame"
++        )
++
++        if response is None:
++            return
++
++        if not response.get("positive", False):
++            if response.get("nrc") == 0x12:
++                QMessageBox.information(
++                    self,
++                    "Freeze Frame Not Supported",
++                    "The ECU does not support ReadDTCInformation "
++                    "subfunction 0x04."
++                )
++            else:
++                QMessageBox.warning(
++                    self,
++                    "Freeze Frame Rejected",
++                    response.get("description", "The ECU rejected the request.")
++                )
++            return
++
++        if response.get("service_id") != 0x19:
++            self.log("ERROR: Unexpected service ID in Freeze Frame response.")
++            QMessageBox.warning(
++                self,
++                "Invalid Freeze Frame Response",
++                "The ECU returned an unexpected positive service ID."
++            )
++            return
++
++        payload = response.get("payload", b"")
++        if not isinstance(payload, (bytes, bytearray, memoryview)):
++            self.log("ERROR: Invalid Freeze Frame payload type.")
++            return
++
++        payload = bytes(payload)
++
++        # Payload after positive SID 0x59:
++        # subfunction, DTC(3), status, record number,
++        # number of identifiers, identifier/data records.
++        if len(payload) < 7 or payload[0] != 0x04:
++            self.log("ERROR: Invalid or incomplete Freeze Frame response.")
++            QMessageBox.warning(
++                self,
++                "Invalid Freeze Frame Response",
++                "The response is too short or has an unexpected subfunction."
++            )
++            return
++
++        returned_dtc = int.from_bytes(payload[1:4], "big")
++        returned_status = payload[4]
++        returned_record = payload[5]
++        identifier_count = payload[6]
++        record_data = payload[7:]
++
++        if returned_dtc != dtc:
++            self.log(
++                "ERROR: Freeze Frame response DTC does not match request."
++            )
++            QMessageBox.warning(
++                self,
++                "Invalid Freeze Frame Response",
++                "The ECU returned a different DTC than requested."
++            )
++            return
++
++        if returned_record != record_number:
++            self.log(
++                "ERROR: Freeze Frame response record number mismatch."
++            )
++            QMessageBox.warning(
++                self,
++                "Invalid Freeze Frame Response",
++                "The ECU returned a different Snapshot record number."
++            )
++            return
++
++        raw_hex = record_data.hex(" ").upper() if record_data else "(empty)"
++
++        self.log(
++            f"Freeze Frame received: DTC 0x{dtc:06X}, "
++            f"record 0x{returned_record:02X}, "
++            f"identifiers: {identifier_count}."
++        )
++
++        QMessageBox.information(
++            self,
++            "DTC Freeze Frame",
++            f"DTC: 0x{dtc:06X}\n"
++            f"Status: 0x{returned_status:02X}\n"
++            f"Snapshot record: 0x{returned_record:02X}\n"
++            f"Number of identifiers: {identifier_count}\n\n"
++            f"Raw Snapshot data:\n{raw_hex}"
++        )
++
++    # --------------------------------------------------
+     # CLEAR DIAGNOSTIC TROUBLE CODES
+     # --------------------------------------------------
+ 
+--- a/tests/test_uds.py
++++ b/tests/test_uds.py
+@@ -460,3 +460,23 @@
+         uds.send_request(payload)
+ 
+     uds.transport.send.assert_not_called()
++
++def test_read_dtc_snapshot_by_dtc():
++    assert UdsServices.read_dtc_snapshot_by_dtc(
++        0x123456, 0x01
++    ) == bytes([0x19, 0x04, 0x12, 0x34, 0x56, 0x01])
++
++
++@pytest.mark.parametrize("dtc", [-1, 0x1000000, True, "123456", None])
++def test_read_dtc_snapshot_rejects_invalid_dtc(dtc):
++    with pytest.raises(ValueError):
++        UdsServices.read_dtc_snapshot_by_dtc(dtc)
++
++
++@pytest.mark.parametrize("record_number", [-1, 256, True, "1", None])
++def test_read_dtc_snapshot_rejects_invalid_record_number(record_number):
++    with pytest.raises(ValueError):
++        UdsServices.read_dtc_snapshot_by_dtc(
++            0x123456, record_number
++        )
++

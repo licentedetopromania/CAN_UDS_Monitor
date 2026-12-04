@@ -76,6 +76,12 @@ class UdsServices:
         ):
             raise ValueError("Memory size nu este validă.")
 
+        address_limit = 1 << (address_length * 8)
+        if address + memory_size > address_limit:
+            raise ValueError(
+                "Intervalul de memorie depășește limita adresei."
+            )
+
         return (
             ((address_length - 1) << 4)
             | (memory_size_length - 1)
@@ -196,6 +202,23 @@ class UdsServices:
             cls.READ_DTC_INFORMATION,
             subfunction,
             parameters[0],
+        ])
+
+    @classmethod
+    def read_dtc_snapshot_by_dtc(cls, dtc, record_number=0x01):
+        """Construiește cererea UDS 0x19/0x04 pentru un DTC și Snapshot record."""
+        if type(dtc) is not int or not 0 <= dtc <= 0xFFFFFF:
+            raise ValueError("DTC trebuie să fie între 0x000000 și 0xFFFFFF.")
+
+        cls._validate_byte(record_number, "Snapshot record number")
+
+        return bytes([
+            cls.READ_DTC_INFORMATION,
+            0x04,
+            (dtc >> 16) & 0xFF,
+            (dtc >> 8) & 0xFF,
+            dtc & 0xFF,
+            record_number,
         ])
 
     @classmethod
