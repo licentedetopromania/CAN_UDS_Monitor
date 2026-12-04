@@ -1,0 +1,242 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1,5 +1,7 @@
+ 
+ import time
++import csv
++from datetime import datetime
+ 
+ from pathlib import Path
+ from gui.brand_dialogs import QMessageBox
+@@ -25,6 +27,7 @@
+     QSizePolicy,
+     QLineEdit,
+     QSpinBox,
++    QFileDialog,
+ )
+ 
+ from uds.uds_manager import UDSManager
+@@ -1756,6 +1759,43 @@
+             self._uds_tab_layouts["advanced_logs"], "UDS Response Log", "logs"
+         )
+ 
++        self._response_log_entries = []
++        self._response_log_current_service = ""
++
++        self.response_log_service_filter = QComboBox()
++        self.response_log_service_filter.addItem(
++            "All services", ""
++        )
++
++        self.response_log_type_filter = QComboBox()
++        for label, value in (
++            ("All types", ""),
++            ("TX", "TX"),
++            ("Positive", "Positive"),
++            ("Negative", "Negative"),
++            ("Error", "Error"),
++            ("Other", "Other"),
++        ):
++            self.response_log_type_filter.addItem(label, value)
++
++        self.response_log_search = QLineEdit()
++        self.response_log_search.setPlaceholderText(
++            "Search message or service..."
++        )
++
++        self.response_log_export_button = QPushButton("Export CSV")
++        self.response_log_export_button.clicked.connect(
++            self.export_response_log_csv
++        )
++
++        log_filter_layout = QHBoxLayout()
++        log_filter_layout.addWidget(self.response_log_service_filter)
++        log_filter_layout.addWidget(self.response_log_type_filter)
++        log_filter_layout.addWidget(self.response_log_search, 1)
++        log_filter_layout.addWidget(self.response_log_export_button)
++
++        log_card_layout.addLayout(log_filter_layout)
++
+         self.response_log = QPlainTextEdit()
+         self.response_log.setReadOnly(True)
+         self.response_log.setMaximumBlockCount(500)
+@@ -1767,6 +1807,16 @@
+         )
+ 
+         log_card_layout.addWidget(self.response_log)
++
++        self.response_log_service_filter.currentIndexChanged.connect(
++            self._refresh_response_log
++        )
++        self.response_log_type_filter.currentIndexChanged.connect(
++            self._refresh_response_log
++        )
++        self.response_log_search.textChanged.connect(
++            self._refresh_response_log
++        )
+         # Apply semantic colors to UDS action buttons.
+         # Existing custom styles and canRole assignments are preserved.
+         role_assignments = (
+@@ -1839,6 +1889,18 @@
+         self.response_log.setFont(hex_font)
+         self.response_log.setStyleSheet(technical_style)
+ 
++        filter_font = QFont("Menlo", 10)
++        for widget in (
++            self.response_log_service_filter,
++            self.response_log_type_filter,
++            self.response_log_search,
++            self.response_log_export_button,
++        ):
++            widget.setFont(filter_font)
++
++        self.response_log_service_filter.view().setFont(filter_font)
++        self.response_log_type_filter.view().setFont(filter_font)
++
+         # Tabel DTC: font tehnic și text lizibil pe mai multe rânduri.
+         self.dtc_table.setFont(hex_font)
+         self.dtc_table.setWordWrap(True)
+@@ -4946,9 +5008,142 @@
+     # RESPONSE LOG
+     # --------------------------------------------------
+ 
++    def _response_log_classify(self, message):
++        """Identifică tipul mesajului și serviciul UDS asociat."""
++        message = str(message)
++        category = "Other"
++        service = self._response_log_current_service
++
++        if message.startswith("TX "):
++            category = "TX"
++            try:
++                payload_text = message.rsplit(":", 1)[1].strip()
++                first_byte = payload_text.split()[0]
++                int(first_byte, 16)
++                service = first_byte.upper()
++                self._response_log_current_service = service
++            except (IndexError, ValueError):
++                service = ""
++
++        elif message.startswith("RX Positive:"):
++            category = "Positive"
++
++        elif message.startswith("RX Negative:"):
++            category = "Negative"
++
++        elif message.startswith("ERROR:"):
++            category = "Error"
++
++        return category, service
++
++    def _refresh_response_log(self, *args):
++        """Reafișează istoricul conform filtrelor active."""
++        if not hasattr(self, "response_log"):
++            return
++
++        service_filter = self.response_log_service_filter.currentData()
++        type_filter = self.response_log_type_filter.currentData()
++        search_text = self.response_log_search.text().strip().casefold()
++
++        scrollbar = self.response_log.verticalScrollBar()
++        was_at_bottom = scrollbar.value() >= scrollbar.maximum() - 2
++
++        visible_messages = []
++
++        for entry in self._response_log_entries:
++            if service_filter and entry["service"] != service_filter:
++                continue
++
++            if type_filter and entry["type"] != type_filter:
++                continue
++
++            searchable = (
++                entry["message"] + " " + entry["service"]
++            ).casefold()
++
++            if search_text and search_text not in searchable:
++                continue
++
++            visible_messages.append(
++                f'[{entry["timestamp"]}] {entry["message"]}'
++            )
++
++        self.response_log.setPlainText("\\n".join(visible_messages))
++
++        if was_at_bottom:
++            scrollbar.setValue(scrollbar.maximum())
++
++    def export_response_log_csv(self):
++        """Exportă întregul istoric păstrat, indiferent de filtre."""
++        filename, _ = QFileDialog.getSaveFileName(
++            self,
++            "Export UDS Response Log",
++            f"uds_response_log_{datetime.now():%Y%m%d_%H%M%S}.csv",
++            "CSV Files (*.csv)"
++        )
++
++        if not filename:
++            return
++
++        if not filename.lower().endswith(".csv"):
++            filename += ".csv"
++
++        try:
++            with open(
++                filename, "w", newline="", encoding="utf-8-sig"
++            ) as csv_file:
++                writer = csv.DictWriter(
++                    csv_file,
++                    fieldnames=("timestamp", "type", "service", "message")
++                )
++                writer.writeheader()
++                writer.writerows(self._response_log_entries)
++
++            QMessageBox.information(
++                self,
++                "Export Complete",
++                f"Response Log exported successfully:\\n{filename}"
++            )
++
++        except (OSError, csv.Error) as error:
++            QMessageBox.warning(
++                self,
++                "Export Failed",
++                str(error)
++            )
++
+     def log(self, message):
+         try:
+-            self.response_log.appendPlainText(message)
++            message = str(message)
++            category, service = self._response_log_classify(message)
++
++            entry = {
++                "timestamp": datetime.now().astimezone().isoformat(
++                    timespec="seconds"
++                ),
++                "type": category,
++                "service": service,
++                "message": message,
++            }
++
++            self._response_log_entries.append(entry)
++            del self._response_log_entries[:-500]
++
++            # Adaugă automat serviciile noi în selector.
++            if service:
++                existing = [
++                    self.response_log_service_filter.itemData(index)
++                    for index in range(
++                        self.response_log_service_filter.count()
++                    )
++                ]
++                if service not in existing:
++                    self.response_log_service_filter.addItem(
++                        f"0x{service}", service
++                    )
++
++            self._refresh_response_log()
++
+         except (RuntimeError, AttributeError):
+             pass
+ 

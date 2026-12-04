@@ -4795,6 +4795,9 @@ class MainWindow(QMainWindow):
         if hasattr(self, "can_monitor"):
             self.can_monitor.apply_theme(self.theme_colors)
 
+        if hasattr(self, "uds_diagnostics"):
+            self.uds_diagnostics.apply_theme(self.theme_colors)
+
 
         if hasattr(self, "dashboard_page"):
             self.update_dashboard_theme()

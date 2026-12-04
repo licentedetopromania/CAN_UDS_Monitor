@@ -1,0 +1,233 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1,6 +1,7 @@
+ 
+ import time
+ import csv
++from html import escape as html_escape
+ from datetime import datetime
+ 
+ from pathlib import Path
+@@ -21,7 +22,7 @@
+     QTableWidget,
+     QTableWidgetItem,
+     QHeaderView,
+-    QPlainTextEdit,
++    QTextEdit,
+     QScrollArea,
+     QFrame,
+     QSizePolicy,
+@@ -374,6 +375,13 @@
+         self._live_data_worker = None
+         self._live_data_active = False
+         self._live_data_tester_was_active = False
++        self._roe_operation_active = False
++        self._response_log_theme = {
++            "panel": "#FFFFFF", "text": "#172033",
++            "muted": "#64748B", "primary": "#2563EB",
++            "success": "#16A34A", "warning": "#B96B12",
++            "danger": "#DC2626",
++        }
+         self.security_seed = None
+         self.security_unlocked = False
+         self.security_key_provider = security_key_provider
+@@ -1796,9 +1804,9 @@
+ 
+         log_card_layout.addLayout(log_filter_layout)
+ 
+-        self.response_log = QPlainTextEdit()
++        self.response_log = QTextEdit()
+         self.response_log.setReadOnly(True)
+-        self.response_log.setMaximumBlockCount(500)
++        self.response_log.setAcceptRichText(False)
+         self.response_log.setMinimumHeight(140)
+         self.response_log.setMaximumHeight(220)
+         self.response_log.setPlaceholderText(
+@@ -1876,7 +1884,7 @@
+             label.setFont(hex_font)
+             label.setStyleSheet(technical_style)
+ 
+-        for widget_type in (QComboBox, QLineEdit, QPlainTextEdit, QTableWidget):
++        for widget_type in (QComboBox, QLineEdit, QTextEdit, QTableWidget):
+             for widget in self.findChildren(widget_type):
+                 widget.setFont(hex_font)
+                 widget.setStyleSheet(technical_style)
+@@ -2327,7 +2335,61 @@
+                 f"{description} must contain valid hexadecimal bytes."
+             )
+ 
++    def _run_roe_with_live_data_paused(self, operation):
++        """Suspendă Live Data și Tester Present pe durata operației ROE."""
++        was_live_data = self._live_data_active
++        restore_tester_present = (
++            self.tester_present_timer.isActive()
++            or (
++                was_live_data
++                and self._live_data_tester_was_active
++            )
++        )
++
++        self._roe_operation_active = True
++        stopped_successfully = True
++
++        try:
++            if was_live_data:
++                self.log("ROE: pausing Live Data before diagnostic operation.")
++                self.stop_live_data()
++                if self._live_data_active:
++                    stopped_successfully = False
++                    self.log(
++                        "ERROR: Live Data worker did not stop; ROE cancelled."
++                    )
++
++            elif self.tester_present_timer.isActive():
++                self.stop_automatic_tester_present(log_event=True)
++
++            if stopped_successfully:
++                operation()
++
++        finally:
++            self._roe_operation_active = False
++
++            if self.can_manager.connected:
++                if was_live_data and not self._live_data_active:
++                    self.log("ROE: restoring Live Data.")
++                    self.start_live_data()
++                    self._live_data_tester_was_active = (
++                        restore_tester_present
++                    )
++                elif (
++                    not was_live_data
++                    and restore_tester_present
++                    and not self.tester_present_timer.isActive()
++                ):
++                    self.toggle_automatic_tester_present()
++
+     def configure_roe_event(self):
++        """Configurează ROE cu suspendarea temporară a Live Data."""
++        return self._run_roe_with_live_data_paused(
++            self._configure_roe_event_impl
++        )
++
++    def _configure_roe_event_impl(self):
++
+         """Configurează un eveniment ROE pentru DID, DTC sau Timer."""
+ 
+         event_type = self.roe_type_combo.currentData()
+@@ -2512,6 +2574,15 @@
+         )
+ 
+     def execute_roe_control(self, subfunction, description):
++        """Execută controlul ROE cu suspendarea temporară a Live Data."""
++        return self._run_roe_with_live_data_paused(
++            lambda: self._execute_roe_control_impl(
++                subfunction, description
++            )
++        )
++
++    def _execute_roe_control_impl(self, subfunction, description):
++
+         """Execută comenzile Start, Stop, Report și Clear."""
+ 
+         # ROE Start necesită Extended Diagnostic Session (0x03).
+@@ -4287,6 +4358,12 @@
+                 }}
+             """)
+ 
++        if hasattr(self, "response_log"):
++            for key in self._response_log_theme:
++                if key in colors:
++                    self._response_log_theme[key] = colors[key]
++            self._refresh_response_log()
++
+     def start_live_data(self):
+         if not self.can_manager.connected or self.can_manager.receiver is None:
+             QMessageBox.warning(
+@@ -4364,6 +4441,7 @@
+         if (
+             self._live_data_tester_was_active
+             and self.can_manager.connected
++            and not self._roe_operation_active
+         ):
+             self._live_data_tester_was_active = False
+             self.toggle_automatic_tester_present()
+@@ -5037,7 +5115,7 @@
+         return category, service
+ 
+     def _refresh_response_log(self, *args):
+-        """Reafișează istoricul conform filtrelor active."""
++        """Reafișează istoricul cu filtre și formatare adaptată temei."""
+         if not hasattr(self, "response_log"):
+             return
+ 
+@@ -5047,28 +5125,61 @@
+ 
+         scrollbar = self.response_log.verticalScrollBar()
+         was_at_bottom = scrollbar.value() >= scrollbar.maximum() - 2
+-
+-        visible_messages = []
++        theme = self._response_log_theme
++
++        category_colors = {
++            "TX": theme["primary"],
++            "Positive": theme["success"],
++            "Negative": theme["warning"],
++            "Error": theme["danger"],
++            "Other": theme["muted"],
++        }
++
++        lines = []
+ 
+         for entry in self._response_log_entries:
+             if service_filter and entry["service"] != service_filter:
+                 continue
+-
+             if type_filter and entry["type"] != type_filter:
+                 continue
+ 
+             searchable = (
+                 entry["message"] + " " + entry["service"]
+             ).casefold()
+-
+             if search_text and search_text not in searchable:
+                 continue
+ 
+-            visible_messages.append(
+-                f'[{entry["timestamp"]}] {entry["message"]}'
+-            )
+-
+-        self.response_log.setPlainText("\\n".join(visible_messages))
++            category = entry["type"]
++            color = category_colors.get(category, theme["muted"])
++            timestamp = html_escape(entry["timestamp"])
++            message = html_escape(entry["message"])
++            service = html_escape(entry["service"])
++
++            service_html = (
++                f'<span style="color:{theme["muted"]}">'
++                f'[{service}]</span> '
++                if service else ""
++            )
++
++            lines.append(
++                '<div style="margin:3px 0;padding:5px 7px;'
++                f'border-left:3px solid {color};">'
++                f'<span style="color:{theme["muted"]};font-size:9pt">'
++                f'{timestamp}</span> '
++                f'<b style="color:{color}">{html_escape(category)}</b> '
++                f'{service_html}'
++                f'<span style="color:{theme["text"]}">{message}</span>'
++                '</div>'
++            )
++
++        self.response_log.setHtml(
++            '<html><body style="'
++            f'background-color:{theme["panel"]};'
++            f'color:{theme["text"]};'
++            'font-family:Menlo,monospace;font-size:10pt;">'
++            + "".join(lines)
++            + '</body></html>'
++        )
+ 
+         if was_at_bottom:
+             scrollbar.setValue(scrollbar.maximum())

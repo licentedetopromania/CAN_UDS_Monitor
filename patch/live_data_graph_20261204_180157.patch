@@ -1,0 +1,211 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -6,7 +6,7 @@
+ 
+ from can_module.section_icons import render_section_svg, SvgIconLabel
+ from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread
+-from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush
++from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath
+ from PySide6.QtSvg import QSvgRenderer
+ from PySide6.QtWidgets import (
+     QWidget,
+@@ -31,6 +31,152 @@
+ from uds.uds_services import UdsServices
+ 
+ 
++
++
++class _LiveDataPlot(QWidget):
++    """Grafic Qt simplu pentru istoricul parametrilor Live Data."""
++
++    METRICS = {
++        0xF40C: ("Engine RPM", "RPM"),
++        0xF405: ("Coolant Temperature", "°C"),
++        0xF40D: ("Vehicle Speed", "km/h"),
++    }
++
++    def __init__(self, parent=None):
++        super().__init__(parent)
++        self.setMinimumHeight(230)
++        self.setMinimumWidth(300)
++        self.setSizePolicy(
++            QSizePolicy.Policy.Expanding,
++            QSizePolicy.Policy.Preferred
++        )
++        self._selected_did = 0xF40C
++        self._history = {did: [] for did in self.METRICS}
++
++    def clear_history(self):
++        for values in self._history.values():
++            values.clear()
++        self.update()
++
++    def set_metric(self, did):
++        try:
++            did = int(did)
++        except (TypeError, ValueError):
++            return
++        if did in self.METRICS:
++            self._selected_did = did
++            self.update()
++
++    def add_value(self, did, value):
++        if did not in self._history:
++            return
++        try:
++            numeric_value = float(str(value).strip().split()[0])
++        except (ValueError, IndexError, TypeError):
++            return
++        if not (numeric_value == numeric_value and abs(numeric_value) != float("inf")):
++            return
++
++        values = self._history[did]
++        values.append(numeric_value)
++        del values[:-60]
++
++        if did == self._selected_did:
++            self.update()
++
++    def paintEvent(self, event):
++        painter = QPainter(self)
++        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
++
++        bounds = self.rect()
++        painter.fillRect(bounds, QColor("#111827"))
++
++        title, unit = self.METRICS[self._selected_did]
++        values = self._history[self._selected_did]
++
++        left, right, top, bottom = 62, 18, 38, 32
++        plot_width = max(1, bounds.width() - left - right)
++        plot_height = max(1, bounds.height() - top - bottom)
++
++        painter.setPen(QColor("#F9FAFB"))
++        painter.drawText(
++            QRectF(12, 8, bounds.width() - 24, 24),
++            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
++            f"{title} — last {len(values)} samples"
++        )
++
++        if values:
++            low = min(values)
++            high = max(values)
++            if high == low:
++                padding = max(abs(high) * 0.05, 1.0)
++            else:
++                padding = (high - low) * 0.12
++            low -= padding
++            high += padding
++        else:
++            low, high = 0.0, 1.0
++
++        painter.setPen(QPen(QColor("#374151"), 1))
++        for index in range(5):
++            y = top + plot_height * index / 4
++            painter.drawLine(
++                int(left), int(y),
++                int(left + plot_width), int(y)
++            )
++            label_value = high - (high - low) * index / 4
++            painter.setPen(QColor("#9CA3AF"))
++            painter.drawText(
++                QRectF(2, y - 9, left - 8, 18),
++                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
++                f"{label_value:.0f}"
++            )
++            painter.setPen(QPen(QColor("#374151"), 1))
++
++        painter.setPen(QColor("#9CA3AF"))
++        painter.drawText(
++            QRectF(left, bounds.height() - 24, plot_width, 18),
++            Qt.AlignmentFlag.AlignCenter,
++            f"Samples (max 60)   |   {unit}"
++        )
++
++        if not values:
++            painter.setPen(QColor("#9CA3AF"))
++            painter.drawText(
++                QRectF(left, top, plot_width, plot_height),
++                Qt.AlignmentFlag.AlignCenter,
++                "Waiting for Live Data..."
++            )
++            return
++
++        path = QPainterPath()
++        count = len(values)
++
++        for index, value in enumerate(values):
++            x = left if count == 1 else left + plot_width * index / (count - 1)
++            y = top + (high - value) * plot_height / (high - low)
++            if index == 0:
++                path.moveTo(x, y)
++            else:
++                path.lineTo(x, y)
++
++        painter.setPen(QPen(QColor("#22C55E"), 2))
++        painter.drawPath(path)
++
++        last_value = values[-1]
++        last_x = left if count == 1 else left + plot_width
++        last_y = top + (high - last_value) * plot_height / (high - low)
++
++        painter.setBrush(QBrush(QColor("#22C55E")))
++        painter.setPen(Qt.PenStyle.NoPen)
++        painter.drawEllipse(QRectF(last_x - 4, last_y - 4, 8, 8))
++
++        painter.setPen(QColor("#F9FAFB"))
++        painter.drawText(
++            QRectF(left, top + 2, plot_width - 8, 20),
++            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop,
++            f"Current: {last_value:.0f} {unit}"
++        )
+ 
+ 
+ class _LiveDataWorker(QThread):
+@@ -1158,6 +1304,29 @@
+         live_data_layout.addWidget(self.live_data_status_label)
+ 
+         data_card_layout.addLayout(live_data_layout)
++
++        # LIVE DATA HISTORY GRAPH
++        live_data_graph_controls = QHBoxLayout()
++        live_data_graph_controls.addWidget(QLabel("Graph parameter:"))
++
++        self.live_data_graph_combo = QComboBox()
++        self.live_data_graph_combo.addItem("Engine RPM", 0xF40C)
++        self.live_data_graph_combo.addItem("Coolant Temperature", 0xF405)
++        self.live_data_graph_combo.addItem("Vehicle Speed", 0xF40D)
++
++        self.live_data_plot = _LiveDataPlot()
++        self.live_data_graph_combo.currentIndexChanged.connect(
++            lambda _index: self.live_data_plot.set_metric(
++                self.live_data_graph_combo.currentData()
++            )
++        )
++
++        live_data_graph_controls.addWidget(
++            self.live_data_graph_combo
++        )
++        live_data_graph_controls.addStretch()
++        data_card_layout.addLayout(live_data_graph_controls)
++        data_card_layout.addWidget(self.live_data_plot)
+ 
+ 
+         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
+@@ -3981,6 +4150,7 @@
+         self.stop_automatic_tester_present(log_event=True)
+ 
+         interval = self.live_data_interval_input.value()
++        self.live_data_plot.clear_history()
+ 
+         worker = _LiveDataWorker(
+             self.can_manager,
+@@ -4058,6 +4228,8 @@
+             self.ecu_speed_value_label.setText(
+                 f"Vehicle Speed: {value}"
+             )
++
++        self.live_data_plot.add_value(did, value)
+ 
+     def _set_live_data_status(self, message, state="info"):
+         colors = {

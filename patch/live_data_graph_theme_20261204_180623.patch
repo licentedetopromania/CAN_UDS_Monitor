@@ -1,0 +1,315 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -6,7 +6,7 @@
+ 
+ from can_module.section_icons import render_section_svg, SvgIconLabel
+ from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread
+-from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath
++from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath, QFont
+ from PySide6.QtSvg import QSvgRenderer
+ from PySide6.QtWidgets import (
+     QWidget,
+@@ -34,7 +34,7 @@
+ 
+ 
+ class _LiveDataPlot(QWidget):
+-    """Grafic Qt simplu pentru istoricul parametrilor Live Data."""
++    """Grafic Live Data compact, adaptat paletei Light/Dark."""
+ 
+     METRICS = {
+         0xF40C: ("Engine RPM", "RPM"),
+@@ -44,14 +44,36 @@
+ 
+     def __init__(self, parent=None):
+         super().__init__(parent)
+-        self.setMinimumHeight(230)
+-        self.setMinimumWidth(300)
++        self.setMinimumHeight(205)
++        self.setMinimumWidth(280)
+         self.setSizePolicy(
+             QSizePolicy.Policy.Expanding,
+             QSizePolicy.Policy.Preferred
+         )
+         self._selected_did = 0xF40C
+         self._history = {did: [] for did in self.METRICS}
++        self._colors = {
++            "panel": "#FFFFFF",
++            "header": "#EEF2F7",
++            "text": "#172033",
++            "muted": "#64748B",
++            "secondary": "#CBD5E1",
++            "success": "#16A34A",
++            "primary": "#2563EB",
++        }
++        self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
++
++    def apply_theme(self, colors):
++        """Primește paleta activă a aplicației."""
++        if not isinstance(colors, dict):
++            return
++
++        for key in self._colors:
++            value = colors.get(key)
++            if isinstance(value, str) and value:
++                self._colors[key] = value
++
++        self.update()
+ 
+     def clear_history(self):
+         for values in self._history.values():
+@@ -63,6 +85,7 @@
+             did = int(did)
+         except (TypeError, ValueError):
+             return
++
+         if did in self.METRICS:
+             self._selected_did = did
+             self.update()
+@@ -70,11 +93,16 @@
+     def add_value(self, did, value):
+         if did not in self._history:
+             return
++
+         try:
+             numeric_value = float(str(value).strip().split()[0])
+         except (ValueError, IndexError, TypeError):
+             return
+-        if not (numeric_value == numeric_value and abs(numeric_value) != float("inf")):
++
++        if not (
++            numeric_value == numeric_value
++            and abs(numeric_value) != float("inf")
++        ):
+             return
+ 
+         values = self._history[did]
+@@ -88,94 +116,121 @@
+         painter = QPainter(self)
+         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+ 
+-        bounds = self.rect()
+-        painter.fillRect(bounds, QColor("#111827"))
++        colors = self._colors
++        panel = QColor(colors["panel"])
++        header = QColor(colors["header"])
++        text = QColor(colors["text"])
++        muted = QColor(colors["muted"])
++        grid = QColor(colors["secondary"])
++        accent = QColor(colors["success"])
++
++        painter.fillRect(self.rect(), panel)
+ 
+         title, unit = self.METRICS[self._selected_did]
+         values = self._history[self._selected_did]
+ 
+-        left, right, top, bottom = 62, 18, 38, 32
+-        plot_width = max(1, bounds.width() - left - right)
+-        plot_height = max(1, bounds.height() - top - bottom)
+-
+-        painter.setPen(QColor("#F9FAFB"))
++        # Fonturi compacte, independente de fontul global al aplicației.
++        title_font = self.font()
++        title_font.setPointSize(9)
++        title_font.setBold(True)
++
++        axis_font = self.font()
++        axis_font.setPointSize(8)
++
++        painter.setFont(title_font)
++        painter.setPen(text)
+         painter.drawText(
+-            QRectF(12, 8, bounds.width() - 24, 24),
++            QRectF(12, 5, self.width() - 24, 23),
+             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+-            f"{title} — last {len(values)} samples"
+-        )
++            title
++        )
++
++        painter.setFont(axis_font)
++
++        left, right, top, bottom = 54, 14, 34, 29
++        plot_width = max(1, self.width() - left - right)
++        plot_height = max(1, self.height() - top - bottom)
+ 
+         if values:
+             low = min(values)
+             high = max(values)
+-            if high == low:
+-                padding = max(abs(high) * 0.05, 1.0)
+-            else:
+-                padding = (high - low) * 0.12
++            spread = high - low
++            padding = max(spread * 0.12, abs(high) * 0.025, 1.0)
+             low -= padding
+             high += padding
+         else:
+             low, high = 0.0, 1.0
+ 
+-        painter.setPen(QPen(QColor("#374151"), 1))
++        # Grilă și etichete pentru axa Y.
++        grid.setAlpha(125)
++        painter.setPen(QPen(grid, 1))
++
+         for index in range(5):
+-            y = top + plot_height * index / 4
++            ratio = index / 4
++            y = top + plot_height * ratio
+             painter.drawLine(
+                 int(left), int(y),
+                 int(left + plot_width), int(y)
+             )
+-            label_value = high - (high - low) * index / 4
+-            painter.setPen(QColor("#9CA3AF"))
++
++            label_value = high - (high - low) * ratio
++            painter.setPen(muted)
+             painter.drawText(
+-                QRectF(2, y - 9, left - 8, 18),
++                QRectF(1, y - 8, left - 7, 16),
+                 Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                 f"{label_value:.0f}"
+             )
+-            painter.setPen(QPen(QColor("#374151"), 1))
+-
+-        painter.setPen(QColor("#9CA3AF"))
+-        painter.drawText(
+-            QRectF(left, bounds.height() - 24, plot_width, 18),
+-            Qt.AlignmentFlag.AlignCenter,
+-            f"Samples (max 60)   |   {unit}"
+-        )
++            painter.setPen(QPen(grid, 1))
+ 
+         if not values:
+-            painter.setPen(QColor("#9CA3AF"))
++            painter.setPen(muted)
+             painter.drawText(
+                 QRectF(left, top, plot_width, plot_height),
+                 Qt.AlignmentFlag.AlignCenter,
+                 "Waiting for Live Data..."
+             )
+-            return
+-
+-        path = QPainterPath()
+-        count = len(values)
+-
+-        for index, value in enumerate(values):
+-            x = left if count == 1 else left + plot_width * index / (count - 1)
+-            y = top + (high - value) * plot_height / (high - low)
+-            if index == 0:
+-                path.moveTo(x, y)
+-            else:
+-                path.lineTo(x, y)
+-
+-        painter.setPen(QPen(QColor("#22C55E"), 2))
+-        painter.drawPath(path)
+-
+-        last_value = values[-1]
+-        last_x = left if count == 1 else left + plot_width
+-        last_y = top + (high - last_value) * plot_height / (high - low)
+-
+-        painter.setBrush(QBrush(QColor("#22C55E")))
+-        painter.setPen(Qt.PenStyle.NoPen)
+-        painter.drawEllipse(QRectF(last_x - 4, last_y - 4, 8, 8))
+-
+-        painter.setPen(QColor("#F9FAFB"))
++        else:
++            count = len(values)
++            path = QPainterPath()
++
++            for index, value in enumerate(values):
++                x = (
++                    left if count == 1
++                    else left + plot_width * index / (count - 1)
++                )
++                y = top + (high - value) * plot_height / (high - low)
++
++                if index == 0:
++                    path.moveTo(x, y)
++                else:
++                    path.lineTo(x, y)
++
++            painter.setPen(QPen(accent, 2))
++            painter.drawPath(path)
++
++            last_value = values[-1]
++            last_x = left if count == 1 else left + plot_width
++            last_y = top + (high - last_value) * plot_height / (high - low)
++
++            painter.setBrush(QBrush(accent))
++            painter.setPen(QPen(panel, 1))
++            painter.drawEllipse(
++                QRectF(last_x - 4, last_y - 4, 8, 8)
++            )
++
++            painter.setPen(text)
++            painter.drawText(
++                QRectF(left, top + 2, plot_width - 8, 17),
++                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop,
++                f"{last_value:.0f} {unit}"
++            )
++
++        # Axa X și informații despre istoricul păstrat.
++        painter.setPen(muted)
+         painter.drawText(
+-            QRectF(left, top + 2, plot_width - 8, 20),
+-            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop,
+-            f"Current: {last_value:.0f} {unit}"
++            QRectF(left, self.height() - 22, plot_width, 16),
++            Qt.AlignmentFlag.AlignCenter,
++            f"History: {len(values)}/60 samples"
+         )
+ 
+ 
+@@ -4134,6 +4189,39 @@
+     # LIVE DATA - PERIODIC DID READING
+     # --------------------------------------------------
+ 
++    def apply_theme(self, colors):
++        """Aplică tema principală și componentelor Live Data."""
++        if not isinstance(colors, dict):
++            return
++
++        if hasattr(self, "live_data_plot"):
++            self.live_data_plot.apply_theme(colors)
++
++        if hasattr(self, "live_data_graph_combo"):
++            panel = colors.get("panel", "#FFFFFF")
++            text = colors.get("text", "#172033")
++            secondary = colors.get("secondary", "#CBD5E1")
++            primary = colors.get("primary", "#2563EB")
++
++            self.live_data_graph_combo.setStyleSheet(f"""
++                QComboBox {{
++                    background-color: {panel};
++                    color: {text};
++                    border: 1px solid {secondary};
++                    border-radius: 5px;
++                    padding: 3px 8px;
++                    min-height: 25px;
++                    font-size: 10px;
++                }}
++                QComboBox QAbstractItemView {{
++                    background-color: {panel};
++                    color: {text};
++                    selection-background-color: {primary};
++                    selection-color: white;
++                    font-size: 10px;
++                }}
++            """)
++
+     def start_live_data(self):
+         if not self.can_manager.connected or self.can_manager.receiver is None:
+             QMessageBox.warning(
+--- gui/main_window.py
++++ gui/main_window.py
+@@ -4795,6 +4795,9 @@
+         if hasattr(self, "can_monitor"):
+             self.can_monitor.apply_theme(self.theme_colors)
+ 
++        if hasattr(self, "uds_diagnostics"):
++            self.uds_diagnostics.apply_theme(self.theme_colors)
++
+ 
+         if hasattr(self, "dashboard_page"):
+             self.update_dashboard_theme()

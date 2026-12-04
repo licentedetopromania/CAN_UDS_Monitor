@@ -1,12 +1,15 @@
 
 import time
+import csv
+from html import escape as html_escape
+from datetime import datetime
 
 from pathlib import Path
 from gui.brand_dialogs import QMessageBox
 
 from can_module.section_icons import render_section_svg, SvgIconLabel
 from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread
-from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush
+from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QWidget,
@@ -19,18 +22,220 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QPlainTextEdit,
+    QTextEdit,
     QScrollArea,
     QFrame,
     QSizePolicy,
     QLineEdit,
     QSpinBox,
+    QFileDialog,
 )
 
 from uds.uds_manager import UDSManager
 from uds.uds_services import UdsServices
 
 
+
+
+class _LiveDataPlot(QWidget):
+    """Grafic Live Data compact, adaptat paletei Light/Dark."""
+
+    METRICS = {
+        0xF40C: ("Engine RPM", "RPM"),
+        0xF405: ("Coolant Temperature", "°C"),
+        0xF40D: ("Vehicle Speed", "km/h"),
+    }
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setMinimumHeight(205)
+        self.setMinimumWidth(280)
+        self.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Preferred
+        )
+        self._selected_did = 0xF40C
+        self._history = {did: [] for did in self.METRICS}
+        self._colors = {
+            "panel": "#FFFFFF",
+            "header": "#EEF2F7",
+            "text": "#172033",
+            "muted": "#64748B",
+            "secondary": "#CBD5E1",
+            "success": "#16A34A",
+            "primary": "#2563EB",
+        }
+        self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
+
+    def apply_theme(self, colors):
+        """Primește paleta activă a aplicației."""
+        if not isinstance(colors, dict):
+            return
+
+        for key in self._colors:
+            value = colors.get(key)
+            if isinstance(value, str) and value:
+                self._colors[key] = value
+
+        self.update()
+
+    def clear_history(self):
+        for values in self._history.values():
+            values.clear()
+        self.update()
+
+    def set_metric(self, did):
+        try:
+            did = int(did)
+        except (TypeError, ValueError):
+            return
+
+        if did in self.METRICS:
+            self._selected_did = did
+            self.update()
+
+    def add_value(self, did, value):
+        if did not in self._history:
+            return
+
+        try:
+            numeric_value = float(str(value).strip().split()[0])
+        except (ValueError, IndexError, TypeError):
+            return
+
+        if not (
+            numeric_value == numeric_value
+            and abs(numeric_value) != float("inf")
+        ):
+            return
+
+        values = self._history[did]
+        values.append(numeric_value)
+        del values[:-60]
+
+        if did == self._selected_did:
+            self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+        colors = self._colors
+        panel = QColor(colors["panel"])
+        header = QColor(colors["header"])
+        text = QColor(colors["text"])
+        muted = QColor(colors["muted"])
+        grid = QColor(colors["secondary"])
+        accent = QColor(colors["success"])
+
+        painter.fillRect(self.rect(), panel)
+
+        title, unit = self.METRICS[self._selected_did]
+        values = self._history[self._selected_did]
+
+        # Fonturi compacte, independente de fontul global al aplicației.
+        title_font = self.font()
+        title_font.setPointSize(9)
+        title_font.setBold(True)
+
+        axis_font = self.font()
+        axis_font.setPointSize(8)
+
+        painter.setFont(title_font)
+        painter.setPen(text)
+        painter.drawText(
+            QRectF(12, 5, self.width() - 24, 23),
+            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+            title
+        )
+
+        painter.setFont(axis_font)
+
+        left, right, top, bottom = 54, 14, 34, 29
+        plot_width = max(1, self.width() - left - right)
+        plot_height = max(1, self.height() - top - bottom)
+
+        if values:
+            low = min(values)
+            high = max(values)
+            spread = high - low
+            padding = max(spread * 0.12, abs(high) * 0.025, 1.0)
+            low -= padding
+            high += padding
+        else:
+            low, high = 0.0, 1.0
+
+        # Grilă și etichete pentru axa Y.
+        grid.setAlpha(125)
+        painter.setPen(QPen(grid, 1))
+
+        for index in range(5):
+            ratio = index / 4
+            y = top + plot_height * ratio
+            painter.drawLine(
+                int(left), int(y),
+                int(left + plot_width), int(y)
+            )
+
+            label_value = high - (high - low) * ratio
+            painter.setPen(muted)
+            painter.drawText(
+                QRectF(1, y - 8, left - 7, 16),
+                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                f"{label_value:.0f}"
+            )
+            painter.setPen(QPen(grid, 1))
+
+        if not values:
+            painter.setPen(muted)
+            painter.drawText(
+                QRectF(left, top, plot_width, plot_height),
+                Qt.AlignmentFlag.AlignCenter,
+                "Waiting for Live Data..."
+            )
+        else:
+            count = len(values)
+            path = QPainterPath()
+
+            for index, value in enumerate(values):
+                x = (
+                    left if count == 1
+                    else left + plot_width * index / (count - 1)
+                )
+                y = top + (high - value) * plot_height / (high - low)
+
+                if index == 0:
+                    path.moveTo(x, y)
+                else:
+                    path.lineTo(x, y)
+
+            painter.setPen(QPen(accent, 2))
+            painter.drawPath(path)
+
+            last_value = values[-1]
+            last_x = left if count == 1 else left + plot_width
+            last_y = top + (high - last_value) * plot_height / (high - low)
+
+            painter.setBrush(QBrush(accent))
+            painter.setPen(QPen(panel, 1))
+            painter.drawEllipse(
+                QRectF(last_x - 4, last_y - 4, 8, 8)
+            )
+
+            painter.setPen(text)
+            painter.drawText(
+                QRectF(left, top + 2, plot_width - 8, 17),
+                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop,
+                f"{last_value:.0f} {unit}"
+            )
+
+        # Axa X și informații despre istoricul păstrat.
+        painter.setPen(muted)
+        painter.drawText(
+            QRectF(left, self.height() - 22, plot_width, 16),
+            Qt.AlignmentFlag.AlignCenter,
+            f"History: {len(values)}/60 samples"
+        )
 
 
 class _LiveDataWorker(QThread):
@@ -170,6 +375,13 @@ class UDSDiagnostics(QWidget):
         self._live_data_worker = None
         self._live_data_active = False
         self._live_data_tester_was_active = False
+        self._roe_operation_active = False
+        self._response_log_theme = {
+            "panel": "#FFFFFF", "text": "#172033",
+            "muted": "#64748B", "primary": "#2563EB",
+            "success": "#16A34A", "warning": "#B96B12",
+            "danger": "#DC2626",
+        }
         self.security_seed = None
         self.security_unlocked = False
         self.security_key_provider = security_key_provider
@@ -1159,6 +1371,29 @@ class UDSDiagnostics(QWidget):
 
         data_card_layout.addLayout(live_data_layout)
 
+        # LIVE DATA HISTORY GRAPH
+        live_data_graph_controls = QHBoxLayout()
+        live_data_graph_controls.addWidget(QLabel("Graph parameter:"))
+
+        self.live_data_graph_combo = QComboBox()
+        self.live_data_graph_combo.addItem("Engine RPM", 0xF40C)
+        self.live_data_graph_combo.addItem("Coolant Temperature", 0xF405)
+        self.live_data_graph_combo.addItem("Vehicle Speed", 0xF40D)
+
+        self.live_data_plot = _LiveDataPlot()
+        self.live_data_graph_combo.currentIndexChanged.connect(
+            lambda _index: self.live_data_plot.set_metric(
+                self.live_data_graph_combo.currentData()
+            )
+        )
+
+        live_data_graph_controls.addWidget(
+            self.live_data_graph_combo
+        )
+        live_data_graph_controls.addStretch()
+        data_card_layout.addLayout(live_data_graph_controls)
+        data_card_layout.addWidget(self.live_data_plot)
+
 
         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
 
@@ -1532,9 +1767,46 @@ class UDSDiagnostics(QWidget):
             self._uds_tab_layouts["advanced_logs"], "UDS Response Log", "logs"
         )
 
-        self.response_log = QPlainTextEdit()
+        self._response_log_entries = []
+        self._response_log_current_service = ""
+
+        self.response_log_service_filter = QComboBox()
+        self.response_log_service_filter.addItem(
+            "All services", ""
+        )
+
+        self.response_log_type_filter = QComboBox()
+        for label, value in (
+            ("All types", ""),
+            ("TX", "TX"),
+            ("Positive", "Positive"),
+            ("Negative", "Negative"),
+            ("Error", "Error"),
+            ("Other", "Other"),
+        ):
+            self.response_log_type_filter.addItem(label, value)
+
+        self.response_log_search = QLineEdit()
+        self.response_log_search.setPlaceholderText(
+            "Search message or service..."
+        )
+
+        self.response_log_export_button = QPushButton("Export CSV")
+        self.response_log_export_button.clicked.connect(
+            self.export_response_log_csv
+        )
+
+        log_filter_layout = QHBoxLayout()
+        log_filter_layout.addWidget(self.response_log_service_filter)
+        log_filter_layout.addWidget(self.response_log_type_filter)
+        log_filter_layout.addWidget(self.response_log_search, 1)
+        log_filter_layout.addWidget(self.response_log_export_button)
+
+        log_card_layout.addLayout(log_filter_layout)
+
+        self.response_log = QTextEdit()
         self.response_log.setReadOnly(True)
-        self.response_log.setMaximumBlockCount(500)
+        self.response_log.setAcceptRichText(False)
         self.response_log.setMinimumHeight(140)
         self.response_log.setMaximumHeight(220)
         self.response_log.setPlaceholderText(
@@ -1543,6 +1815,16 @@ class UDSDiagnostics(QWidget):
         )
 
         log_card_layout.addWidget(self.response_log)
+
+        self.response_log_service_filter.currentIndexChanged.connect(
+            self._refresh_response_log
+        )
+        self.response_log_type_filter.currentIndexChanged.connect(
+            self._refresh_response_log
+        )
+        self.response_log_search.textChanged.connect(
+            self._refresh_response_log
+        )
         # Apply semantic colors to UDS action buttons.
         # Existing custom styles and canRole assignments are preserved.
         role_assignments = (
@@ -1602,7 +1884,7 @@ class UDSDiagnostics(QWidget):
             label.setFont(hex_font)
             label.setStyleSheet(technical_style)
 
-        for widget_type in (QComboBox, QLineEdit, QPlainTextEdit, QTableWidget):
+        for widget_type in (QComboBox, QLineEdit, QTextEdit, QTableWidget):
             for widget in self.findChildren(widget_type):
                 widget.setFont(hex_font)
                 widget.setStyleSheet(technical_style)
@@ -1614,6 +1896,18 @@ class UDSDiagnostics(QWidget):
         # Log: același font ca Hex Data, inclusiv textul adăugat ulterior.
         self.response_log.setFont(hex_font)
         self.response_log.setStyleSheet(technical_style)
+
+        filter_font = QFont("Menlo", 10)
+        for widget in (
+            self.response_log_service_filter,
+            self.response_log_type_filter,
+            self.response_log_search,
+            self.response_log_export_button,
+        ):
+            widget.setFont(filter_font)
+
+        self.response_log_service_filter.view().setFont(filter_font)
+        self.response_log_type_filter.view().setFont(filter_font)
 
         # Tabel DTC: font tehnic și text lizibil pe mai multe rânduri.
         self.dtc_table.setFont(hex_font)
@@ -2041,7 +2335,61 @@ class UDSDiagnostics(QWidget):
                 f"{description} must contain valid hexadecimal bytes."
             )
 
+    def _run_roe_with_live_data_paused(self, operation):
+        """Suspendă Live Data și Tester Present pe durata operației ROE."""
+        was_live_data = self._live_data_active
+        restore_tester_present = (
+            self.tester_present_timer.isActive()
+            or (
+                was_live_data
+                and self._live_data_tester_was_active
+            )
+        )
+
+        self._roe_operation_active = True
+        stopped_successfully = True
+
+        try:
+            if was_live_data:
+                self.log("ROE: pausing Live Data before diagnostic operation.")
+                self.stop_live_data()
+                if self._live_data_active:
+                    stopped_successfully = False
+                    self.log(
+                        "ERROR: Live Data worker did not stop; ROE cancelled."
+                    )
+
+            elif self.tester_present_timer.isActive():
+                self.stop_automatic_tester_present(log_event=True)
+
+            if stopped_successfully:
+                operation()
+
+        finally:
+            self._roe_operation_active = False
+
+            if self.can_manager.connected:
+                if was_live_data and not self._live_data_active:
+                    self.log("ROE: restoring Live Data.")
+                    self.start_live_data()
+                    self._live_data_tester_was_active = (
+                        restore_tester_present
+                    )
+                elif (
+                    not was_live_data
+                    and restore_tester_present
+                    and not self.tester_present_timer.isActive()
+                ):
+                    self.toggle_automatic_tester_present()
+
     def configure_roe_event(self):
+        """Configurează ROE cu suspendarea temporară a Live Data."""
+        return self._run_roe_with_live_data_paused(
+            self._configure_roe_event_impl
+        )
+
+    def _configure_roe_event_impl(self):
+
         """Configurează un eveniment ROE pentru DID, DTC sau Timer."""
 
         event_type = self.roe_type_combo.currentData()
@@ -2226,6 +2574,15 @@ class UDSDiagnostics(QWidget):
         )
 
     def execute_roe_control(self, subfunction, description):
+        """Execută controlul ROE cu suspendarea temporară a Live Data."""
+        return self._run_roe_with_live_data_paused(
+            lambda: self._execute_roe_control_impl(
+                subfunction, description
+            )
+        )
+
+    def _execute_roe_control_impl(self, subfunction, description):
+
         """Execută comenzile Start, Stop, Report și Clear."""
 
         # ROE Start necesită Extended Diagnostic Session (0x03).
@@ -3965,6 +4322,48 @@ class UDSDiagnostics(QWidget):
     # LIVE DATA - PERIODIC DID READING
     # --------------------------------------------------
 
+    def apply_theme(self, colors):
+        """Aplică tema principală și componentelor Live Data."""
+        if not isinstance(colors, dict):
+            return
+
+        if hasattr(self, "live_data_plot"):
+            self.live_data_plot.apply_theme(colors)
+
+        if hasattr(self, "live_data_graph_combo"):
+            panel = colors.get("panel", "#FFFFFF")
+            text = colors.get("text", "#172033")
+            secondary = colors.get("secondary", "#CBD5E1")
+            primary = colors.get("primary", "#2563EB")
+
+            # Același font tehnic folosit de Hex Data.
+            hex_font = QFont("Menlo", 14)
+            self.live_data_graph_combo.setFont(hex_font)
+            self.live_data_graph_combo.view().setFont(hex_font)
+
+            self.live_data_graph_combo.setStyleSheet(f"""
+                QComboBox {{
+                    background-color: {panel};
+                    color: {text};
+                    border: 1px solid {secondary};
+                    border-radius: 5px;
+                    padding: 3px 8px;
+                    min-height: 25px;
+                }}
+                QComboBox QAbstractItemView {{
+                    background-color: {panel};
+                    color: {text};
+                    selection-background-color: {primary};
+                    selection-color: white;
+                }}
+            """)
+
+        if hasattr(self, "response_log"):
+            for key in self._response_log_theme:
+                if key in colors:
+                    self._response_log_theme[key] = colors[key]
+            self._refresh_response_log()
+
     def start_live_data(self):
         if not self.can_manager.connected or self.can_manager.receiver is None:
             QMessageBox.warning(
@@ -3981,6 +4380,7 @@ class UDSDiagnostics(QWidget):
         self.stop_automatic_tester_present(log_event=True)
 
         interval = self.live_data_interval_input.value()
+        self.live_data_plot.clear_history()
 
         worker = _LiveDataWorker(
             self.can_manager,
@@ -4041,6 +4441,7 @@ class UDSDiagnostics(QWidget):
         if (
             self._live_data_tester_was_active
             and self.can_manager.connected
+            and not self._roe_operation_active
         ):
             self._live_data_tester_was_active = False
             self.toggle_automatic_tester_present()
@@ -4058,6 +4459,8 @@ class UDSDiagnostics(QWidget):
             self.ecu_speed_value_label.setText(
                 f"Vehicle Speed: {value}"
             )
+
+        self.live_data_plot.add_value(did, value)
 
     def _set_live_data_status(self, message, state="info"):
         colors = {
@@ -4683,9 +5086,175 @@ class UDSDiagnostics(QWidget):
     # RESPONSE LOG
     # --------------------------------------------------
 
+    def _response_log_classify(self, message):
+        """Identifică tipul mesajului și serviciul UDS asociat."""
+        message = str(message)
+        category = "Other"
+        service = self._response_log_current_service
+
+        if message.startswith("TX "):
+            category = "TX"
+            try:
+                payload_text = message.rsplit(":", 1)[1].strip()
+                first_byte = payload_text.split()[0]
+                int(first_byte, 16)
+                service = first_byte.upper()
+                self._response_log_current_service = service
+            except (IndexError, ValueError):
+                service = ""
+
+        elif message.startswith("RX Positive:"):
+            category = "Positive"
+
+        elif message.startswith("RX Negative:"):
+            category = "Negative"
+
+        elif message.startswith("ERROR:"):
+            category = "Error"
+
+        return category, service
+
+    def _refresh_response_log(self, *args):
+        """Reafișează istoricul cu filtre și formatare adaptată temei."""
+        if not hasattr(self, "response_log"):
+            return
+
+        service_filter = self.response_log_service_filter.currentData()
+        type_filter = self.response_log_type_filter.currentData()
+        search_text = self.response_log_search.text().strip().casefold()
+
+        scrollbar = self.response_log.verticalScrollBar()
+        was_at_bottom = scrollbar.value() >= scrollbar.maximum() - 2
+        theme = self._response_log_theme
+
+        category_colors = {
+            "TX": theme["primary"],
+            "Positive": theme["success"],
+            "Negative": theme["warning"],
+            "Error": theme["danger"],
+            "Other": theme["muted"],
+        }
+
+        lines = []
+
+        for entry in self._response_log_entries:
+            if service_filter and entry["service"] != service_filter:
+                continue
+            if type_filter and entry["type"] != type_filter:
+                continue
+
+            searchable = (
+                entry["message"] + " " + entry["service"]
+            ).casefold()
+            if search_text and search_text not in searchable:
+                continue
+
+            category = entry["type"]
+            color = category_colors.get(category, theme["muted"])
+            timestamp = html_escape(entry["timestamp"])
+            message = html_escape(entry["message"])
+            service = html_escape(entry["service"])
+
+            service_html = (
+                f'<span style="color:{theme["muted"]}">'
+                f'[{service}]</span> '
+                if service else ""
+            )
+
+            lines.append(
+                '<div style="margin:3px 0;padding:5px 7px;'
+                f'border-left:3px solid {color};">'
+                f'<span style="color:{theme["muted"]};font-size:9pt">'
+                f'{timestamp}</span> '
+                f'<b style="color:{color}">{html_escape(category)}</b> '
+                f'{service_html}'
+                f'<span style="color:{theme["text"]}">{message}</span>'
+                '</div>'
+            )
+
+        self.response_log.setHtml(
+            '<html><body style="'
+            f'background-color:{theme["panel"]};'
+            f'color:{theme["text"]};'
+            'font-family:Menlo,monospace;font-size:10pt;">'
+            + "".join(lines)
+            + '</body></html>'
+        )
+
+        if was_at_bottom:
+            scrollbar.setValue(scrollbar.maximum())
+
+    def export_response_log_csv(self):
+        """Exportă întregul istoric păstrat, indiferent de filtre."""
+        filename, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export UDS Response Log",
+            f"uds_response_log_{datetime.now():%Y%m%d_%H%M%S}.csv",
+            "CSV Files (*.csv)"
+        )
+
+        if not filename:
+            return
+
+        if not filename.lower().endswith(".csv"):
+            filename += ".csv"
+
+        try:
+            with open(
+                filename, "w", newline="", encoding="utf-8-sig"
+            ) as csv_file:
+                writer = csv.DictWriter(
+                    csv_file,
+                    fieldnames=("timestamp", "type", "service", "message")
+                )
+                writer.writeheader()
+                writer.writerows(self._response_log_entries)
+
+            QMessageBox.information(
+                self,
+                "Export Complete",
+                f"Response Log exported successfully:\\n{filename}"
+            )
+
+        except (OSError, csv.Error) as error:
+            QMessageBox.warning(
+                self,
+                "Export Failed",
+                str(error)
+            )
+
     def log(self, message):
         try:
-            self.response_log.appendPlainText(message)
+            message = str(message)
+            category, service = self._response_log_classify(message)
+
+            entry = {
+                "timestamp": datetime.now().astimezone().isoformat(
+                    timespec="seconds"
+                ),
+                "type": category,
+                "service": service,
+                "message": message,
+            }
+
+            self._response_log_entries.append(entry)
+            del self._response_log_entries[:-500]
+
+            # Adaugă automat serviciile noi în selector.
+            if service:
+                existing = [
+                    self.response_log_service_filter.itemData(index)
+                    for index in range(
+                        self.response_log_service_filter.count()
+                    )
+                ]
+                if service not in existing:
+                    self.response_log_service_filter.addItem(
+                        f"0x{service}", service
+                    )
+
+            self._refresh_response_log()
+
         except (RuntimeError, AttributeError):
             pass
 
