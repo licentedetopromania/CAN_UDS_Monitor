@@ -368,6 +368,8 @@ class CANTransmit(QWidget):
         self.sequence_add_button.setProperty("canRole", "success")
         self.sequence_remove_button = QPushButton("Remove Selected")
         self.sequence_remove_button.setProperty("canRole", "danger")
+        self.sequence_duplicate_button = QPushButton("Duplicate Selected")
+        self.sequence_duplicate_button.setProperty("canRole", "success")
         self.sequence_up_button = QPushButton("Move Up")
         self.sequence_down_button = QPushButton("Move Down")
         self.sequence_clear_button = QPushButton("Clear Sequence")
@@ -376,6 +378,7 @@ class CANTransmit(QWidget):
         for button in (
             self.sequence_add_button,
             self.sequence_remove_button,
+            self.sequence_duplicate_button,
             self.sequence_up_button,
             self.sequence_down_button,
             self.sequence_clear_button,
@@ -1264,6 +1267,12 @@ class CANTransmit(QWidget):
     def eventFilter(self, watched, event):
         return super().eventFilter(watched, event)
 
+    def closeEvent(self, event):
+        self.stop_automatic_tx()
+        if hasattr(self, "tx_stats_timer"):
+            self.tx_stats_timer.stop()
+        super().closeEvent(event)
+
     def apply_theme(self, colors):
         for button in self.findChildren(QPushButton):
             name = button.property("canIconName")
@@ -1331,6 +1340,9 @@ class CANTransmit(QWidget):
         self.sequence_remove_button.clicked.connect(
             self.remove_sequence_frame
         )
+        self.sequence_duplicate_button.clicked.connect(
+            self.duplicate_sequence_frame
+        )
         self.sequence_up_button.clicked.connect(
             lambda: self.move_sequence_frame(-1)
         )
@@ -1348,6 +1360,8 @@ class CANTransmit(QWidget):
     def set_can_manager(self, can_manager):
         """Setează managerul CAN utilizat pentru transmisie."""
         self.can_manager = can_manager
+        if hasattr(self, "manual_preview_label"):
+            self._update_manual_preview()
 
     @staticmethod
     def _validate_payload_length(data, is_fd):
@@ -1388,6 +1402,17 @@ class CANTransmit(QWidget):
                 raise ValueError(f"CAN ID depășește limita {id_format}")
 
             data = bytes.fromhex(data_text) if data_text else bytes()
+            if self.can_manager is None:
+                raise ValueError("CAN Manager nu este configurat.")
+            if not self.can_manager.connected:
+                raise ValueError("Magistrala CAN nu este conectată.")
+            if is_fd and not getattr(
+                self.can_manager, "can_fd_enabled", False
+            ):
+                raise ValueError(
+                    "CAN-FD nu este activat pentru conexiunea curentă."
+                )
+
             self._validate_payload_length(data, is_fd)
 
             preview = (
@@ -1636,6 +1661,20 @@ class CANTransmit(QWidget):
         self.stop_automatic_tx()
         self._repeat_frame_snapshot = snapshot
         self.repeat_limit = self.repeat_count.value()
+
+        if self.repeat_limit == 0:
+            reply = QMessageBox.question(
+                self,
+                "Confirmare Repeat nelimitat",
+                "Repeat este setat pe nelimitat (0). "
+                "Transmisia va continua până când o oprești manual. "
+                "Dorești să continui?",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No,
+            )
+            if reply != QMessageBox.Yes:
+                return
+
         self.repeat_remaining = self.repeat_limit
         self.repeat_sent_count = 0
         self._repeat_paused = False
@@ -1655,7 +1694,6 @@ class CANTransmit(QWidget):
             f"REPEAT STATUS: RUNNING | SENT: 0/{repeat_total}"
         )
         self.repeat_timer.start()
-        self._repeat_tick()
 
     def pause_repeat(self):
         if self._repeat_paused or not self.repeat_timer.isActive():
@@ -1772,6 +1810,26 @@ class CANTransmit(QWidget):
             self.sequence_table.setItem(target, column, item)
 
         self.sequence_table.setCurrentCell(target, 0)
+
+    def duplicate_sequence_frame(self):
+        row = self.sequence_table.currentRow()
+        if row < 0:
+            self.show_error("Select a sequence frame to duplicate.")
+            return
+
+        table = self.sequence_table
+        new_row = row + 1
+        values = []
+        for column in range(table.columnCount()):
+            item = table.item(row, column)
+            values.append(item.text() if item is not None else "")
+
+        table.insertRow(new_row)
+        for column, value in enumerate(values):
+            table.setItem(new_row, column, QTableWidgetItem(value))
+
+        table.setCurrentCell(new_row, 0)
+        table.selectRow(new_row)
 
     def remove_sequence_frame(self):
         row = self.sequence_table.currentRow()

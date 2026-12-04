@@ -1,0 +1,10 @@
+--- gui/can_transmit.py
++++ gui/can_transmit.py
+@@ -1694,7 +1694,6 @@
+             f"REPEAT STATUS: RUNNING | SENT: 0/{repeat_total}"
+         )
+         self.repeat_timer.start()
+-        self._repeat_tick()
+ 
+     def pause_repeat(self):
+         if self._repeat_paused or not self.repeat_timer.isActive():
