@@ -1577,6 +1577,45 @@ class UDSDiagnostics(QWidget):
         self.did_editor_clear_button = QPushButton("Clear Fields")
         self.did_editor_read_button = QPushButton("Read Selected DID")
 
+        did_button_styles = {
+            "add": """
+                QPushButton { background-color: #16A34A; color: white; border: 1px solid #15803D; border-radius: 6px; padding: 8px 14px; font-weight: bold; }
+                QPushButton:hover { background-color: #15803D; }
+                QPushButton:pressed { background-color: #166534; }
+                QPushButton:disabled { background-color: #64748B; }
+            """,
+            "edit": """
+                QPushButton { background-color: #2563EB; color: white; border: 1px solid #1D4ED8; border-radius: 6px; padding: 8px 14px; font-weight: bold; }
+                QPushButton:hover { background-color: #1D4ED8; }
+                QPushButton:pressed { background-color: #1E40AF; }
+                QPushButton:disabled { background-color: #64748B; }
+            """,
+            "delete": """
+                QPushButton { background-color: #DC2626; color: white; border: 1px solid #B91C1C; border-radius: 6px; padding: 8px 14px; font-weight: bold; }
+                QPushButton:hover { background-color: #B91C1C; }
+                QPushButton:pressed { background-color: #991B1B; }
+                QPushButton:disabled { background-color: #64748B; }
+            """,
+            "clear": """
+                QPushButton { background-color: #64748B; color: white; border: 1px solid #475569; border-radius: 6px; padding: 8px 14px; font-weight: bold; }
+                QPushButton:hover { background-color: #475569; }
+                QPushButton:pressed { background-color: #334155; }
+                QPushButton:disabled { background-color: #94A3B8; }
+            """,
+            "read": """
+                QPushButton { background-color: #0891B2; color: white; border: 1px solid #0E7490; border-radius: 6px; padding: 8px 14px; font-weight: bold; }
+                QPushButton:hover { background-color: #0E7490; }
+                QPushButton:pressed { background-color: #155E75; }
+                QPushButton:disabled { background-color: #64748B; }
+            """,
+        }
+
+        self.did_editor_add_button.setStyleSheet(did_button_styles["add"])
+        self.did_editor_edit_button.setStyleSheet(did_button_styles["edit"])
+        self.did_editor_delete_button.setStyleSheet(did_button_styles["delete"])
+        self.did_editor_clear_button.setStyleSheet(did_button_styles["clear"])
+        self.did_editor_read_button.setStyleSheet(did_button_styles["read"])
+
         self.did_editor_add_button.clicked.connect(self.add_did_definition)
         self.did_editor_edit_button.clicked.connect(self.edit_did_definition)
         self.did_editor_delete_button.clicked.connect(self.delete_did_definition)

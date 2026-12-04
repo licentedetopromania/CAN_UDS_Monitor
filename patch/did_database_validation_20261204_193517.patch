@@ -1,0 +1,12 @@
+--- a/uds/did_database.py
++++ b/uds/did_database.py
+@@ -40,6 +40,9 @@
+ 
+     @staticmethod
+     def _validate(definition):
++        if not isinstance(definition, dict):
++            raise ValueError("Fiecare definiție DID trebuie să fie un obiect JSON.")
++
+         did = definition.get("did")
+         if type(did) is not int or not 0 <= did <= 0xFFFF:
+             raise ValueError("DID trebuie să fie între 0000 și FFFF.")
