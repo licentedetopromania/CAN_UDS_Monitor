@@ -4390,7 +4390,9 @@ class UDSDiagnostics(QWidget):
         )
         worker.value_updated.connect(self._update_live_data_value)
         worker.status_updated.connect(self._update_live_data_status)
-        worker.finished.connect(self._on_live_data_finished)
+        worker.finished.connect(
+            lambda worker=worker: self._on_live_data_finished(worker)
+        )
 
         self._live_data_worker = worker
         self._live_data_active = True
@@ -4419,9 +4421,13 @@ class UDSDiagnostics(QWidget):
                 )
                 return
 
-        self._on_live_data_finished()
+        self._on_live_data_finished(worker)
 
-    def _on_live_data_finished(self):
+    def _on_live_data_finished(self, finished_worker=None):
+        # Ignorăm semnalele întârziate ale worker-urilor anterioare.
+        if finished_worker is not None and finished_worker is not self._live_data_worker:
+            return
+
         if not self._live_data_active:
             return
 
