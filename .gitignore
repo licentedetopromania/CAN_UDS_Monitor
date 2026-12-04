@@ -75,3 +75,8 @@ backups/
 *.mf4
 *.log
 /CAN_UDS_Monitor/
+# Project backup files - keep local, never publish
+*.backup_*
+CAN_UDS_Monitor_BACKUP_*/
+data/can_anomaly_history.json
+data/can_anomaly_history*.json
