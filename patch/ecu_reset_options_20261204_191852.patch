@@ -1,0 +1,173 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1269,10 +1269,18 @@
+ 
+         reset_layout = QHBoxLayout()
+ 
+-        self.reset_button = QPushButton("Hard Reset ECU")
++        reset_layout.addWidget(QLabel("Reset Type:"))
++
++        self.reset_type_combo = QComboBox()
++        self.reset_type_combo.addItem("Hard Reset (0x01)", 0x01)
++        self.reset_type_combo.addItem("Key Off / On Reset (0x02)", 0x02)
++        self.reset_type_combo.addItem("Soft Reset (0x03)", 0x03)
++
++        self.reset_button = QPushButton("Reset ECU")
+         self.reset_button.setObjectName("udsResetButton")
+         self.reset_button.clicked.connect(self.reset_ecu)
+ 
++        reset_layout.addWidget(self.reset_type_combo)
+         reset_layout.addWidget(self.reset_button)
+         reset_layout.addStretch()
+         reset_card_layout.addLayout(reset_layout)
+@@ -2114,6 +2122,7 @@
+ 
+             self.tester_present_button,
+             self.auto_tester_present_button,
++            self.reset_type_combo,
+             self.reset_button,
+             self.vin_button,
+             self.rpm_button,
+@@ -4273,10 +4282,36 @@
+     # --------------------------------------------------
+ 
+     def reset_ecu(self):
++        if self._live_data_active:
++            QMessageBox.warning(
++                self,
++                "ECU Reset",
++                "Stop Live Data before resetting the ECU."
++            )
++            return
++
++        reset_type = self.reset_type_combo.currentData()
++
++        reset_names = {
++            0x01: "Hard Reset",
++            0x02: "Key Off / On Reset",
++            0x03: "Soft Reset",
++        }
++        reset_name = reset_names.get(reset_type)
++
++        if reset_name is None:
++            QMessageBox.warning(
++                self,
++                "ECU Reset",
++                "Invalid reset type selected."
++            )
++            return
++
+         confirmation = QMessageBox.question(
+             self,
+             "Confirm ECU Reset",
+-            "Are you sure you want to perform a Hard Reset?",
++            f"Are you sure you want to perform {reset_name}?\n\n"
++            "This operation may interrupt ECU communication.",
+             QMessageBox.StandardButton.Yes
+             | QMessageBox.StandardButton.No,
+             QMessageBox.StandardButton.No
+@@ -4285,31 +4320,49 @@
+         if confirmation != QMessageBox.StandardButton.Yes:
+             return
+ 
++        try:
++            request = UdsServices.ecu_reset(reset_type)
++        except (ValueError, TypeError) as exc:
++            self.log(f"ERROR: Invalid ECU Reset request: {exc}")
++            QMessageBox.warning(
++                self,
++                "ECU Reset",
++                str(exc)
++            )
++            return
++
+         response = self.execute_request(
+-            bytes([0x11, 0x01]),
+-            "ECU Reset - Hard Reset"
++            request,
++            f"ECU Reset - {reset_name}"
+         )
+ 
+         if response is None:
+-            return
+-
+-        if not response["positive"]:
++            self.log(
++                f"ECU {reset_name} outcome unknown: no valid response received."
++            )
++            return
++
++        if not response.get("positive"):
+             QMessageBox.warning(
+                 self,
+                 "ECU Reset Rejected",
+-                response["description"]
+-            )
+-            return
+-
+-        if response["payload"] != bytes([0x01]):
+-            self.log("ERROR: Invalid ECU Reset response.")
++                response.get("description", "ECU rejected the reset request.")
++            )
++            return
++
++        if (
++            response.get("service_id") != 0x11
++            or response.get("payload") != bytes([reset_type])
++        ):
++            self.log("ERROR: Invalid ECU Reset positive response.")
+             QMessageBox.warning(
+                 self,
+                 "ECU Reset",
+-                "The ECU returned an unexpected reset response."
+-            )
+-            return
+-
++                "The ECU returned an unexpected positive response."
++            )
++            return
++
++        # Oprim activitățile periodice înainte de resetarea stării locale.
+         self.stop_automatic_tester_present(log_event=True)
+ 
+         self.security_seed = None
+@@ -4330,25 +4383,25 @@
+         self.set_security_status(False)
+         self.dtc_table.setRowCount(0)
+ 
+-        self.log("ECU Hard Reset accepted.")
++        self.log(f"ECU {reset_name} request accepted by ECU.")
++        self.log("Local diagnostic session state reset to Default.")
++        self.log("Security Access state reset to Locked.")
++        self.log("Local Communication Control state reset.")
++        self.log("Local Routine Control display reset.")
+         self.log(
+-            "Diagnostic session returned to Default Session."
+-        )
+-        self.log("Security Access returned to Locked.")
+-        self.log("ECU communication restored: Rx and Tx enabled.")
+-        self.log("Routine Control states reset.")
+-        self.log("Input Output Control states reset.")
++            "ECU reboot/reinitialization is not confirmed by the positive response."
++        )
+ 
+         QMessageBox.information(
+             self,
+-            "ECU Reset",
+-            "The ECU accepted the Hard Reset request.\n\n"
+-            "Diagnostic session: Default (0x01)\n"
++            "ECU Reset Accepted",
++            f"The ECU accepted the {reset_name} request.\n\n"
++            "Local diagnostic state: Default Session\n"
+             "Security Access: Locked\n"
+-            "Communication: Rx and Tx enabled\n"
+-            "Routine Control: Reset\n"
+-            "Input Output Control: Reset\n"
+-            "Engine RPM: 0"
++            "Communication Control: Rx and Tx enabled\n"
++            "Routine Control display: Reset\n\n"
++            "The positive response confirms request acceptance, "
++            "not completion of a physical ECU reboot."
+         )
+ 
+     # --------------------------------------------------
