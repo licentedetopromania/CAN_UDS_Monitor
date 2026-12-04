@@ -1,5 +1,5 @@
 
-from threading import Lock
+from uds.transaction_manager import UDSTransactionManager
 from transport.isotp_handler import ISOTPHandler
 from uds.uds_services import UdsServices
 from uds.uds_responses import UdsResponses
@@ -10,7 +10,7 @@ class UDSManager:
 
     def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None, max_response_time=None):
         self.can_manager = can_manager
-        self._transaction_lock = Lock()
+        self.transaction_manager = UDSTransactionManager()
 
         self.transport = ISOTPHandler(
             can_manager=can_manager,
@@ -36,7 +36,7 @@ class UDSManager:
             raise ValueError("Cererea UDS nu poate fi goală.")
 
         # O singură tranzacție UDS poate folosi transportul la un moment dat.
-        with self._transaction_lock:
+        with self.transaction_manager.transaction():
             self.transport.send(payload)
 
             if payload[0] == 0x10 and len(payload) >= 2:

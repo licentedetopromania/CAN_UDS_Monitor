@@ -1,0 +1,100 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py (DTC UI polish)
+@@ -1708,8 +1708,43 @@
+         self.read_dtc_button = QPushButton("Read DTCs")
+         self.clear_dtc_button = QPushButton("Clear DTCs")
+         self.dtc_history_button = QPushButton("DTC History")
++        self.dtc_history_button.setObjectName("dtcHistoryButton")
++        self.dtc_history_button.setStyleSheet("""
++            QPushButton {
++                background-color: #2563EB;
++                color: white;
++                border: 1px solid #1D4ED8;
++                border-radius: 6px;
++                padding: 7px 13px;
++                font-weight: 600;
++            }
++            QPushButton:hover {
++                background-color: #1D4ED8;
++            }
++            QPushButton:pressed {
++                background-color: #1E40AF;
++            }
++        """)
+         self.dtc_history_button.clicked.connect(self.show_dtc_history)
++
+         self.export_dtc_report_button = QPushButton("Export Report")
++        self.export_dtc_report_button.setObjectName("exportDtcReportButton")
++        self.export_dtc_report_button.setStyleSheet("""
++            QPushButton {
++                background-color: #15803D;
++                color: white;
++                border: 1px solid #166534;
++                border-radius: 6px;
++                padding: 7px 13px;
++                font-weight: 600;
++            }
++            QPushButton:hover {
++                background-color: #166534;
++            }
++            QPushButton:pressed {
++                background-color: #14532D;
++            }
++        """)
+         self.export_dtc_report_button.clicked.connect(self.export_dtc_history_report)
+
+         self.freeze_frame_record_spin = QSpinBox()
+@@ -5493,6 +5528,15 @@
+             "Changes",
+         ])
+         table.setAlternatingRowColors(True)
++        table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
++        table.setHorizontalScrollBarPolicy(
++            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
++        )
++        table.setVerticalScrollBarPolicy(
++            Qt.ScrollBarPolicy.ScrollBarAsNeeded
++        )
++        table.setWordWrap(False)
++        table.setTextElideMode(Qt.TextElideMode.ElideRight)
+         table.setEditTriggers(
+             QAbstractItemView.EditTrigger.NoEditTriggers
+         )
+@@ -5506,24 +5550,22 @@
+         table.setShowGrid(True)
+
+         header = table.horizontalHeader()
+-        header.setSectionResizeMode(
+-            0, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        header.setSectionResizeMode(
+-            1, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        header.setSectionResizeMode(
+-            2, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        header.setSectionResizeMode(
+-            3, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        header.setSectionResizeMode(
+-            4, QHeaderView.ResizeMode.ResizeToContents
+-        )
++
++        # Coloane compacte: toate rămân vizibile fără scroll orizontal.
++        for column in range(5):
++            header.setSectionResizeMode(
++                column, QHeaderView.ResizeMode.Fixed
++            )
++
+         header.setSectionResizeMode(
+             5, QHeaderView.ResizeMode.Stretch
+         )
++
++        table.setColumnWidth(0, 58)   # Scan ID
++        table.setColumnWidth(1, 145)  # Date / Time
++        table.setColumnWidth(2, 165)  # VIN
++        table.setColumnWidth(3, 115)  # ECU
++        table.setColumnWidth(4, 55)   # DTC count
+
+         details = QTextEdit()
+         details.setReadOnly(True)

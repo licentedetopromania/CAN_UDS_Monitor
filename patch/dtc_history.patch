@@ -1,0 +1,383 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -34,6 +34,7 @@
+ from uds.uds_manager import UDSManager
+ from uds.uds_services import UdsServices
+ from uds.did_database import DIDDatabase
++from uds.dtc_history import DTCHistoryStore
+ 
+ 
+ 
+@@ -375,6 +376,7 @@
+         self.can_manager = can_manager
+         self.did_database = DIDDatabase()
+         self.dtc_database = dtc_database
++        self.dtc_history_store = DTCHistoryStore()
+         self.get_dtc_manufacturer = get_dtc_manufacturer
+         self.get_dtc_vin = get_dtc_vin
+         self.icon_dir = Path(__file__).resolve().parent.parent / "assets" / "icons"
+@@ -1702,6 +1704,10 @@
+ 
+         self.read_dtc_button = QPushButton("Read DTCs")
+         self.clear_dtc_button = QPushButton("Clear DTCs")
++        self.dtc_history_button = QPushButton("DTC History")
++        self.dtc_history_button.clicked.connect(self.show_dtc_history)
++        self.export_dtc_report_button = QPushButton("Export Report")
++        self.export_dtc_report_button.clicked.connect(self.export_dtc_history_report)
+ 
+         self.freeze_frame_record_spin = QSpinBox()
+         self.freeze_frame_record_spin.setObjectName(
+@@ -1763,6 +1769,8 @@
+         dtc_controls.addWidget(self.status_mask_combo)
+         dtc_controls.addWidget(self.read_dtc_button)
+         dtc_controls.addWidget(self.clear_dtc_button)
++        dtc_controls.addWidget(self.dtc_history_button)
++        dtc_controls.addWidget(self.export_dtc_report_button)
+         dtc_controls.addWidget(QLabel("Snapshot Record:"))
+         dtc_controls.addWidget(self.freeze_frame_record_spin)
+         dtc_controls.addWidget(self.read_dtc_freeze_frame_button)
+@@ -5285,6 +5293,110 @@
+ 
+         return condition, ", ".join(details), background
+ 
++
++    def _save_dtc_history_scan(self, status_mask):
++        records = []
++        for row in range(self.dtc_table.rowCount()):
++            values = [
++                self.dtc_table.item(row, column)
++                for column in range(8)
++            ]
++            if not values[0] or not values[1]:
++                continue
++            try:
++                status = int(values[1].text(), 16)
++            except (TypeError, ValueError):
++                continue
++
++            records.append({
++                "code": values[0].text(),
++                "status": status,
++                "condition": values[2].text() if values[2] else "",
++                "details": values[3].text() if values[3] else "",
++                "description": values[4].text() if values[4] else "",
++                "system": values[5].text() if values[5] else "",
++                "component": values[6].text() if values[6] else "",
++                "severity": values[7].text() if values[7] else "",
++            })
++
++        manufacturer = (
++            self.get_dtc_manufacturer()
++            if callable(self.get_dtc_manufacturer) else None
++        )
++        vin = (
++            self.get_dtc_vin()
++            if callable(self.get_dtc_vin) else None
++        )
++
++        try:
++            changes = self.dtc_history_store.record_scan(
++                records,
++                vin=vin,
++                manufacturer=manufacturer,
++                status_mask=status_mask,
++            )
++            self.log(
++                f"DTC history saved: {len(records)} code(s), "
++                f"{len(changes)} change(s)."
++            )
++        except Exception as error:
++            self.log(f"WARNING: Could not save DTC history: {error}")
++
++    def show_dtc_history(self):
++        try:
++            entries = self.dtc_history_store.history(50)
++        except Exception as error:
++            QMessageBox.warning(self, "DTC History", str(error))
++            return
++
++        if not entries:
++            QMessageBox.information(
++                self, "DTC History", "No DTC scans have been saved yet."
++            )
++            return
++
++        lines = []
++        for entry in entries:
++            lines.append(
++                f"#{entry['id']}  {entry['scanned_at']}  "
++                f"{entry['total']} DTC(s)"
++            )
++            if entry["vin"]:
++                lines.append(f"  VIN: {entry['vin']}")
++            elif entry["manufacturer"]:
++                lines.append(f"  ECU: {entry['manufacturer']}")
++            for change in entry["changes"]:
++                lines.append(
++                    f"  {change.get('type')}: {change.get('code')}"
++                )
++            lines.append("")
++
++        QMessageBox.information(
++            self, "DTC History — Last 50 scans", "\n".join(lines)
++        )
++
++    def export_dtc_history_report(self):
++        destination, _ = QFileDialog.getSaveFileName(
++            self,
++            "Export DTC Diagnostic Report",
++            "dtc_diagnostic_report.html",
++            "HTML files (*.html)",
++        )
++        if not destination:
++            return
++        if not destination.lower().endswith(".html"):
++            destination += ".html"
++
++        try:
++            count = self.dtc_history_store.export_html(destination)
++            QMessageBox.information(
++                self,
++                "DTC Report Export",
++                f"Export completed.\nScans: {count}\nFile: {destination}",
++            )
++        except Exception as error:
++            QMessageBox.warning(self, "DTC Report Export", str(error))
++
+     def read_dtcs(self):
+         status_mask = self.status_mask_combo.currentData()
+ 
+@@ -5461,6 +5573,7 @@
+             offset += 4
+ 
+         self.dtc_table.resizeRowsToContents()
++        self._save_dtc_history_scan(status_mask)
+ 
+         self.log(
+             f"DTC read completed. Found {dtc_count} code(s), "
+
+--- /dev/null
++++ uds/dtc_history.py
+@@ -0,0 +1,222 @@
++"""Persistent UDS DTC scan history and HTML reporting."""
++
++import html
++import json
++import sqlite3
++from datetime import datetime
++from pathlib import Path
++
++
++class DTCHistoryStore:
++    def __init__(self, database_path=None):
++        self.database_path = Path(
++            database_path or (
++                Path(__file__).resolve().parent.parent
++                / "data" / "dtc" / "dtc_history.sqlite3"
++            )
++        )
++        self.database_path.parent.mkdir(parents=True, exist_ok=True)
++        self._initialize()
++
++    def _connect(self):
++        return sqlite3.connect(str(self.database_path), timeout=10)
++
++    def _initialize(self):
++        with self._connect() as db:
++            db.execute("""
++                CREATE TABLE IF NOT EXISTS scans (
++                    id INTEGER PRIMARY KEY AUTOINCREMENT,
++                    scanned_at TEXT NOT NULL,
++                    vin TEXT,
++                    manufacturer TEXT,
++                    ecu_key TEXT NOT NULL,
++                    status_mask INTEGER,
++                    total INTEGER NOT NULL,
++                    changes_json TEXT NOT NULL DEFAULT '[]'
++                )
++            """)
++            db.execute("""
++                CREATE TABLE IF NOT EXISTS dtcs (
++                    id INTEGER PRIMARY KEY AUTOINCREMENT,
++                    scan_id INTEGER NOT NULL,
++                    code TEXT NOT NULL,
++                    status INTEGER NOT NULL,
++                    condition_text TEXT,
++                    details TEXT,
++                    description TEXT,
++                    system TEXT,
++                    component TEXT,
++                    severity TEXT,
++                    FOREIGN KEY(scan_id) REFERENCES scans(id)
++                )
++            """)
++            db.execute(
++                "CREATE INDEX IF NOT EXISTS idx_scans_ecu "
++                "ON scans(ecu_key, id)"
++            )
++            db.execute(
++                "CREATE INDEX IF NOT EXISTS idx_dtcs_scan "
++                "ON dtcs(scan_id)"
++            )
++
++    def record_scan(
++        self, records, vin=None, manufacturer=None, status_mask=None
++    ):
++        records = list(records)
++        ecu_key = (str(vin or "").strip() or
++                   str(manufacturer or "").strip() or "unknown")
++        now = datetime.now().astimezone().isoformat(timespec="seconds")
++
++        with self._connect() as db:
++            previous = db.execute(
++                "SELECT id FROM scans WHERE ecu_key=? "
++                "ORDER BY id DESC LIMIT 1",
++                (ecu_key,)
++            ).fetchone()
++
++            old = {}
++            if previous:
++                rows = db.execute(
++                    "SELECT code, status FROM dtcs WHERE scan_id=?",
++                    (previous[0],)
++                ).fetchall()
++                old = {code: status for code, status in rows}
++
++            current = {
++                str(item["code"]): int(item["status"])
++                for item in records
++            }
++
++            changes = []
++            for code in sorted(current.keys() - old.keys()):
++                changes.append({"type": "NEW", "code": code})
++            for code in sorted(old.keys() - current.keys()):
++                changes.append({"type": "CLEARED_OR_ABSENT", "code": code})
++            for code in sorted(current.keys() & old.keys()):
++                if current[code] != old[code]:
++                    changes.append({
++                        "type": "STATUS_CHANGED",
++                        "code": code,
++                        "old": old[code],
++                        "new": current[code],
++                    })
++
++            cursor = db.execute("""
++                INSERT INTO scans
++                (scanned_at, vin, manufacturer, ecu_key,
++                 status_mask, total, changes_json)
++                VALUES (?, ?, ?, ?, ?, ?, ?)
++            """, (
++                now, vin, manufacturer, ecu_key,
++                status_mask, len(records),
++                json.dumps(changes, ensure_ascii=False)
++            ))
++            scan_id = cursor.lastrowid
++
++            for item in records:
++                db.execute("""
++                    INSERT INTO dtcs
++                    (scan_id, code, status, condition_text, details,
++                     description, system, component, severity)
++                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
++                """, (
++                    scan_id,
++                    str(item["code"]),
++                    int(item["status"]),
++                    item.get("condition", ""),
++                    item.get("details", ""),
++                    item.get("description", ""),
++                    item.get("system", ""),
++                    item.get("component", ""),
++                    item.get("severity", ""),
++                ))
++
++        return changes
++
++    def history(self, limit=50):
++        with self._connect() as db:
++            rows = db.execute("""
++                SELECT id, scanned_at, vin, manufacturer,
++                       total, changes_json
++                FROM scans ORDER BY id DESC LIMIT ?
++            """, (int(limit),)).fetchall()
++
++        result = []
++        for row in rows:
++            try:
++                changes = json.loads(row[5] or "[]")
++            except (TypeError, ValueError):
++                changes = []
++            result.append({
++                "id": row[0],
++                "scanned_at": row[1],
++                "vin": row[2] or "",
++                "manufacturer": row[3] or "",
++                "total": row[4],
++                "changes": changes,
++            })
++        return result
++
++    def export_html(self, destination):
++        with self._connect() as db:
++            scans = db.execute("""
++                SELECT id, scanned_at, vin, manufacturer,
++                       status_mask, total, changes_json
++                FROM scans ORDER BY id DESC
++            """).fetchall()
++
++            all_dtcs = {}
++            for scan in scans:
++                all_dtcs[scan[0]] = db.execute("""
++                    SELECT code, status, condition_text, details,
++                           description, system, component, severity
++                    FROM dtcs WHERE scan_id=? ORDER BY code
++                """, (scan[0],)).fetchall()
++
++        esc = lambda value: html.escape(str(value or ""))
++        parts = [
++            "<!doctype html><html><head><meta charset='utf-8'>",
++            "<title>DTC Diagnostic History</title>",
++            "<style>body{font-family:Arial,sans-serif;margin:30px}"
++            "table{border-collapse:collapse;width:100%;margin:12px 0 25px}"
++            "th,td{border:1px solid #ccc;padding:7px;text-align:left}"
++            "th{background:#eee}h2{margin-top:30px}</style>",
++            "</head><body><h1>DTC Diagnostic History</h1>",
++            f"<p>Generated: {esc(datetime.now().astimezone())}</p>",
++        ]
++
++        for scan in scans:
++            scan_id, date, vin, maker, mask, total, changes = scan
++            parts.append(
++                f"<h2>Scan #{scan_id} — {esc(date)}</h2>"
++                f"<p>VIN: {esc(vin)} | Manufacturer: {esc(maker)}"
++                f" | Status mask: {esc(mask)} | DTC count: {total}</p>"
++            )
++            try:
++                change_list = json.loads(changes or "[]")
++            except (TypeError, ValueError):
++                change_list = []
++            if change_list:
++                parts.append("<p><b>Changes:</b> " + esc(
++                    "; ".join(
++                        f"{c.get('type')} {c.get('code')}"
++                        for c in change_list
++                    )
++                ) + "</p>")
++
++            parts.append(
++                "<table><tr><th>Code</th><th>Status</th>"
++                "<th>Condition</th><th>Details</th><th>Description</th>"
++                "<th>System</th><th>Component</th><th>Severity</th></tr>"
++            )
++            for item in all_dtcs[scan_id]:
++                parts.append("<tr>" + "".join(
++                    f"<td>{esc(value)}</td>" for value in item
++                ) + "</tr>")
++            parts.append("</table>")
++
++        parts.append("</body></html>")
++        Path(destination).write_text(
++            "\n".join(parts), encoding="utf-8"
++        )
++        return len(scans)

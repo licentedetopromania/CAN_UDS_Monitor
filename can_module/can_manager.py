@@ -224,10 +224,7 @@ class CANManager:
         concura pentru aceleași cadre CAN.
         """
 
-        if not self._uds_transaction_lock.acquire(blocking=False):
-            raise RuntimeError(
-                "Există deja o tranzacție UDS activă."
-            )
+        self._uds_transaction_lock.acquire()
 
         try:
             self._uds_transaction_active = True

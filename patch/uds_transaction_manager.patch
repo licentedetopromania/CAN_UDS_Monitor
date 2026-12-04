@@ -1,0 +1,66 @@
+--- a/uds/uds_manager.py
++++ b/uds/uds_manager.py
+@@ -1,5 +1,5 @@
+ 
+-from threading import Lock
++from uds.transaction_manager import UDSTransactionManager
+ from transport.isotp_handler import ISOTPHandler
+ from uds.uds_services import UdsServices
+ from uds.uds_responses import UdsResponses
+@@ -10,7 +10,7 @@
+ 
+     def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None, max_response_time=None):
+         self.can_manager = can_manager
+-        self._transaction_lock = Lock()
++        self.transaction_manager = UDSTransactionManager()
+ 
+         self.transport = ISOTPHandler(
+             can_manager=can_manager,
+@@ -36,7 +36,7 @@
+             raise ValueError("Cererea UDS nu poate fi goală.")
+ 
+         # O singură tranzacție UDS poate folosi transportul la un moment dat.
+-        with self._transaction_lock:
++        with self.transaction_manager.transaction():
+             self.transport.send(payload)
+ 
+             if payload[0] == 0x10 and len(payload) >= 2:
+--- a/can_module/can_manager.py
++++ b/can_module/can_manager.py
+@@ -224,10 +224,7 @@
+         concura pentru aceleași cadre CAN.
+         """
+ 
+-        if not self._uds_transaction_lock.acquire(blocking=False):
+-            raise RuntimeError(
+-                "Există deja o tranzacție UDS activă."
+-            )
++        self._uds_transaction_lock.acquire()
+ 
+         try:
+             self._uds_transaction_active = True
+--- /dev/null
++++ b/uds/transaction_manager.py
+@@ -0,0 +1,22 @@
++"""Centralized serialization for UDS requests."""
++
++from threading import Lock
++from contextlib import contextmanager
++
++
++class UDSTransactionManager:
++    """
++    Serializes requests issued through one UDSManager instance.
++
++    CANManager provides the second arbitration level shared by
++    all UDSManager instances using the same CAN connection.
++    """
++
++    def __init__(self):
++        self._lock = Lock()
++
++    @contextmanager
++    def transaction(self):
++        with self._lock:
++            yield
++

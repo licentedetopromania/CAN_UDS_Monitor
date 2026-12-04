@@ -1,0 +1,355 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py (DTC History UI)
+@@ -29,6 +29,9 @@
+     QLineEdit,
+     QSpinBox,
+     QFileDialog,
++    QDialog,
++    QDialogButtonBox,
++    QAbstractItemView,
+ )
+ 
+ from uds.uds_manager import UDSManager
+@@ -5343,37 +5346,318 @@
+             self.log(f"WARNING: Could not save DTC history: {error}")
+ 
+     def show_dtc_history(self):
++        """Afișează istoricul DTC într-o fereastră dedicată."""
++
+         try:
+             entries = self.dtc_history_store.history(50)
+         except Exception as error:
+             QMessageBox.warning(self, "DTC History", str(error))
+             return
+ 
+-        if not entries:
+-            QMessageBox.information(
+-                self, "DTC History", "No DTC scans have been saved yet."
+-            )
+-            return
+-
+-        lines = []
++        dialog = QDialog(self)
++        dialog.setWindowTitle("DTC History — Diagnostic Records")
++        dialog.resize(1050, 680)
++        dialog.setMinimumSize(780, 500)
++
++        dialog.setStyleSheet("""
++            QDialog {
++                background: #F3F6FA;
++                color: #172033;
++            }
++            QLabel#historyTitle {
++                color: #172033;
++                font-size: 21px;
++                font-weight: 700;
++            }
++            QLabel#historySubtitle {
++                color: #64748B;
++                font-size: 11px;
++            }
++            QFrame#summaryCard {
++                background: #FFFFFF;
++                border: 1px solid #DCE3ED;
++                border-radius: 9px;
++            }
++            QLabel#summaryValue {
++                color: #172033;
++                font-size: 22px;
++                font-weight: 700;
++            }
++            QLabel#summaryCaption {
++                color: #64748B;
++                font-size: 10px;
++            }
++            QTableWidget {
++                background: #FFFFFF;
++                alternate-background-color: #F7F9FC;
++                border: 1px solid #DCE3ED;
++                border-radius: 7px;
++                gridline-color: #E8EDF4;
++                selection-background-color: #DCEAFE;
++                selection-color: #172033;
++            }
++            QHeaderView::section {
++                background: #EAF0F7;
++                color: #34445C;
++                border: none;
++                border-bottom: 1px solid #D5DEEA;
++                padding: 9px 6px;
++                font-weight: 600;
++            }
++            QTextEdit {
++                background: #FFFFFF;
++                color: #263449;
++                border: 1px solid #DCE3ED;
++                border-radius: 7px;
++                padding: 9px;
++                font-size: 12px;
++            }
++            QPushButton {
++                background: #2563EB;
++                color: white;
++                border: none;
++                border-radius: 6px;
++                padding: 8px 18px;
++                font-weight: 600;
++            }
++            QPushButton:hover {
++                background: #1D4ED8;
++            }
++        """)
++
++        root = QVBoxLayout(dialog)
++        root.setContentsMargins(22, 18, 22, 16)
++        root.setSpacing(13)
++
++        title = QLabel("DTC Diagnostic History")
++        title.setObjectName("historyTitle")
++        root.addWidget(title)
++
++        subtitle = QLabel(
++            "Istoric persistent al scanărilor și modificărilor detectate"
++        )
++        subtitle.setObjectName("historySubtitle")
++        root.addWidget(subtitle)
++
++        total_scans = len(entries)
++        latest_total = entries[0]["total"] if entries else 0
++        new_changes = sum(
++            1 for entry in entries
++            for change in entry["changes"]
++            if change.get("type") == "NEW"
++        )
++        status_changes = sum(
++            1 for entry in entries
++            for change in entry["changes"]
++            if change.get("type") == "STATUS_CHANGED"
++        )
++
++        cards_layout = QHBoxLayout()
++        cards_layout.setSpacing(10)
++
++        def add_card(value, caption):
++            card = QFrame()
++            card.setObjectName("summaryCard")
++            card_layout = QVBoxLayout(card)
++            card_layout.setContentsMargins(14, 10, 14, 10)
++
++            value_label = QLabel(str(value))
++            value_label.setObjectName("summaryValue")
++            caption_label = QLabel(caption)
++            caption_label.setObjectName("summaryCaption")
++
++            card_layout.addWidget(value_label)
++            card_layout.addWidget(caption_label)
++            cards_layout.addWidget(card)
++
++        add_card(total_scans, "SAVED SCANS")
++        add_card(latest_total, "LATEST DTC COUNT")
++        add_card(new_changes, "NEW DTC EVENTS")
++        add_card(status_changes, "STATUS CHANGES")
++
++        root.addLayout(cards_layout)
++
++        section_label = QLabel("SCAN RECORDS")
++        section_label.setStyleSheet(
++            "font-size: 11px; font-weight: 700; color: #475569;"
++        )
++        root.addWidget(section_label)
++
++        table = QTableWidget(0, 6)
++        table.setHorizontalHeaderLabels([
++            "Scan",
++            "Date / Time",
++            "VIN",
++            "ECU",
++            "DTCs",
++            "Changes",
++        ])
++        table.setAlternatingRowColors(True)
++        table.setEditTriggers(
++            QAbstractItemView.EditTrigger.NoEditTriggers
++        )
++        table.setSelectionBehavior(
++            QAbstractItemView.SelectionBehavior.SelectRows
++        )
++        table.setSelectionMode(
++            QAbstractItemView.SelectionMode.SingleSelection
++        )
++        table.verticalHeader().setVisible(False)
++        table.setShowGrid(True)
++
++        header = table.horizontalHeader()
++        header.setSectionResizeMode(
++            0, QHeaderView.ResizeMode.ResizeToContents
++        )
++        header.setSectionResizeMode(
++            1, QHeaderView.ResizeMode.ResizeToContents
++        )
++        header.setSectionResizeMode(
++            2, QHeaderView.ResizeMode.ResizeToContents
++        )
++        header.setSectionResizeMode(
++            3, QHeaderView.ResizeMode.ResizeToContents
++        )
++        header.setSectionResizeMode(
++            4, QHeaderView.ResizeMode.ResizeToContents
++        )
++        header.setSectionResizeMode(
++            5, QHeaderView.ResizeMode.Stretch
++        )
++
++        details = QTextEdit()
++        details.setReadOnly(True)
++        details.setMinimumHeight(125)
++        details.setPlaceholderText(
++            "Selectează o scanare pentru a vedea detaliile."
++        )
++
++        def describe_changes(changes):
++            if not changes:
++                return "No changes"
++
++            counts = {
++                "NEW": 0,
++                "STATUS_CHANGED": 0,
++                "CLEARED_OR_ABSENT": 0,
++            }
++            for change in changes:
++                kind = change.get("type")
++                if kind in counts:
++                    counts[kind] += 1
++
++            parts = []
++            if counts["NEW"]:
++                parts.append(f"New: {counts['NEW']}")
++            if counts["STATUS_CHANGED"]:
++                parts.append(f"Changed: {counts['STATUS_CHANGED']}")
++            if counts["CLEARED_OR_ABSENT"]:
++                parts.append(f"Absent: {counts['CLEARED_OR_ABSENT']}")
++            return "  |  ".join(parts) if parts else "No changes"
++
++        def show_details(row, column=0):
++            if row < 0 or row >= len(entries):
++                return
++
++            entry = entries[row]
++            lines = [
++                f"SCAN #{entry['id']}",
++                f"Date: {entry['scanned_at']}",
++                f"VIN: {entry['vin'] or 'Not available'}",
++                f"ECU: {entry['manufacturer'] or 'Not available'}",
++                f"DTC count: {entry['total']}",
++                "",
++                "DETECTED CHANGES",
++                "------------------------------",
++            ]
++
++            changes = entry["changes"]
++            if not changes:
++                lines.append("No changes detected compared with previous scan.")
++            else:
++                for change in changes:
++                    kind = change.get("type", "UNKNOWN")
++                    code = change.get("code", "")
++                    if kind == "NEW":
++                        lines.append(f"[NEW] {code}")
++                    elif kind == "STATUS_CHANGED":
++                        old = change.get("old", 0)
++                        new = change.get("new", 0)
++                        lines.append(
++                            f"[STATUS CHANGED] {code}: "
++                            f"0x{old:02X} -> 0x{new:02X}"
++                        )
++                    elif kind == "CLEARED_OR_ABSENT":
++                        lines.append(f"[ABSENT FROM SCAN] {code}")
++                    else:
++                        lines.append(f"[{kind}] {code}")
++
++                lines.extend([
++                    "",
++                    "Note: An absent DTC is not proof that the ECU "
++                    "has cleared it. It may also be absent because "
++                    "of the selected status mask.",
++                ])
++
++            details.setPlainText("\n".join(lines))
++
+         for entry in entries:
+-            lines.append(
+-                f"#{entry['id']}  {entry['scanned_at']}  "
+-                f"{entry['total']} DTC(s)"
+-            )
+-            if entry["vin"]:
+-                lines.append(f"  VIN: {entry['vin']}")
+-            elif entry["manufacturer"]:
+-                lines.append(f"  ECU: {entry['manufacturer']}")
+-            for change in entry["changes"]:
+-                lines.append(
+-                    f"  {change.get('type')}: {change.get('code')}"
+-                )
+-            lines.append("")
+-
+-        QMessageBox.information(
+-            self, "DTC History — Last 50 scans", "\n".join(lines)
+-        )
++            row = table.rowCount()
++            table.insertRow(row)
++
++            changes_text = describe_changes(entry["changes"])
++            values = [
++                str(entry["id"]),
++                str(entry["scanned_at"]),
++                entry["vin"] or "—",
++                entry["manufacturer"] or "—",
++                str(entry["total"]),
++                changes_text,
++            ]
++
++            for column, value in enumerate(values):
++                item = QTableWidgetItem(value)
++                if column in (0, 4):
++                    item.setTextAlignment(
++                        Qt.AlignmentFlag.AlignCenter
++                    )
++                table.setItem(row, column, item)
++
++            table.setRowHeight(row, 31)
++
++        table.cellClicked.connect(show_details)
++
++        root.addWidget(table, 3)
++
++        details_title = QLabel("SCAN DETAILS")
++        details_title.setStyleSheet(
++            "font-size: 11px; font-weight: 700; color: #475569;"
++        )
++        root.addWidget(details_title)
++        root.addWidget(details, 1)
++
++        if entries:
++            table.selectRow(0)
++            show_details(0)
++        else:
++            details.setPlainText(
++                "No DTC scans have been saved yet.\n"
++                "Run Read DTCs to create the first history record."
++            )
++
++        footer = QHBoxLayout()
++        footer.addStretch()
++
++        close_button = QDialogButtonBox(
++            QDialogButtonBox.StandardButton.Close
++        )
++        close_button.rejected.connect(dialog.reject)
++        close_button.accepted.connect(dialog.accept)
++        footer.addWidget(close_button)
++
++        root.addLayout(footer)
++        dialog.exec()
++
+ 
+     def export_dtc_history_report(self):
+         destination, _ = QFileDialog.getSaveFileName(

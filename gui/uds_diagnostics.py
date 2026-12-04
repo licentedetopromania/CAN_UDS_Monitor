@@ -29,11 +29,15 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QSpinBox,
     QFileDialog,
+    QDialog,
+    QDialogButtonBox,
+    QAbstractItemView,
 )
 
 from uds.uds_manager import UDSManager
 from uds.uds_services import UdsServices
 from uds.did_database import DIDDatabase
+from uds.dtc_history import DTCHistoryStore
 
 
 
@@ -375,6 +379,7 @@ class UDSDiagnostics(QWidget):
         self.can_manager = can_manager
         self.did_database = DIDDatabase()
         self.dtc_database = dtc_database
+        self.dtc_history_store = DTCHistoryStore()
         self.get_dtc_manufacturer = get_dtc_manufacturer
         self.get_dtc_vin = get_dtc_vin
         self.icon_dir = Path(__file__).resolve().parent.parent / "assets" / "icons"
@@ -1702,6 +1707,45 @@ class UDSDiagnostics(QWidget):
 
         self.read_dtc_button = QPushButton("Read DTCs")
         self.clear_dtc_button = QPushButton("Clear DTCs")
+        self.dtc_history_button = QPushButton("DTC History")
+        self.dtc_history_button.setObjectName("dtcHistoryButton")
+        self.dtc_history_button.setStyleSheet("""
+            QPushButton {
+                background-color: #2563EB;
+                color: white;
+                border: 1px solid #1D4ED8;
+                border-radius: 6px;
+                padding: 7px 13px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background-color: #1D4ED8;
+            }
+            QPushButton:pressed {
+                background-color: #1E40AF;
+            }
+        """)
+        self.dtc_history_button.clicked.connect(self.show_dtc_history)
+
+        self.export_dtc_report_button = QPushButton("Export Report")
+        self.export_dtc_report_button.setObjectName("exportDtcReportButton")
+        self.export_dtc_report_button.setStyleSheet("""
+            QPushButton {
+                background-color: #15803D;
+                color: white;
+                border: 1px solid #166534;
+                border-radius: 6px;
+                padding: 7px 13px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background-color: #166534;
+            }
+            QPushButton:pressed {
+                background-color: #14532D;
+            }
+        """)
+        self.export_dtc_report_button.clicked.connect(self.export_dtc_history_report)
 
         self.freeze_frame_record_spin = QSpinBox()
         self.freeze_frame_record_spin.setObjectName(
@@ -1763,6 +1807,8 @@ class UDSDiagnostics(QWidget):
         dtc_controls.addWidget(self.status_mask_combo)
         dtc_controls.addWidget(self.read_dtc_button)
         dtc_controls.addWidget(self.clear_dtc_button)
+        dtc_controls.addWidget(self.dtc_history_button)
+        dtc_controls.addWidget(self.export_dtc_report_button)
         dtc_controls.addWidget(QLabel("Snapshot Record:"))
         dtc_controls.addWidget(self.freeze_frame_record_spin)
         dtc_controls.addWidget(self.read_dtc_freeze_frame_button)
@@ -2111,12 +2157,12 @@ class UDSDiagnostics(QWidget):
         self.response_log_service_filter.view().setFont(filter_font)
         self.response_log_type_filter.view().setFont(filter_font)
 
-        # Tabel DTC: font tehnic și text lizibil pe mai multe rânduri.
+        # Tabel DTC: toate cele 8 coloane se adaptează la lățimea disponibilă.
         self.dtc_table.setFont(hex_font)
         self.dtc_table.setWordWrap(True)
         self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
         self.dtc_table.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
         self.dtc_table.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAsNeeded
@@ -2124,23 +2170,11 @@ class UDSDiagnostics(QWidget):
 
         header = self.dtc_table.horizontalHeader()
         header.setFont(hex_font)
-        header.setStretchLastSection(False)
-
-        for column in (0, 1, 2, 5, 6, 7):
-            header.setSectionResizeMode(
-                column, QHeaderView.ResizeMode.ResizeToContents
-            )
-
+        header.setStretchLastSection(True)
         header.setSectionResizeMode(
-            3, QHeaderView.ResizeMode.Interactive
+            QHeaderView.ResizeMode.Stretch
         )
-        header.setSectionResizeMode(
-            4, QHeaderView.ResizeMode.Stretch
-        )
-        self.dtc_table.setColumnWidth(3, 240)
 
-        self.dtc_table.setWordWrap(True)
-        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
         self.dtc_table.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.ResizeToContents
         )
@@ -5285,6 +5319,398 @@ class UDSDiagnostics(QWidget):
 
         return condition, ", ".join(details), background
 
+
+    def _save_dtc_history_scan(self, status_mask):
+        records = []
+        for row in range(self.dtc_table.rowCount()):
+            values = [
+                self.dtc_table.item(row, column)
+                for column in range(8)
+            ]
+            if not values[0] or not values[1]:
+                continue
+            try:
+                status = int(values[1].text(), 16)
+            except (TypeError, ValueError):
+                continue
+
+            records.append({
+                "code": values[0].text(),
+                "status": status,
+                "condition": values[2].text() if values[2] else "",
+                "details": values[3].text() if values[3] else "",
+                "description": values[4].text() if values[4] else "",
+                "system": values[5].text() if values[5] else "",
+                "component": values[6].text() if values[6] else "",
+                "severity": values[7].text() if values[7] else "",
+            })
+
+        manufacturer = (
+            self.get_dtc_manufacturer()
+            if callable(self.get_dtc_manufacturer) else None
+        )
+        vin = (
+            self.get_dtc_vin()
+            if callable(self.get_dtc_vin) else None
+        )
+
+        try:
+            changes = self.dtc_history_store.record_scan(
+                records,
+                vin=vin,
+                manufacturer=manufacturer,
+                status_mask=status_mask,
+            )
+            self.log(
+                f"DTC history saved: {len(records)} code(s), "
+                f"{len(changes)} change(s)."
+            )
+        except Exception as error:
+            self.log(f"WARNING: Could not save DTC history: {error}")
+
+    def show_dtc_history(self):
+        """Afișează istoricul DTC într-o fereastră dedicată."""
+
+        try:
+            entries = self.dtc_history_store.history(50)
+        except Exception as error:
+            QMessageBox.warning(self, "DTC History", str(error))
+            return
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("DTC History — Diagnostic Records")
+        dialog.resize(1050, 680)
+        dialog.setMinimumSize(780, 500)
+
+        dialog.setStyleSheet("""
+            QDialog {
+                background: #F3F6FA;
+                color: #172033;
+            }
+            QLabel#historyTitle {
+                color: #172033;
+                font-size: 21px;
+                font-weight: 700;
+            }
+            QLabel#historySubtitle {
+                color: #64748B;
+                font-size: 11px;
+            }
+            QFrame#summaryCard {
+                background: #FFFFFF;
+                border: 1px solid #DCE3ED;
+                border-radius: 9px;
+            }
+            QLabel#summaryValue {
+                color: #172033;
+                font-size: 22px;
+                font-weight: 700;
+            }
+            QLabel#summaryCaption {
+                color: #64748B;
+                font-size: 10px;
+            }
+            QTableWidget {
+                background: #FFFFFF;
+                alternate-background-color: #F7F9FC;
+                border: 1px solid #DCE3ED;
+                border-radius: 7px;
+                gridline-color: #E8EDF4;
+                selection-background-color: #DCEAFE;
+                selection-color: #172033;
+            }
+            QHeaderView::section {
+                background: #EAF0F7;
+                color: #34445C;
+                border: none;
+                border-bottom: 1px solid #D5DEEA;
+                padding: 9px 6px;
+                font-weight: 600;
+            }
+            QTextEdit {
+                background: #FFFFFF;
+                color: #263449;
+                border: 1px solid #DCE3ED;
+                border-radius: 7px;
+                padding: 9px;
+                font-size: 12px;
+            }
+            QPushButton {
+                background: #2563EB;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 8px 18px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background: #1D4ED8;
+            }
+        """)
+
+        root = QVBoxLayout(dialog)
+        root.setContentsMargins(22, 18, 22, 16)
+        root.setSpacing(13)
+
+        title = QLabel("DTC Diagnostic History")
+        title.setObjectName("historyTitle")
+        root.addWidget(title)
+
+        subtitle = QLabel(
+            "Istoric persistent al scanărilor și modificărilor detectate"
+        )
+        subtitle.setObjectName("historySubtitle")
+        root.addWidget(subtitle)
+
+        total_scans = len(entries)
+        latest_total = entries[0]["total"] if entries else 0
+        new_changes = sum(
+            1 for entry in entries
+            for change in entry["changes"]
+            if change.get("type") == "NEW"
+        )
+        status_changes = sum(
+            1 for entry in entries
+            for change in entry["changes"]
+            if change.get("type") == "STATUS_CHANGED"
+        )
+
+        cards_layout = QHBoxLayout()
+        cards_layout.setSpacing(10)
+
+        def add_card(value, caption):
+            card = QFrame()
+            card.setObjectName("summaryCard")
+            card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(14, 10, 14, 10)
+
+            value_label = QLabel(str(value))
+            value_label.setObjectName("summaryValue")
+            caption_label = QLabel(caption)
+            caption_label.setObjectName("summaryCaption")
+
+            card_layout.addWidget(value_label)
+            card_layout.addWidget(caption_label)
+            cards_layout.addWidget(card)
+
+        add_card(total_scans, "SAVED SCANS")
+        add_card(latest_total, "LATEST DTC COUNT")
+        add_card(new_changes, "NEW DTC EVENTS")
+        add_card(status_changes, "STATUS CHANGES")
+
+        root.addLayout(cards_layout)
+
+        section_label = QLabel("SCAN RECORDS")
+        section_label.setStyleSheet(
+            "font-size: 11px; font-weight: 700; color: #475569;"
+        )
+        root.addWidget(section_label)
+
+        table = QTableWidget(0, 6)
+        table.setHorizontalHeaderLabels([
+            "Scan",
+            "Date / Time",
+            "VIN",
+            "ECU",
+            "DTCs",
+            "Changes",
+        ])
+        table.setAlternatingRowColors(True)
+        table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+        table.setWordWrap(False)
+        table.setTextElideMode(Qt.TextElideMode.ElideRight)
+        table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        table.setSelectionMode(
+            QAbstractItemView.SelectionMode.SingleSelection
+        )
+        table.verticalHeader().setVisible(False)
+        table.setShowGrid(True)
+
+        header = table.horizontalHeader()
+
+        # Coloane compacte: toate rămân vizibile fără scroll orizontal.
+        for column in range(5):
+            header.setSectionResizeMode(
+                column, QHeaderView.ResizeMode.Fixed
+            )
+
+        header.setSectionResizeMode(
+            5, QHeaderView.ResizeMode.Stretch
+        )
+
+        table.setColumnWidth(0, 58)   # Scan ID
+        table.setColumnWidth(1, 145)  # Date / Time
+        table.setColumnWidth(2, 165)  # VIN
+        table.setColumnWidth(3, 115)  # ECU
+        table.setColumnWidth(4, 55)   # DTC count
+
+        details = QTextEdit()
+        details.setReadOnly(True)
+        details.setMinimumHeight(125)
+        details.setPlaceholderText(
+            "Selectează o scanare pentru a vedea detaliile."
+        )
+
+        def describe_changes(changes):
+            if not changes:
+                return "No changes"
+
+            counts = {
+                "NEW": 0,
+                "STATUS_CHANGED": 0,
+                "CLEARED_OR_ABSENT": 0,
+            }
+            for change in changes:
+                kind = change.get("type")
+                if kind in counts:
+                    counts[kind] += 1
+
+            parts = []
+            if counts["NEW"]:
+                parts.append(f"New: {counts['NEW']}")
+            if counts["STATUS_CHANGED"]:
+                parts.append(f"Changed: {counts['STATUS_CHANGED']}")
+            if counts["CLEARED_OR_ABSENT"]:
+                parts.append(f"Absent: {counts['CLEARED_OR_ABSENT']}")
+            return "  |  ".join(parts) if parts else "No changes"
+
+        def show_details(row, column=0):
+            if row < 0 or row >= len(entries):
+                return
+
+            entry = entries[row]
+            lines = [
+                f"SCAN #{entry['id']}",
+                f"Date: {entry['scanned_at']}",
+                f"VIN: {entry['vin'] or 'Not available'}",
+                f"ECU: {entry['manufacturer'] or 'Not available'}",
+                f"DTC count: {entry['total']}",
+                "",
+                "DETECTED CHANGES",
+                "------------------------------",
+            ]
+
+            changes = entry["changes"]
+            if not changes:
+                lines.append("No changes detected compared with previous scan.")
+            else:
+                for change in changes:
+                    kind = change.get("type", "UNKNOWN")
+                    code = change.get("code", "")
+                    if kind == "NEW":
+                        lines.append(f"[NEW] {code}")
+                    elif kind == "STATUS_CHANGED":
+                        old = change.get("old", 0)
+                        new = change.get("new", 0)
+                        lines.append(
+                            f"[STATUS CHANGED] {code}: "
+                            f"0x{old:02X} -> 0x{new:02X}"
+                        )
+                    elif kind == "CLEARED_OR_ABSENT":
+                        lines.append(f"[ABSENT FROM SCAN] {code}")
+                    else:
+                        lines.append(f"[{kind}] {code}")
+
+                lines.extend([
+                    "",
+                    "Note: An absent DTC is not proof that the ECU "
+                    "has cleared it. It may also be absent because "
+                    "of the selected status mask.",
+                ])
+
+            details.setPlainText("\n".join(lines))
+
+        for entry in entries:
+            row = table.rowCount()
+            table.insertRow(row)
+
+            changes_text = describe_changes(entry["changes"])
+            values = [
+                str(entry["id"]),
+                str(entry["scanned_at"]),
+                entry["vin"] or "—",
+                entry["manufacturer"] or "—",
+                str(entry["total"]),
+                changes_text,
+            ]
+
+            for column, value in enumerate(values):
+                item = QTableWidgetItem(value)
+                if column in (0, 4):
+                    item.setTextAlignment(
+                        Qt.AlignmentFlag.AlignCenter
+                    )
+                table.setItem(row, column, item)
+
+            table.setRowHeight(row, 31)
+
+        table.cellClicked.connect(show_details)
+
+        root.addWidget(table, 3)
+
+        details_title = QLabel("SCAN DETAILS")
+        details_title.setStyleSheet(
+            "font-size: 11px; font-weight: 700; color: #475569;"
+        )
+        root.addWidget(details_title)
+        root.addWidget(details, 1)
+
+        if entries:
+            table.selectRow(0)
+            show_details(0)
+        else:
+            details.setPlainText(
+                "No DTC scans have been saved yet.\n"
+                "Run Read DTCs to create the first history record."
+            )
+
+        footer = QHBoxLayout()
+        footer.addStretch()
+
+        close_button = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Close
+        )
+        close_button.rejected.connect(dialog.reject)
+        close_button.accepted.connect(dialog.accept)
+        footer.addWidget(close_button)
+
+        root.addLayout(footer)
+        dialog.exec()
+
+
+    def export_dtc_history_report(self):
+        destination, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export DTC Diagnostic Report",
+            "dtc_diagnostic_report.html",
+            "HTML files (*.html)",
+        )
+        if not destination:
+            return
+        if not destination.lower().endswith(".html"):
+            destination += ".html"
+
+        try:
+            count = self.dtc_history_store.export_html(destination)
+            QMessageBox.information(
+                self,
+                "DTC Report Export",
+                f"Export completed.\nScans: {count}\nFile: {destination}",
+            )
+        except Exception as error:
+            QMessageBox.warning(self, "DTC Report Export", str(error))
+
     def read_dtcs(self):
         status_mask = self.status_mask_combo.currentData()
 
@@ -5461,6 +5887,7 @@ class UDSDiagnostics(QWidget):
             offset += 4
 
         self.dtc_table.resizeRowsToContents()
+        self._save_dtc_history_scan(status_mask)
 
         self.log(
             f"DTC read completed. Found {dtc_count} code(s), "
