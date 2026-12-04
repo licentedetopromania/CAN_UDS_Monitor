@@ -65,6 +65,12 @@ class CANTransmit(QWidget):
         self.sequence_rows = []
         self.sequence_index = 0
         self.repeat_remaining = 0
+        self._repeat_paused = False
+        self._sequence_paused = False
+        self._repeat_remaining_ms = 0
+        self._sequence_remaining_ms = 0
+        self._repeat_resume_pending = False
+
         self.repeat_timer = QTimer(self)
         self.repeat_timer.timeout.connect(self._repeat_tick)
         self.sequence_timer = QTimer(self)
@@ -281,12 +287,20 @@ class CANTransmit(QWidget):
         self.repeat_start_button.setIcon(
             self.load_svg_icon("transmit")
         )
+        self.repeat_pause_button = QPushButton("Pause")
+        self.repeat_resume_button = QPushButton("Resume")
+        self.repeat_pause_button.setEnabled(False)
+        self.repeat_resume_button.setEnabled(False)
+
         self.repeat_stop_button = QPushButton("Stop")
         self.repeat_stop_button.setProperty("canRole", "danger")
         self.repeat_stop_button.setEnabled(False)
 
         for button in (
-            self.repeat_start_button, self.repeat_stop_button
+            self.repeat_start_button,
+            self.repeat_pause_button,
+            self.repeat_resume_button,
+            self.repeat_stop_button
         ):
             button.setMinimumHeight(38)
             repeat_buttons.addWidget(button)
@@ -398,10 +412,19 @@ class CANTransmit(QWidget):
 
         self.sequence_start_button = QPushButton("Start Sequence")
         self.sequence_start_button.setProperty("canRole", "success")
+
+        self.sequence_pause_button = QPushButton("Pause")
+        self.sequence_resume_button = QPushButton("Resume")
+        self.sequence_pause_button.setEnabled(False)
+        self.sequence_resume_button.setEnabled(False)
+
         self.sequence_stop_button = QPushButton("Stop Sequence")
         self.sequence_stop_button.setProperty("canRole", "danger")
         self.sequence_stop_button.setEnabled(False)
+
         sequence_run.addWidget(self.sequence_start_button)
+        sequence_run.addWidget(self.sequence_pause_button)
+        sequence_run.addWidget(self.sequence_resume_button)
         sequence_run.addWidget(self.sequence_stop_button)
         sequence_layout.addLayout(sequence_run)
 
@@ -535,6 +558,13 @@ class CANTransmit(QWidget):
             layout.addWidget(detail)
             stats_grid.addWidget(group, index // 2, index % 2)
         self.statistics_layout.addLayout(stats_grid)
+
+        stats_actions = QHBoxLayout()
+        stats_actions.addStretch()
+        self.reset_tx_stats_button = QPushButton("Reset Statistics")
+        self.reset_tx_stats_button.setMinimumHeight(34)
+        stats_actions.addWidget(self.reset_tx_stats_button)
+        self.statistics_layout.addLayout(stats_actions)
         self.statistics_layout.addStretch()
 
         self.tx_stats_timer = QTimer(self)
@@ -708,6 +738,13 @@ class CANTransmit(QWidget):
         self.history_filter.setMaximumWidth(170)
         history_toolbar.addWidget(self.history_filter)
 
+        self.history_source_filter = QComboBox()
+        self.history_source_filter.addItems([
+            "All Sources", "Manual", "Repeat", "Sequence"
+        ])
+        self.history_source_filter.setMinimumWidth(125)
+        history_toolbar.addWidget(self.history_source_filter)
+
         self.retransmit_history_button = QPushButton("Retransmit")
         self.retransmit_history_button.setMinimumHeight(34)
         history_toolbar.addWidget(self.retransmit_history_button)
@@ -734,7 +771,7 @@ class CANTransmit(QWidget):
         history_toolbar.addWidget(self.clear_history_button)
         history_layout.addLayout(history_toolbar)
 
-        self.history_table = QTableWidget(0, 6)
+        self.history_table = QTableWidget(0, 7)
         self.history_table.setHorizontalHeaderLabels([
             "TIMESTAMP",
             "CAN ID",
@@ -742,6 +779,7 @@ class CANTransmit(QWidget):
             "DLC",
             "CAN MODE",
             "DATA BYTES",
+            "SOURCE",
         ])
 
         self.history_table.horizontalHeader().setSectionResizeMode(
@@ -762,6 +800,122 @@ class CANTransmit(QWidget):
         self.history_table.setMinimumHeight(170)
 
         history_layout.addWidget(self.history_table, 1)
+
+        self.history_details_group = QGroupBox("FRAME INSPECTOR")
+        self.history_details_group.setStyleSheet("""
+            QGroupBox {
+                background-color: #151B26;
+                border: 1px solid #303B4D;
+                border-radius: 9px;
+                margin-top: 12px;
+                padding: 14px 10px 10px 10px;
+                color: #AFC0D8;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 12px;
+                padding: 0 7px;
+                color: #72B7FF;
+            }
+        """)
+
+        self.history_details_layout = QGridLayout(
+            self.history_details_group
+        )
+        self.history_details_layout.setContentsMargins(10, 12, 10, 10)
+        self.history_details_layout.setHorizontalSpacing(10)
+        self.history_details_layout.setVerticalSpacing(9)
+
+        self.history_detail_values = {}
+        self.history_detail_cards = {}
+
+        detail_cards = [
+            ("TIMESTAMP", "timestamp", 0, 0, 1, 2),
+            ("CAN ID", "can_id", 0, 2, 1, 1),
+            ("FRAME TYPE", "frame_type", 0, 3, 1, 1),
+            ("DLC", "dlc", 1, 0, 1, 1),
+            ("CAN MODE", "mode", 1, 1, 1, 1),
+            ("SOURCE", "source", 1, 2, 1, 2),
+            ("DATA BYTES", "data", 2, 0, 1, 4),
+        ]
+
+        for title, key, row, column, row_span, column_span in detail_cards:
+            card = QGroupBox(title)
+            card.setStyleSheet("""
+                QGroupBox {
+                    background-color: #202938;
+                    border: 1px solid #35445A;
+                    border-radius: 7px;
+                    margin-top: 8px;
+                    padding: 9px 8px 7px 8px;
+                    color: #91A5C0;
+                    font-size: 9px;
+                    font-weight: 700;
+                }
+                QGroupBox::title {
+                    subcontrol-origin: margin;
+                    left: 9px;
+                    padding: 0 4px;
+                }
+            """)
+
+            card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(7, 7, 7, 6)
+
+            value_label = QLabel("—")
+            value_label.setWordWrap(True)
+            value_label.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+
+            value_label.setStyleSheet("""
+                QLabel {
+                    color: #E5EDF8;
+                    font-size: 12px;
+                    font-weight: 600;
+                    background: transparent;
+                    border: none;
+                    padding: 2px;
+                }
+            """)
+
+            if key == "data":
+                value_label.setStyleSheet("""
+                    QLabel {
+                        color: #82D9B2;
+                        font-family: Menlo, monospace;
+                        font-size: 13px;
+                        font-weight: 600;
+                        background: transparent;
+                        border: none;
+                        padding: 3px;
+                    }
+                """)
+
+            if key == "can_id":
+                value_label.setStyleSheet("""
+                    QLabel {
+                        color: #72B7FF;
+                        font-family: Menlo, monospace;
+                        font-size: 15px;
+                        font-weight: 700;
+                        background: transparent;
+                        border: none;
+                        padding: 2px;
+                    }
+                """)
+
+            card_layout.addWidget(value_label)
+            self.history_detail_cards[key] = card
+            self.history_details_layout.addWidget(
+                card, row, column, row_span, column_span
+            )
+            self.history_detail_values[key] = value_label
+
+        history_layout.addWidget(self.history_details_group)
         self.history_layout.addWidget(history_group, 1)
         self._apply_transmit_design()
 
@@ -1008,6 +1162,105 @@ class CANTransmit(QWidget):
         self.history_table.horizontalHeader().setHighlightSections(False)
         self.sequence_table.horizontalHeader().setHighlightSections(False)
 
+    def _style_history_details(self):
+        """Aplica tema activa si tipografia HEX Data inspectorului."""
+        from PySide6.QtGui import QFont
+
+        light_mode = getattr(self, "_transmit_light_mode", False)
+
+        if light_mode:
+            group_bg = "#FFFFFF"
+            group_border = "#D5DCE6"
+            group_title = "#26364A"
+
+            card_bg = "#F7F9FC"
+            card_border = "#DCE3EC"
+            card_title = "#52647A"
+
+            normal_text = "#202B3A"
+            can_id_text = "#1769AA"
+            data_text = "#087A55"
+        else:
+            group_bg = "#151B26"
+            group_border = "#303B4D"
+            group_title = "#AFC0D8"
+
+            card_bg = "#202938"
+            card_border = "#35445A"
+            card_title = "#91A5C0"
+
+            normal_text = "#E5EDF8"
+            can_id_text = "#72B7FF"
+            data_text = "#82D9B2"
+
+        hex_font = QFont("Menlo")
+        hex_font.setPointSize(14)
+
+        self.history_details_group.setFont(hex_font)
+        self.history_details_group.setStyleSheet(f"""
+            QGroupBox {{
+                background-color: {group_bg};
+                border: 1px solid {group_border};
+                border-radius: 9px;
+                margin-top: 12px;
+                padding: 14px 10px 10px 10px;
+                color: {group_title};
+                font-family: Menlo, monospace;
+                font-size: 14px;
+                font-weight: 600;
+            }}
+            QGroupBox::title {{
+                subcontrol-origin: margin;
+                left: 12px;
+                padding: 0 7px;
+                color: {group_title};
+            }}
+        """)
+
+        for key, card in self.history_detail_cards.items():
+            card.setFont(hex_font)
+            card.setStyleSheet(f"""
+                QGroupBox {{
+                    background-color: {card_bg};
+                    border: 1px solid {card_border};
+                    border-radius: 7px;
+                    margin-top: 8px;
+                    padding: 9px 8px 7px 8px;
+                    color: {card_title};
+                    font-family: Menlo, monospace;
+                    font-size: 14px;
+                    font-weight: 600;
+                }}
+                QGroupBox::title {{
+                    subcontrol-origin: margin;
+                    left: 9px;
+                    padding: 0 4px;
+                    color: {card_title};
+                }}
+            """)
+
+            label = self.history_detail_values[key]
+            label.setFont(hex_font)
+
+            value_color = normal_text
+            if key == "can_id":
+                value_color = can_id_text
+            elif key == "data":
+                value_color = data_text
+
+            label.setStyleSheet(f"""
+                QLabel {{
+                    color: {value_color};
+                    font-family: Menlo, monospace;
+                    font-size: 14px;
+                    font-weight: 600;
+                    background: transparent;
+                    border: none;
+                    padding: 3px;
+                }}
+            """)
+
+
     def eventFilter(self, watched, event):
         return super().eventFilter(watched, event)
 
@@ -1022,6 +1275,8 @@ class CANTransmit(QWidget):
         detail_color = (
             "#000000" if panel.lightness() >= 128 else "#FFFFFF"
         )
+        self._transmit_light_mode = panel.lightness() >= 128
+        self._style_history_details()
 
         for detail in getattr(self, "tx_stat_details", []):
             detail.setStyleSheet(
@@ -1054,12 +1309,23 @@ class CANTransmit(QWidget):
             self.load_selected_history_frame
         )
         self.history_filter.textChanged.connect(self.filter_history)
+        self.history_table.itemSelectionChanged.connect(
+            self.update_history_details
+        )
+        self.history_source_filter.currentTextChanged.connect(
+            lambda _value: self.filter_history(self.history_filter.text())
+        )
+        self.reset_tx_stats_button.clicked.connect(
+            self.reset_tx_statistics
+        )
         self.retransmit_history_button.clicked.connect(self.retransmit_selected_history_frame)
         self.export_history_button.clicked.connect(self.export_history_csv)
         self.sequence_save_button.clicked.connect(self.save_sequence_json)
         self.sequence_load_button.clicked.connect(self.load_sequence_json)
 
         self.repeat_start_button.clicked.connect(self.start_repeat)
+        self.repeat_pause_button.clicked.connect(self.pause_repeat)
+        self.repeat_resume_button.clicked.connect(self.resume_repeat)
         self.repeat_stop_button.clicked.connect(self.stop_automatic_tx)
         self.sequence_add_button.clicked.connect(self.add_sequence_frame)
         self.sequence_remove_button.clicked.connect(
@@ -1075,6 +1341,8 @@ class CANTransmit(QWidget):
             lambda: self.sequence_table.setRowCount(0)
         )
         self.sequence_start_button.clicked.connect(self.start_sequence)
+        self.sequence_pause_button.clicked.connect(self.pause_sequence)
+        self.sequence_resume_button.clicked.connect(self.resume_sequence)
         self.sequence_stop_button.clicked.connect(self.stop_automatic_tx)
 
     def set_can_manager(self, can_manager):
@@ -1213,7 +1481,7 @@ class CANTransmit(QWidget):
                 is_fd=is_fd,
             )
 
-            self.add_history_entry(message)
+            self.add_history_entry(message, source="Manual")
             self.tx_count += 1
             self._refresh_tx_statistics()
             self.frame_transmitted.emit(message)
@@ -1295,7 +1563,12 @@ class CANTransmit(QWidget):
 
         try:
             message = self.can_manager.send_message(**config)
-            self.add_history_entry(message)
+            source_type = (
+                "Sequence"
+                if getattr(self, "_sequence_snapshot", None) is not None
+                else "Repeat"
+            )
+            self.add_history_entry(message, source=source_type)
             self.tx_count += 1
             self._refresh_tx_statistics()
             self.frame_transmitted.emit(message)
@@ -1364,16 +1637,67 @@ class CANTransmit(QWidget):
         self._repeat_frame_snapshot = snapshot
         self.repeat_limit = self.repeat_count.value()
         self.repeat_remaining = self.repeat_limit
+        self.repeat_sent_count = 0
+        self._repeat_paused = False
+        self._repeat_remaining_ms = 0
+        self._repeat_resume_pending = False
         self.repeat_timer.setInterval(self.repeat_interval.value())
         self.repeat_start_button.setEnabled(False)
+        self.sequence_start_button.setEnabled(False)
+        self.reset_tx_stats_button.setEnabled(False)
+        self.repeat_pause_button.setEnabled(True)
+        self.repeat_resume_button.setEnabled(False)
         self.repeat_stop_button.setEnabled(True)
-        self.repeat_status.setText("REPEAT STATUS: RUNNING")
+        repeat_total = (
+            str(self.repeat_limit) if self.repeat_limit > 0 else "∞"
+        )
+        self.repeat_status.setText(
+            f"REPEAT STATUS: RUNNING | SENT: 0/{repeat_total}"
+        )
         self.repeat_timer.start()
         self._repeat_tick()
 
-    def _repeat_tick(self):
-        if not self.repeat_timer.isActive():
+    def pause_repeat(self):
+        if self._repeat_paused or not self.repeat_timer.isActive():
             return
+
+        self._repeat_remaining_ms = max(
+            1, self.repeat_timer.remainingTime()
+        )
+        self.repeat_timer.stop()
+        self._repeat_paused = True
+
+        self.repeat_pause_button.setEnabled(False)
+        self.repeat_resume_button.setEnabled(True)
+        self.repeat_status.setText("REPEAT STATUS: PAUSED")
+
+    def resume_repeat(self):
+        if not self._repeat_paused:
+            return
+
+        if self.can_manager is None or not self.can_manager.connected:
+            self.show_error("Conexiunea CAN nu este disponibila.")
+            self.stop_automatic_tx()
+            self.repeat_status.setText("REPEAT STATUS: ERROR")
+            return
+
+        remaining = max(1, self._repeat_remaining_ms)
+        self._repeat_paused = False
+        self._repeat_remaining_ms = 0
+        self._repeat_resume_pending = True
+
+        self.repeat_timer.start(remaining)
+        self.repeat_pause_button.setEnabled(True)
+        self.repeat_resume_button.setEnabled(False)
+        self.repeat_status.setText("REPEAT STATUS: RUNNING")
+
+    def _repeat_tick(self):
+        if not self.repeat_timer.isActive() or self._repeat_paused:
+            return
+
+        if self._repeat_resume_pending:
+            self._repeat_resume_pending = False
+            self.repeat_timer.setInterval(self.repeat_interval.value())
 
         snapshot = getattr(self, "_repeat_frame_snapshot", None)
         if snapshot is None:
@@ -1391,12 +1715,29 @@ class CANTransmit(QWidget):
             self.repeat_status.setText("REPEAT STATUS: ERROR")
             return
 
+        self.repeat_sent_count += 1
+
         if self.repeat_remaining > 0:
             self.repeat_remaining -= 1
 
+        repeat_total = (
+            str(self.repeat_limit) if self.repeat_limit > 0 else "∞"
+        )
+        remaining_text = (
+            str(self.repeat_remaining)
+            if self.repeat_limit > 0 else "∞"
+        )
+        self.repeat_status.setText(
+            f"REPEAT STATUS: RUNNING | "
+            f"SENT: {self.repeat_sent_count}/{repeat_total} | "
+            f"LEFT: {remaining_text}"
+        )
+
         if self.repeat_remaining == 0 and self.repeat_limit > 0:
             self.stop_automatic_tx()
-            self.repeat_status.setText("REPEAT STATUS: COMPLETED")
+            self.repeat_status.setText(
+                f"REPEAT STATUS: COMPLETED | SENT: {self.repeat_sent_count}"
+            )
 
 
     def add_sequence_frame(self):
@@ -1456,14 +1797,59 @@ class CANTransmit(QWidget):
         self._sequence_snapshot = snapshot
         self.sequence_loop_enabled = self.sequence_loop_checkbox.isChecked()
         self.sequence_index = 0
+        self.sequence_sent_count = 0
+        self._sequence_paused = False
+        self._sequence_remaining_ms = 0
         self.sequence_progress.setRange(0, len(snapshot))
         self.sequence_progress.setValue(0)
         self.sequence_start_button.setEnabled(False)
+        self.repeat_start_button.setEnabled(False)
+        self.reset_tx_stats_button.setEnabled(False)
+        self.sequence_pause_button.setEnabled(True)
+        self.sequence_resume_button.setEnabled(False)
         self.sequence_stop_button.setEnabled(True)
-        self.sequence_status.setText("SEQUENCE STATUS: RUNNING")
+        self.sequence_status.setText(
+            f"SEQUENCE STATUS: RUNNING | SENT: 0/{len(snapshot)}"
+        )
         self._sequence_tick()
 
+    def pause_sequence(self):
+        if self._sequence_paused or not self.sequence_timer.isActive():
+            return
+
+        self._sequence_remaining_ms = max(
+            1, self.sequence_timer.remainingTime()
+        )
+        self.sequence_timer.stop()
+        self._sequence_paused = True
+
+        self.sequence_pause_button.setEnabled(False)
+        self.sequence_resume_button.setEnabled(True)
+        self.sequence_status.setText("SEQUENCE STATUS: PAUSED")
+
+    def resume_sequence(self):
+        if not self._sequence_paused:
+            return
+
+        if self.can_manager is None or not self.can_manager.connected:
+            self.show_error("Conexiunea CAN nu este disponibila.")
+            self.stop_automatic_tx()
+            self.sequence_status.setText("SEQUENCE STATUS: ERROR")
+            return
+
+        remaining = max(1, self._sequence_remaining_ms)
+        self._sequence_paused = False
+        self._sequence_remaining_ms = 0
+
+        self.sequence_timer.start(remaining)
+        self.sequence_pause_button.setEnabled(True)
+        self.sequence_resume_button.setEnabled(False)
+        self.sequence_status.setText("SEQUENCE STATUS: RUNNING")
+
     def _sequence_tick(self):
+        if self._sequence_paused:
+            return
+
         snapshot = getattr(self, "_sequence_snapshot", None)
         if not snapshot or self.sequence_start_button.isEnabled():
             return
@@ -1480,7 +1866,10 @@ class CANTransmit(QWidget):
                 self.sequence_progress.setValue(0)
             else:
                 self.stop_automatic_tx()
-                self.sequence_status.setText("SEQUENCE STATUS: COMPLETED")
+                self.sequence_status.setText(
+                    f"SEQUENCE STATUS: COMPLETED | "
+                    f"SENT: {self.sequence_sent_count}"
+                )
                 return
 
         frame = snapshot[self.sequence_index]
@@ -1490,29 +1879,77 @@ class CANTransmit(QWidget):
             return
 
         self.sequence_index += 1
+        self.sequence_sent_count += 1
         self.sequence_progress.setValue(self.sequence_index)
+        self.sequence_status.setText(
+            f"SEQUENCE STATUS: RUNNING | "
+            f"SENT: {self.sequence_sent_count} | "
+            f"STEP: {self.sequence_index}/{len(snapshot)}"
+        )
         self.sequence_timer.start(frame["delay_ms"])
 
 
     def stop_automatic_tx(self):
-        repeat_was_active = self.repeat_timer.isActive()
-        sequence_was_active = self.sequence_timer.isActive()
+        repeat_was_active = (
+            self.repeat_timer.isActive()
+            or self._repeat_paused
+            or getattr(self, "_repeat_frame_snapshot", None) is not None
+        )
+        sequence_was_active = (
+            self.sequence_timer.isActive()
+            or self._sequence_paused
+            or getattr(self, "_sequence_snapshot", None) is not None
+        )
 
         self.repeat_timer.stop()
         self.sequence_timer.stop()
+
         self._repeat_frame_snapshot = None
         self._sequence_snapshot = None
+        self._repeat_paused = False
+        self._sequence_paused = False
+        self._repeat_remaining_ms = 0
+        self._sequence_remaining_ms = 0
+        self._repeat_resume_pending = False
 
         self.repeat_start_button.setEnabled(True)
+        self.repeat_pause_button.setEnabled(False)
+        self.repeat_resume_button.setEnabled(False)
         self.repeat_stop_button.setEnabled(False)
+
         self.sequence_start_button.setEnabled(True)
+        self.sequence_pause_button.setEnabled(False)
+        self.sequence_resume_button.setEnabled(False)
         self.sequence_stop_button.setEnabled(False)
+        self.reset_tx_stats_button.setEnabled(True)
 
         if repeat_was_active:
             self.repeat_status.setText("REPEAT STATUS: STOPPED")
 
         if sequence_was_active:
             self.sequence_status.setText("SEQUENCE STATUS: STOPPED")
+
+    def reset_tx_statistics(self):
+        # Nu resetam statisticile in timpul unei transmisii automate.
+        if (
+            self.repeat_timer.isActive()
+            or self.sequence_timer.isActive()
+            or self._repeat_paused
+            or self._sequence_paused
+        ):
+            return
+
+        self.tx_count = 0
+        self.tx_errors = 0
+        self.tx_validation_errors = 0
+        self.tx_started_at = datetime.now()
+        self._refresh_tx_statistics()
+
+        self.status_label.setText("TX statistics reset.")
+        self.status_label.setStyleSheet(
+            "font-family: Menlo, monospace; font-size: 14px; "
+            "color: #4CAF50; padding: 4px 8px; font-weight: 600;"
+        )
 
     def _refresh_tx_statistics(self):
         if not hasattr(self, "tx_frames_value"):
@@ -1528,7 +1965,7 @@ class CANTransmit(QWidget):
         self.tx_rate_value.setText(f"{self.tx_count / elapsed:.2f}")
         self.tx_uptime_value.setText(f"{int(elapsed)} s")
 
-    def add_history_entry(self, message):
+    def add_history_entry(self, message, source="Manual"):
         """Adaugă cadrul transmis în istoricul interfeței."""
 
         if self.history_table.rowCount() >= self.MAX_HISTORY_ROWS:
@@ -1538,7 +1975,7 @@ class CANTransmit(QWidget):
         self.history_table.insertRow(row)
 
         timestamp = datetime.now().strftime(
-            "%H:%M:%S.%f"
+            "%Y-%m-%d %H:%M:%S.%f"
         )[:-3]
 
         frame_type = (
@@ -1555,6 +1992,7 @@ class CANTransmit(QWidget):
             "CAN-FD" if getattr(message, "is_fd", False)
             else "Classic CAN",
             message.data.hex(" ").upper(),
+            source,
         ]
 
         for column, value in enumerate(values):
@@ -1567,13 +2005,25 @@ class CANTransmit(QWidget):
         self.history_table.scrollToBottom()
 
     def filter_history(self, text):
-        """Filtrează istoricul după CAN ID."""
+        """Filtrează după CAN ID și sursa transmisiei."""
         query = text.strip().lower()
+        selected_source = self.history_source_filter.currentText()
+
         for row in range(self.history_table.rowCount()):
-            item = self.history_table.item(row, 1)
-            can_id = item.text().lower() if item else ""
+            id_item = self.history_table.item(row, 1)
+            source_item = self.history_table.item(row, 6)
+
+            can_id = id_item.text().lower() if id_item else ""
+            row_source = source_item.text() if source_item else ""
+
+            id_matches = not query or query in can_id
+            source_matches = (
+                selected_source == "All Sources"
+                or selected_source == row_source
+            )
+
             self.history_table.setRowHidden(
-                row, bool(query) and query not in can_id
+                row, not (id_matches and source_matches)
             )
 
     def retransmit_selected_history_frame(self):
@@ -1581,6 +2031,26 @@ class CANTransmit(QWidget):
         if not self.load_selected_history_frame():
             return
         self.transmit_frame()
+
+    def update_history_details(self):
+        """Actualizeaza vizualizarea detaliata a cadrului selectat."""
+        row = self.history_table.currentRow()
+
+        columns = {
+            "timestamp": 0,
+            "can_id": 1,
+            "frame_type": 2,
+            "dlc": 3,
+            "mode": 4,
+            "data": 5,
+            "source": 6,
+        }
+
+        for key, column in columns.items():
+            item = self.history_table.item(row, column) if row >= 0 else None
+            value = item.text().strip() if item is not None else ""
+
+            self.history_detail_values[key].setText(value or "—")
 
     def load_selected_history_frame(self):
         """Încarcă în formular cadrul selectat, fără transmitere."""
@@ -1739,7 +2209,20 @@ class CANTransmit(QWidget):
         self.sequence_status.setText("SEQUENCE STATUS: LOADED")
 
     def clear_history(self):
-        self.history_table.setRowCount(0)
+        if self.history_table.rowCount() == 0:
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Clear TX History",
+            "Are you sure you want to delete all TX history entries?",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+
+        if reply == QMessageBox.Yes:
+            self.history_table.setRowCount(0)
+            self.update_history_details()
 
     def show_error(self, message, error_type="validation"):
         if error_type == "transmission":
