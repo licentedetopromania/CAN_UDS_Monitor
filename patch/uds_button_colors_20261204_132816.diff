@@ -1,0 +1,48 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1279,6 +1279,45 @@
+         )
+ 
+         log_card_layout.addWidget(self.response_log)
++        # Apply semantic colors to UDS action buttons.
++        # Existing custom styles and canRole assignments are preserved.
++        role_assignments = (
++            (self.session_button, "success"),
++            (self.start_routine_button, "success"),
++            (self.stop_routine_button, "warning"),
++            (self.request_routine_results_button, "primary"),
++            (self.read_memory_button, "primary"),
++            (self.write_memory_button, "warning"),
++            (self.define_dynamic_did_button, "primary"),
++            (self.define_dynamic_memory_button, "primary"),
++            (self.read_dynamic_did_button, "primary"),
++            (self.clear_dynamic_did_button, "danger"),
++            (self.tester_present_button, "primary"),
++            (self.vin_button, "primary"),
++            (self.rpm_button, "primary"),
++            (self.temperature_button, "primary"),
++            (self.speed_button, "primary"),
++            (self.read_dtc_button, "primary"),
++            (self.clear_dtc_button, "danger"),
++            (self.roe_configure_button, "primary"),
++            (self.roe_start_button, "success"),
++            (self.roe_stop_button, "warning"),
++            (self.roe_report_button, "primary"),
++            (self.roe_clear_button, "danger"),
++        )
++
++        for button, role in role_assignments:
++            if (
++                button.property("canRole") is None
++                and not button.styleSheet().strip()
++                and not button.objectName()
++            ):
++                button.setProperty("canRole", role)
++                button_style = button.style()
++                button_style.unpolish(button)
++                button_style.polish(button)
++                button.update()
++
+         for tab_layout in self._uds_tab_layouts.values():
+             tab_layout.addStretch()
+ 
