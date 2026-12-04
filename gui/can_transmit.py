@@ -1081,6 +1081,24 @@ class CANTransmit(QWidget):
         """Setează managerul CAN utilizat pentru transmisie."""
         self.can_manager = can_manager
 
+    @staticmethod
+    def _validate_payload_length(data, is_fd):
+        length = len(data)
+        if is_fd:
+            valid_lengths = {
+                0, 1, 2, 3, 4, 5, 6, 7, 8,
+                12, 16, 20, 24, 32, 48, 64
+            }
+            if length not in valid_lengths:
+                raise ValueError(
+                    "Lungime CAN-FD invalidă. Lungimi permise: "
+                    "0-8, 12, 16, 20, 24, 32, 48 sau 64 bytes."
+                )
+        elif length > 8:
+            raise ValueError(
+                "Classic CAN permite maximum 8 bytes."
+            )
+
     def _update_manual_preview(self, *_):
         """Actualizează preview-ul cadrului CAN configurat."""
         can_id = self.can_id_input.text().strip()
@@ -1102,10 +1120,7 @@ class CANTransmit(QWidget):
                 raise ValueError(f"CAN ID depășește limita {id_format}")
 
             data = bytes.fromhex(data_text) if data_text else bytes()
-            if len(data) > max_length:
-                raise ValueError(
-                    f"Maximum {max_length} bytes pentru {mode}"
-                )
+            self._validate_payload_length(data, is_fd)
 
             preview = (
                 f"PREVIEW  |  ID: 0x{arbitration_id:X} ({id_format})"
@@ -1182,11 +1197,7 @@ class CANTransmit(QWidget):
                     "CAN-FD nu este activat pentru conexiunea curentă."
                 )
 
-            if len(data) > max_length:
-                raise ValueError(
-                    f"{'CAN-FD' if is_fd else 'Classic CAN'} "
-                    f"allows maximum {max_length} bytes."
-                )
+            self._validate_payload_length(data, is_fd)
 
         except ValueError as error:
             self.show_error(
@@ -1257,12 +1268,7 @@ class CANTransmit(QWidget):
             fd_value if isinstance(fd_value, bool)
             else str(fd_value).strip().lower() in ("yes", "true", "1")
         )
-        max_length = 64 if is_fd else 8
-        if len(data) > max_length:
-            raise ValueError(
-                f"{'CAN-FD' if is_fd else 'Classic CAN'} "
-                f"permite maximum {max_length} bytes."
-            )
+        self._validate_payload_length(data, is_fd)
 
         if is_fd and not getattr(self.can_manager, "can_fd_enabled", False):
             raise ValueError("CAN-FD nu este activat pentru conexiunea curentă.")
@@ -1363,6 +1369,7 @@ class CANTransmit(QWidget):
         self.repeat_stop_button.setEnabled(True)
         self.repeat_status.setText("REPEAT STATUS: RUNNING")
         self.repeat_timer.start()
+        self._repeat_tick()
 
     def _repeat_tick(self):
         if not self.repeat_timer.isActive():
@@ -1571,10 +1578,8 @@ class CANTransmit(QWidget):
 
     def retransmit_selected_history_frame(self):
         """Reîncarcă și retransmite cadrul selectat din istoric."""
-        if self.history_table.currentRow() < 0:
-            self.show_error("Selectează un cadru din istoric.")
+        if not self.load_selected_history_frame():
             return
-        self.load_selected_history_frame()
         self.transmit_frame()
 
     def load_selected_history_frame(self):
@@ -1582,7 +1587,7 @@ class CANTransmit(QWidget):
         row = self.history_table.currentRow()
         if row < 0:
             self.show_error("Selectează mai întâi un cadru din istoric.")
-            return
+            return False
 
         can_id_item = self.history_table.item(row, 1)
         frame_type_item = self.history_table.item(row, 2)
@@ -1593,7 +1598,7 @@ class CANTransmit(QWidget):
             can_id_item, frame_type_item, data_item, mode_item
         )):
             self.show_error("Date incomplete în cadrul selectat.")
-            return
+            return False
 
         self.can_id_input.setText(can_id_item.text())
         self.frame_type.setCurrentIndex(
@@ -1605,6 +1610,7 @@ class CANTransmit(QWidget):
         )
         self.transmit_tabs.setCurrentWidget(self.manual_tab)
         self.can_id_input.setFocus()
+        return True
 
     def export_history_csv(self):
         filename, _ = QFileDialog.getSaveFileName(
@@ -1709,8 +1715,12 @@ class CANTransmit(QWidget):
                 is_fd = fd.lower() in ("yes", "true", "1")
                 if fd.lower() not in ("yes", "no", "true", "false", "1", "0"):
                     raise ValueError(f"CAN-FD invalid la cadrul {index + 1}.")
-                if len(raw_data) > (64 if is_fd else 8):
-                    raise ValueError(f"Date prea lungi la cadrul {index + 1}.")
+                try:
+                    self._validate_payload_length(raw_data, is_fd)
+                except ValueError as error:
+                    raise ValueError(
+                        f"DLC invalid la cadrul {index + 1}: {error}"
+                    )
                 if not 10 <= delay <= 60000:
                     raise ValueError(f"Delay invalid la cadrul {index + 1}.")
                 validated.append((can_id, fmt, data, "Yes" if is_fd else "No", str(delay)))
