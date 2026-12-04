@@ -340,6 +340,11 @@ class UDSDiagnostics(QWidget):
     ROE_MAX_NOTIFICATIONS_PER_TICK = 20
     UDS_MAX_UNSOLICITED_PER_TICK = 20
     ECU_RESPONSE_TIMEOUT_SECONDS = 5
+    S3_DEFAULT_TIMEOUT_SECONDS = 5
+    S3_MIN_TIMEOUT_SECONDS = 2
+    S3_MAX_TIMEOUT_SECONDS = 120
+    S3_MONITOR_INTERVAL_MS = 250
+    S3_WARNING_SECONDS = 1
 
     ROUTINES = {
         0x0201: "ECU Self-Test",
@@ -399,6 +404,9 @@ class UDSDiagnostics(QWidget):
 
         self.active_session = None
         self.last_ecu_response_at = None
+        self.s3_timeout_seconds = self.S3_DEFAULT_TIMEOUT_SECONDS
+        self.last_session_activity_at = None
+        self._s3_warning_shown = False
 
         self.rx_enabled = True
         self.tx_enabled = True
@@ -413,6 +421,10 @@ class UDSDiagnostics(QWidget):
 
         self.routine_results = {
             routine_id: None
+            for routine_id in self.ROUTINES
+        }
+        self.routine_status_records = {
+            routine_id: b""
             for routine_id in self.ROUTINES
         }
 
@@ -430,6 +442,10 @@ class UDSDiagnostics(QWidget):
         )
         self._tester_present_consecutive_failures = 0
         self.TESTER_PRESENT_MAX_FAILURES = 3
+
+        self.s3_session_timer = QTimer(self)
+        self.s3_session_timer.setInterval(self.S3_MONITOR_INTERVAL_MS)
+        self.s3_session_timer.timeout.connect(self.update_s3_session_status)
 
         self.monitor_timer = QTimer(self)
         self.monitor_timer.setInterval(
@@ -645,6 +661,30 @@ class UDSDiagnostics(QWidget):
             self.last_response_label, 2, 1
         )
 
+        monitor_layout.addWidget(QLabel("S3 Server Timeout:"), 3, 0)
+        self.s3_timeout_spin = QSpinBox()
+        self.s3_timeout_spin.setRange(
+            self.S3_MIN_TIMEOUT_SECONDS,
+            self.S3_MAX_TIMEOUT_SECONDS
+        )
+        self.s3_timeout_spin.setValue(self.S3_DEFAULT_TIMEOUT_SECONDS)
+        self.s3_timeout_spin.setSuffix(" s")
+        self.s3_timeout_spin.setToolTip(
+            "Local S3 timeout estimate. Configure according to ECU documentation."
+        )
+        self.s3_timeout_spin.valueChanged.connect(
+            self._on_s3_timeout_changed
+        )
+        monitor_layout.addWidget(self.s3_timeout_spin, 3, 1)
+
+        monitor_layout.addWidget(
+            QLabel("Session Time Remaining:"), 4, 0
+        )
+        self.session_remaining_label = QLabel("--")
+        monitor_layout.addWidget(
+            self.session_remaining_label, 4, 1
+        )
+
         monitor_card_layout.addLayout(monitor_layout)
 
         # COMMUNICATION CONTROL
@@ -774,6 +814,30 @@ class UDSDiagnostics(QWidget):
             self.routine_combo, 0, 1, 1, 2
         )
 
+        routine_layout.addWidget(
+            QLabel("Routine ID (HEX):"), 4, 0
+        )
+        self.routine_id_input = QLineEdit()
+        self.routine_id_input.setMaxLength(4)
+        self.routine_id_input.setPlaceholderText("0000 - FFFF")
+        initial_routine_id = self.routine_combo.currentData()
+        if initial_routine_id is not None:
+            self.routine_id_input.setText(f"{initial_routine_id:04X}")
+        routine_layout.addWidget(
+            self.routine_id_input, 4, 1, 1, 2
+        )
+
+        routine_layout.addWidget(
+            QLabel("Routine Parameters (HEX):"), 5, 0
+        )
+        self.routine_parameters_input = QLineEdit()
+        self.routine_parameters_input.setPlaceholderText(
+            "Optional, e.g. 01 02 FF"
+        )
+        routine_layout.addWidget(
+            self.routine_parameters_input, 5, 1, 1, 2
+        )
+
         self.start_routine_button = QPushButton("Start Routine")
         self.stop_routine_button = QPushButton("Stop Routine")
         self.request_routine_results_button = QPushButton(
@@ -820,6 +884,9 @@ class UDSDiagnostics(QWidget):
         )
 
         self.routine_combo.currentIndexChanged.connect(
+            self._on_routine_selected
+        )
+        self.routine_id_input.textChanged.connect(
             self.update_routine_display
         )
         routine_card_layout.addLayout(routine_layout)
@@ -1964,6 +2031,10 @@ class UDSDiagnostics(QWidget):
 
             self.active_session = None
             self.last_ecu_response_at = None
+            self.last_session_activity_at = None
+            self._s3_warning_shown = False
+            self.s3_session_timer.stop()
+            self.session_remaining_label.setText("--")
 
             self._set_status_label(self.active_session_label, "Unknown")
             self._set_status_label(self.ecu_communication_label, "Disconnected")
@@ -1985,6 +2056,10 @@ class UDSDiagnostics(QWidget):
 
             self.active_session = None
             self.last_ecu_response_at = None
+            self.last_session_activity_at = None
+            self._s3_warning_shown = False
+            self.s3_session_timer.stop()
+            self.session_remaining_label.setText("--")
 
             self._set_status_label(self.active_session_label, "Unknown")
             self._set_status_label(self.ecu_communication_label, 
@@ -2002,10 +2077,13 @@ class UDSDiagnostics(QWidget):
         controls = [
             self.session_combo,
             self.session_button,
+            self.s3_timeout_spin,
             self.communication_control_combo,
             self.communication_type_combo,
             self.communication_control_button,
             self.routine_combo,
+            self.routine_id_input,
+            self.routine_parameters_input,
             self.start_routine_button,
             self.stop_routine_button,
             self.request_routine_results_button,
@@ -2173,6 +2251,67 @@ class UDSDiagnostics(QWidget):
                 "Idle - no recent response"
             )
 
+    def _on_s3_timeout_changed(self, value):
+        self.s3_timeout_seconds = int(value)
+        self.log(
+            f"S3 timeout configured locally: {self.s3_timeout_seconds} seconds."
+        )
+        self.update_s3_session_status()
+
+    def _mark_session_activity(self, timestamp=None):
+        if self.active_session in (None, 0x01):
+            return
+
+        self.last_session_activity_at = (
+            time.monotonic() if timestamp is None else timestamp
+        )
+        self._s3_warning_shown = False
+
+    def update_s3_session_status(self):
+        if (
+            not self.can_manager.connected
+            or self.active_session in (None, 0x01)
+            or self.last_session_activity_at is None
+        ):
+            self.session_remaining_label.setText("--")
+            if self.active_session in (None, 0x01):
+                self.s3_session_timer.stop()
+            return
+
+        elapsed = time.monotonic() - self.last_session_activity_at
+        remaining = self.s3_timeout_seconds - elapsed
+
+        if remaining <= 0:
+            expired_session = self.active_session
+            self.s3_session_timer.stop()
+            self.active_session = 0x01
+            self.last_session_activity_at = None
+            self._s3_warning_shown = False
+            self.session_combo.setCurrentIndex(0)
+            self._set_status_label(
+                self.active_session_label,
+                "Default Session (assumed after S3 timeout)"
+            )
+            self.session_remaining_label.setText("Expired")
+            self.log(
+                f"S3 timeout elapsed for session 0x{expired_session:02X}. "
+                "Local state reset to Default; ECU state is not verified."
+            )
+            return
+
+        self.session_remaining_label.setText(f"{remaining:.1f} s")
+
+        if (
+            remaining <= self.S3_WARNING_SECONDS
+            and not self._s3_warning_shown
+        ):
+            self._s3_warning_shown = True
+            self.log(
+                f"WARNING: UDS session 0x{self.active_session:02X} "
+                f"may expire in {remaining:.1f} seconds. "
+                "Send a diagnostic request or Tester Present."
+            )
+
     def update_active_session(self, session):
         sessions = {
             0x01: "Default Session (0x01)",
@@ -2181,18 +2320,24 @@ class UDSDiagnostics(QWidget):
         }
 
         self.active_session = session
-        self._set_status_label(self.active_session_label, 
+        self.last_session_activity_at = None
+        self._s3_warning_shown = False
+
+        if session == 0x01:
+            self.s3_session_timer.stop()
+            self.session_remaining_label.setText("--")
+        else:
+            self.last_session_activity_at = time.monotonic()
+            self.s3_session_timer.start()
+            self.update_s3_session_status()
+
+        self._set_status_label(
+            self.active_session_label,
             sessions.get(session, f"Unknown (0x{session:02X})")
         )
-
         self.log(
-            f"Active diagnostic session: "
-            f"{self.active_session_label.text()}"
+            f"Active diagnostic session: {self.active_session_label.text()}"
         )
-
-    # --------------------------------------------------
-    # UDS COMMUNICATION
-    # --------------------------------------------------
 
     def get_uds(self):
         if not self.can_manager.connected:
@@ -2250,6 +2395,7 @@ class UDSDiagnostics(QWidget):
                 )
 
             started_at = time.monotonic()
+            self._mark_session_activity(started_at)
             response = uds.send_request(request_bytes)
             response_time_ms = (time.monotonic() - started_at) * 1000
 
@@ -2921,10 +3067,23 @@ class UDSDiagnostics(QWidget):
     # ROUTINE CONTROL
     # --------------------------------------------------
 
-    def update_routine_display(self, index=None):
+    def _on_routine_selected(self, index=None):
         routine_id = self.routine_combo.currentData()
+        if routine_id is not None:
+            self.routine_id_input.setText(f"{routine_id:04X}")
+        self.update_routine_display()
 
-        if routine_id is None:
+    def update_routine_display(self, index=None):
+        try:
+            routine_id = int(self.routine_id_input.text().strip(), 16)
+        except (ValueError, AttributeError):
+            self._set_status_label(self.routine_status_label, "Unknown")
+            self._set_status_label(self.routine_result_label, "--")
+            return
+
+        if not 0 <= routine_id <= 0xFFFF:
+            self._set_status_label(self.routine_status_label, "Unknown")
+            self._set_status_label(self.routine_result_label, "--")
             return
 
         state = self.routine_states.get(routine_id, "Unknown")
@@ -2945,128 +3104,162 @@ class UDSDiagnostics(QWidget):
             self.routine_status_label
         )
 
-        result = self.routine_results.get(routine_id)
-
-        if result is None:
-            self._set_status_label(self.routine_result_label, "--")
-        else:
-            self._set_status_label(self.routine_result_label, 
-                f"0x{result:02X}"
-            )
+        record = self.routine_status_records.get(routine_id, b"")
+        self._set_status_label(
+            self.routine_result_label,
+            record.hex(" ").upper() if record else "--"
+        )
 
     def reset_routine_status(self):
         for routine_id in self.ROUTINES:
             self.routine_states[routine_id] = "Not started"
             self.routine_results[routine_id] = None
+            self.routine_status_records[routine_id] = b""
 
         self.update_routine_display()
 
     def routine_control(self, control_type):
-        routine_id = self.routine_combo.currentData()
-
-        if routine_id is None:
-            return
-
-        routine_name = self.ROUTINES[routine_id]
-
         control_names = {
             0x01: "Start Routine",
             0x02: "Stop Routine",
             0x03: "Request Routine Results",
         }
+        description = control_names.get(control_type)
 
-        description = control_names.get(
-            control_type, "Routine Control"
-        )
-
-        try:
-            request = UdsServices.routine_control(
-                control_type,
-                routine_id
-            )
-        except (TypeError, ValueError) as error:
+        if description is None:
             QMessageBox.warning(
-                self,
-                "Routine Control",
-                str(error)
+                self, "Routine Control", "Invalid control type."
             )
             return
 
+        try:
+            routine_id_text = self.routine_id_input.text().strip()
+            if not routine_id_text:
+                raise ValueError("Introdu Routine ID în HEX.")
+
+            if len(routine_id_text) > 4:
+                raise ValueError("Routine ID poate avea maximum 4 cifre HEX.")
+
+            routine_id = int(routine_id_text, 16)
+            if not 0 <= routine_id <= 0xFFFF:
+                raise ValueError("Routine ID trebuie să fie între 0000 și FFFF.")
+
+            parameters_text = self.routine_parameters_input.text().strip()
+            compact_parameters = "".join(parameters_text.split())
+
+            if len(compact_parameters) % 2:
+                raise ValueError(
+                    "Parametrii HEX trebuie să conțină perechi complete."
+                )
+
+            try:
+                parameters = bytes.fromhex(compact_parameters)
+            except ValueError as error:
+                raise ValueError(
+                    "Parametrii conțin caractere HEX invalide."
+                ) from error
+
+            request = UdsServices.routine_control(
+                control_type,
+                routine_id,
+                data=parameters
+            )
+
+        except (TypeError, ValueError) as error:
+            QMessageBox.warning(self, "Routine Control", str(error))
+            return
+
+        routine_name = self.ROUTINES.get(
+            routine_id, f"Custom Routine 0x{routine_id:04X}"
+        )
+
         response = self.execute_request(
-            request,
-            f"{description} - {routine_name}"
+            request, f"{description} - {routine_name}"
         )
 
         if response is None:
             return
 
-        if not response["positive"]:
+        if not response.get("positive"):
             self.log(
                 f"{description} rejected for {routine_name}: "
-                f"{response['description']}"
+                f"{response.get('description', 'Negative response')}"
             )
             QMessageBox.warning(
                 self,
                 "Routine Control Rejected",
-                response["description"]
+                response.get("description", "ECU rejected the request.")
             )
             return
 
-        payload = response["payload"]
+        if response.get("service_id") != 0x31:
+            self.log("ERROR: Unexpected Routine Control response service.")
+            QMessageBox.warning(
+                self, "Routine Control",
+                "Unexpected positive response service ID."
+            )
+            return
 
+        payload = response.get("payload", b"")
         expected_prefix = bytes([
             control_type,
             (routine_id >> 8) & 0xFF,
             routine_id & 0xFF,
         ])
 
-        if len(payload) < 4 or payload[:3] != expected_prefix:
-            self.log(
-                "ERROR: ECU returned an unexpected "
-                "Routine Control response."
-            )
+        if len(payload) < 3 or payload[:3] != expected_prefix:
+            self.log("ERROR: Unexpected Routine Control response payload.")
             QMessageBox.warning(
                 self,
                 "Routine Control",
-                "The ECU returned an unexpected response."
+                "ECU response does not match the requested operation "
+                "and Routine ID."
             )
             return
 
-        result = payload[3]
+        # Restul payload-ului este Routine Status Record.
+        # Interpretarea suplimentară poate depinde de OEM.
+        status_record = bytes(payload[3:])
 
-        result_names = {
-            0x00: "Not started",
-            0x01: "Running",
-            0x02: "Stopped",
-        }
+        self.routine_states.setdefault(routine_id, "Unknown")
+        self.routine_results.setdefault(routine_id, None)
+        self.routine_status_records[routine_id] = status_record
 
-        state = result_names.get(
-            result,
-            f"Unknown result (0x{result:02X})"
-        )
-
-        self.routine_states[routine_id] = state
-        self.routine_results[routine_id] = result
+        if routine_id in self.ROUTINES and status_record:
+            result = status_record[0]
+            result_names = {
+                0x00: "Not started",
+                0x01: "Running",
+                0x02: "Stopped",
+            }
+            state = result_names.get(
+                result, f"Unknown result (0x{result:02X})"
+            )
+            self.routine_states[routine_id] = state
+            self.routine_results[routine_id] = result
+        else:
+            state = "Accepted"
+            self.routine_states[routine_id] = state
+            self.routine_results[routine_id] = (
+                status_record[0] if status_record else None
+            )
 
         self.update_routine_display()
 
+        record_hex = status_record.hex(" ").upper() or "(empty)"
         self.log(
             f"{description} accepted for {routine_name}. "
-            f"Result: 0x{result:02X} ({state})."
+            f"Routine Status Record: {record_hex}"
         )
 
         QMessageBox.information(
             self,
             "Routine Control",
-            f"{routine_name}\n\n"
-            f"Operation: {description}\n"
-            f"Status: {state}\n"
-            f"Result: 0x{result:02X}"
+            f"{routine_name}\\n\\n"
+            f"Operation: {description}\\n"
+            f"Status: {state}\\n"
+            f"Routine Status Record: {record_hex}"
         )
-
-    # --------------------------------------------------
-    # INPUT OUTPUT CONTROL - SERVICE 0x2F
-    # --------------------------------------------------
 
     def update_output_display(self, index=None):
         did = self.output_combo.currentData()
@@ -4453,6 +4646,7 @@ class UDSDiagnostics(QWidget):
             self.toggle_automatic_tester_present()
 
     def _update_live_data_value(self, did, value):
+        self._mark_session_activity()
         if did == 0xF40C:
             self.ecu_rpm_value_label.setText(
                 f"Engine RPM: {value}"
@@ -5296,6 +5490,7 @@ class UDSDiagnostics(QWidget):
         self.stop_live_data()
 
         self.tester_present_timer.stop()
+        self.s3_session_timer.stop()
         self.monitor_timer.stop()
         self.roe_monitor_timer.stop()
 

@@ -1,0 +1,324 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -415,6 +415,10 @@
+             routine_id: None
+             for routine_id in self.ROUTINES
+         }
++        self.routine_status_records = {
++            routine_id: b""
++            for routine_id in self.ROUTINES
++        }
+ 
+         self.output_states = {
+             did: None
+@@ -774,6 +778,30 @@
+             self.routine_combo, 0, 1, 1, 2
+         )
+ 
++        routine_layout.addWidget(
++            QLabel("Routine ID (HEX):"), 4, 0
++        )
++        self.routine_id_input = QLineEdit()
++        self.routine_id_input.setMaxLength(4)
++        self.routine_id_input.setPlaceholderText("0000 - FFFF")
++        initial_routine_id = self.routine_combo.currentData()
++        if initial_routine_id is not None:
++            self.routine_id_input.setText(f"{initial_routine_id:04X}")
++        routine_layout.addWidget(
++            self.routine_id_input, 4, 1, 1, 2
++        )
++
++        routine_layout.addWidget(
++            QLabel("Routine Parameters (HEX):"), 5, 0
++        )
++        self.routine_parameters_input = QLineEdit()
++        self.routine_parameters_input.setPlaceholderText(
++            "Optional, e.g. 01 02 FF"
++        )
++        routine_layout.addWidget(
++            self.routine_parameters_input, 5, 1, 1, 2
++        )
++
+         self.start_routine_button = QPushButton("Start Routine")
+         self.stop_routine_button = QPushButton("Stop Routine")
+         self.request_routine_results_button = QPushButton(
+@@ -820,6 +848,9 @@
+         )
+ 
+         self.routine_combo.currentIndexChanged.connect(
++            self._on_routine_selected
++        )
++        self.routine_id_input.textChanged.connect(
+             self.update_routine_display
+         )
+         routine_card_layout.addLayout(routine_layout)
+@@ -2006,6 +2037,8 @@
+             self.communication_type_combo,
+             self.communication_control_button,
+             self.routine_combo,
++            self.routine_id_input,
++            self.routine_parameters_input,
+             self.start_routine_button,
+             self.stop_routine_button,
+             self.request_routine_results_button,
+@@ -2921,10 +2954,23 @@
+     # ROUTINE CONTROL
+     # --------------------------------------------------
+ 
++    def _on_routine_selected(self, index=None):
++        routine_id = self.routine_combo.currentData()
++        if routine_id is not None:
++            self.routine_id_input.setText(f"{routine_id:04X}")
++        self.update_routine_display()
++
+     def update_routine_display(self, index=None):
+-        routine_id = self.routine_combo.currentData()
+-
+-        if routine_id is None:
++        try:
++            routine_id = int(self.routine_id_input.text().strip(), 16)
++        except (ValueError, AttributeError):
++            self._set_status_label(self.routine_status_label, "Unknown")
++            self._set_status_label(self.routine_result_label, "--")
++            return
++
++        if not 0 <= routine_id <= 0xFFFF:
++            self._set_status_label(self.routine_status_label, "Unknown")
++            self._set_status_label(self.routine_result_label, "--")
+             return
+ 
+         state = self.routine_states.get(routine_id, "Unknown")
+@@ -2945,128 +2991,162 @@
+             self.routine_status_label
+         )
+ 
+-        result = self.routine_results.get(routine_id)
+-
+-        if result is None:
+-            self._set_status_label(self.routine_result_label, "--")
+-        else:
+-            self._set_status_label(self.routine_result_label, 
+-                f"0x{result:02X}"
+-            )
++        record = self.routine_status_records.get(routine_id, b"")
++        self._set_status_label(
++            self.routine_result_label,
++            record.hex(" ").upper() if record else "--"
++        )
+ 
+     def reset_routine_status(self):
+         for routine_id in self.ROUTINES:
+             self.routine_states[routine_id] = "Not started"
+             self.routine_results[routine_id] = None
++            self.routine_status_records[routine_id] = b""
+ 
+         self.update_routine_display()
+ 
+     def routine_control(self, control_type):
+-        routine_id = self.routine_combo.currentData()
+-
+-        if routine_id is None:
+-            return
+-
+-        routine_name = self.ROUTINES[routine_id]
+-
+         control_names = {
+             0x01: "Start Routine",
+             0x02: "Stop Routine",
+             0x03: "Request Routine Results",
+         }
+-
+-        description = control_names.get(
+-            control_type, "Routine Control"
+-        )
++        description = control_names.get(control_type)
++
++        if description is None:
++            QMessageBox.warning(
++                self, "Routine Control", "Invalid control type."
++            )
++            return
+ 
+         try:
++            routine_id_text = self.routine_id_input.text().strip()
++            if not routine_id_text:
++                raise ValueError("Introdu Routine ID în HEX.")
++
++            if len(routine_id_text) > 4:
++                raise ValueError("Routine ID poate avea maximum 4 cifre HEX.")
++
++            routine_id = int(routine_id_text, 16)
++            if not 0 <= routine_id <= 0xFFFF:
++                raise ValueError("Routine ID trebuie să fie între 0000 și FFFF.")
++
++            parameters_text = self.routine_parameters_input.text().strip()
++            compact_parameters = "".join(parameters_text.split())
++
++            if len(compact_parameters) % 2:
++                raise ValueError(
++                    "Parametrii HEX trebuie să conțină perechi complete."
++                )
++
++            try:
++                parameters = bytes.fromhex(compact_parameters)
++            except ValueError as error:
++                raise ValueError(
++                    "Parametrii conțin caractere HEX invalide."
++                ) from error
++
+             request = UdsServices.routine_control(
+                 control_type,
+-                routine_id
+-            )
++                routine_id,
++                data=parameters
++            )
++
+         except (TypeError, ValueError) as error:
+-            QMessageBox.warning(
+-                self,
+-                "Routine Control",
+-                str(error)
+-            )
+-            return
++            QMessageBox.warning(self, "Routine Control", str(error))
++            return
++
++        routine_name = self.ROUTINES.get(
++            routine_id, f"Custom Routine 0x{routine_id:04X}"
++        )
+ 
+         response = self.execute_request(
+-            request,
+-            f"{description} - {routine_name}"
++            request, f"{description} - {routine_name}"
+         )
+ 
+         if response is None:
+             return
+ 
+-        if not response["positive"]:
++        if not response.get("positive"):
+             self.log(
+                 f"{description} rejected for {routine_name}: "
+-                f"{response['description']}"
++                f"{response.get('description', 'Negative response')}"
+             )
+             QMessageBox.warning(
+                 self,
+                 "Routine Control Rejected",
+-                response["description"]
+-            )
+-            return
+-
+-        payload = response["payload"]
+-
++                response.get("description", "ECU rejected the request.")
++            )
++            return
++
++        if response.get("service_id") != 0x31:
++            self.log("ERROR: Unexpected Routine Control response service.")
++            QMessageBox.warning(
++                self, "Routine Control",
++                "Unexpected positive response service ID."
++            )
++            return
++
++        payload = response.get("payload", b"")
+         expected_prefix = bytes([
+             control_type,
+             (routine_id >> 8) & 0xFF,
+             routine_id & 0xFF,
+         ])
+ 
+-        if len(payload) < 4 or payload[:3] != expected_prefix:
+-            self.log(
+-                "ERROR: ECU returned an unexpected "
+-                "Routine Control response."
+-            )
++        if len(payload) < 3 or payload[:3] != expected_prefix:
++            self.log("ERROR: Unexpected Routine Control response payload.")
+             QMessageBox.warning(
+                 self,
+                 "Routine Control",
+-                "The ECU returned an unexpected response."
+-            )
+-            return
+-
+-        result = payload[3]
+-
+-        result_names = {
+-            0x00: "Not started",
+-            0x01: "Running",
+-            0x02: "Stopped",
+-        }
+-
+-        state = result_names.get(
+-            result,
+-            f"Unknown result (0x{result:02X})"
+-        )
+-
+-        self.routine_states[routine_id] = state
+-        self.routine_results[routine_id] = result
++                "ECU response does not match the requested operation "
++                "and Routine ID."
++            )
++            return
++
++        # Restul payload-ului este Routine Status Record.
++        # Interpretarea suplimentară poate depinde de OEM.
++        status_record = bytes(payload[3:])
++
++        self.routine_states.setdefault(routine_id, "Unknown")
++        self.routine_results.setdefault(routine_id, None)
++        self.routine_status_records[routine_id] = status_record
++
++        if routine_id in self.ROUTINES and status_record:
++            result = status_record[0]
++            result_names = {
++                0x00: "Not started",
++                0x01: "Running",
++                0x02: "Stopped",
++            }
++            state = result_names.get(
++                result, f"Unknown result (0x{result:02X})"
++            )
++            self.routine_states[routine_id] = state
++            self.routine_results[routine_id] = result
++        else:
++            state = "Accepted"
++            self.routine_states[routine_id] = state
++            self.routine_results[routine_id] = (
++                status_record[0] if status_record else None
++            )
+ 
+         self.update_routine_display()
+ 
++        record_hex = status_record.hex(" ").upper() or "(empty)"
+         self.log(
+             f"{description} accepted for {routine_name}. "
+-            f"Result: 0x{result:02X} ({state})."
++            f"Routine Status Record: {record_hex}"
+         )
+ 
+         QMessageBox.information(
+             self,
+             "Routine Control",
+-            f"{routine_name}\n\n"
+-            f"Operation: {description}\n"
+-            f"Status: {state}\n"
+-            f"Result: 0x{result:02X}"
+-        )
+-
+-    # --------------------------------------------------
+-    # INPUT OUTPUT CONTROL - SERVICE 0x2F
+-    # --------------------------------------------------
++            f"{routine_name}\\n\\n"
++            f"Operation: {description}\\n"
++            f"Status: {state}\\n"
++            f"Routine Status Record: {record_hex}"
++        )
+ 
+     def update_output_display(self, index=None):
+         did = self.output_combo.currentData()

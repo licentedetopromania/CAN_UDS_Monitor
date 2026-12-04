@@ -1,0 +1,222 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -340,6 +340,11 @@
+     ROE_MAX_NOTIFICATIONS_PER_TICK = 20
+     UDS_MAX_UNSOLICITED_PER_TICK = 20
+     ECU_RESPONSE_TIMEOUT_SECONDS = 5
++    S3_DEFAULT_TIMEOUT_SECONDS = 5
++    S3_MIN_TIMEOUT_SECONDS = 2
++    S3_MAX_TIMEOUT_SECONDS = 120
++    S3_MONITOR_INTERVAL_MS = 250
++    S3_WARNING_SECONDS = 1
+ 
+     ROUTINES = {
+         0x0201: "ECU Self-Test",
+@@ -399,6 +404,9 @@
+ 
+         self.active_session = None
+         self.last_ecu_response_at = None
++        self.s3_timeout_seconds = self.S3_DEFAULT_TIMEOUT_SECONDS
++        self.last_session_activity_at = None
++        self._s3_warning_shown = False
+ 
+         self.rx_enabled = True
+         self.tx_enabled = True
+@@ -435,6 +443,10 @@
+         self._tester_present_consecutive_failures = 0
+         self.TESTER_PRESENT_MAX_FAILURES = 3
+ 
++        self.s3_session_timer = QTimer(self)
++        self.s3_session_timer.setInterval(self.S3_MONITOR_INTERVAL_MS)
++        self.s3_session_timer.timeout.connect(self.update_s3_session_status)
++
+         self.monitor_timer = QTimer(self)
+         self.monitor_timer.setInterval(
+             self.MONITOR_INTERVAL_MS
+@@ -647,6 +659,30 @@
+         self.last_response_label = QLabel("--")
+         monitor_layout.addWidget(
+             self.last_response_label, 2, 1
++        )
++
++        monitor_layout.addWidget(QLabel("S3 Server Timeout:"), 3, 0)
++        self.s3_timeout_spin = QSpinBox()
++        self.s3_timeout_spin.setRange(
++            self.S3_MIN_TIMEOUT_SECONDS,
++            self.S3_MAX_TIMEOUT_SECONDS
++        )
++        self.s3_timeout_spin.setValue(self.S3_DEFAULT_TIMEOUT_SECONDS)
++        self.s3_timeout_spin.setSuffix(" s")
++        self.s3_timeout_spin.setToolTip(
++            "Local S3 timeout estimate. Configure according to ECU documentation."
++        )
++        self.s3_timeout_spin.valueChanged.connect(
++            self._on_s3_timeout_changed
++        )
++        monitor_layout.addWidget(self.s3_timeout_spin, 3, 1)
++
++        monitor_layout.addWidget(
++            QLabel("Session Time Remaining:"), 4, 0
++        )
++        self.session_remaining_label = QLabel("--")
++        monitor_layout.addWidget(
++            self.session_remaining_label, 4, 1
+         )
+ 
+         monitor_card_layout.addLayout(monitor_layout)
+@@ -1995,6 +2031,10 @@
+ 
+             self.active_session = None
+             self.last_ecu_response_at = None
++            self.last_session_activity_at = None
++            self._s3_warning_shown = False
++            self.s3_session_timer.stop()
++            self.session_remaining_label.setText("--")
+ 
+             self._set_status_label(self.active_session_label, "Unknown")
+             self._set_status_label(self.ecu_communication_label, "Disconnected")
+@@ -2016,6 +2056,10 @@
+ 
+             self.active_session = None
+             self.last_ecu_response_at = None
++            self.last_session_activity_at = None
++            self._s3_warning_shown = False
++            self.s3_session_timer.stop()
++            self.session_remaining_label.setText("--")
+ 
+             self._set_status_label(self.active_session_label, "Unknown")
+             self._set_status_label(self.ecu_communication_label, 
+@@ -2033,6 +2077,7 @@
+         controls = [
+             self.session_combo,
+             self.session_button,
++            self.s3_timeout_spin,
+             self.communication_control_combo,
+             self.communication_type_combo,
+             self.communication_control_button,
+@@ -2206,6 +2251,67 @@
+                 "Idle - no recent response"
+             )
+ 
++    def _on_s3_timeout_changed(self, value):
++        self.s3_timeout_seconds = int(value)
++        self.log(
++            f"S3 timeout configured locally: {self.s3_timeout_seconds} seconds."
++        )
++        self.update_s3_session_status()
++
++    def _mark_session_activity(self, timestamp=None):
++        if self.active_session in (None, 0x01):
++            return
++
++        self.last_session_activity_at = (
++            time.monotonic() if timestamp is None else timestamp
++        )
++        self._s3_warning_shown = False
++
++    def update_s3_session_status(self):
++        if (
++            not self.can_manager.connected
++            or self.active_session in (None, 0x01)
++            or self.last_session_activity_at is None
++        ):
++            self.session_remaining_label.setText("--")
++            if self.active_session in (None, 0x01):
++                self.s3_session_timer.stop()
++            return
++
++        elapsed = time.monotonic() - self.last_session_activity_at
++        remaining = self.s3_timeout_seconds - elapsed
++
++        if remaining <= 0:
++            expired_session = self.active_session
++            self.s3_session_timer.stop()
++            self.active_session = 0x01
++            self.last_session_activity_at = None
++            self._s3_warning_shown = False
++            self.session_combo.setCurrentIndex(0)
++            self._set_status_label(
++                self.active_session_label,
++                "Default Session (assumed after S3 timeout)"
++            )
++            self.session_remaining_label.setText("Expired")
++            self.log(
++                f"S3 timeout elapsed for session 0x{expired_session:02X}. "
++                "Local state reset to Default; ECU state is not verified."
++            )
++            return
++
++        self.session_remaining_label.setText(f"{remaining:.1f} s")
++
++        if (
++            remaining <= self.S3_WARNING_SECONDS
++            and not self._s3_warning_shown
++        ):
++            self._s3_warning_shown = True
++            self.log(
++                f"WARNING: UDS session 0x{self.active_session:02X} "
++                f"may expire in {remaining:.1f} seconds. "
++                "Send a diagnostic request or Tester Present."
++            )
++
+     def update_active_session(self, session):
+         sessions = {
+             0x01: "Default Session (0x01)",
+@@ -2214,18 +2320,24 @@
+         }
+ 
+         self.active_session = session
+-        self._set_status_label(self.active_session_label, 
++        self.last_session_activity_at = None
++        self._s3_warning_shown = False
++
++        if session == 0x01:
++            self.s3_session_timer.stop()
++            self.session_remaining_label.setText("--")
++        else:
++            self.last_session_activity_at = time.monotonic()
++            self.s3_session_timer.start()
++            self.update_s3_session_status()
++
++        self._set_status_label(
++            self.active_session_label,
+             sessions.get(session, f"Unknown (0x{session:02X})")
+         )
+-
+         self.log(
+-            f"Active diagnostic session: "
+-            f"{self.active_session_label.text()}"
+-        )
+-
+-    # --------------------------------------------------
+-    # UDS COMMUNICATION
+-    # --------------------------------------------------
++            f"Active diagnostic session: {self.active_session_label.text()}"
++        )
+ 
+     def get_uds(self):
+         if not self.can_manager.connected:
+@@ -2283,6 +2395,7 @@
+                 )
+ 
+             started_at = time.monotonic()
++            self._mark_session_activity(started_at)
+             response = uds.send_request(request_bytes)
+             response_time_ms = (time.monotonic() - started_at) * 1000
+ 
+@@ -4533,6 +4646,7 @@
+             self.toggle_automatic_tester_present()
+ 
+     def _update_live_data_value(self, did, value):
++        self._mark_session_activity()
+         if did == 0xF40C:
+             self.ecu_rpm_value_label.setText(
+                 f"Engine RPM: {value}"
+@@ -5376,6 +5490,7 @@
+         self.stop_live_data()
+ 
+         self.tester_present_timer.stop()
++        self.s3_session_timer.stop()
+         self.monitor_timer.stop()
+         self.roe_monitor_timer.stop()
+ 
