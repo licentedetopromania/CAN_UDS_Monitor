@@ -55,6 +55,7 @@ class _LiveDataWorker(QThread):
             tx_id=0x7E0,
             rx_id=0x7E8,
             p2_timeout=self.p2_timeout,
+            max_response_time=15.0,
         )
 
         while not self.isInterruptionRequested():
@@ -4412,9 +4413,32 @@ class UDSDiagnostics(QWidget):
     # --------------------------------------------------
 
     def closeEvent(self, event):
-        """Oprește timer-ele când fereastra este închisă."""
+        """Oprește worker-ul Live Data înainte de închiderea ferestrei."""
 
+        # LIVE_DATA_SAFE_ASYNC_CLOSE
+        worker = self._live_data_worker
+
+        if worker is not None and worker.isRunning():
+            event.ignore()
+
+            if not getattr(self, "_close_pending", False):
+                self._close_pending = True
+                worker.finished.connect(self.close)
+
+            self._set_live_data_status(
+                "Live Data: Waiting for worker to stop", "waiting"
+            )
+            worker.requestInterruption()
+
+            # Verifică dacă worker-ul s-a terminat între timp.
+            if not worker.isRunning():
+                self.close()
+
+            return
+
+        self._close_pending = False
         self.stop_live_data()
+
         self.tester_present_timer.stop()
         self.monitor_timer.stop()
         self.roe_monitor_timer.stop()

@@ -2009,6 +2009,25 @@ class MainWindow(QMainWindow):
         self._disconnecting = True
 
         try:
+            # SAFE_LIVE_DATA_BEFORE_CAN_DISCONNECT
+            # Oprește Live Data înainte de închiderea magistralei CAN.
+            self.uds_diagnostics.stop_live_data()
+
+            worker = self.uds_diagnostics._live_data_worker
+            if worker is not None and worker.isRunning():
+                QMessageBox.warning(
+                    self,
+                    "CAN Disconnection",
+                    "Live Data worker is still running. "
+                    "CAN disconnection was cancelled. "
+                    "Please wait and try again."
+                )
+                return
+
+            # Dezactivează controalele și oprește Tester Present
+            # înainte de deconectarea fizică.
+            self.uds_diagnostics.set_controls_enabled(False)
+
             if self.ecu_adapter is not None:
                 try:
                     self.ecu_adapter.stop()

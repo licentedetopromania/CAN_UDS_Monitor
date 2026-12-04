@@ -8,7 +8,7 @@ from uds.uds_responses import UdsResponses
 class UDSManager:
     """Coordonează comunicarea UDS prin transport ISO-TP."""
 
-    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None):
+    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None, max_response_time=None):
         self.can_manager = can_manager
         self._transaction_lock = Lock()
 
@@ -17,6 +17,7 @@ class UDSManager:
             tx_id=tx_id,
             rx_id=rx_id,
             p2_timeout=p2_timeout,
+            max_response_time=max_response_time,
         )
 
         self.services = UdsServices

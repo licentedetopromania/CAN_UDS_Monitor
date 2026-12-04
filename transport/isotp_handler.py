@@ -20,6 +20,7 @@ class ISOTPHandler:
         n_bs_timeout=None,
         n_cr_timeout=None,
         p2_timeout=None,
+        max_response_time=None,
     ):
         if timeout <= 0:
             raise ValueError("Timeout-ul trebuie să fie pozitiv.")
@@ -80,6 +81,18 @@ class ISOTPHandler:
             raise ValueError("P2 timeout trebuie să fie un număr finit pozitiv.")
 
         self.p2_star_timeout = p2_star_timeout
+
+        if max_response_time is not None and (
+            isinstance(max_response_time, bool)
+            or not isinstance(max_response_time, (int, float))
+            or not math.isfinite(max_response_time)
+            or max_response_time <= 0
+        ):
+            raise ValueError(
+                "Limita totală de răspuns trebuie să fie pozitivă."
+            )
+
+        self.max_response_time = max_response_time
 
         self.block_size = block_size
         self.st_min = st_min
@@ -485,10 +498,29 @@ class ISOTPHandler:
     def _receive_response(self, expected_service_id, expected_subfunction=None):
         receiver = getattr(self.can_manager, "receiver", None)
 
-        deadline = time.monotonic() + self.p2_timeout
+        start_time = time.monotonic()
+        overall_deadline = (
+            start_time + self.max_response_time
+            if self.max_response_time is not None
+            else None
+        )
+        deadline = start_time + self.p2_timeout
 
-        while time.monotonic() < deadline:
-            remaining_time = deadline - time.monotonic()
+        while True:
+            now = time.monotonic()
+
+            if now >= deadline:
+                break
+
+            if overall_deadline is not None and now >= overall_deadline:
+                break
+
+            remaining_time = deadline - now
+            if overall_deadline is not None:
+                remaining_time = min(
+                    remaining_time,
+                    overall_deadline - now,
+                )
 
             message = self._receive_can_message(
                 timeout=min(0.05, remaining_time),
@@ -533,7 +565,9 @@ class ISOTPHandler:
 
             # First Frame
             elif frame_type == 0x1:
-                response = self._receive_multi_frame(data)
+                response = self._receive_multi_frame(
+                    data, overall_deadline=overall_deadline
+                )
 
             else:
                 continue
@@ -579,7 +613,7 @@ class ISOTPHandler:
             "Timeout la recepția răspunsului ISO-TP așteptat."
         )
 
-    def _receive_multi_frame(self, first_frame):
+    def _receive_multi_frame(self, first_frame, overall_deadline=None):
         first_frame = bytes(first_frame)
         self._validate_frame_length(first_frame)
 
@@ -612,6 +646,9 @@ class ISOTPHandler:
 
         while len(response) < total_length:
             deadline = time.monotonic() + self.n_cr_timeout
+            if overall_deadline is not None:
+                deadline = min(deadline, overall_deadline)
+
             message = None
 
             while time.monotonic() < deadline:

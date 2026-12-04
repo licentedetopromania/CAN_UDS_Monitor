@@ -1,0 +1,86 @@
+--- a/can_module/can_manager.py
++++ b/can_module/can_manager.py
+@@ -285,18 +285,65 @@
+             if self._uds_transaction_lock.locked():
+                 self._uds_transaction_lock.release()
+ 
+-    def disconnect(self):
+-        """Safely close the CAN bus and reset connection state."""
+-
+-        self.end_uds_transaction()
+-        self.receiver = None
+-
+-        bus = self.bus
++    def disconnect(self, timeout=6.0):
++        """Close CAN safely after the active UDS transaction finishes."""
++
++        if timeout is not None:
++            if (
++                isinstance(timeout, bool)
++                or not isinstance(timeout, (int, float))
++                or timeout < 0
++            ):
++                raise ValueError(
++                    "Disconnect timeout must be a non-negative number."
++                )
++
++            acquired = self._uds_transaction_lock.acquire(
++                timeout=float(timeout)
++            )
++        else:
++            self._uds_transaction_lock.acquire()
++            acquired = True
++
++        if not acquired:
++            raise RuntimeError(
++                "Cannot disconnect while a UDS transaction is active. "
++                "Wait for the request to finish and try again."
++            )
+ 
+         try:
++            self._uds_transaction_active = False
++            receiver = self.receiver
++
++            if receiver is not None:
++                setter = getattr(
++                    receiver,
++                    "set_uds_transaction_active",
++                    None,
++                )
++                if callable(setter):
++                    setter(False)
++
++                stop = getattr(receiver, "stop", None)
++                if callable(stop):
++                    stop_timeout = (
++                        3000 if timeout is None
++                        else max(0, int(float(timeout) * 1000))
++                    )
++                    stopped = stop(timeout=stop_timeout)
++
++                    if stopped is False:
++                        raise RuntimeError(
++                            "CAN receiver did not stop. "
++                            "The CAN bus remains connected."
++                        )
++
++            bus = self.bus
++
+             if bus is not None:
+                 bus.shutdown()
+-        finally:
++
++            self.receiver = None
+             self.bus = None
+             self.connected = False
+             self.interface = None
+@@ -304,6 +351,9 @@
+             self.bitrate = None
+             self.can_fd_enabled = False
+             self._connection_config = None
++
++        finally:
++            self._uds_transaction_lock.release()
+ 
+     def send_message(
+         self,

@@ -1,0 +1,122 @@
+--- a/transport/isotp_handler.py
++++ b/transport/isotp_handler.py
+@@ -20,6 +20,7 @@
+         n_bs_timeout=None,
+         n_cr_timeout=None,
+         p2_timeout=None,
++        max_response_time=None,
+     ):
+         if timeout <= 0:
+             raise ValueError("Timeout-ul trebuie să fie pozitiv.")
+@@ -81,6 +82,18 @@
+ 
+         self.p2_star_timeout = p2_star_timeout
+ 
++        if max_response_time is not None and (
++            isinstance(max_response_time, bool)
++            or not isinstance(max_response_time, (int, float))
++            or not math.isfinite(max_response_time)
++            or max_response_time <= 0
++        ):
++            raise ValueError(
++                "Limita totală de răspuns trebuie să fie pozitivă."
++            )
++
++        self.max_response_time = max_response_time
++
+         self.block_size = block_size
+         self.st_min = st_min
+         self.max_wait_frames = max_wait_frames
+@@ -485,10 +498,29 @@
+     def _receive_response(self, expected_service_id, expected_subfunction=None):
+         receiver = getattr(self.can_manager, "receiver", None)
+ 
+-        deadline = time.monotonic() + self.p2_timeout
+-
+-        while time.monotonic() < deadline:
+-            remaining_time = deadline - time.monotonic()
++        start_time = time.monotonic()
++        overall_deadline = (
++            start_time + self.max_response_time
++            if self.max_response_time is not None
++            else None
++        )
++        deadline = start_time + self.p2_timeout
++
++        while True:
++            now = time.monotonic()
++
++            if now >= deadline:
++                break
++
++            if overall_deadline is not None and now >= overall_deadline:
++                break
++
++            remaining_time = deadline - now
++            if overall_deadline is not None:
++                remaining_time = min(
++                    remaining_time,
++                    overall_deadline - now,
++                )
+ 
+             message = self._receive_can_message(
+                 timeout=min(0.05, remaining_time),
+@@ -533,7 +565,9 @@
+ 
+             # First Frame
+             elif frame_type == 0x1:
+-                response = self._receive_multi_frame(data)
++                response = self._receive_multi_frame(
++                    data, overall_deadline=overall_deadline
++                )
+ 
+             else:
+                 continue
+@@ -579,7 +613,7 @@
+             "Timeout la recepția răspunsului ISO-TP așteptat."
+         )
+ 
+-    def _receive_multi_frame(self, first_frame):
++    def _receive_multi_frame(self, first_frame, overall_deadline=None):
+         first_frame = bytes(first_frame)
+         self._validate_frame_length(first_frame)
+ 
+@@ -612,6 +646,9 @@
+ 
+         while len(response) < total_length:
+             deadline = time.monotonic() + self.n_cr_timeout
++            if overall_deadline is not None:
++                deadline = min(deadline, overall_deadline)
++
+             message = None
+ 
+             while time.monotonic() < deadline:
+--- a/uds/uds_manager.py
++++ b/uds/uds_manager.py
+@@ -8,7 +8,7 @@
+ class UDSManager:
+     """Coordonează comunicarea UDS prin transport ISO-TP."""
+ 
+-    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None):
++    def __init__(self, can_manager, tx_id=0x7E0, rx_id=0x7E8, p2_timeout=None, max_response_time=None):
+         self.can_manager = can_manager
+         self._transaction_lock = Lock()
+ 
+@@ -17,6 +17,7 @@
+             tx_id=tx_id,
+             rx_id=rx_id,
+             p2_timeout=p2_timeout,
++            max_response_time=max_response_time,
+         )
+ 
+         self.services = UdsServices
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -55,6 +55,7 @@
+             tx_id=0x7E0,
+             rx_id=0x7E8,
+             p2_timeout=self.p2_timeout,
++            max_response_time=15.0,
+         )
+ 
+         while not self.isInterruptionRequested():
