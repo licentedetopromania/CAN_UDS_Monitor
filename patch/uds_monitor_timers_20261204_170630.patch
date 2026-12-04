@@ -1,0 +1,27 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1576,6 +1576,10 @@
+ 
+     def set_controls_enabled(self, enabled):
+         if not enabled:
++            # Opreste monitorizarea cand CAN este deconectat.
++            self.monitor_timer.stop()
++            self.roe_monitor_timer.stop()
++
+             self.stop_live_data()
+             self.stop_automatic_tester_present(log_event=True)
+ 
+@@ -1597,6 +1601,13 @@
+             self._set_status_label(self.roe_status_label, "Disconnected")
+ 
+         else:
++            # Reactiveaza monitorizarea dupa reconectarea CAN.
++            if not self.monitor_timer.isActive():
++                self.monitor_timer.start()
++
++            if not self.roe_monitor_timer.isActive():
++                self.roe_monitor_timer.start()
++
+             self.active_session = None
+             self.last_ecu_response_at = None
+ 
