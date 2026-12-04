@@ -333,6 +333,57 @@ class CANIntelligencePanel(QWidget):
     def _id_text(key):
         return f"0x{key[0]:08X}" + (" EXT" if key[1] else "")
 
+
+    def _periodicity_metrics(self, profile, min_samples=8):
+        """Calculează periodicitatea CAN pe baza intervalelor dintre cadre."""
+        import math
+        from statistics import median
+
+        if isinstance(profile, dict):
+            raw_intervals = profile.get("intervals", ())
+        else:
+            raw_intervals = getattr(profile, "intervals", ())
+
+        intervals = []
+        for value in raw_intervals:
+            try:
+                value = float(value)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(value) and value > 0:
+                intervals.append(value)
+
+        count = len(intervals)
+        if count < min_samples:
+            return {
+                "classification": "INSUFFICIENT DATA",
+                "period": None,
+                "jitter": None,
+                "stability": None,
+                "samples": count,
+            }
+
+        period = median(intervals)
+        deviations = [abs(value - period) for value in intervals]
+        jitter = median(deviations)
+        tolerance = period * 0.10
+        stable_count = sum(
+            1 for value in intervals
+            if abs(value - period) <= tolerance
+        )
+        stability = 100.0 * stable_count / count
+
+        classification = (
+            "PERIODIC" if stability >= 90.0 else "UNSTABLE"
+        )
+
+        return {
+            "classification": classification,
+            "period": period,
+            "jitter": jitter,
+            "stability": stability,
+            "samples": count,
+        }
     def observe_message(self, message, database=None, live=True):
         self.total_frames += 1
         if live:

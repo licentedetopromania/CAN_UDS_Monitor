@@ -3,7 +3,8 @@ import time
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QSize, Signal
+from can_module.section_icons import render_section_svg, SvgIconLabel
+from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -152,7 +153,7 @@ class UDSDiagnostics(QWidget):
         pixmap.fill(Qt.GlobalColor.transparent)
 
         painter = QPainter(pixmap)
-        renderer.render(painter)
+        renderer.render(painter, QRectF(pixmap.rect()))
         painter.end()
 
         return QIcon(pixmap)
@@ -165,14 +166,13 @@ class UDSDiagnostics(QWidget):
 
         header_layout = QHBoxLayout(header)
         header_layout.setContentsMargins(12, 7, 12, 7)
-        header_layout.setSpacing(10)
+        header_layout.setSpacing(1.5)
 
-        icon_label = QLabel()
-        icon_label.setFixedSize(24, 24)
-        icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        icon_label = SvgIconLabel(
 
-        icon = self.load_svg_icon(icon_name, QSize(20, 20))
-        icon_label.setPixmap(icon.pixmap(QSize(20, 20)))
+            self.icon_dir / f"{icon_name}.svg", (24, 24)
+
+        )
 
         title_label = QLabel(text)
         title_label.setObjectName("sectionTitle")

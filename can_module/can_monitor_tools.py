@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 from datetime import datetime
 
+from can_module.section_icons import render_section_svg, SvgIconLabel
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
@@ -274,11 +275,9 @@ class CANMonitorToolsPanel(QWidget):
         )
         header = QHBoxLayout()
         header.setContentsMargins(2, 2, 2, 8)
-        header.setSpacing(10)
+        header.setSpacing(1.5)
 
-        icon_label = QLabel()
-        icon_label.setFixedSize(24, 24)
-        icon_label.setPixmap(QIcon(str(icon_path)).pixmap(22, 22))
+        icon_label = SvgIconLabel(icon_path, (24, 24))
         header.addWidget(icon_label)
 
         title_label = QLabel(title)

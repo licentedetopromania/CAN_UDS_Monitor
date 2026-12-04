@@ -6,7 +6,8 @@ import csv
 from collections import deque
 from statistics import median, pstdev
 import time
-from PySide6.QtCore import Qt, QSize, Signal, QTimer
+from can_module.section_icons import render_section_svg, SvgIconLabel
+from PySide6.QtCore import Qt, QSize, Signal, QTimer, QRectF
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QPalette, QColor
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -266,7 +267,7 @@ class CANMonitor(QWidget):
         pixmap.fill(Qt.GlobalColor.transparent)
 
         painter = QPainter(pixmap)
-        renderer.render(painter)
+        renderer.render(painter, QRectF(pixmap.rect()))
         painter.end()
 
         return QIcon(pixmap)
@@ -276,13 +277,17 @@ class CANMonitor(QWidget):
         header.setObjectName("canSectionHeader")
         header_layout = QHBoxLayout(header)
         header_layout.setContentsMargins(2, 2, 2, 8)
-        header_layout.setSpacing(10)
+        header_layout.setSpacing(1.5)
 
-        icon_label = QLabel()
-        icon_label.setFixedSize(24, 24)
-        icon_label.setPixmap(
-            self.load_svg_icon(icon_name).pixmap(22, 22)
+        icon_path = (
+
+            Path(__file__).resolve().parent.parent
+
+            / "assets" / "icons" / f"{icon_name}.svg"
+
         )
+
+        icon_label = SvgIconLabel(icon_path, (24, 24))
         header_layout.addWidget(icon_label)
 
         title_label = QLabel(title)

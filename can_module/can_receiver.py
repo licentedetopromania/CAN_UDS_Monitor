@@ -88,6 +88,13 @@ class CANReceiver(QThread):
                 # CAN Monitor primește toate cadrele brute.
                 self.message_received.emit(message)
 
+            except (can.CanError, OSError) as error:
+                self._running.clear()
+                self.error_occurred.emit(
+                    f"CAN receiver stopped after bus error: {error}"
+                )
+                break
+
             except Exception as error:
                 self.error_occurred.emit(str(error))
                 time.sleep(0.05)

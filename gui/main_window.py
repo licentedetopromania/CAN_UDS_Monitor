@@ -1,3 +1,4 @@
+import os
 
 from pathlib import Path
 import platform
@@ -5,8 +6,9 @@ import json
 import time
 import can
 
-from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF, QPropertyAnimation
-from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont
+from can_module.section_icons import render_section_svg, SvgIconLabel
+from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF, QPropertyAnimation, QRectF, QUrl
+from PySide6.QtGui import QImage, QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont, QDesktopServices
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis, QScatterSeries
 from PySide6.QtWidgets import (
@@ -287,20 +289,7 @@ class MainWindow(QMainWindow):
             print(f"SVG lipsă: {icon_path}")
             return QIcon()
 
-        renderer = QSvgRenderer(str(icon_path))
-
-        if not renderer.isValid():
-            print(f"SVG invalid: {icon_path}")
-            return QIcon()
-
-        pixmap = QPixmap(64, 64)
-        pixmap.fill(Qt.GlobalColor.transparent)
-
-        painter = QPainter(pixmap)
-        renderer.render(painter)
-        painter.end()
-
-        return QIcon(pixmap)
+        return QIcon(str(icon_path))
 
     def setup_ui(self):
         central = QWidget()
@@ -533,7 +522,7 @@ class MainWindow(QMainWindow):
         self.tabs = QTabWidget()
         self.tabs.setUsesScrollButtons(False)
         self.tabs.setElideMode(Qt.TextElideMode.ElideNone)
-        self.tabs.setIconSize(QSize(16, 16))
+        self.tabs.setIconSize(QSize(18, 18))
 
 
         self.can_monitor = CANMonitor(
@@ -634,6 +623,71 @@ class MainWindow(QMainWindow):
         footer.setObjectName("footer")
 
         main_layout.addWidget(footer)
+
+        # LicentedeTOP.com clickable logo
+        logo_pixmap = QPixmap(
+            str(os.path.join(
+                os.path.dirname(os.path.dirname(__file__)),
+                "assets",
+                "licentedetop_logo.png"
+            ))
+        )
+        if not logo_pixmap.isNull():
+            logo_pixmap = logo_pixmap.scaled(
+                150,
+                42,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation
+            )
+
+            # Originalul rămâne pentru Light Mode.
+            self.logo_light_pixmap = QPixmap(logo_pixmap)
+
+            # În Dark Mode transformăm negrul și griurile în alb.
+            logo_image = logo_pixmap.toImage().convertToFormat(
+                QImage.Format.Format_ARGB32
+            )
+            for y in range(logo_image.height()):
+                for x in range(logo_image.width()):
+                    pixel = logo_image.pixelColor(x, y)
+                    r, g, b = pixel.red(), pixel.green(), pixel.blue()
+
+                    if (
+                        max(r, g, b) < 180
+                        and max(r, g, b) - min(r, g, b) < 40
+                    ):
+                        logo_image.setPixelColor(
+                            x, y,
+                            QColor(255, 255, 255, pixel.alpha())
+                        )
+
+            self.logo_dark_pixmap = QPixmap.fromImage(logo_image)
+
+            logo_button = QPushButton()
+            self.logo_button = logo_button
+            logo_button.setObjectName("licentedetopLogo")
+            logo_button.setIcon(QIcon(self.logo_light_pixmap))
+            logo_button.setIconSize(self.logo_light_pixmap.size())
+            logo_button.setFixedSize(
+                self.logo_light_pixmap.width() + 16,
+                self.logo_light_pixmap.height() + 12
+            )
+            logo_button.setFlat(True)
+            logo_button.setCursor(Qt.CursorShape.PointingHandCursor)
+            logo_button.setStyleSheet(
+                "QPushButton { border: none; background: transparent; "
+                "padding: 6px 8px; margin: 0px; }"
+            )
+            logo_button.setToolTip("Visit licentedetop.com")
+            logo_button.clicked.connect(
+                lambda: QDesktopServices.openUrl(
+                    QUrl("https://licentedetop.com")
+                )
+            )
+            main_layout.addWidget(
+                logo_button,
+                alignment=Qt.AlignmentFlag.AlignCenter
+            )
 
         self.connect_button.clicked.connect(
             self.connect_can
@@ -1928,6 +1982,10 @@ class MainWindow(QMainWindow):
 
         self.connection_timer.stop()
 
+        # Oprește orice transmisie automată înainte de deconectare.
+        if hasattr(self, 'can_transmit'):
+            self.can_transmit.stop_automatic_tx()
+
         QMessageBox.warning(
             self,
             "Connection Failure",
@@ -2719,11 +2777,17 @@ class MainWindow(QMainWindow):
         self.frames_displayed_label = QLabel("Displayed: 0")
         self.dashboard_paused_frames_label = QLabel("Paused: 0")
 
+        self.frames_displayed_label.setStyleSheet(
+            detail_style + " color: #3B82F6;"
+        )
+        self.dashboard_paused_frames_label.setStyleSheet(
+            detail_style + " color: #A855F7;"
+        )
+
         for detail in (
             self.frames_displayed_label,
             self.dashboard_paused_frames_label,
         ):
-            detail.setStyleSheet(detail_style)
             frames_details.addWidget(detail)
 
         frames_row_layout.addLayout(frames_details)
@@ -3173,6 +3237,16 @@ class MainWindow(QMainWindow):
         activity_layout.setSpacing(12)
 
         activity_heading = QHBoxLayout()
+        activity_heading.setContentsMargins(0, 0, 0, 0)
+        activity_heading.setSpacing(1.5)
+
+        activity_icon = SvgIconLabel(
+
+            self.icon_dir / "live_traffic.svg", (24, 24)
+
+        )
+
+        activity_heading.addWidget(activity_icon)
 
         activity_title = QLabel("CAN Bus Activity")
         activity_title.setObjectName("dashboardSectionTitle")
@@ -3412,9 +3486,11 @@ class MainWindow(QMainWindow):
         traffic_layout.setContentsMargins(16, 14, 16, 14)
         traffic_layout.setSpacing(12)
 
-        traffic_title = QLabel("Recent CAN Traffic")
-        traffic_title.setObjectName("dashboardSectionTitle")
-        traffic_layout.addWidget(traffic_title)
+        traffic_layout.addWidget(
+            self.create_dashboard_section_heading(
+                "Recent CAN Traffic", "logs"
+            )
+        )
 
         self.traffic_table = QTableWidget(0, 5)
         self.traffic_table.setHorizontalHeaderLabels([
@@ -3673,15 +3749,13 @@ class MainWindow(QMainWindow):
 
         header_layout = QHBoxLayout(header)
         header_layout.setContentsMargins(0, 3, 0, 3)
-        header_layout.setSpacing(10)
+        header_layout.setSpacing(1.5)
 
-        icon_label = QLabel()
-        icon_label.setFixedSize(22, 22)
-        icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        icon_label = SvgIconLabel(
 
-        icon = self.get_icon(icon_name)
-        if not icon.isNull():
-            icon_label.setPixmap(icon.pixmap(QSize(20, 20)))
+            self.icon_dir / f"{icon_name}.svg", (24, 24)
+
+        )
 
         title_label = QLabel(text)
         title_label.setObjectName("dashboardSectionTitle")
@@ -4200,14 +4274,33 @@ class MainWindow(QMainWindow):
         panel_layout.setContentsMargins(16, 14, 16, 14)
         panel_layout.setSpacing(8)
 
+        heading_row = QHBoxLayout()
+        heading_row.setContentsMargins(0, 0, 0, 0)
+        heading_row.setSpacing(1.5)
+
+        icon_name = {
+            "System Status": "dashboard",
+            "Active ECU": "ecu",
+        }.get(title)
+
+        if icon_name:
+            icon_label = SvgIconLabel(
+
+                self.icon_dir / f"{icon_name}.svg", (24, 24)
+
+            )
+            heading_row.addWidget(icon_label)
+
         heading = QLabel(title)
         heading.setObjectName("panelTitle")
+        heading_row.addWidget(heading)
+        heading_row.addStretch()
 
         text = QLabel(content)
         text.setObjectName("panelContent")
         text.setWordWrap(True)
 
-        panel_layout.addWidget(heading)
+        panel_layout.addLayout(heading_row)
         panel_layout.addWidget(text)
         panel_layout.addStretch()
 
@@ -4653,6 +4746,17 @@ class MainWindow(QMainWindow):
 
         self.theme_colors = THEMES[theme_name]
         self.apply_styles()
+
+        # Sigla originală pe Light Mode, varianta albă pe Dark Mode.
+        if hasattr(self, "logo_button"):
+            logo_pixmap = (
+                self.logo_light_pixmap
+                if theme_name == "light"
+                else self.logo_dark_pixmap
+            )
+            self.logo_button.setIcon(QIcon(logo_pixmap))
+            self.logo_button.setIconSize(logo_pixmap.size())
+
         if hasattr(self, "can_transmit"):
             self.can_transmit.apply_theme(self.theme_colors)
         if hasattr(self, "can_monitor"):

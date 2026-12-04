@@ -11,6 +11,7 @@ from can_module.can_advanced_analysis import (
     SignalDashboardData, CANLogDiff, CANErrorFrameAnalyzer
 )
 
+from can_module.section_icons import render_section_svg, SvgIconLabel
 from PySide6.QtCore import Qt, QTimer, Signal, QSize, QByteArray, QPointF
 from PySide6.QtCore import QThread
 from PySide6.QtGui import QPainter, QPen, QIcon, QPixmap, QFont, QColor, QPolygonF
@@ -487,11 +488,9 @@ class CANAdvancedPanel(QWidget):
         header.setObjectName("canAdvancedSectionHeader")
         row = QHBoxLayout(header)
         row.setContentsMargins(2, 8, 2, 6)
-        row.setSpacing(10)
+        row.setSpacing(1.5)
 
-        icon_label = QLabel()
-        icon_label.setFixedSize(24, 24)
-        icon_label.setPixmap(QIcon(str(icon_path)).pixmap(22, 22))
+        icon_label = SvgIconLabel(icon_path, (24, 24))
         row.addWidget(icon_label)
 
         title_label = QLabel(title)
