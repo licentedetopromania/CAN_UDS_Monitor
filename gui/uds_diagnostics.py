@@ -5,7 +5,7 @@ from pathlib import Path
 from gui.brand_dialogs import QMessageBox
 
 from can_module.section_icons import render_section_svg, SvgIconLabel
-from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF
+from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -24,10 +24,100 @@ from PySide6.QtWidgets import (
     QFrame,
     QSizePolicy,
     QLineEdit,
+    QSpinBox,
 )
 
 from uds.uds_manager import UDSManager
 from uds.uds_services import UdsServices
+
+
+
+
+class _LiveDataWorker(QThread):
+    value_updated = Signal(int, str)
+    status_updated = Signal(str)
+
+    DIDS = (
+        (0xF40C, "Engine RPM"),
+        (0xF405, "Coolant Temperature"),
+        (0xF40D, "Vehicle Speed"),
+    )
+
+    def __init__(self, can_manager, interval_ms, p2_timeout, parent=None):
+        super().__init__(parent)
+        self.can_manager = can_manager
+        self.interval_ms = interval_ms
+        self.p2_timeout = p2_timeout
+
+    def run(self):
+        uds = UDSManager(
+            can_manager=self.can_manager,
+            tx_id=0x7E0,
+            rx_id=0x7E8,
+            p2_timeout=self.p2_timeout,
+        )
+
+        while not self.isInterruptionRequested():
+            if not self.can_manager.connected:
+                self.status_updated.emit("CAN disconnected")
+                break
+
+            for did, description in self.DIDS:
+                if self.isInterruptionRequested():
+                    break
+
+                if not self.can_manager.connected:
+                    self.status_updated.emit("CAN disconnected")
+                    return
+
+                try:
+                    response = uds.send_request(bytes([
+                        0x22, (did >> 8) & 0xFF, did & 0xFF
+                    ]))
+                except RuntimeError as error:
+                    if "tranzacție UDS activă" in str(error):
+                        self.msleep(100)
+                        continue
+
+                    self.status_updated.emit(
+                        f"{description}: {error}"
+                    )
+                    break
+                except Exception as error:
+                    self.status_updated.emit(
+                        f"{description}: {error}"
+                    )
+                    break
+
+                if not response or not response.get("positive"):
+                    continue
+
+                payload = response.get("payload", b"")
+                if len(payload) < 3:
+                    continue
+
+                response_did = int.from_bytes(payload[:2], "big")
+                if response_did != did:
+                    continue
+
+                data = payload[2:]
+
+                if did == 0xF40C and len(data) == 2:
+                    value = f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
+                elif did == 0xF405 and len(data) == 1:
+                    value = f"{data[0] - 40} °C"
+                elif did == 0xF40D and len(data) == 1:
+                    value = f"{data[0]} km/h"
+                else:
+                    continue
+
+                self.value_updated.emit(did, value)
+
+            remaining = self.interval_ms
+            while remaining > 0 and not self.isInterruptionRequested():
+                delay = min(100, remaining)
+                self.msleep(delay)
+                remaining -= delay
 
 
 class UDSDiagnostics(QWidget):
@@ -71,6 +161,9 @@ class UDSDiagnostics(QWidget):
         self.get_dtc_vin = get_dtc_vin
         self.icon_dir = Path(__file__).resolve().parent.parent / "assets" / "icons"
         self.uds = None
+        self._live_data_worker = None
+        self._live_data_active = False
+        self._live_data_tester_was_active = False
         self.security_seed = None
         self.security_unlocked = False
 
@@ -105,6 +198,8 @@ class UDSDiagnostics(QWidget):
         self.tester_present_timer.timeout.connect(
             self.send_automatic_tester_present
         )
+        self._tester_present_consecutive_failures = 0
+        self.TESTER_PRESENT_MAX_FAILURES = 3
 
         self.monitor_timer = QTimer(self)
         self.monitor_timer.setInterval(
@@ -960,6 +1055,47 @@ class UDSDiagnostics(QWidget):
         ecu_values_layout.addWidget(self.ecu_speed_value_label, 1, 0, 1, 2)
         data_card_layout.addLayout(ecu_values_layout)
 
+        # LIVE DATA CONTROLS
+        live_data_layout = QHBoxLayout()
+        live_data_layout.setSpacing(8)
+
+        self.live_data_start_button = QPushButton("Start Live Data")
+        self.live_data_stop_button = QPushButton("Stop Live Data")
+        self.live_data_stop_button.setEnabled(False)
+
+        self.live_data_interval_input = QSpinBox()
+        self.live_data_interval_input.setRange(500, 10000)
+        self.live_data_interval_input.setSingleStep(500)
+        self.live_data_interval_input.setValue(2000)
+        self.live_data_interval_input.setSuffix(" ms")
+
+        # LIVE_DATA_HEX_TYPOGRAPHY
+        # Match CAN Transmit HEX Data: Menlo, 14pt.
+        self.live_data_interval_input.setStyleSheet("""
+            QSpinBox {
+                font-family: Menlo, monospace;
+                font-size: 14pt;
+                padding-left: 7px;
+                padding-right: 24px;
+                padding-top: 6px;
+                padding-bottom: 6px;
+                min-height: 42px;
+            }
+        """)
+
+        self.live_data_status_label = QLabel("Live Data: Stopped")
+
+        self.live_data_start_button.clicked.connect(self.start_live_data)
+        self.live_data_stop_button.clicked.connect(self.stop_live_data)
+
+        live_data_layout.addWidget(self.live_data_start_button)
+        live_data_layout.addWidget(self.live_data_stop_button)
+        live_data_layout.addWidget(self.live_data_interval_input)
+        live_data_layout.addWidget(self.live_data_status_label)
+
+        data_card_layout.addLayout(live_data_layout)
+
+
         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
 
         write_did_card_layout = self.create_section_card(
@@ -1393,7 +1529,12 @@ class UDSDiagnostics(QWidget):
 
     def set_controls_enabled(self, enabled):
         if not enabled:
+            self.stop_live_data()
             self.stop_automatic_tester_present(log_event=True)
+
+            self.security_seed = None
+            self.security_unlocked = False
+            self.set_security_status(False)
 
             self.active_session = None
             self.last_ecu_response_at = None
@@ -1651,6 +1792,13 @@ class UDSDiagnostics(QWidget):
         log_traffic=True,
         show_error=True
     ):
+        if self._live_data_active:
+            self.log(
+                "UDS command skipped: stop Live Data before "
+                "sending another diagnostic request."
+            )
+            return None
+
         uds = self.get_uds()
 
         if uds is None:
@@ -3313,6 +3461,7 @@ class UDSDiagnostics(QWidget):
             )
             return
 
+        self._tester_present_consecutive_failures = 0
         self.tester_present_timer.start()
 
         try:
@@ -3342,6 +3491,7 @@ class UDSDiagnostics(QWidget):
     def stop_automatic_tester_present(self, log_event=False):
         was_active = self.tester_present_timer.isActive()
         self.tester_present_timer.stop()
+        self._tester_present_consecutive_failures = 0
 
         try:
             self.auto_tester_present_button.setText(
@@ -3389,15 +3539,28 @@ class UDSDiagnostics(QWidget):
         )
 
         if response is None:
-            self._set_status_label(self.ecu_communication_label, 
-                "No ECU response"
-            )
-            self.stop_automatic_tester_present(log_event=True)
+            self._tester_present_consecutive_failures += 1
+            failures = self._tester_present_consecutive_failures
+            maximum = self.TESTER_PRESENT_MAX_FAILURES
+
             self.log(
-                "Automatic Tester Present stopped: "
-                "no valid ECU response."
+                f"Automatic Tester Present: no response "
+                f"({failures}/{maximum} consecutive failures)."
             )
+
+            if failures >= maximum:
+                self._set_status_label(
+                    self.ecu_communication_label,
+                    "No ECU response"
+                )
+                self.stop_automatic_tester_present(log_event=True)
+                self.log(
+                    "Automatic Tester Present stopped after "
+                    f"{maximum} consecutive failures."
+                )
             return
+
+        self._tester_present_consecutive_failures = 0
 
         if not response["positive"]:
             self.log(
@@ -3614,6 +3777,131 @@ class UDSDiagnostics(QWidget):
     # --------------------------------------------------
     # READ DATA BY IDENTIFIER
     # --------------------------------------------------
+
+
+
+    # --------------------------------------------------
+    # LIVE DATA - PERIODIC DID READING
+    # --------------------------------------------------
+
+    def start_live_data(self):
+        if not self.can_manager.connected or self.can_manager.receiver is None:
+            QMessageBox.warning(
+                self, "Live Data", "Connect CAN before starting Live Data."
+            )
+            return
+
+        if self._live_data_worker is not None and self._live_data_worker.isRunning():
+            return
+
+        self._live_data_tester_was_active = (
+            self.tester_present_timer.isActive()
+        )
+        self.stop_automatic_tester_present(log_event=True)
+
+        interval = self.live_data_interval_input.value()
+
+        worker = _LiveDataWorker(
+            self.can_manager,
+            interval,
+            self.ECU_RESPONSE_TIMEOUT_SECONDS,
+            self,
+        )
+        worker.value_updated.connect(self._update_live_data_value)
+        worker.status_updated.connect(self._update_live_data_status)
+        worker.finished.connect(self._on_live_data_finished)
+
+        self._live_data_worker = worker
+        self._live_data_active = True
+
+        self.live_data_start_button.setEnabled(False)
+        self.live_data_stop_button.setEnabled(True)
+        self.live_data_interval_input.setEnabled(False)
+        self._set_live_data_status("Live Data: Active", "active")
+
+        self.log(
+            f"Live Data started; interval: {interval} ms."
+        )
+        worker.start()
+
+    def stop_live_data(self):
+        worker = self._live_data_worker
+
+        if worker is None:
+            return
+
+        if worker.isRunning():
+            worker.requestInterruption()
+            if not worker.wait(6500):
+                self.live_data_status_label.setText(
+                    "Live Data: Waiting for UDS transaction"
+                )
+                return
+
+        self._on_live_data_finished()
+
+    def _on_live_data_finished(self):
+        if not self._live_data_active:
+            return
+
+        worker = self._live_data_worker
+        self._live_data_active = False
+        self._live_data_worker = None
+
+        self.live_data_start_button.setEnabled(
+            self.can_manager.connected
+        )
+        self.live_data_stop_button.setEnabled(False)
+        self.live_data_interval_input.setEnabled(True)
+        self._set_live_data_status("Live Data: Stopped", "stopped")
+
+        self.log("Live Data stopped.")
+
+        if (
+            self._live_data_tester_was_active
+            and self.can_manager.connected
+        ):
+            self._live_data_tester_was_active = False
+            self.toggle_automatic_tester_present()
+
+    def _update_live_data_value(self, did, value):
+        if did == 0xF40C:
+            self.ecu_rpm_value_label.setText(
+                f"Engine RPM: {value}"
+            )
+        elif did == 0xF405:
+            self.ecu_temperature_value_label.setText(
+                f"Coolant Temperature: {value}"
+            )
+        elif did == 0xF40D:
+            self.ecu_speed_value_label.setText(
+                f"Vehicle Speed: {value}"
+            )
+
+    def _set_live_data_status(self, message, state="info"):
+        colors = {
+            "active": "#16A34A",
+            "stopped": "#6B7280",
+            "waiting": "#D97706",
+            "error": "#DC2626",
+            "info": "#2563EB",
+        }
+        color = colors.get(state, colors["info"])
+        self.live_data_status_label.setText(message)
+        self.live_data_status_label.setStyleSheet(
+            f"QLabel {{ color: {color}; font-weight: 700; }}"
+        )
+
+    def _update_live_data_status(self, message):
+        text = str(message).lower()
+
+        if any(word in text for word in ("disconnect", "error", "failed")):
+            state = "error"
+        else:
+            state = "waiting"
+
+        self._set_live_data_status(message, state)
+        self.log(f"Live Data: {message}")
 
     def read_did(self, did, description):
         request = bytes([
@@ -4080,9 +4368,14 @@ class UDSDiagnostics(QWidget):
     def closeEvent(self, event):
         """Oprește timer-ele când fereastra este închisă."""
 
+        self.stop_live_data()
         self.tester_present_timer.stop()
         self.monitor_timer.stop()
         self.roe_monitor_timer.stop()
+
+        self.security_seed = None
+        self.security_unlocked = False
+        self.set_security_status(False)
 
         super().closeEvent(event)
 
