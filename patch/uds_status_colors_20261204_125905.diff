@@ -1,0 +1,231 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -1359,22 +1359,22 @@
+             self.active_session = None
+             self.last_ecu_response_at = None
+ 
+-            self.active_session_label.setText("Unknown")
+-            self.ecu_communication_label.setText("Disconnected")
++            self._set_status_label(self.active_session_label, "Unknown")
++            self._set_status_label(self.ecu_communication_label, "Disconnected")
+             self.last_response_label.setText("--")
+ 
+             self.communication_status_known = False
+             self.update_communication_status()
+             self.reset_output_display()
+ 
+-            self.roe_status_label.setText("Disconnected")
++            self._set_status_label(self.roe_status_label, "Disconnected")
+ 
+         else:
+             self.active_session = None
+             self.last_ecu_response_at = None
+ 
+-            self.active_session_label.setText("Unknown")
+-            self.ecu_communication_label.setText(
++            self._set_status_label(self.active_session_label, "Unknown")
++            self._set_status_label(self.ecu_communication_label, 
+                 "Connected - waiting for ECU"
+             )
+             self.last_response_label.setText("--")
+@@ -1383,7 +1383,7 @@
+             self.update_communication_status()
+             self.reset_output_display()
+ 
+-            self.roe_status_label.setText("Inactive")
++            self._set_status_label(self.roe_status_label, "Inactive")
+ 
+         self.security_unlocked = False
+         controls = [
+@@ -1461,18 +1461,84 @@
+     # UDS SESSION MONITOR
+     # --------------------------------------------------
+ 
++    def _set_status_label(self, label, text):
++        """Actualizează textul și culoarea unei etichete de stare UDS."""
++        value = str(text)
++        color = "#9CA3AF"
++
++        if label is self.active_session_label:
++            if "Default Session" in value:
++                color = "#60A5FA"
++            elif "Programming Session" in value:
++                color = "#C084FC"
++            elif "Extended Session" in value:
++                color = "#22D3EE"
++            else:
++                color = "#9CA3AF"
++
++        elif label is self.ecu_communication_label:
++            lower = value.lower()
++            if "responding" in lower:
++                color = "#22C55E"
++            elif "disconnected" in lower or "no recent response" in lower:
++                color = "#EF4444"
++            elif "waiting" in lower or "no response yet" in lower:
++                color = "#F59E0B"
++            else:
++                color = "#9CA3AF"
++
++        elif label is self.routine_status_label:
++            lower = value.lower()
++            if lower == "running":
++                color = "#F59E0B"
++            elif lower == "stopped":
++                color = "#9CA3AF"
++            elif lower == "not started":
++                color = "#9CA3AF"
++            elif "success" in lower or "complete" in lower:
++                color = "#22C55E"
++            elif "fail" in lower or "error" in lower:
++                color = "#EF4444"
++
++        elif label is self.routine_result_label:
++            color = "#22C55E" if value != "--" else "#9CA3AF"
++
++        elif label is self.output_status_label:
++            if value == "ON":
++                color = "#22C55E"
++            elif value == "OFF":
++                color = "#EF4444"
++            else:
++                color = "#9CA3AF"
++
++        elif label is self.roe_status_label:
++            lower = value.lower()
++            if lower == "active":
++                color = "#22C55E"
++            elif "configured" in lower:
++                color = "#F59E0B"
++            elif "disconnected" in lower:
++                color = "#EF4444"
++            else:
++                color = "#9CA3AF"
++
++        label.setText(value)
++        label.setStyleSheet(
++            f"font-family: Menlo, monospace; font-size: 14pt; color: {color};"
++        )
++
+     def update_monitor_status(self):
+         if not self.can_manager.connected:
+-            self.ecu_communication_label.setText("Disconnected")
++            self._set_status_label(self.ecu_communication_label, "Disconnected")
+             return
+ 
+         if self.last_ecu_response_at is None:
+             if self.tester_present_timer.isActive():
+-                self.ecu_communication_label.setText(
++                self._set_status_label(self.ecu_communication_label, 
+                     "Waiting for ECU response"
+                 )
+             else:
+-                self.ecu_communication_label.setText(
++                self._set_status_label(self.ecu_communication_label, 
+                     "Connected - no response yet"
+                 )
+ 
+@@ -1486,9 +1552,9 @@
+         )
+ 
+         if elapsed <= self.ECU_RESPONSE_TIMEOUT_SECONDS:
+-            self.ecu_communication_label.setText("Responding")
++            self._set_status_label(self.ecu_communication_label, "Responding")
+         else:
+-            self.ecu_communication_label.setText(
++            self._set_status_label(self.ecu_communication_label, 
+                 "Idle - no recent response"
+             )
+ 
+@@ -1500,7 +1566,7 @@
+         }
+ 
+         self.active_session = session
+-        self.active_session_label.setText(
++        self._set_status_label(self.active_session_label, 
+             sessions.get(session, f"Unknown (0x{session:02X})")
+         )
+ 
+@@ -1568,7 +1634,7 @@
+                 raise RuntimeError("Invalid UDS response.")
+ 
+             self.last_ecu_response_at = time.monotonic()
+-            self.ecu_communication_label.setText("Responding")
++            self._set_status_label(self.ecu_communication_label, "Responding")
+ 
+             if response["positive"]:
+                 response_payload = response["payload"]
+@@ -1776,7 +1842,7 @@
+             )
+             return
+ 
+-        self.roe_status_label.setText("Event configured")
++        self._set_status_label(self.roe_status_label, "Event configured")
+ 
+         self.log(
+             f"ROE event configured successfully. "
+@@ -1835,13 +1901,13 @@
+             return
+ 
+         if subfunction == 0x05:
+-            self.roe_status_label.setText("Active")
++            self._set_status_label(self.roe_status_label, "Active")
+ 
+         elif subfunction == 0x00:
+-            self.roe_status_label.setText("Stopped")
++            self._set_status_label(self.roe_status_label, "Stopped")
+ 
+         elif subfunction == 0x06:
+-            self.roe_status_label.setText("Cleared")
++            self._set_status_label(self.roe_status_label, "Cleared")
+ 
+         elif subfunction == 0x04:
+             self.log(
+@@ -2096,7 +2162,7 @@
+             return
+ 
+         state = self.routine_states.get(routine_id, "Unknown")
+-        self.routine_status_label.setText(state)
++        self._set_status_label(self.routine_status_label, state)
+ 
+         state_styles = {
+             "Running": "udsRoutineRunning",
+@@ -2116,9 +2182,9 @@
+         result = self.routine_results.get(routine_id)
+ 
+         if result is None:
+-            self.routine_result_label.setText("--")
++            self._set_status_label(self.routine_result_label, "--")
+         else:
+-            self.routine_result_label.setText(
++            self._set_status_label(self.routine_result_label, 
+                 f"0x{result:02X}"
+             )
+ 
+@@ -2245,13 +2311,13 @@
+         value = self.output_states.get(did)
+ 
+         if value is None:
+-            self.output_status_label.setText("Unknown")
++            self._set_status_label(self.output_status_label, "Unknown")
+         elif value == 0x00:
+-            self.output_status_label.setText("OFF")
++            self._set_status_label(self.output_status_label, "OFF")
+         elif value == 0x01:
+-            self.output_status_label.setText("ON")
++            self._set_status_label(self.output_status_label, "ON")
+         else:
+-            self.output_status_label.setText(
++            self._set_status_label(self.output_status_label, 
+                 f"Unknown value (0x{value:02X})"
+             )
+ 
+@@ -3203,7 +3269,7 @@
+         )
+ 
+         if response is None:
+-            self.ecu_communication_label.setText(
++            self._set_status_label(self.ecu_communication_label, 
+                 "No ECU response"
+             )
+             self.stop_automatic_tester_present(log_event=True)

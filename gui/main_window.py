@@ -5119,11 +5119,29 @@ class MainWindow(QMainWindow):
                 color: {COLORS['text']};
             }}
 
+            QTabWidget {{
+                border: none;
+                background: transparent;
+            }}
+
             QTabWidget::pane {{
                 background-color: {COLORS['background']};
-                border: 1px solid {COLORS['secondary']};
-                border-radius: 7px;
+                border: none;
                 top: -1px;
+            }}
+
+            QTabWidget::tab-bar {{
+                background: transparent;
+                border: none;
+            }}
+
+            QTabBar {{
+                background: transparent;
+                border: none;
+            }}
+
+            QTabBar::base {{
+                border: none;
             }}
 
             QTabBar::tab {{

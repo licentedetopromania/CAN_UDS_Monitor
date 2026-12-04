@@ -1,0 +1,26 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -2032,11 +2032,6 @@
+             f"Communication Control accepted: {message}."
+         )
+ 
+-        QMessageBox.information(
+-            self,
+-            "Communication Control",
+-            f"ECU accepted the request.\n\n{message}."
+-        )
+ 
+     # --------------------------------------------------
+     # ECU COMMUNICATION STATUS
+@@ -3487,11 +3482,6 @@
+ 
+         self.log(f"{description}: {value}")
+ 
+-        QMessageBox.information(
+-            self,
+-            description,
+-            value
+-        )
+ 
+     # --------------------------------------------------
+     # WRITE DATA BY IDENTIFIER - SERVICE 0x2E

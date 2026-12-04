@@ -1,0 +1,34 @@
+--- gui/main_window.py
++++ gui/main_window.py
+@@ -5119,15 +5119,28 @@
+                 color: {COLORS['text']};
+             }}
+ 
++            QTabWidget {{
++                border: none;
++                background: transparent;
++            }}
++
+             QTabWidget::pane {{
+                 background-color: {COLORS['background']};
+-                border: 1px solid {COLORS['secondary']};
+-                border-top: 0px;
+-                border-radius: 7px;
++                border: none;
+                 top: -1px;
+             }}
+ 
++            QTabWidget::tab-bar {{
++                background: transparent;
++                border: none;
++            }}
++
+             QTabBar {{
++                background: transparent;
++                border: none;
++            }}
++
++            QTabBar::base {{
+                 border: none;
+             }}
+ 

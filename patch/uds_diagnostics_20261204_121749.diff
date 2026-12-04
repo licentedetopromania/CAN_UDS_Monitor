@@ -1,0 +1,77 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -219,9 +219,9 @@
+             ("sessions", "Sessions", "diagnostics"),
+             ("communication", "Communication", "transmit"),
+             ("ecu_control", "ECU Control", "ecu"),
+-            ("data_memory", "Data & Memory", "dashboard"),
+-            ("security_dtc", "Security & DTC", "error"),
+-            ("advanced_logs", "Advanced & Logs", "logs"),
++            ("data_memory", "Data Memory", "dashboard"),
++            ("security_dtc", "Security DTC", "error"),
++            ("advanced_logs", "Advanced Logs", "logs"),
+         ]
+ 
+         for key, title, icon_name in tab_definitions:
+@@ -1288,18 +1288,48 @@
+         self.update_output_display()
+ 
+         hex_font = QFont("Menlo", 14)
++        technical_style = (
++            "font-family: Menlo, monospace;"
++            "font-size: 14pt;"
++        )
++
+         self.diagnostics_tabs.tabBar().setFont(hex_font)
+ 
+         for widget_type in (QComboBox, QLineEdit, QPlainTextEdit, QTableWidget):
+             for widget in self.findChildren(widget_type):
+                 widget.setFont(hex_font)
++                widget.setStyleSheet(technical_style)
+ 
+         for combo in self.findChildren(QComboBox):
+             combo.view().setFont(hex_font)
+-
+-        for table in self.findChildren(QTableWidget):
+-            table.horizontalHeader().setFont(hex_font)
+-            table.verticalHeader().setFont(hex_font)
++            combo.view().setStyleSheet(technical_style)
++
++        # Log: același font ca Hex Data, inclusiv textul adăugat ulterior.
++        self.response_log.setFont(hex_font)
++        self.response_log.setStyleSheet(technical_style)
++
++        # Tabel DTC: font tehnic și text lizibil pe mai multe rânduri.
++        self.dtc_table.setFont(hex_font)
++        self.dtc_table.setWordWrap(True)
++        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
++        self.dtc_table.setHorizontalScrollBarPolicy(
++            Qt.ScrollBarPolicy.ScrollBarAsNeeded
++        )
++        self.dtc_table.setVerticalScrollBarPolicy(
++            Qt.ScrollBarPolicy.ScrollBarAsNeeded
++        )
++
++        header = self.dtc_table.horizontalHeader()
++        header.setFont(hex_font)
++        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
++        header.setSectionResizeMode(
++            4, QHeaderView.ResizeMode.Stretch
++        )
++        self.dtc_table.setColumnWidth(3, 240)
++        self.dtc_table.verticalHeader().setSectionResizeMode(
++            QHeaderView.ResizeMode.ResizeToContents
++        )
++
+ 
+ 
+     # --------------------------------------------------
+@@ -3792,6 +3822,8 @@
+ 
+             offset += 4
+ 
++        self.dtc_table.resizeRowsToContents()
++
+         self.log(
+             f"DTC read completed. Found {dtc_count} code(s), "
+             f"status availability mask 0x{returned_mask:02X}."

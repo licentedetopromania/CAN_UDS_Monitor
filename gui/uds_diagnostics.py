@@ -198,35 +198,68 @@ class UDSDiagnostics(QWidget):
         return card_layout
 
     def setup_ui(self):
+        from PySide6.QtWidgets import QTabWidget
+        from PySide6.QtGui import QFont
+
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(12, 12, 12, 12)
         main_layout.setSpacing(8)
 
-        self.scroll_area = QScrollArea()
-        self.scroll_area.setWidgetResizable(True)
-        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll_area.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
-        )
-        self.scroll_area.setVerticalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
-        )
-
-        content = QWidget()
-        content.setMinimumWidth(0)
-
-        layout = QVBoxLayout(content)
-        layout.setContentsMargins(18, 18, 18, 20)
-        layout.setSpacing(16)
-
         self.add_section_header(
-            layout, "UDS Diagnostics", "diagnostics"
+            main_layout, "UDS Diagnostics", "diagnostics"
         )
+
+        self.diagnostics_tabs = QTabWidget()
+        self.diagnostics_tabs.setDocumentMode(True)
+        main_layout.addWidget(self.diagnostics_tabs)
+
+        self._uds_tab_layouts = {}
+
+        tab_definitions = [
+            ("sessions", "SESSIONS", "diagnostics"),
+            ("communication", "COMMUNICATION", "transmit"),
+            ("ecu_control", "ECU CONTROL", "ecu"),
+            ("data_memory", "DATA MEMORY", "dashboard"),
+            ("security_dtc", "SECURITY DTC", "error"),
+            ("advanced_logs", "ADVANCED LOGS", "logs"),
+        ]
+
+        for key, title, icon_name in tab_definitions:
+            page = QWidget()
+            page_layout = QVBoxLayout(page)
+            page_layout.setContentsMargins(18, 18, 18, 20)
+            page_layout.setSpacing(16)
+
+            scroll = QScrollArea()
+            scroll.setWidgetResizable(True)
+            scroll.setFrameShape(QFrame.Shape.NoFrame)
+            scroll.setHorizontalScrollBarPolicy(
+                Qt.ScrollBarPolicy.ScrollBarAsNeeded
+            )
+            scroll.setVerticalScrollBarPolicy(
+                Qt.ScrollBarPolicy.ScrollBarAsNeeded
+            )
+
+            content = QWidget()
+            content.setMinimumWidth(0)
+            content_layout = QVBoxLayout(content)
+            content_layout.setContentsMargins(0, 0, 0, 0)
+            content_layout.setSpacing(16)
+
+            scroll.setWidget(content)
+            page_layout.addWidget(scroll)
+
+            self._uds_tab_layouts[key] = content_layout
+            self.diagnostics_tabs.addTab(
+                page, self.load_svg_icon(icon_name, QSize(20, 20)), title
+            )
+
+        layout = self._uds_tab_layouts["sessions"]
 
         # DIAGNOSTIC SESSION
 
         session_card_layout = self.create_section_card(
-            layout, "Diagnostic Session", "diagnostics"
+            self._uds_tab_layouts["sessions"], "Diagnostic Session", "diagnostics"
         )
 
         session_layout = QHBoxLayout()
@@ -255,7 +288,7 @@ class UDSDiagnostics(QWidget):
         # UDS SESSION MONITOR
 
         monitor_card_layout = self.create_section_card(
-            layout, "UDS Session Monitor", "monitor"
+            self._uds_tab_layouts["sessions"], "UDS Session Monitor", "monitor"
         )
 
         monitor_layout = QGridLayout()
@@ -292,7 +325,7 @@ class UDSDiagnostics(QWidget):
         # COMMUNICATION CONTROL
 
         communication_card_layout = self.create_section_card(
-            layout, "Communication Control", "transmit"
+            self._uds_tab_layouts["communication"], "Communication Control", "transmit"
         )
 
         communication_layout = QGridLayout()
@@ -355,7 +388,7 @@ class UDSDiagnostics(QWidget):
         # ECU COMMUNICATION STATUS
 
         status_card_layout = self.create_section_card(
-            layout, "ECU Communication Status", "ecu"
+            self._uds_tab_layouts["communication"], "ECU Communication Status", "ecu"
         )
 
         status_layout = QGridLayout()
@@ -393,7 +426,7 @@ class UDSDiagnostics(QWidget):
         # ROUTINE CONTROL
 
         routine_card_layout = self.create_section_card(
-            layout, "Routine Control", "diagnostics"
+            self._uds_tab_layouts["ecu_control"], "Routine Control", "diagnostics"
         )
 
         routine_layout = QGridLayout()
@@ -469,7 +502,7 @@ class UDSDiagnostics(QWidget):
         # INPUT OUTPUT CONTROL - SERVICE 0x2F
 
         output_card_layout = self.create_section_card(
-            layout, "Input / Output Control", "ecu"
+            self._uds_tab_layouts["ecu_control"], "Input / Output Control", "ecu"
         )
 
         output_layout = QGridLayout()
@@ -539,7 +572,7 @@ class UDSDiagnostics(QWidget):
         # MEMORY ACCESS - SERVICES 0x23 AND 0x3D
 
         memory_card_layout = self.create_section_card(
-            layout, "Memory Access", "dashboard"
+            self._uds_tab_layouts["data_memory"], "Memory Access", "dashboard"
         )
 
         memory_layout = QGridLayout()
@@ -646,7 +679,7 @@ class UDSDiagnostics(QWidget):
         # DYNAMIC DATA IDENTIFIER - SERVICE 0x2C
 
         dynamic_card_layout = self.create_section_card(
-            layout, "Dynamic Data Identifier", "dashboard"
+            self._uds_tab_layouts["data_memory"], "Dynamic Data Identifier", "dashboard"
         )
 
         dynamic_layout = QGridLayout()
@@ -798,7 +831,7 @@ class UDSDiagnostics(QWidget):
         # SESSION MAINTENANCE - TESTER PRESENT
 
         tester_card_layout = self.create_section_card(
-            layout, "Session Maintenance", "monitor"
+            self._uds_tab_layouts["sessions"], "Session Maintenance", "monitor"
         )
 
         tester_layout = QHBoxLayout()
@@ -839,7 +872,7 @@ class UDSDiagnostics(QWidget):
         # ECU RESET
 
         reset_card_layout = self.create_section_card(
-            layout, "ECU Reset", "error"
+            self._uds_tab_layouts["ecu_control"], "ECU Reset", "error"
         )
 
         reset_layout = QHBoxLayout()
@@ -855,7 +888,7 @@ class UDSDiagnostics(QWidget):
         # ECU DATA
 
         data_card_layout = self.create_section_card(
-            layout, "ECU Data", "receive"
+            self._uds_tab_layouts["data_memory"], "ECU Data", "receive"
         )
 
         data_layout = QGridLayout()
@@ -930,7 +963,7 @@ class UDSDiagnostics(QWidget):
         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
 
         write_did_card_layout = self.create_section_card(
-            layout, "Write Data By Identifier", "transmit"
+            self._uds_tab_layouts["data_memory"], "Write Data By Identifier", "transmit"
         )
 
         write_did_layout = QHBoxLayout()
@@ -969,7 +1002,7 @@ class UDSDiagnostics(QWidget):
         # SECURITY ACCESS
 
         security_card_layout = self.create_section_card(
-            layout, "Security Access", "diagnostics"
+            self._uds_tab_layouts["security_dtc"], "Security Access", "diagnostics"
         )
 
         security_layout = QHBoxLayout()
@@ -1003,7 +1036,7 @@ class UDSDiagnostics(QWidget):
         # DIAGNOSTIC TROUBLE CODES
 
         dtc_card_layout = self.create_section_card(
-            layout, "Diagnostic Trouble Codes", "error"
+            self._uds_tab_layouts["security_dtc"], "Diagnostic Trouble Codes", "error"
         )
 
         dtc_controls = QHBoxLayout()
@@ -1069,7 +1102,7 @@ class UDSDiagnostics(QWidget):
         # RESPONSE ON EVENT - SERVICE 0x86
 
         roe_card_layout = self.create_section_card(
-            layout, "Response On Event (ROE)", "monitor"
+            self._uds_tab_layouts["advanced_logs"], "Response On Event (ROE)", "monitor"
         )
 
         roe_layout = QGridLayout()
@@ -1232,7 +1265,7 @@ class UDSDiagnostics(QWidget):
         # UDS RESPONSE LOG
 
         log_card_layout = self.create_section_card(
-            layout, "UDS Response Log", "logs"
+            self._uds_tab_layouts["advanced_logs"], "UDS Response Log", "logs"
         )
 
         self.response_log = QPlainTextEdit()
@@ -1246,15 +1279,74 @@ class UDSDiagnostics(QWidget):
         )
 
         log_card_layout.addWidget(self.response_log)
-        layout.addStretch()
-
-        self.scroll_area.setWidget(content)
-        main_layout.addWidget(self.scroll_area)
+        for tab_layout in self._uds_tab_layouts.values():
+            tab_layout.addStretch()
 
         self.set_controls_enabled(False)
         self.update_communication_status()
         self.update_routine_display()
         self.update_output_display()
+
+        hex_font = QFont("Menlo", 14)
+        technical_style = (
+            "font-family: Menlo, monospace;"
+            "font-size: 14pt;"
+        )
+
+        self.diagnostics_tabs.tabBar().setFont(hex_font)
+
+        for label in self.findChildren(QLabel):
+            label.setFont(hex_font)
+            label.setStyleSheet(technical_style)
+
+        for widget_type in (QComboBox, QLineEdit, QPlainTextEdit, QTableWidget):
+            for widget in self.findChildren(widget_type):
+                widget.setFont(hex_font)
+                widget.setStyleSheet(technical_style)
+
+        for combo in self.findChildren(QComboBox):
+            combo.view().setFont(hex_font)
+            combo.view().setStyleSheet(technical_style)
+
+        # Log: același font ca Hex Data, inclusiv textul adăugat ulterior.
+        self.response_log.setFont(hex_font)
+        self.response_log.setStyleSheet(technical_style)
+
+        # Tabel DTC: font tehnic și text lizibil pe mai multe rânduri.
+        self.dtc_table.setFont(hex_font)
+        self.dtc_table.setWordWrap(True)
+        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.dtc_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+        self.dtc_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+
+        header = self.dtc_table.horizontalHeader()
+        header.setFont(hex_font)
+        header.setStretchLastSection(False)
+
+        for column in (0, 1, 2, 5, 6, 7):
+            header.setSectionResizeMode(
+                column, QHeaderView.ResizeMode.ResizeToContents
+            )
+
+        header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.Interactive
+        )
+        header.setSectionResizeMode(
+            4, QHeaderView.ResizeMode.Stretch
+        )
+        self.dtc_table.setColumnWidth(3, 240)
+
+        self.dtc_table.setWordWrap(True)
+        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.dtc_table.verticalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+
+
 
     # --------------------------------------------------
     # CONTROL ENABLE / DISABLE
@@ -1267,22 +1359,22 @@ class UDSDiagnostics(QWidget):
             self.active_session = None
             self.last_ecu_response_at = None
 
-            self.active_session_label.setText("Unknown")
-            self.ecu_communication_label.setText("Disconnected")
+            self._set_status_label(self.active_session_label, "Unknown")
+            self._set_status_label(self.ecu_communication_label, "Disconnected")
             self.last_response_label.setText("--")
 
             self.communication_status_known = False
             self.update_communication_status()
             self.reset_output_display()
 
-            self.roe_status_label.setText("Disconnected")
+            self._set_status_label(self.roe_status_label, "Disconnected")
 
         else:
             self.active_session = None
             self.last_ecu_response_at = None
 
-            self.active_session_label.setText("Unknown")
-            self.ecu_communication_label.setText(
+            self._set_status_label(self.active_session_label, "Unknown")
+            self._set_status_label(self.ecu_communication_label, 
                 "Connected - waiting for ECU"
             )
             self.last_response_label.setText("--")
@@ -1291,7 +1383,7 @@ class UDSDiagnostics(QWidget):
             self.update_communication_status()
             self.reset_output_display()
 
-            self.roe_status_label.setText("Inactive")
+            self._set_status_label(self.roe_status_label, "Inactive")
 
         self.security_unlocked = False
         controls = [
@@ -1369,18 +1461,84 @@ class UDSDiagnostics(QWidget):
     # UDS SESSION MONITOR
     # --------------------------------------------------
 
+    def _set_status_label(self, label, text):
+        """Actualizează textul și culoarea unei etichete de stare UDS."""
+        value = str(text)
+        color = "#9CA3AF"
+
+        if label is self.active_session_label:
+            if "Default Session" in value:
+                color = "#60A5FA"
+            elif "Programming Session" in value:
+                color = "#C084FC"
+            elif "Extended Session" in value:
+                color = "#22D3EE"
+            else:
+                color = "#9CA3AF"
+
+        elif label is self.ecu_communication_label:
+            lower = value.lower()
+            if "responding" in lower:
+                color = "#22C55E"
+            elif "disconnected" in lower or "no recent response" in lower:
+                color = "#EF4444"
+            elif "waiting" in lower or "no response yet" in lower:
+                color = "#F59E0B"
+            else:
+                color = "#9CA3AF"
+
+        elif label is self.routine_status_label:
+            lower = value.lower()
+            if lower == "running":
+                color = "#F59E0B"
+            elif lower == "stopped":
+                color = "#9CA3AF"
+            elif lower == "not started":
+                color = "#9CA3AF"
+            elif "success" in lower or "complete" in lower:
+                color = "#22C55E"
+            elif "fail" in lower or "error" in lower:
+                color = "#EF4444"
+
+        elif label is self.routine_result_label:
+            color = "#22C55E" if value != "--" else "#9CA3AF"
+
+        elif label is self.output_status_label:
+            if value == "ON":
+                color = "#22C55E"
+            elif value == "OFF":
+                color = "#EF4444"
+            else:
+                color = "#9CA3AF"
+
+        elif label is self.roe_status_label:
+            lower = value.lower()
+            if lower == "active":
+                color = "#22C55E"
+            elif "configured" in lower:
+                color = "#F59E0B"
+            elif "disconnected" in lower:
+                color = "#EF4444"
+            else:
+                color = "#9CA3AF"
+
+        label.setText(value)
+        label.setStyleSheet(
+            f"font-family: Menlo, monospace; font-size: 14pt; color: {color};"
+        )
+
     def update_monitor_status(self):
         if not self.can_manager.connected:
-            self.ecu_communication_label.setText("Disconnected")
+            self._set_status_label(self.ecu_communication_label, "Disconnected")
             return
 
         if self.last_ecu_response_at is None:
             if self.tester_present_timer.isActive():
-                self.ecu_communication_label.setText(
+                self._set_status_label(self.ecu_communication_label, 
                     "Waiting for ECU response"
                 )
             else:
-                self.ecu_communication_label.setText(
+                self._set_status_label(self.ecu_communication_label, 
                     "Connected - no response yet"
                 )
 
@@ -1394,9 +1552,9 @@ class UDSDiagnostics(QWidget):
         )
 
         if elapsed <= self.ECU_RESPONSE_TIMEOUT_SECONDS:
-            self.ecu_communication_label.setText("Responding")
+            self._set_status_label(self.ecu_communication_label, "Responding")
         else:
-            self.ecu_communication_label.setText(
+            self._set_status_label(self.ecu_communication_label, 
                 "Idle - no recent response"
             )
 
@@ -1408,7 +1566,7 @@ class UDSDiagnostics(QWidget):
         }
 
         self.active_session = session
-        self.active_session_label.setText(
+        self._set_status_label(self.active_session_label, 
             sessions.get(session, f"Unknown (0x{session:02X})")
         )
 
@@ -1476,7 +1634,7 @@ class UDSDiagnostics(QWidget):
                 raise RuntimeError("Invalid UDS response.")
 
             self.last_ecu_response_at = time.monotonic()
-            self.ecu_communication_label.setText("Responding")
+            self._set_status_label(self.ecu_communication_label, "Responding")
 
             if response["positive"]:
                 response_payload = response["payload"]
@@ -1684,7 +1842,7 @@ class UDSDiagnostics(QWidget):
             )
             return
 
-        self.roe_status_label.setText("Event configured")
+        self._set_status_label(self.roe_status_label, "Event configured")
 
         self.log(
             f"ROE event configured successfully. "
@@ -1743,13 +1901,13 @@ class UDSDiagnostics(QWidget):
             return
 
         if subfunction == 0x05:
-            self.roe_status_label.setText("Active")
+            self._set_status_label(self.roe_status_label, "Active")
 
         elif subfunction == 0x00:
-            self.roe_status_label.setText("Stopped")
+            self._set_status_label(self.roe_status_label, "Stopped")
 
         elif subfunction == 0x06:
-            self.roe_status_label.setText("Cleared")
+            self._set_status_label(self.roe_status_label, "Cleared")
 
         elif subfunction == 0x04:
             self.log(
@@ -1940,11 +2098,6 @@ class UDSDiagnostics(QWidget):
             f"Communication Control accepted: {message}."
         )
 
-        QMessageBox.information(
-            self,
-            "Communication Control",
-            f"ECU accepted the request.\n\n{message}."
-        )
 
     # --------------------------------------------------
     # ECU COMMUNICATION STATUS
@@ -2009,7 +2162,7 @@ class UDSDiagnostics(QWidget):
             return
 
         state = self.routine_states.get(routine_id, "Unknown")
-        self.routine_status_label.setText(state)
+        self._set_status_label(self.routine_status_label, state)
 
         state_styles = {
             "Running": "udsRoutineRunning",
@@ -2029,9 +2182,9 @@ class UDSDiagnostics(QWidget):
         result = self.routine_results.get(routine_id)
 
         if result is None:
-            self.routine_result_label.setText("--")
+            self._set_status_label(self.routine_result_label, "--")
         else:
-            self.routine_result_label.setText(
+            self._set_status_label(self.routine_result_label, 
                 f"0x{result:02X}"
             )
 
@@ -2158,13 +2311,13 @@ class UDSDiagnostics(QWidget):
         value = self.output_states.get(did)
 
         if value is None:
-            self.output_status_label.setText("Unknown")
+            self._set_status_label(self.output_status_label, "Unknown")
         elif value == 0x00:
-            self.output_status_label.setText("OFF")
+            self._set_status_label(self.output_status_label, "OFF")
         elif value == 0x01:
-            self.output_status_label.setText("ON")
+            self._set_status_label(self.output_status_label, "ON")
         else:
-            self.output_status_label.setText(
+            self._set_status_label(self.output_status_label, 
                 f"Unknown value (0x{value:02X})"
             )
 
@@ -3116,7 +3269,7 @@ class UDSDiagnostics(QWidget):
         )
 
         if response is None:
-            self.ecu_communication_label.setText(
+            self._set_status_label(self.ecu_communication_label, 
                 "No ECU response"
             )
             self.stop_automatic_tester_present(log_event=True)
@@ -3395,11 +3548,6 @@ class UDSDiagnostics(QWidget):
 
         self.log(f"{description}: {value}")
 
-        QMessageBox.information(
-            self,
-            description,
-            value
-        )
 
     # --------------------------------------------------
     # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
@@ -3745,6 +3893,8 @@ class UDSDiagnostics(QWidget):
             self.dtc_table.setItem(row, 7, severity_item)
 
             offset += 4
+
+        self.dtc_table.resizeRowsToContents()
 
         self.log(
             f"DTC read completed. Found {dtc_count} code(s), "

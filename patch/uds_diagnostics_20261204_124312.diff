@@ -1,0 +1,57 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -216,12 +216,12 @@
+         self._uds_tab_layouts = {}
+ 
+         tab_definitions = [
+-            ("sessions", "Sessions", "diagnostics"),
+-            ("communication", "Communication", "transmit"),
+-            ("ecu_control", "ECU Control", "ecu"),
+-            ("data_memory", "Data Memory", "dashboard"),
+-            ("security_dtc", "Security DTC", "error"),
+-            ("advanced_logs", "Advanced Logs", "logs"),
++            ("sessions", "SESSIONS", "diagnostics"),
++            ("communication", "COMMUNICATION", "transmit"),
++            ("ecu_control", "ECU CONTROL", "ecu"),
++            ("data_memory", "DATA MEMORY", "dashboard"),
++            ("security_dtc", "SECURITY DTC", "error"),
++            ("advanced_logs", "ADVANCED LOGS", "logs"),
+         ]
+ 
+         for key, title, icon_name in tab_definitions:
+@@ -1295,6 +1295,10 @@
+ 
+         self.diagnostics_tabs.tabBar().setFont(hex_font)
+ 
++        for label in self.findChildren(QLabel):
++            label.setFont(hex_font)
++            label.setStyleSheet(technical_style)
++
+         for widget_type in (QComboBox, QLineEdit, QPlainTextEdit, QTableWidget):
+             for widget in self.findChildren(widget_type):
+                 widget.setFont(hex_font)
+@@ -1321,11 +1325,23 @@
+ 
+         header = self.dtc_table.horizontalHeader()
+         header.setFont(hex_font)
+-        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
++        header.setStretchLastSection(False)
++
++        for column in (0, 1, 2, 5, 6, 7):
++            header.setSectionResizeMode(
++                column, QHeaderView.ResizeMode.ResizeToContents
++            )
++
++        header.setSectionResizeMode(
++            3, QHeaderView.ResizeMode.Interactive
++        )
+         header.setSectionResizeMode(
+             4, QHeaderView.ResizeMode.Stretch
+         )
+         self.dtc_table.setColumnWidth(3, 240)
++
++        self.dtc_table.setWordWrap(True)
++        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+         self.dtc_table.verticalHeader().setSectionResizeMode(
+             QHeaderView.ResizeMode.ResizeToContents
+         )
