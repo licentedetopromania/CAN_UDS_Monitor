@@ -1,0 +1,30 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py.new
+@@ -2157,7 +2157,7 @@
+         self.response_log_service_filter.view().setFont(filter_font)
+         self.response_log_type_filter.view().setFont(filter_font)
+ 
+-        # Tabel DTC: toate cele 8 coloane se adaptează la lățimea disponibilă.
++        # Tabel DTC: lățimi controlate pentru toate cele 8 coloane.
+         self.dtc_table.setFont(hex_font)
+         self.dtc_table.setWordWrap(True)
+         self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+@@ -2170,10 +2170,15 @@
+ 
+         header = self.dtc_table.horizontalHeader()
+         header.setFont(hex_font)
+-        header.setStretchLastSection(True)
++        header.setStretchLastSection(False)
++        header.setMinimumSectionSize(45)
+         header.setSectionResizeMode(
+-            QHeaderView.ResizeMode.Stretch
+-        )
++            QHeaderView.ResizeMode.Fixed
++        )
++
++        dtc_column_widths = [88, 65, 95, 125, 185, 90, 105, 75]
++        for column, width in enumerate(dtc_column_widths):
++            self.dtc_table.setColumnWidth(column, width)
+ 
+         self.dtc_table.verticalHeader().setSectionResizeMode(
+             QHeaderView.ResizeMode.ResizeToContents

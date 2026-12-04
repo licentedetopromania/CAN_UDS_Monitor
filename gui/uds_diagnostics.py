@@ -1803,21 +1803,35 @@ class UDSDiagnostics(QWidget):
         self.read_dtc_button.clicked.connect(self.read_dtcs)
         self.clear_dtc_button.clicked.connect(self.clear_dtcs)
 
+                # DTC_CONTROLS_TWO_ROWS_V6
+
+        # ROW 1: DTC filtering, history and report actions.
+        dtc_controls.setSpacing(8)
         dtc_controls.addWidget(QLabel("Status Filter:"))
         dtc_controls.addWidget(self.status_mask_combo)
         dtc_controls.addWidget(self.read_dtc_button)
         dtc_controls.addWidget(self.clear_dtc_button)
         dtc_controls.addWidget(self.dtc_history_button)
         dtc_controls.addWidget(self.export_dtc_report_button)
-        dtc_controls.addWidget(QLabel("Snapshot Record:"))
-        dtc_controls.addWidget(self.freeze_frame_record_spin)
-        dtc_controls.addWidget(self.read_dtc_freeze_frame_button)
         dtc_controls.addStretch()
 
+        # ROW 2: Snapshot / Freeze Frame.
+        freeze_frame_controls = QHBoxLayout()
+        freeze_frame_controls.setSpacing(8)
+        freeze_frame_controls.addWidget(QLabel("Snapshot Record:"))
+        freeze_frame_controls.addWidget(self.freeze_frame_record_spin)
+        freeze_frame_controls.addWidget(self.read_dtc_freeze_frame_button)
+        freeze_frame_controls.addStretch()
+
         dtc_card_layout.addLayout(dtc_controls)
+        dtc_card_layout.addLayout(freeze_frame_controls)
 
         self.dtc_table = QTableWidget(0, 8)
         self.dtc_table.setObjectName("udsDtcTable")
+        self.dtc_table.verticalHeader().setVisible(False)
+        self.dtc_table.horizontalHeader().setDefaultAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
 
         self.dtc_table.setHorizontalHeaderLabels([
             "DTC Code",
@@ -1830,9 +1844,22 @@ class UDSDiagnostics(QWidget):
             "Severity",
         ])
 
-        self.dtc_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+        dtc_header = self.dtc_table.horizontalHeader()
+        dtc_header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        dtc_header.setMinimumSectionSize(42)
+
+        # Coloane compacte; ultima se adaptează automat la spațiul disponibil.
+        dtc_column_widths = (70, 50, 72, 82, 72, 62, 72, 58)
+        for column, width in enumerate(dtc_column_widths):
+            dtc_header.resizeSection(column, width)
+
+        dtc_header.setStretchLastSection(True)
+
+        self.dtc_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
         )
+        self.dtc_table.setWordWrap(True)
+        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
         self.dtc_table.setEditTriggers(
             QTableWidget.EditTrigger.NoEditTriggers
         )
@@ -2157,23 +2184,37 @@ class UDSDiagnostics(QWidget):
         self.response_log_service_filter.view().setFont(filter_font)
         self.response_log_type_filter.view().setFont(filter_font)
 
-        # Tabel DTC: toate cele 8 coloane se adaptează la lățimea disponibilă.
+        # DTC_TABLE_LAYOUT_PATCH_V2
+        # Tabel DTC: coloane lizibile si scroll orizontal.
         self.dtc_table.setFont(hex_font)
         self.dtc_table.setWordWrap(True)
         self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.dtc_table.setMinimumHeight(190)
+        self.dtc_table.setMaximumHeight(360)
+
         self.dtc_table.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
         )
         self.dtc_table.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAsNeeded
         )
+        self.dtc_table.setHorizontalScrollMode(
+            QAbstractItemView.ScrollMode.ScrollPerPixel
+        )
 
         header = self.dtc_table.horizontalHeader()
         header.setFont(hex_font)
-        header.setStretchLastSection(True)
-        header.setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+
+        # Distribuie automat toate cele 8 coloane.
+        header.setMinimumSectionSize(28)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        header.setStretchLastSection(False)
+
+        self.dtc_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
+        self.dtc_table.setWordWrap(True)
+        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
 
         self.dtc_table.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.ResizeToContents
@@ -5382,70 +5423,82 @@ class UDSDiagnostics(QWidget):
         dialog.resize(1050, 680)
         dialog.setMinimumSize(780, 500)
 
-        dialog.setStyleSheet("""
-            QDialog {
-                background: #F3F6FA;
-                color: #172033;
-            }
-            QLabel#historyTitle {
-                color: #172033;
+        # Culori preluate din tema activă a aplicației.
+        theme = getattr(self, "_response_log_theme", {}) or {}
+        window_bg = theme.get("background", theme.get("panel", "#F3F6FA"))
+        panel_bg = theme.get("panel", "#FFFFFF")
+        text_color = theme.get("text", "#172033")
+        muted_color = theme.get("muted", "#64748B")
+        border_color = theme.get("secondary", "#CBD5E1")
+        primary_color = theme.get("primary", "#2563EB")
+
+        dialog.setStyleSheet(f"""
+            QDialog {{
+                background-color: {window_bg};
+                color: {text_color};
+            }}
+            QLabel {{
+                color: {text_color};
+            }}
+            QLabel#historyTitle {{
+                color: {text_color};
                 font-size: 21px;
                 font-weight: 700;
-            }
-            QLabel#historySubtitle {
-                color: #64748B;
+            }}
+            QLabel#historySubtitle {{
+                color: {muted_color};
                 font-size: 11px;
-            }
-            QFrame#summaryCard {
-                background: #FFFFFF;
-                border: 1px solid #DCE3ED;
+            }}
+            QFrame#summaryCard {{
+                background-color: {panel_bg};
+                border: 1px solid {border_color};
                 border-radius: 9px;
-            }
-            QLabel#summaryValue {
-                color: #172033;
+            }}
+            QLabel#summaryValue {{
+                color: {text_color};
                 font-size: 22px;
                 font-weight: 700;
-            }
-            QLabel#summaryCaption {
-                color: #64748B;
+            }}
+            QLabel#summaryCaption {{
+                color: {muted_color};
                 font-size: 10px;
-            }
-            QTableWidget {
-                background: #FFFFFF;
-                alternate-background-color: #F7F9FC;
-                border: 1px solid #DCE3ED;
-                border-radius: 7px;
-                gridline-color: #E8EDF4;
-                selection-background-color: #DCEAFE;
-                selection-color: #172033;
-            }
-            QHeaderView::section {
-                background: #EAF0F7;
-                color: #34445C;
+            }}
+            QTableWidget {{
+                background-color: {panel_bg};
+                alternate-background-color: {window_bg};
+                color: {text_color};
+                border: 1px solid {border_color};
+                gridline-color: {border_color};
+                selection-background-color: {primary_color};
+                selection-color: white;
+            }}
+            QHeaderView::section {{
+                background-color: {window_bg};
+                color: {text_color};
                 border: none;
-                border-bottom: 1px solid #D5DEEA;
+                border-bottom: 1px solid {border_color};
                 padding: 9px 6px;
                 font-weight: 600;
-            }
-            QTextEdit {
-                background: #FFFFFF;
-                color: #263449;
-                border: 1px solid #DCE3ED;
+            }}
+            QTextEdit {{
+                background-color: {panel_bg};
+                color: {text_color};
+                border: 1px solid {border_color};
                 border-radius: 7px;
                 padding: 9px;
                 font-size: 12px;
-            }
-            QPushButton {
-                background: #2563EB;
+            }}
+            QPushButton {{
+                background-color: {primary_color};
                 color: white;
                 border: none;
                 border-radius: 6px;
                 padding: 8px 18px;
                 font-weight: 600;
-            }
-            QPushButton:hover {
-                background: #1D4ED8;
-            }
+            }}
+            QPushButton:hover {{
+                background-color: {primary_color};
+            }}
         """)
 
         root = QVBoxLayout(dialog)
@@ -5594,7 +5647,7 @@ class UDSDiagnostics(QWidget):
                 f"SCAN #{entry['id']}",
                 f"Date: {entry['scanned_at']}",
                 f"VIN: {entry['vin'] or 'Not available'}",
-                f"ECU: {entry['manufacturer'] or 'Not available'}",
+                f"ECU: {entry['manufacturer'] or 'Not identified (AUTO)'}",
                 f"DTC count: {entry['total']}",
                 "",
                 "DETECTED CHANGES",
@@ -5875,14 +5928,51 @@ class UDSDiagnostics(QWidget):
             component_item = QTableWidgetItem(description_data["component"])
             severity_item = QTableWidgetItem(description_data["severity"])
 
-            self.dtc_table.setItem(row, 0, code_item)
-            self.dtc_table.setItem(row, 1, status_item)
-            self.dtc_table.setItem(row, 2, condition_item)
-            self.dtc_table.setItem(row, 3, details_item)
-            self.dtc_table.setItem(row, 4, description_item)
-            self.dtc_table.setItem(row, 5, system_item)
-            self.dtc_table.setItem(row, 6, component_item)
-            self.dtc_table.setItem(row, 7, severity_item)
+            # V17: Centrare continutul tuturor celulelor DTC.
+            row_items = (
+                code_item,
+                status_item,
+                condition_item,
+                details_item,
+                description_item,
+                system_item,
+                component_item,
+                severity_item,
+            )
+
+            for column, item in enumerate(row_items):
+                item.setTextAlignment(
+                    Qt.AlignmentFlag.AlignCenter
+                )
+                self.dtc_table.setItem(row, column, item)
+
+            # V17: Condition vizibil permanent in Light si Dark Mode.
+            # Pastram condition_item pentru istoricul DTC.
+            condition_label = QLabel(condition)
+            condition_label.setObjectName("dtcConditionBadge")
+            condition_label.setAlignment(
+                Qt.AlignmentFlag.AlignCenter
+            )
+            condition_label.setFont(self.dtc_table.font())
+            condition_label.setMinimumHeight(26)
+            condition_label.setAttribute(
+                Qt.WidgetAttribute.WA_TransparentForMouseEvents,
+                True
+            )
+            condition_label.setStyleSheet(
+                "QLabel#dtcConditionBadge {"
+                f"background-color: {background};"
+                "color: #FFFFFF;"
+                "font-weight: bold;"
+                "border: none;"
+                "border-radius: 5px;"
+                "padding: 3px 6px;"
+                "}"
+            )
+
+            self.dtc_table.setCellWidget(
+                row, 2, condition_label
+            )
 
             offset += 4
 

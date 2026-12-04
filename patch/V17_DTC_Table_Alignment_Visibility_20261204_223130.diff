@@ -1,0 +1,62 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -5928,14 +5928,51 @@
+             component_item = QTableWidgetItem(description_data["component"])
+             severity_item = QTableWidgetItem(description_data["severity"])
+ 
+-            self.dtc_table.setItem(row, 0, code_item)
+-            self.dtc_table.setItem(row, 1, status_item)
+-            self.dtc_table.setItem(row, 2, condition_item)
+-            self.dtc_table.setItem(row, 3, details_item)
+-            self.dtc_table.setItem(row, 4, description_item)
+-            self.dtc_table.setItem(row, 5, system_item)
+-            self.dtc_table.setItem(row, 6, component_item)
+-            self.dtc_table.setItem(row, 7, severity_item)
++            # V17: Centrare continutul tuturor celulelor DTC.
++            row_items = (
++                code_item,
++                status_item,
++                condition_item,
++                details_item,
++                description_item,
++                system_item,
++                component_item,
++                severity_item,
++            )
++
++            for column, item in enumerate(row_items):
++                item.setTextAlignment(
++                    Qt.AlignmentFlag.AlignCenter
++                )
++                self.dtc_table.setItem(row, column, item)
++
++            # V17: Condition vizibil permanent in Light si Dark Mode.
++            # Pastram condition_item pentru istoricul DTC.
++            condition_label = QLabel(condition)
++            condition_label.setObjectName("dtcConditionBadge")
++            condition_label.setAlignment(
++                Qt.AlignmentFlag.AlignCenter
++            )
++            condition_label.setFont(self.dtc_table.font())
++            condition_label.setMinimumHeight(26)
++            condition_label.setAttribute(
++                Qt.WidgetAttribute.WA_TransparentForMouseEvents,
++                True
++            )
++            condition_label.setStyleSheet(
++                "QLabel#dtcConditionBadge {"
++                f"background-color: {background};"
++                "color: #FFFFFF;"
++                "font-weight: bold;"
++                "border: none;"
++                "border-radius: 5px;"
++                "padding: 3px 6px;"
++                "}"
++            )
++
++            self.dtc_table.setCellWidget(
++                row, 2, condition_label
++            )
+ 
+             offset += 4
+ 
