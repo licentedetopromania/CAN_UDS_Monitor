@@ -32,6 +32,8 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QAbstractItemView,
+    QListWidget,
+    QListWidgetItem,
 )
 
 from uds.uds_manager import UDSManager
@@ -98,6 +100,22 @@ class _LiveDataPlot(QWidget):
         if did in self.METRICS:
             self._selected_did = did
             self.update()
+
+    def set_metrics(self, metrics):
+        if not isinstance(metrics, dict):
+            return
+
+        old_history = self._history
+        self.METRICS = dict(metrics)
+        self._history = {
+            did: old_history.get(did, [])
+            for did in self.METRICS
+        }
+
+        if self._selected_did not in self.METRICS:
+            self._selected_did = next(iter(self.METRICS), None)
+
+        self.update()
 
     def add_value(self, did, value):
         if did not in self._history:
@@ -247,17 +265,50 @@ class _LiveDataWorker(QThread):
     value_updated = Signal(int, str)
     status_updated = Signal(str)
 
-    DIDS = (
-        (0xF40C, "Engine RPM"),
-        (0xF405, "Coolant Temperature"),
-        (0xF40D, "Vehicle Speed"),
-    )
-
-    def __init__(self, can_manager, interval_ms, p2_timeout, parent=None):
+    def __init__(
+        self, can_manager, interval_ms, p2_timeout,
+        definitions, parent=None
+    ):
         super().__init__(parent)
         self.can_manager = can_manager
         self.interval_ms = interval_ms
         self.p2_timeout = p2_timeout
+        self.definitions = [dict(item) for item in definitions]
+        self._paused = False
+
+    def set_paused(self, paused):
+        self._paused = bool(paused)
+
+    @staticmethod
+    def _decode_value(did, definition, data):
+        data_format = str(definition.get("format", "HEX")).upper()
+        length = int(definition.get("length", 0))
+
+        if len(data) != length:
+            return None
+
+        if did == 0xF40C and len(data) == 2:
+            return f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
+
+        if did == 0xF405 and len(data) == 1:
+            return f"{data[0] - 40} °C"
+
+        if did == 0xF40D and len(data) == 1:
+            return f"{data[0]} km/h"
+
+        if data_format == "ASCII":
+            return data.decode("ascii", errors="replace").rstrip("\x00")
+
+        if data_format == "HEX":
+            return data.hex(" ").upper()
+
+        if data_format in ("UINT8", "UINT16", "UINT32"):
+            expected = {"UINT8": 1, "UINT16": 2, "UINT32": 4}[data_format]
+            if len(data) != expected:
+                return None
+            return str(int.from_bytes(data, "big"))
+
+        return data.hex(" ").upper()
 
     def run(self):
         uds = UDSManager(
@@ -269,17 +320,29 @@ class _LiveDataWorker(QThread):
         )
 
         while not self.isInterruptionRequested():
+            while self._paused and not self.isInterruptionRequested():
+                self.msleep(100)
+
+            if self.isInterruptionRequested():
+                break
+
             if not self.can_manager.connected:
                 self.status_updated.emit("CAN disconnected")
                 break
 
-            for did, description in self.DIDS:
+            for definition in self.definitions:
+                while self._paused and not self.isInterruptionRequested():
+                    self.msleep(100)
+
                 if self.isInterruptionRequested():
                     break
 
                 if not self.can_manager.connected:
                     self.status_updated.emit("CAN disconnected")
                     return
+
+                did = int(definition["did"])
+                description = str(definition.get("name", f"DID {did:04X}"))
 
                 try:
                     response = uds.send_request(bytes([
@@ -290,14 +353,10 @@ class _LiveDataWorker(QThread):
                         self.msleep(100)
                         continue
 
-                    self.status_updated.emit(
-                        f"{description}: {error}"
-                    )
+                    self.status_updated.emit(f"{description}: {error}")
                     break
                 except Exception as error:
-                    self.status_updated.emit(
-                        f"{description}: {error}"
-                    )
+                    self.status_updated.emit(f"{description}: {error}")
                     break
 
                 if not response or not response.get("positive"):
@@ -311,21 +370,16 @@ class _LiveDataWorker(QThread):
                 if response_did != did:
                     continue
 
-                data = payload[2:]
-
-                if did == 0xF40C and len(data) == 2:
-                    value = f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
-                elif did == 0xF405 and len(data) == 1:
-                    value = f"{data[0] - 40} °C"
-                elif did == 0xF40D and len(data) == 1:
-                    value = f"{data[0]} km/h"
-                else:
-                    continue
-
-                self.value_updated.emit(did, value)
+                value = self._decode_value(did, definition, payload[2:])
+                if value is not None:
+                    self.value_updated.emit(did, value)
 
             remaining = self.interval_ms
             while remaining > 0 and not self.isInterruptionRequested():
+                if self._paused:
+                    self.msleep(100)
+                    continue
+
                 delay = min(100, remaining)
                 self.msleep(delay)
                 remaining -= delay
@@ -1443,24 +1497,128 @@ class UDSDiagnostics(QWidget):
 
         self.live_data_status_label = QLabel("Live Data: Stopped")
 
+        self.live_data_pause_button = QPushButton("Pause")
+        self.live_data_pause_button.setEnabled(False)
+        self.live_data_pause_button.setStyleSheet("""
+
+            QPushButton {
+                background-color: #D97706;
+                color: white;
+                border: 1px solid #B45309;
+                border-radius: 6px;
+                padding: 8px 14px;
+                font-weight: bold;
+            }
+            QPushButton:hover { background-color: #B45309; }
+            QPushButton:pressed { background-color: #92400E; }
+            QPushButton:disabled { background-color: #64748B; }
+        
+        """)
+        self.live_data_pause_button.clicked.connect(
+            self.toggle_live_data_pause
+        )
+
+        self.live_data_clear_button = QPushButton("Clear History")
+        self.live_data_clear_button.setStyleSheet("""
+
+            QPushButton {
+                background-color: #64748B;
+                color: white;
+                border: 1px solid #475569;
+                border-radius: 6px;
+                padding: 8px 14px;
+                font-weight: bold;
+            }
+            QPushButton:hover { background-color: #475569; }
+            QPushButton:pressed { background-color: #334155; }
+            QPushButton:disabled { background-color: #94A3B8; }
+        
+        """)
+        self.live_data_clear_button.clicked.connect(
+            self.clear_live_data_history
+        )
+
         self.live_data_start_button.clicked.connect(self.start_live_data)
         self.live_data_stop_button.clicked.connect(self.stop_live_data)
 
         live_data_layout.addWidget(self.live_data_start_button)
         live_data_layout.addWidget(self.live_data_stop_button)
         live_data_layout.addWidget(self.live_data_interval_input)
+        live_data_layout.addWidget(self.live_data_pause_button)
+        live_data_layout.addWidget(self.live_data_clear_button)
+
+        self.live_data_export_button = QPushButton("Export CSV")
+        self.live_data_export_button.clicked.connect(
+            self.export_live_data_csv
+        )
+        live_data_layout.addWidget(self.live_data_export_button)
         live_data_layout.addWidget(self.live_data_status_label)
 
         data_card_layout.addLayout(live_data_layout)
+
+        # LIVE DATA DID SELECTION AND VALUES
+        live_data_database_layout = QHBoxLayout()
+        live_data_database_layout.setSpacing(10)
+
+        live_data_did_column = QVBoxLayout()
+        live_data_did_column.addWidget(QLabel("DIDs to monitor:"))
+
+        self.live_data_did_list = QListWidget()
+        self.live_data_did_list.setMaximumHeight(125)
+        self.live_data_did_list.setMinimumWidth(230)
+        live_data_did_column.addWidget(self.live_data_did_list)
+
+        live_data_values_column = QVBoxLayout()
+        live_data_values_column.addWidget(QLabel("Live values:"))
+
+        self.live_data_values_table = QTableWidget(0, 5)
+        self.live_data_values_table.setHorizontalHeaderLabels(
+            ["DID", "Name", "Value", "Last update", "State"]
+        )
+        self.live_data_values_table.horizontalHeader().setDefaultAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+        self.live_data_values_table.verticalHeader().setVisible(False)
+        self.live_data_values_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.live_data_values_table.setSelectionMode(
+            QAbstractItemView.SelectionMode.NoSelection
+        )
+        self.live_data_values_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self.live_data_values_table.setMinimumHeight(90)
+        self.live_data_values_table.setMaximumHeight(180)
+        self.live_data_values_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+        self.live_data_values_table.setSizeAdjustPolicy(
+            QAbstractItemView.SizeAdjustPolicy.AdjustToContents
+        )
+        live_data_values_column.addWidget(self.live_data_values_table)
+
+        live_data_database_layout.addLayout(live_data_did_column, 1)
+        live_data_database_layout.addLayout(live_data_values_column, 2)
+        data_card_layout.addLayout(live_data_database_layout)
+
+        self._live_data_value_rows = {}
+        self._live_data_last_seen = {}
+        self._live_data_paused = False
+        self._live_data_csv_history = []
+
+        self._live_data_state_timer = QTimer(self)
+        self._live_data_state_timer.setInterval(1000)
+        self._live_data_state_timer.timeout.connect(
+            self._refresh_live_data_stale_states
+        )
+        self._live_data_state_timer.start()
 
         # LIVE DATA HISTORY GRAPH
         live_data_graph_controls = QHBoxLayout()
         live_data_graph_controls.addWidget(QLabel("Graph parameter:"))
 
         self.live_data_graph_combo = QComboBox()
-        self.live_data_graph_combo.addItem("Engine RPM", 0xF40C)
-        self.live_data_graph_combo.addItem("Coolant Temperature", 0xF405)
-        self.live_data_graph_combo.addItem("Vehicle Speed", 0xF40D)
 
         self.live_data_plot = _LiveDataPlot()
         self.live_data_graph_combo.currentIndexChanged.connect(
@@ -4838,13 +4996,26 @@ class UDSDiagnostics(QWidget):
         )
         self.stop_automatic_tester_present(log_event=True)
 
+        definitions = self._selected_live_data_definitions()
+        if not definitions:
+            QMessageBox.warning(
+                self, "Live Data", "Select at least one DID to monitor."
+            )
+            return
+
         interval = self.live_data_interval_input.value()
+        self._live_data_paused = False
+        self.live_data_pause_button.setText("Pause")
+        self.live_data_pause_button.setEnabled(True)
         self.live_data_plot.clear_history()
+        self._live_data_csv_history.clear()
+        self._live_data_last_seen.clear()
 
         worker = _LiveDataWorker(
             self.can_manager,
             interval,
             self.ECU_RESPONSE_TIMEOUT_SECONDS,
+            definitions,
             self,
         )
         worker.value_updated.connect(self._update_live_data_value)
@@ -4859,6 +5030,7 @@ class UDSDiagnostics(QWidget):
         self.live_data_start_button.setEnabled(False)
         self.live_data_stop_button.setEnabled(True)
         self.live_data_interval_input.setEnabled(False)
+        self.live_data_did_list.setEnabled(False)
         self._set_live_data_status("Live Data: Active", "active")
 
         self.log(
@@ -4899,6 +5071,10 @@ class UDSDiagnostics(QWidget):
         )
         self.live_data_stop_button.setEnabled(False)
         self.live_data_interval_input.setEnabled(True)
+        self.live_data_did_list.setEnabled(True)
+        self.live_data_pause_button.setEnabled(False)
+        self.live_data_pause_button.setText("Pause")
+        self._live_data_paused = False
         self._set_live_data_status("Live Data: Stopped", "stopped")
 
         self.log("Live Data stopped.")
@@ -4911,22 +5087,213 @@ class UDSDiagnostics(QWidget):
             self._live_data_tester_was_active = False
             self.toggle_automatic_tester_present()
 
+    def toggle_live_data_pause(self):
+        worker = self._live_data_worker
+        if (
+            worker is None
+            or not worker.isRunning()
+            or not self._live_data_active
+        ):
+            return
+
+        self._live_data_paused = not self._live_data_paused
+        worker.set_paused(self._live_data_paused)
+
+        if self._live_data_paused:
+            self.live_data_pause_button.setText("Resume")
+            self.live_data_pause_button.setStyleSheet("""
+
+            QPushButton {
+                background-color: #2563EB;
+                color: white;
+                border: 1px solid #1D4ED8;
+                border-radius: 6px;
+                padding: 8px 14px;
+                font-weight: bold;
+            }
+            QPushButton:hover { background-color: #1D4ED8; }
+            QPushButton:pressed { background-color: #1E40AF; }
+            QPushButton:disabled { background-color: #64748B; }
+        
+            """)
+            self._set_live_data_status(
+                "Live Data: Paused", "waiting"
+            )
+            self.log("Live Data paused.")
+        else:
+            self.live_data_pause_button.setText("Pause")
+            self.live_data_pause_button.setStyleSheet("""
+
+            QPushButton {
+                background-color: #D97706;
+                color: white;
+                border: 1px solid #B45309;
+                border-radius: 6px;
+                padding: 8px 14px;
+                font-weight: bold;
+            }
+            QPushButton:hover { background-color: #B45309; }
+            QPushButton:pressed { background-color: #92400E; }
+            QPushButton:disabled { background-color: #64748B; }
+        
+            """)
+            self._set_live_data_status(
+                "Live Data: Active", "active"
+            )
+            self.log("Live Data resumed.")
+
+    def clear_live_data_history(self):
+        self.live_data_values_table.setRowCount(0)
+        self._live_data_value_rows.clear()
+        self._live_data_last_seen.clear()
+        self._live_data_csv_history.clear()
+        self.live_data_plot.clear_history()
+        self.log("Live Data history cleared.")
+
     def _update_live_data_value(self, did, value):
         self._mark_session_activity()
+
         if did == 0xF40C:
-            self.ecu_rpm_value_label.setText(
-                f"Engine RPM: {value}"
-            )
+            self.ecu_rpm_value_label.setText(f"Engine RPM: {value}")
         elif did == 0xF405:
             self.ecu_temperature_value_label.setText(
                 f"Coolant Temperature: {value}"
             )
         elif did == 0xF40D:
-            self.ecu_speed_value_label.setText(
-                f"Vehicle Speed: {value}"
-            )
+            self.ecu_speed_value_label.setText(f"Vehicle Speed: {value}")
+
+        definition = self.did_database.get(did)
+        name = definition.get("name", f"DID {did:04X}") if definition else f"DID {did:04X}"
+
+        row = self._live_data_value_rows.get(did)
+        if row is None:
+            row = self.live_data_values_table.rowCount()
+            self.live_data_values_table.insertRow(row)
+            self._live_data_value_rows[did] = row
+            for column, text in ((0, f"{did:04X}"), (1, name)):
+                item = QTableWidgetItem(text)
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                self.live_data_values_table.setItem(row, column, item)
+
+        value_item = QTableWidgetItem(str(value))
+        value_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.live_data_values_table.setItem(row, 2, value_item)
+
+        now = time.time()
+        self._live_data_last_seen[did] = now
+        timestamp = datetime.fromtimestamp(now).strftime("%H:%M:%S")
+
+        timestamp_item = QTableWidgetItem(timestamp)
+        timestamp_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.live_data_values_table.setItem(row, 3, timestamp_item)
+
+        state_item = QTableWidgetItem("OK")
+        state_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        state_item.setForeground(QColor("#16A34A"))
+        self.live_data_values_table.setItem(row, 4, state_item)
+
+        self._live_data_csv_history.append({
+            "DID": f"{did:04X}",
+            "Name": name,
+            "Value": str(value),
+            "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "State": "OK",
+        })
 
         self.live_data_plot.add_value(did, value)
+
+    def _refresh_live_data_stale_states(self):
+        if not self._live_data_active or self._live_data_paused:
+            return
+
+        interval_ms = self.live_data_interval_input.value()
+        stale_after = max(5.0, (interval_ms * 3) / 1000.0)
+        now = time.time()
+
+        for did, last_seen in self._live_data_last_seen.items():
+            row = self._live_data_value_rows.get(did)
+            if row is None:
+                continue
+
+            state_item = self.live_data_values_table.item(row, 4)
+            if state_item is None:
+                state_item = QTableWidgetItem()
+                state_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                self.live_data_values_table.setItem(row, 4, state_item)
+
+            if now - last_seen >= stale_after:
+                if state_item.text() != "STALE":
+                    value_item = self.live_data_values_table.item(row, 2)
+                    name_item = self.live_data_values_table.item(row, 1)
+                    self._live_data_csv_history.append({
+                        "DID": f"{did:04X}",
+                        "Name": name_item.text() if name_item else "",
+                        "Value": value_item.text() if value_item else "",
+                        "Timestamp": datetime.now().strftime(
+                            "%Y-%m-%d %H:%M:%S"
+                        ),
+                        "State": "STALE",
+                    })
+                state_item.setText("STALE")
+                state_item.setForeground(QColor("#DC2626"))
+            else:
+                state_item.setText("OK")
+                state_item.setForeground(QColor("#16A34A"))
+
+    def export_live_data_csv(self):
+        if not self._live_data_csv_history:
+            QMessageBox.information(
+                self,
+                "Export Live Data",
+                "There is no Live Data history to export yet."
+            )
+            return
+
+        default_name = (
+            f"live_data_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+        )
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export Live Data CSV",
+            default_name,
+            "CSV Files (*.csv)"
+        )
+
+        if not file_path:
+            return
+
+        if not file_path.lower().endswith(".csv"):
+            file_path += ".csv"
+
+        columns = ["DID", "Name", "Value", "Timestamp", "State"]
+
+        try:
+            with open(
+                file_path, "w", newline="", encoding="utf-8-sig"
+            ) as csv_file:
+                writer = csv.DictWriter(
+                    csv_file, fieldnames=columns
+                )
+                writer.writeheader()
+                writer.writerows(self._live_data_csv_history)
+        except OSError as error:
+            QMessageBox.critical(
+                self,
+                "Export Live Data",
+                f"Could not save CSV file:\\n{error}"
+            )
+            return
+
+        self.log(
+            f"Live Data CSV exported: {file_path} "
+            f"({len(self._live_data_csv_history)} records)"
+        )
+        QMessageBox.information(
+            self,
+            "Export Live Data",
+            f"Export completed successfully.\\n"
+            f"Records: {len(self._live_data_csv_history)}"
+        )
 
     def _set_live_data_status(self, message, state="info"):
         colors = {
@@ -4979,6 +5346,90 @@ class UDSDiagnostics(QWidget):
 
         self.did_editor_edit_button.setEnabled(False)
         self.did_editor_delete_button.setEnabled(False)
+        self._refresh_live_data_did_list()
+
+    def _selected_live_data_definitions(self):
+        selected = []
+        for index in range(self.live_data_did_list.count()):
+            item = self.live_data_did_list.item(index)
+            if item.checkState() == Qt.CheckState.Checked:
+                did = item.data(Qt.ItemDataRole.UserRole)
+                definition = self.did_database.get(did)
+                if definition:
+                    selected.append(definition)
+        return selected
+
+    def _refresh_live_data_did_list(self):
+        if not hasattr(self, "live_data_did_list"):
+            return
+
+        previous = {
+            self.live_data_did_list.item(index).data(Qt.ItemDataRole.UserRole)
+            for index in range(self.live_data_did_list.count())
+            if self.live_data_did_list.item(index).checkState()
+            == Qt.CheckState.Checked
+        }
+
+        first_population = self.live_data_did_list.count() == 0
+        if first_population:
+            previous = {0xF40C, 0xF405, 0xF40D}
+
+        self.live_data_did_list.clear()
+        definitions = self.did_database.definitions()
+        metrics = {}
+
+        units = {
+            0xF40C: "RPM",
+            0xF405: "°C",
+            0xF40D: "km/h",
+        }
+
+        for definition in definitions:
+            did = int(definition["did"])
+            name = str(definition["name"])
+            item = QListWidgetItem(
+                f"{did:04X} — {name} ({definition['format']}, {definition['length']} B)"
+            )
+            item.setData(Qt.ItemDataRole.UserRole, did)
+            item.setFlags(
+                item.flags()
+                | Qt.ItemFlag.ItemIsUserCheckable
+                | Qt.ItemFlag.ItemIsEnabled
+            )
+            item.setCheckState(
+                Qt.CheckState.Checked if did in previous
+                else Qt.CheckState.Unchecked
+            )
+            self.live_data_did_list.addItem(item)
+
+            if definition.get("format") in ("UINT8", "UINT16", "UINT32"):
+                metrics[did] = (name, units.get(did, ""))
+
+        previous_graph_did = self.live_data_graph_combo.currentData()
+        self.live_data_plot.set_metrics(metrics)
+
+        self.live_data_graph_combo.blockSignals(True)
+        self.live_data_graph_combo.clear()
+        for did, (name, unit) in metrics.items():
+            suffix = f" ({unit})" if unit else ""
+            self.live_data_graph_combo.addItem(
+                f"{name}{suffix} [{did:04X}]", did
+            )
+
+        graph_index = self.live_data_graph_combo.findData(previous_graph_did)
+        if graph_index < 0 and metrics:
+            graph_index = self.live_data_graph_combo.findData(0xF40C)
+        if graph_index < 0 and metrics:
+            graph_index = 0
+
+        if graph_index >= 0:
+            self.live_data_graph_combo.setCurrentIndex(graph_index)
+            self.live_data_plot.set_metric(
+                self.live_data_graph_combo.currentData()
+            )
+
+        self.live_data_graph_combo.setEnabled(bool(metrics))
+        self.live_data_graph_combo.blockSignals(False)
 
     def _did_editor_selection_changed(self):
         row = self.did_database_table.currentRow()

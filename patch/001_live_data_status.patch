@@ -1,0 +1,74 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1505,9 +1505,9 @@
+         live_data_values_column = QVBoxLayout()
+         live_data_values_column.addWidget(QLabel("Live values:"))
+ 
+-        self.live_data_values_table = QTableWidget(0, 3)
++        self.live_data_values_table = QTableWidget(0, 5)
+         self.live_data_values_table.setHorizontalHeaderLabels(
+-            ["DID", "Name", "Value"]
++            ["DID", "Name", "Value", "Last update", "State"]
+         )
+         self.live_data_values_table.verticalHeader().setVisible(False)
+         self.live_data_values_table.setEditTriggers(
+@@ -1534,6 +1534,14 @@
+         data_card_layout.addLayout(live_data_database_layout)
+ 
+         self._live_data_value_rows = {}
++        self._live_data_last_seen = {}
++
++        self._live_data_state_timer = QTimer(self)
++        self._live_data_state_timer.setInterval(1000)
++        self._live_data_state_timer.timeout.connect(
++            self._refresh_live_data_stale_states
++        )
++        self._live_data_state_timer.start()
+ 
+         # LIVE DATA HISTORY GRAPH
+         live_data_graph_controls = QHBoxLayout()
+@@ -5030,7 +5038,44 @@
+         self.live_data_values_table.setItem(
+             row, 2, QTableWidgetItem(str(value))
+         )
++
++        now = time.time()
++        self._live_data_last_seen[did] = now
++        timestamp = datetime.fromtimestamp(now).strftime("%H:%M:%S")
++
++        self.live_data_values_table.setItem(
++            row, 3, QTableWidgetItem(timestamp)
++        )
++        state_item = QTableWidgetItem("OK")
++        state_item.setForeground(QColor("#16A34A"))
++        self.live_data_values_table.setItem(row, 4, state_item)
++
+         self.live_data_plot.add_value(did, value)
++
++    def _refresh_live_data_stale_states(self):
++        if not self._live_data_active:
++            return
++
++        interval_ms = self.live_data_interval_input.value()
++        stale_after = max(5.0, (interval_ms * 3) / 1000.0)
++        now = time.time()
++
++        for did, last_seen in self._live_data_last_seen.items():
++            row = self._live_data_value_rows.get(did)
++            if row is None:
++                continue
++
++            state_item = self.live_data_values_table.item(row, 4)
++            if state_item is None:
++                state_item = QTableWidgetItem()
++                self.live_data_values_table.setItem(row, 4, state_item)
++
++            if now - last_seen >= stale_after:
++                state_item.setText("STALE")
++                state_item.setForeground(QColor("#DC2626"))
++            else:
++                state_item.setText("OK")
++                state_item.setForeground(QColor("#16A34A"))
+ 
+     def _set_live_data_status(self, message, state="info"):
+         colors = {

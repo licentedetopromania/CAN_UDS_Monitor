@@ -1,0 +1,148 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -274,6 +274,10 @@
+         self.interval_ms = interval_ms
+         self.p2_timeout = p2_timeout
+         self.definitions = [dict(item) for item in definitions]
++        self._paused = False
++
++    def set_paused(self, paused):
++        self._paused = bool(paused)
+ 
+     @staticmethod
+     def _decode_value(did, definition, data):
+@@ -316,11 +320,20 @@
+         )
+ 
+         while not self.isInterruptionRequested():
++            while self._paused and not self.isInterruptionRequested():
++                self.msleep(100)
++
++            if self.isInterruptionRequested():
++                break
++
+             if not self.can_manager.connected:
+                 self.status_updated.emit("CAN disconnected")
+                 break
+ 
+             for definition in self.definitions:
++                while self._paused and not self.isInterruptionRequested():
++                    self.msleep(100)
++
+                 if self.isInterruptionRequested():
+                     break
+ 
+@@ -363,6 +376,10 @@
+ 
+             remaining = self.interval_ms
+             while remaining > 0 and not self.isInterruptionRequested():
++                if self._paused:
++                    self.msleep(100)
++                    continue
++
+                 delay = min(100, remaining)
+                 self.msleep(delay)
+                 remaining -= delay
+@@ -1480,12 +1497,25 @@
+ 
+         self.live_data_status_label = QLabel("Live Data: Stopped")
+ 
++        self.live_data_pause_button = QPushButton("Pause")
++        self.live_data_pause_button.setEnabled(False)
++        self.live_data_pause_button.clicked.connect(
++            self.toggle_live_data_pause
++        )
++
++        self.live_data_clear_button = QPushButton("Clear History")
++        self.live_data_clear_button.clicked.connect(
++            self.clear_live_data_history
++        )
++
+         self.live_data_start_button.clicked.connect(self.start_live_data)
+         self.live_data_stop_button.clicked.connect(self.stop_live_data)
+ 
+         live_data_layout.addWidget(self.live_data_start_button)
+         live_data_layout.addWidget(self.live_data_stop_button)
+         live_data_layout.addWidget(self.live_data_interval_input)
++        live_data_layout.addWidget(self.live_data_pause_button)
++        live_data_layout.addWidget(self.live_data_clear_button)
+ 
+         self.live_data_export_button = QPushButton("Export CSV")
+         self.live_data_export_button.clicked.connect(
+@@ -1544,6 +1574,7 @@
+ 
+         self._live_data_value_rows = {}
+         self._live_data_last_seen = {}
++        self._live_data_paused = False
+         self._live_data_csv_history = []
+ 
+         self._live_data_state_timer = QTimer(self)
+@@ -4943,6 +4974,9 @@
+             return
+ 
+         interval = self.live_data_interval_input.value()
++        self._live_data_paused = False
++        self.live_data_pause_button.setText("Pause")
++        self.live_data_pause_button.setEnabled(True)
+         self.live_data_plot.clear_history()
+         self._live_data_csv_history.clear()
+         self._live_data_last_seen.clear()
+@@ -5008,6 +5042,9 @@
+         self.live_data_stop_button.setEnabled(False)
+         self.live_data_interval_input.setEnabled(True)
+         self.live_data_did_list.setEnabled(True)
++        self.live_data_pause_button.setEnabled(False)
++        self.live_data_pause_button.setText("Pause")
++        self._live_data_paused = False
+         self._set_live_data_status("Live Data: Stopped", "stopped")
+ 
+         self.log("Live Data stopped.")
+@@ -5019,6 +5056,39 @@
+         ):
+             self._live_data_tester_was_active = False
+             self.toggle_automatic_tester_present()
++
++    def toggle_live_data_pause(self):
++        worker = self._live_data_worker
++        if (
++            worker is None
++            or not worker.isRunning()
++            or not self._live_data_active
++        ):
++            return
++
++        self._live_data_paused = not self._live_data_paused
++        worker.set_paused(self._live_data_paused)
++
++        if self._live_data_paused:
++            self.live_data_pause_button.setText("Resume")
++            self._set_live_data_status(
++                "Live Data: Paused", "waiting"
++            )
++            self.log("Live Data paused.")
++        else:
++            self.live_data_pause_button.setText("Pause")
++            self._set_live_data_status(
++                "Live Data: Active", "active"
++            )
++            self.log("Live Data resumed.")
++
++    def clear_live_data_history(self):
++        self.live_data_values_table.setRowCount(0)
++        self._live_data_value_rows.clear()
++        self._live_data_last_seen.clear()
++        self._live_data_csv_history.clear()
++        self.live_data_plot.clear_history()
++        self.log("Live Data history cleared.")
+ 
+     def _update_live_data_value(self, did, value):
+         self._mark_session_activity()
+@@ -5073,7 +5143,7 @@
+         self.live_data_plot.add_value(did, value)
+ 
+     def _refresh_live_data_stale_states(self):
+-        if not self._live_data_active:
++        if not self._live_data_active or self._live_data_paused:
+             return
+ 
+         interval_ms = self.live_data_interval_input.value()

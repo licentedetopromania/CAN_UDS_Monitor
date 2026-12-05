@@ -1,0 +1,137 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1499,21 +1499,7 @@
+ 
+         self.live_data_pause_button = QPushButton("Pause")
+         self.live_data_pause_button.setEnabled(False)
+-        self.live_data_pause_button.setStyleSheet("""
+-
+-            QPushButton {
+-                background-color: #D97706;
+-                color: white;
+-                border: 1px solid #B45309;
+-                border-radius: 6px;
+-                padding: 8px 14px;
+-                font-weight: bold;
+-            }
+-            QPushButton:hover { background-color: #B45309; }
+-            QPushButton:pressed { background-color: #92400E; }
+-            QPushButton:disabled { background-color: #64748B; }
+-        
+-        """)
++        self._set_live_data_pause_button_style("pause")
+         self.live_data_pause_button.clicked.connect(
+             self.toggle_live_data_pause
+         )
+@@ -5006,6 +4992,7 @@
+         interval = self.live_data_interval_input.value()
+         self._live_data_paused = False
+         self.live_data_pause_button.setText("Pause")
++        self._set_live_data_pause_button_style("pause")
+         self.live_data_pause_button.setEnabled(True)
+         self.live_data_plot.clear_history()
+         self._live_data_csv_history.clear()
+@@ -5074,6 +5061,7 @@
+         self.live_data_did_list.setEnabled(True)
+         self.live_data_pause_button.setEnabled(False)
+         self.live_data_pause_button.setText("Pause")
++        self._set_live_data_pause_button_style("pause")
+         self._live_data_paused = False
+         self._set_live_data_status("Live Data: Stopped", "stopped")
+ 
+@@ -5087,6 +5075,50 @@
+             self._live_data_tester_was_active = False
+             self.toggle_automatic_tester_present()
+ 
++    def _set_live_data_pause_button_style(self, state):
++        if state == "resume":
++            background = "#2563EB"
++            hover = "#1D4ED8"
++            pressed = "#1E40AF"
++            border = "#1D4ED8"
++        else:
++            background = "#D97706"
++            hover = "#B45309"
++            pressed = "#92400E"
++            border = "#B45309"
++
++        self.live_data_pause_button.setStyleSheet(f"""
++            QPushButton {{
++                background-color: {background};
++                color: #FFFFFF;
++                border: 1px solid {border};
++                border-radius: 6px;
++                padding: 8px 14px;
++                font-weight: bold;
++            }}
++            QPushButton:hover {{
++                background-color: {hover};
++                color: #FFFFFF;
++            }}
++            QPushButton:pressed {{
++                background-color: {pressed};
++                color: #FFFFFF;
++            }}
++            QPushButton:disabled {{
++                background-color: #64748B;
++                color: #FFFFFF;
++                border: 1px solid #475569;
++            }}
++        """)
++
++        self.live_data_pause_button.style().unpolish(
++            self.live_data_pause_button
++        )
++        self.live_data_pause_button.style().polish(
++            self.live_data_pause_button
++        )
++        self.live_data_pause_button.update()
++
+     def toggle_live_data_pause(self):
+         worker = self._live_data_worker
+         if (
+@@ -5101,42 +5133,14 @@
+ 
+         if self._live_data_paused:
+             self.live_data_pause_button.setText("Resume")
+-            self.live_data_pause_button.setStyleSheet("""
+-
+-            QPushButton {
+-                background-color: #2563EB;
+-                color: white;
+-                border: 1px solid #1D4ED8;
+-                border-radius: 6px;
+-                padding: 8px 14px;
+-                font-weight: bold;
+-            }
+-            QPushButton:hover { background-color: #1D4ED8; }
+-            QPushButton:pressed { background-color: #1E40AF; }
+-            QPushButton:disabled { background-color: #64748B; }
+-        
+-            """)
++            self._set_live_data_pause_button_style("resume")
+             self._set_live_data_status(
+                 "Live Data: Paused", "waiting"
+             )
+             self.log("Live Data paused.")
+         else:
+             self.live_data_pause_button.setText("Pause")
+-            self.live_data_pause_button.setStyleSheet("""
+-
+-            QPushButton {
+-                background-color: #D97706;
+-                color: white;
+-                border: 1px solid #B45309;
+-                border-radius: 6px;
+-                padding: 8px 14px;
+-                font-weight: bold;
+-            }
+-            QPushButton:hover { background-color: #B45309; }
+-            QPushButton:pressed { background-color: #92400E; }
+-            QPushButton:disabled { background-color: #64748B; }
+-        
+-            """)
++            self._set_live_data_pause_button_style("pause")
+             self._set_live_data_status(
+                 "Live Data: Active", "active"
+             )

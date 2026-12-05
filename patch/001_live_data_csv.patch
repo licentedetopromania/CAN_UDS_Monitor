@@ -1,0 +1,126 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -1486,6 +1486,12 @@
+         live_data_layout.addWidget(self.live_data_start_button)
+         live_data_layout.addWidget(self.live_data_stop_button)
+         live_data_layout.addWidget(self.live_data_interval_input)
++
++        self.live_data_export_button = QPushButton("Export CSV")
++        self.live_data_export_button.clicked.connect(
++            self.export_live_data_csv
++        )
++        live_data_layout.addWidget(self.live_data_export_button)
+         live_data_layout.addWidget(self.live_data_status_label)
+ 
+         data_card_layout.addLayout(live_data_layout)
+@@ -1538,6 +1544,7 @@
+ 
+         self._live_data_value_rows = {}
+         self._live_data_last_seen = {}
++        self._live_data_csv_history = []
+ 
+         self._live_data_state_timer = QTimer(self)
+         self._live_data_state_timer.setInterval(1000)
+@@ -4937,6 +4944,8 @@
+ 
+         interval = self.live_data_interval_input.value()
+         self.live_data_plot.clear_history()
++        self._live_data_csv_history.clear()
++        self._live_data_last_seen.clear()
+ 
+         worker = _LiveDataWorker(
+             self.can_manager,
+@@ -5053,6 +5062,14 @@
+         state_item.setForeground(QColor("#16A34A"))
+         self.live_data_values_table.setItem(row, 4, state_item)
+ 
++        self._live_data_csv_history.append({
++            "DID": f"{did:04X}",
++            "Name": name,
++            "Value": str(value),
++            "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
++            "State": "OK",
++        })
++
+         self.live_data_plot.add_value(did, value)
+ 
+     def _refresh_live_data_stale_states(self):
+@@ -5075,11 +5092,78 @@
+                 self.live_data_values_table.setItem(row, 4, state_item)
+ 
+             if now - last_seen >= stale_after:
++                if state_item.text() != "STALE":
++                    value_item = self.live_data_values_table.item(row, 2)
++                    name_item = self.live_data_values_table.item(row, 1)
++                    self._live_data_csv_history.append({
++                        "DID": f"{did:04X}",
++                        "Name": name_item.text() if name_item else "",
++                        "Value": value_item.text() if value_item else "",
++                        "Timestamp": datetime.now().strftime(
++                            "%Y-%m-%d %H:%M:%S"
++                        ),
++                        "State": "STALE",
++                    })
+                 state_item.setText("STALE")
+                 state_item.setForeground(QColor("#DC2626"))
+             else:
+                 state_item.setText("OK")
+                 state_item.setForeground(QColor("#16A34A"))
++
++    def export_live_data_csv(self):
++        if not self._live_data_csv_history:
++            QMessageBox.information(
++                self,
++                "Export Live Data",
++                "There is no Live Data history to export yet."
++            )
++            return
++
++        default_name = (
++            f"live_data_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
++        )
++        file_path, _ = QFileDialog.getSaveFileName(
++            self,
++            "Export Live Data CSV",
++            default_name,
++            "CSV Files (*.csv)"
++        )
++
++        if not file_path:
++            return
++
++        if not file_path.lower().endswith(".csv"):
++            file_path += ".csv"
++
++        columns = ["DID", "Name", "Value", "Timestamp", "State"]
++
++        try:
++            with open(
++                file_path, "w", newline="", encoding="utf-8-sig"
++            ) as csv_file:
++                writer = csv.DictWriter(
++                    csv_file, fieldnames=columns
++                )
++                writer.writeheader()
++                writer.writerows(self._live_data_csv_history)
++        except OSError as error:
++            QMessageBox.critical(
++                self,
++                "Export Live Data",
++                f"Could not save CSV file:\\n{error}"
++            )
++            return
++
++        self.log(
++            f"Live Data CSV exported: {file_path} "
++            f"({len(self._live_data_csv_history)} records)"
++        )
++        QMessageBox.information(
++            self,
++            "Export Live Data",
++            f"Export completed successfully.\\n"
++            f"Records: {len(self._live_data_csv_history)}"
++        )
+ 
+     def _set_live_data_status(self, message, state="info"):
+         colors = {
