@@ -1,0 +1,64 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1264,6 +1264,53 @@
+             """)
+ 
+ 
++
++    def _style_manual_transmit_button(self):
++        """Stil local pentru butonul Manual Transmit."""
++        light_mode = getattr(self, "_transmit_light_mode", False)
++
++        if light_mode:
++            normal_bg = "#2563EB"
++            hover_bg = "#1D4ED8"
++            pressed_bg = "#1E40AF"
++            text_color = "#FFFFFF"
++            disabled_bg = "#D1D5DB"
++            disabled_text = "#6B7280"
++        else:
++            normal_bg = "#3B82F6"
++            hover_bg = "#60A5FA"
++            pressed_bg = "#2563EB"
++            text_color = "#FFFFFF"
++            disabled_bg = "#303B4D"
++            disabled_text = "#8492A6"
++
++        self.transmit_button.setStyleSheet(f"""
++            QPushButton {{
++                background-color: {normal_bg};
++                color: {text_color};
++                border: 1px solid {normal_bg};
++                border-radius: 7px;
++                padding: 8px 14px;
++                font-weight: 700;
++            }}
++
++            QPushButton:hover:!disabled {{
++                background-color: {hover_bg};
++                border: 1px solid {hover_bg};
++            }}
++
++            QPushButton:pressed:!disabled {{
++                background-color: {pressed_bg};
++                border: 1px solid {pressed_bg};
++            }}
++
++            QPushButton:disabled {{
++                background-color: {disabled_bg};
++                color: {disabled_text};
++                border: 1px solid {disabled_bg};
++            }}
++        """)
++
+     def eventFilter(self, watched, event):
+         return super().eventFilter(watched, event)
+ 
+@@ -1285,6 +1332,7 @@
+             "#000000" if panel.lightness() >= 128 else "#FFFFFF"
+         )
+         self._transmit_light_mode = panel.lightness() >= 128
++        self._style_manual_transmit_button()
+         self._style_history_details()
+ 
+         for detail in getattr(self, "tx_stat_details", []):

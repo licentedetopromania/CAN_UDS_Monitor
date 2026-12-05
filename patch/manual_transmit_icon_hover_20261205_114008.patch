@@ -1,0 +1,40 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -669,6 +669,9 @@
+ 
+         self.transmit_button = QPushButton("Transmit CAN Frame")
+         self.transmit_button.setProperty('canRole', 'primary')
++        self.transmit_button.setProperty(
++            "canManualTransmitIcon", True
++        )
+         self.transmit_button.setIcon(
+             self.load_svg_icon("transmit")
+         )
+@@ -1277,9 +1280,9 @@
+             disabled_bg = "#D1D5DB"
+             disabled_text = "#6B7280"
+         else:
+-            normal_bg = "#3B82F6"
+-            hover_bg = "#60A5FA"
+-            pressed_bg = "#2563EB"
++            normal_bg = "#26364A"
++            hover_bg = "#2563EB"
++            pressed_bg = "#1D4ED8"
+             text_color = "#FFFFFF"
+             disabled_bg = "#303B4D"
+             disabled_text = "#8492A6"
+--- a/can_module/role_icons.py
++++ b/can_module/role_icons.py
+@@ -23,6 +23,12 @@
+         if theme.get("success", "").lower() == "#4ade80"
+         else "#FFFFFF"
+     )
++
++    # Paletă izolată pentru iconița Manual Transmit.
++    if button.property("canManualTransmitIcon"):
++        if light:
++            return "#FFFFFF", "#BFDBFE", "#FFFFFF", "#6B7280"
++        return "#93C5FD", "#FFFFFF", "#FFFFFF", "#8492A6"
+ 
+     normal_roles = {
+         "primary": "#FFFFFF",

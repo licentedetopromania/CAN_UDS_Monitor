@@ -1,0 +1,24 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -668,6 +668,7 @@
+             transmit_layout.setColumnStretch(column, 1)
+ 
+         self.transmit_button = QPushButton("Transmit CAN Frame")
++        self.transmit_button.setObjectName("manualCanTransmitButton")
+         self.transmit_button.setProperty('canRole', 'primary')
+         self.transmit_button.setIcon(
+             self.load_svg_icon("transmit")
+--- a/can_module/role_icons.py
++++ b/can_module/role_icons.py
+@@ -32,6 +32,11 @@
+     }
+ 
+     normal = normal_roles.get(role, text)
++
++    # Manual Transmit: icon color follows the button text on hover/press.
++    # This exception is deliberately limited to this one button.
++    if name == "manualCanTransmitButton":
++        return normal, text, text, muted
+ 
+     can_panel = False
+     uds_card = False

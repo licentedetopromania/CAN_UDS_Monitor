@@ -1,0 +1,59 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -669,6 +669,7 @@
+ 
+         self.transmit_button = QPushButton("Transmit CAN Frame")
+         self.transmit_button.setProperty('canRole', 'primary')
++        self.transmit_button.setObjectName("canTransmitManualButton")
+         self.transmit_button.setIcon(
+             self.load_svg_icon("transmit")
+         )
+--- a/can_module/role_icons.py
++++ b/can_module/role_icons.py
+@@ -32,6 +32,14 @@
+     }
+ 
+     normal = normal_roles.get(role, text)
++
++    # Manual CAN Transmit: keep SVG color synchronized with
++    # the primary button text hover color in both themes.
++    if name == "canTransmitManualButton":
++        hover = theme.get("primary", "#3B82F6")
++        pressed = normal
++        disabled = normal if role else muted
++        return normal, hover, pressed, disabled
+ 
+     can_panel = False
+     uds_card = False
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -531,6 +531,7 @@
+         )
+ 
+         self.setup_ui()
++        self._apply_button_hover_style(self._response_log_theme)
+ 
+         self.monitor_timer.start()
+         self.roe_monitor_timer.start()
+@@ -4939,10 +4940,21 @@
+     # LIVE DATA - PERIODIC DID READING
+     # --------------------------------------------------
+ 
++    def _apply_button_hover_style(self, colors):
++        """Theme-aware hover for UDS buttons without local styles."""
++        primary = colors.get("primary", "#2563EB")
++        self.setStyleSheet(f"""
++            QPushButton:hover:enabled {{
++                border: 1px solid {primary};
++                color: {primary};
++            }}
++        """)
++
+     def apply_theme(self, colors):
+         """Aplică tema principală și componentelor Live Data."""
+         if not isinstance(colors, dict):
+             return
++        self._apply_button_hover_style(colors)
+ 
+         if hasattr(self, "live_data_plot"):
+             self.live_data_plot.apply_theme(colors)

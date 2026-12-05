@@ -24,6 +24,12 @@ def _button_colors(button):
         else "#FFFFFF"
     )
 
+    # Paletă izolată pentru iconița Manual Transmit.
+    if button.property("canManualTransmitIcon"):
+        if light:
+            return "#FFFFFF", "#BFDBFE", "#FFFFFF", "#6B7280"
+        return "#93C5FD", "#FFFFFF", "#FFFFFF", "#8492A6"
+
     normal_roles = {
         "primary": "#FFFFFF",
         "success": success_text,
