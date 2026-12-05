@@ -450,6 +450,9 @@ class UDSDiagnostics(QWidget):
         }
         self.security_seed = None
         self.security_unlocked = False
+        self.security_last_operation = "None"
+        self.security_last_result = "Not performed"
+        self.security_seed_status = "Not requested"
         self.security_key_provider = security_key_provider
         self.security_seed_level = int(security_seed_level)
         self.security_key_level = int(security_key_level)
@@ -1902,6 +1905,46 @@ class UDSDiagnostics(QWidget):
         security_layout.addStretch()
 
         security_card_layout.addLayout(security_layout)
+
+        security_details_layout = QGridLayout()
+        security_details_layout.setHorizontalSpacing(15)
+        security_details_layout.setVerticalSpacing(8)
+
+        security_details_layout.addWidget(
+            QLabel("Security Level:"), 0, 0
+        )
+        self.security_level_detail_label = QLabel(
+            f"Locked (required: 0x{self.security_key_level:02X})"
+        )
+        security_details_layout.addWidget(
+            self.security_level_detail_label, 0, 1
+        )
+
+        security_details_layout.addWidget(
+            QLabel("Seed Status:"), 1, 0
+        )
+        self.security_seed_detail_label = QLabel("Not requested")
+        security_details_layout.addWidget(
+            self.security_seed_detail_label, 1, 1
+        )
+
+        security_details_layout.addWidget(
+            QLabel("Last Operation:"), 2, 0
+        )
+        self.security_operation_detail_label = QLabel("None")
+        security_details_layout.addWidget(
+            self.security_operation_detail_label, 2, 1
+        )
+
+        security_details_layout.addWidget(
+            QLabel("Last Result:"), 3, 0
+        )
+        self.security_result_detail_label = QLabel("Not performed")
+        security_details_layout.addWidget(
+            self.security_result_detail_label, 3, 1
+        )
+
+        security_card_layout.addLayout(security_details_layout)
 
         # DIAGNOSTIC TROUBLE CODES
 
@@ -4962,6 +5005,83 @@ class UDSDiagnostics(QWidget):
     # SECURITY ACCESS
     # --------------------------------------------------
 
+    def update_security_detail_labels(self):
+        if self.security_unlocked:
+            level_text = (
+                f"Unlocked (level: 0x{self.security_key_level:02X})"
+            )
+        else:
+            level_text = (
+                f"Locked (required: 0x{self.security_key_level:02X})"
+            )
+
+        self.security_level_detail_label.setText(level_text)
+        self.security_seed_detail_label.setText(
+            self.security_seed_status
+        )
+        self.security_operation_detail_label.setText(
+            self.security_last_operation
+        )
+        self.security_result_detail_label.setText(
+            self.security_last_result
+        )
+
+    def _refresh_security_details(self):
+        green = "#35B779"
+        red = "#EF6464"
+        amber = "#D9A441"
+        blue = "#65A9E8"
+        muted = "#9299A5"
+
+        def apply_color(label, color):
+            label.setStyleSheet(
+                f"color: {color}; font-weight: 600;"
+            )
+
+        level_text = (
+            f"Unlocked: 0x{self.security_key_level:02X}"
+            if self.security_unlocked
+            else f"Locked (required: 0x{self.security_key_level:02X})"
+        )
+        self.security_level_detail_label.setText(level_text)
+        apply_color(
+            self.security_level_detail_label,
+            green if self.security_unlocked else red
+        )
+
+        self.security_seed_detail_label.setText(self.security_seed_status)
+        seed_color = (
+            green if self.security_seed_status == "Received"
+            else amber if self.security_seed_status == "Requesting"
+            else muted
+        )
+        apply_color(self.security_seed_detail_label, seed_color)
+
+        self.security_operation_detail_label.setText(
+            self.security_last_operation
+        )
+        apply_color(self.security_operation_detail_label, blue)
+
+        self.security_result_detail_label.setText(
+            self.security_last_result
+        )
+
+        result = self.security_last_result.lower()
+        if any(word in result for word in ("accepted", "received")):
+            result_color = green
+        elif any(word in result for word in ("rejected", "failed", "invalid")):
+            result_color = red
+        elif any(word in result for word in ("pending", "no response")):
+            result_color = amber
+        else:
+            result_color = muted
+
+        apply_color(self.security_result_detail_label, result_color)
+
+        apply_color(
+            self.security_status_label,
+            green if self.security_unlocked else red
+        )
     def set_security_status(self, unlocked):
         if unlocked:
             self.security_status_label.setText("Security: Unlocked")
@@ -4976,9 +5096,13 @@ class UDSDiagnostics(QWidget):
         self.security_status_label.style().polish(
             self.security_status_label
         )
+        self._refresh_security_details()
     def request_security_seed(self):
         self.security_seed = None
         self.security_unlocked = False
+        self.security_seed_status = "Requesting"
+        self.security_last_operation = "Request Seed (0x27)"
+        self.security_last_result = "Pending"
         self.set_security_status(False)
 
         request = bytes([0x27, self.security_seed_level])
@@ -4987,7 +5111,18 @@ class UDSDiagnostics(QWidget):
             "Security Access - Request Seed"
         )
 
-        if response is None or not response.get("positive"):
+        if response is None:
+            self.security_seed_status = "Not received"
+            self.security_last_result = "No response"
+            self._refresh_security_details()
+            return
+
+        if not response.get("positive"):
+            self.security_seed_status = "Not received"
+            self.security_last_result = (
+                f"Rejected: {response.get('description', 'ECU rejected request.')}"
+            )
+            self._refresh_security_details()
             return
 
         payload = response.get("payload", b"")
@@ -4996,10 +5131,17 @@ class UDSDiagnostics(QWidget):
             or len(payload) < 2
             or payload[0] != self.security_seed_level
         ):
+            self.security_seed_status = "Invalid response"
+            self.security_last_result = "Invalid response"
+            self._refresh_security_details()
             self.log("ERROR: Invalid Security Access seed response.")
             return
 
         self.security_seed = bytes(payload[1:])
+        self.security_seed_status = "Received"
+        self.security_last_result = "Seed received"
+        self._refresh_security_details()
+
         self.log(
             f"Security Seed received: "
             f"{self.security_seed.hex(' ').upper()}"
@@ -5012,7 +5154,6 @@ class UDSDiagnostics(QWidget):
             f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
             "Select the key provider and press Send Key."
         )
-
     def send_security_key(self):
         if self.security_seed is None:
             QMessageBox.warning(
@@ -5064,6 +5205,9 @@ class UDSDiagnostics(QWidget):
                 raise ValueError("Unknown Security Access key provider.")
 
         except Exception as exc:
+            self.security_last_operation = "Generate Key"
+            self.security_last_result = f"Failed: {exc}"
+            self._refresh_security_details()
             self.log(f"ERROR: Security key generation failed: {exc}")
             QMessageBox.warning(
                 self,
@@ -5072,6 +5216,10 @@ class UDSDiagnostics(QWidget):
             )
             return
 
+        self.security_last_operation = "Send Key (0x27)"
+        self.security_last_result = "Pending"
+        self._refresh_security_details()
+
         request = bytes([0x27, self.security_key_level]) + key
         response = self.execute_request(
             request,
@@ -5079,6 +5227,8 @@ class UDSDiagnostics(QWidget):
         )
 
         if response is None:
+            self.security_last_result = "No response"
+            self._refresh_security_details()
             return
 
         if response.get("positive"):
@@ -5087,13 +5237,17 @@ class UDSDiagnostics(QWidget):
                 or response.get("payload") != bytes([self.security_key_level])
             ):
                 self.security_seed = None
+                self.security_seed_status = "Consumed"
                 self.security_unlocked = False
+                self.security_last_result = "Invalid response"
                 self.set_security_status(False)
                 self.log("ERROR: Invalid Security Access positive response.")
                 return
 
             self.security_seed = None
+            self.security_seed_status = "Consumed"
             self.security_unlocked = True
+            self.security_last_result = "Key accepted"
             self.set_security_status(True)
             self.log("Security Access successfully unlocked.")
 
@@ -5104,7 +5258,11 @@ class UDSDiagnostics(QWidget):
             )
         else:
             self.security_seed = None
+            self.security_seed_status = "Consumed"
             self.security_unlocked = False
+            self.security_last_result = (
+                f"Rejected: {response.get('description', 'ECU rejected the security key.')}"
+            )
             self.set_security_status(False)
 
             QMessageBox.warning(
@@ -5112,7 +5270,6 @@ class UDSDiagnostics(QWidget):
                 "Security Access Rejected",
                 response.get("description", "ECU rejected the security key.")
             )
-
     # READ DATA BY IDENTIFIER
     # --------------------------------------------------
 
