@@ -1,0 +1,110 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -2,6 +2,7 @@
+ import csv
+ import json
+ from pathlib import Path
++from xml.etree import ElementTree as ET
+ from gui.brand_dialogs import QMessageBox
+ 
+ from PySide6.QtCore import Qt, QSize, Signal, QTimer, QEvent, QRectF
+@@ -672,9 +673,7 @@
+         self.transmit_button.setProperty(
+             "canManualTransmitIcon", True
+         )
+-        self.transmit_button.setIcon(
+-            self.load_svg_icon("transmit")
+-        )
++        self._set_manual_transmit_icon()
+         self.transmit_button.setIconSize(QSize(19, 19))
+         self.transmit_button.setMinimumHeight(44)
+         self.transmit_button.setMinimumWidth(200)
+@@ -1069,8 +1068,7 @@
+         self.status_label.setContentsMargins(39, 4, 8, 4)
+         self.status_label.setMinimumHeight(32)
+ 
+-        # Folosește culorile standard definite de rolurile CAN.
+-        set_role_svg_icon(self.transmit_button, "transmit")
++        # Iconița Transmit este gestionată local, independent de iconițele comune.
+         set_role_svg_icon(self.clear_history_button, "logs", color=("#FFFFFF" if getattr(self, "_transmit_light_mode", False) else "#000000"))
+         set_role_svg_icon(self.repeat_start_button, "transmit")
+ 
+@@ -1313,8 +1311,78 @@
+                 border: 1px solid {disabled_bg};
+             }}
+         """)
++        self._transmit_disabled_text = disabled_text
++        self._set_manual_transmit_icon()
++
++    def _set_manual_transmit_icon(self):
++        """Actualizează local culoarea iconiței Manual Transmit."""
++        icon_path = (
++            Path(__file__).resolve().parent.parent
++            / "assets" / "icons" / "transmit.svg"
++        )
++
++        if not icon_path.is_file():
++            return
++
++        color = (
++            getattr(self, "_transmit_disabled_text", "#6B7280")
++            if not self.transmit_button.isEnabled()
++            else "#FFFFFF"
++        )
++
++        try:
++            root = ET.fromstring(icon_path.read_bytes())
++
++            for element in root.iter():
++                for attribute in ("fill", "stroke"):
++                    value = element.get(attribute)
++                    if value and value.lower() not in ("none", "transparent"):
++                        if not value.lower().startswith("url("):
++                            element.set(attribute, color)
++
++                style = element.get("style")
++                if style:
++                    declarations = []
++                    for item in style.split(";"):
++                        if ":" not in item:
++                            declarations.append(item)
++                            continue
++                        key, value = item.split(":", 1)
++                        if key.strip().lower() in ("fill", "stroke"):
++                            if value.strip().lower() not in ("none", "transparent"):
++                                value = color
++                        declarations.append(f"{key}:{value}")
++                    element.set("style", ";".join(declarations))
++
++            ET.register_namespace("", "http://www.w3.org/2000/svg")
++            svg_data = ET.tostring(root, encoding="utf-8")
++            renderer = QSvgRenderer(svg_data)
++
++            if not renderer.isValid():
++                return
++
++            pixmap = QPixmap(48, 48)
++            pixmap.fill(Qt.GlobalColor.transparent)
++            painter = QPainter(pixmap)
++            renderer.render(painter, QRectF(pixmap.rect()))
++            painter.end()
++
++            self.transmit_button.setIcon(QIcon(pixmap))
++        except (ET.ParseError, OSError):
++            return
+ 
+     def eventFilter(self, watched, event):
++        if watched is self.transmit_button and event.type() in (
++            QEvent.Type.Enter,
++            QEvent.Type.Leave,
++            QEvent.Type.MouseButtonPress,
++            QEvent.Type.MouseButtonRelease,
++            QEvent.Type.EnabledChange,
++            QEvent.Type.StyleChange,
++            QEvent.Type.PaletteChange,
++        ):
++            self._set_manual_transmit_icon()
++
+         return super().eventFilter(watched, event)
+ 
+     def closeEvent(self, event):

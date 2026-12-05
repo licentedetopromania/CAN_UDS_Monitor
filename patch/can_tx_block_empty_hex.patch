@@ -1,0 +1,17 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1600,9 +1600,11 @@
+             data_text = self.data_input.text().strip()
+ 
+             if not data_text:
+-                data = bytes()
+-            else:
+-                data = bytes.fromhex(data_text)
++                raise ValueError(
++                    "Introdu datele HEX. Transmiterea unui cadru gol nu este permisa."
++                )
++
++            data = bytes.fromhex(data_text)
+ 
+             is_fd = self.can_fd_checkbox.isChecked()
+             max_length = 64 if is_fd else 8

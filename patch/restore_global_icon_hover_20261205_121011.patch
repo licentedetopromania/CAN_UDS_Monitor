@@ -1,0 +1,42 @@
+--- a/can_module/role_icons.py
++++ b/can_module/role_icons.py
+@@ -157,12 +157,33 @@
+ 
+         event_type = event.type()
+ 
+-        if event_type in (
+-            QEvent.Type.Enter,
+-            QEvent.Type.Leave,
+-            QEvent.Type.MouseButtonPress,
+-            QEvent.Type.MouseButtonRelease,
+-            QEvent.Type.EnabledChange,
++        # Manual Transmit: păstrează culoarea disabled inclusiv la hover.
++        if button.property("canManualTransmitIcon"):
++            if event_type in (
++                QEvent.Type.Enter,
++                QEvent.Type.Leave,
++                QEvent.Type.MouseButtonPress,
++                QEvent.Type.MouseButtonRelease,
++                QEvent.Type.EnabledChange,
++                QEvent.Type.StyleChange,
++                QEvent.Type.PaletteChange,
++            ):
++                state = _current_state(button)
++            else:
++                return False
++
++        # Toate celelalte butoane păstrează logica originală de hover.
++        elif event_type == QEvent.Type.Enter:
++            state = 2 if button.isDown() else 1
++        elif event_type == QEvent.Type.Leave:
++            state = 2 if button.isDown() else 0
++        elif event_type == QEvent.Type.MouseButtonPress:
++            state = 2
++        elif event_type == QEvent.Type.MouseButtonRelease:
++            state = 1 if button.underMouse() else 0
++        elif event_type == QEvent.Type.EnabledChange:
++            state = _current_state(button)
++        elif event_type in (
+             QEvent.Type.StyleChange,
+             QEvent.Type.PaletteChange,
+         ):

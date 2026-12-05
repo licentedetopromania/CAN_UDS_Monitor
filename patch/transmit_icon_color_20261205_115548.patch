@@ -1,0 +1,17 @@
+--- a/can_module/role_icons.py
++++ b/can_module/role_icons.py
+@@ -24,11 +24,11 @@
+         else "#FFFFFF"
+     )
+ 
+-    # Paletă izolată pentru iconița Manual Transmit.
++    # Iconița Manual Transmit urmărește exact culoarea textului.
+     if button.property("canManualTransmitIcon"):
+         if light:
+-            return "#FFFFFF", "#BFDBFE", "#FFFFFF", "#6B7280"
+-        return "#93C5FD", "#FFFFFF", "#FFFFFF", "#8492A6"
++            return "#FFFFFF", "#FFFFFF", "#FFFFFF", "#6B7280"
++        return "#FFFFFF", "#FFFFFF", "#FFFFFF", "#8492A6"
+ 
+     normal_roles = {
+         "primary": "#FFFFFF",

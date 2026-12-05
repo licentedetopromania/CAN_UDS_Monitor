@@ -1,0 +1,13 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1307,7 +1307,9 @@
+                 border: 1px solid {pressed_bg};
+             }}
+ 
+-            QPushButton:disabled {{
++            QPushButton:disabled,
++            QPushButton:disabled:hover,
++            QPushButton:disabled:pressed {{
+                 background-color: {disabled_bg};
+                 color: {disabled_text};
+                 border: 1px solid {disabled_bg};

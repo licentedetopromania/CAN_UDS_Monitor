@@ -1,0 +1,50 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1271,10 +1271,10 @@
+         light_mode = getattr(self, "_transmit_light_mode", False)
+ 
+         if light_mode:
+-            normal_bg = "#2563EB"
+-            hover_bg = "#1D4ED8"
++            normal_bg = "#D1D5DB"
++            hover_bg = "#2563EB"
+             pressed_bg = "#1E40AF"
+-            text_color = "#FFFFFF"
++            text_color = "#374151"
+             disabled_bg = "#D1D5DB"
+             disabled_text = "#6B7280"
+         else:
+@@ -1297,11 +1297,13 @@
+ 
+             QPushButton:hover:!disabled {{
+                 background-color: {hover_bg};
++                color: #FFFFFF;
+                 border: 1px solid {hover_bg};
+             }}
+ 
+             QPushButton:pressed:!disabled {{
+                 background-color: {pressed_bg};
++                color: #FFFFFF;
+                 border: 1px solid {pressed_bg};
+             }}
+ 
+@@ -1324,11 +1326,14 @@
+         if not icon_path.is_file():
+             return
+ 
+-        color = (
+-            getattr(self, "_transmit_disabled_text", "#6B7280")
+-            if not self.transmit_button.isEnabled()
+-            else "#FFFFFF"
+-        )
++        if not self.transmit_button.isEnabled():
++            color = getattr(self, "_transmit_disabled_text", "#6B7280")
++        elif self.transmit_button.isDown() or self.transmit_button.underMouse():
++            color = "#FFFFFF"
++        elif getattr(self, "_transmit_light_mode", False):
++            color = "#374151"
++        else:
++            color = "#FFFFFF"
+ 
+         try:
+             root = ET.fromstring(icon_path.read_bytes())

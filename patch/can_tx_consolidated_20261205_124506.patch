@@ -1,0 +1,38 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1791,6 +1791,10 @@
+         self.can_monitor.set_connection_available(connected)
+         self.refresh_ecu_page()
+ 
++        # Refresh CAN Transmit preview after connection changes.
++        if hasattr(self, "can_transmit"):
++            self.can_transmit._update_manual_preview()
++
+     # --------------------------------------------------
+     # CAN CONNECTION
+     # --------------------------------------------------
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1547,7 +1547,9 @@
+             if not 0 <= arbitration_id <= id_limit:
+                 raise ValueError(f"CAN ID depășește limita {id_format}")
+ 
+-            data = bytes.fromhex(data_text) if data_text else bytes()
++            if not data_text:
++                raise ValueError("Introdu date HEX pentru transmitere.")
++            data = bytes.fromhex(data_text)
+             if self.can_manager is None:
+                 raise ValueError("CAN Manager nu este configurat.")
+             if not self.can_manager.connected:
+@@ -1624,6 +1626,11 @@
+             if not data_text:
+                 self.status_label.setText(
+                     "INVALID  |  Introdu date HEX pentru transmitere."
++                )
++                self.status_label.setStyleSheet(
++                    "font-family: Menlo, monospace; font-size: 14px; "
++                    "color: #DC2626; padding: 4px 8px; "
++                    "font-weight: 600;"
+                 )
+                 return False
+ 

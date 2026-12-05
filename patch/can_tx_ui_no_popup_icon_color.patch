@@ -1,0 +1,46 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1372,7 +1372,29 @@
+             renderer.render(painter, QRectF(pixmap.rect()))
+             painter.end()
+ 
+-            self.transmit_button.setIcon(QIcon(pixmap))
++            # Impiedica Qt sa estompeze automat iconita
++            # in starea Disabled. Toate modurile folosesc
++            # aceeasi culoare ca textul butonului.
++            button_icon = QIcon()
++
++            for mode in (
++                QIcon.Mode.Normal,
++                QIcon.Mode.Disabled,
++                QIcon.Mode.Active,
++                QIcon.Mode.Selected,
++            ):
++                button_icon.addPixmap(
++                    pixmap,
++                    mode,
++                    QIcon.State.Off
++                )
++                button_icon.addPixmap(
++                    pixmap,
++                    mode,
++                    QIcon.State.On
++                )
++
++            self.transmit_button.setIcon(button_icon)
+         except (ET.ParseError, OSError):
+             return
+ 
+@@ -1600,9 +1622,10 @@
+             data_text = self.data_input.text().strip()
+ 
+             if not data_text:
+-                raise ValueError(
+-                    "Introdu datele HEX. Transmiterea unui cadru gol nu este permisa."
++                self.status_label.setText(
++                    "INVALID  |  Introdu date HEX pentru transmitere."
+                 )
++                return False
+ 
+             data = bytes.fromhex(data_text)
+ 

@@ -1,0 +1,110 @@
+--- gui/can_transmit.py (original)
++++ gui/can_transmit.py (patched)
+@@ -1,10 +1,11 @@
+ from datetime import datetime
++from xml.etree import ElementTree as ET
+ import csv
+ import json
+ from pathlib import Path
+ from gui.brand_dialogs import QMessageBox
+ 
+-from PySide6.QtCore import Qt, QSize, Signal, QTimer, QEvent, QRectF
++from PySide6.QtCore import Qt, QSize, Signal, QTimer, QEvent, QRectF, QByteArray
+ from PySide6.QtGui import QPixmap, QPainter, QIcon, QPalette, QColor
+ from PySide6.QtSvg import QSvgRenderer
+ from can_module.role_icons import set_role_svg_icon
+@@ -1068,6 +1069,8 @@
+ 
+         # Folosește culorile standard definite de rolurile CAN.
+         set_role_svg_icon(self.transmit_button, "transmit")
++        # Manual Transmit folosește gestionare proprie a pictogramei.
++        self.transmit_button.setProperty("canIconName", "")
+         set_role_svg_icon(self.clear_history_button, "logs", color=("#FFFFFF" if getattr(self, "_transmit_light_mode", False) else "#000000"))
+         set_role_svg_icon(self.repeat_start_button, "transmit")
+ 
+@@ -1273,6 +1276,69 @@
+             self.tx_stats_timer.stop()
+         super().closeEvent(event)
+ 
++
++    def _style_manual_transmit_button(self, colors=None):
++        button = self.transmit_button
++
++        if colors is None:
++            colors = getattr(self.window(), "theme_colors", {}) or {}
++
++        panel = QColor(colors.get("panel", "#FFFFFF"))
++        light = panel.lightness() >= 128
++
++        if light:
++            bg = "#E5E7EB"
++            text = "#9CA3AF"
++            border = "#D1D5DB"
++            icon_color = "#9CA3AF"
++        else:
++            bg = "#374151"
++            text = "#9CA3AF"
++            border = "#4B5563"
++            icon_color = "#9CA3AF"
++
++        if button.isEnabled():
++            button.setStyleSheet("")
++            icon_color = "#FFFFFF"
++        else:
++            button.setStyleSheet(f"""
++                QPushButton:disabled {{
++                    background-color: {bg};
++                    color: {text};
++                    border: 1px solid {border};
++                }}
++            """)
++
++        icon_path = (
++            Path(__file__).resolve().parent.parent
++            / "assets" / "icons" / "transmit.svg"
++        )
++
++        if not icon_path.is_file():
++            return
++
++        root = ET.fromstring(icon_path.read_bytes())
++
++        for element in root.iter():
++            for attribute in ("stroke", "fill"):
++                value = element.get(attribute)
++                if value and value.lower() not in ("none", "transparent"):
++                    element.set(attribute, icon_color)
++
++        renderer = QSvgRenderer(
++            QByteArray(ET.tostring(root, encoding="utf-8"))
++        )
++
++        if renderer.isValid():
++            pixmap = QPixmap(48, 48)
++            pixmap.fill(Qt.GlobalColor.transparent)
++
++            painter = QPainter(pixmap)
++            renderer.render(painter)
++            painter.end()
++
++            button.setIcon(QIcon(pixmap))
++
+     def apply_theme(self, colors):
+         for button in self.findChildren(QPushButton):
+             name = button.property("canIconName")
+@@ -1285,6 +1351,7 @@
+             "#000000" if panel.lightness() >= 128 else "#FFFFFF"
+         )
+         self._transmit_light_mode = panel.lightness() >= 128
++        self._style_manual_transmit_button(colors)
+         self._style_history_details()
+ 
+         for detail in getattr(self, "tx_stat_details", []):
+@@ -1434,6 +1501,7 @@
+             "padding: 6px 8px; border-radius: 5px;"
+         )
+         self.transmit_button.setEnabled(color == "#16A34A")
++        self._style_manual_transmit_button()
+ 
+     def transmit_frame(self):
+         """Validează și transmite un cadru CAN."""

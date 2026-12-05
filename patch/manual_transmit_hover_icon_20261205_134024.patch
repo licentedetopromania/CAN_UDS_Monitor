@@ -1,0 +1,53 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@ -1268,6 +1268,12 @@
+ 
+ 
+     def eventFilter(self, watched, event):
++        if watched is getattr(self, "transmit_button", None):
++            if event.type() == QEvent.Enter:
++                self._style_manual_transmit_button(hovered=True)
++            elif event.type() == QEvent.Leave:
++                self._style_manual_transmit_button(hovered=False)
++
+         return super().eventFilter(watched, event)
+ 
+     def closeEvent(self, event):
+@@ -1277,11 +1283,15 @@
+         super().closeEvent(event)
+ 
+ 
+-    def _style_manual_transmit_button(self, colors=None):
++    def _style_manual_transmit_button(self, colors=None, hovered=False):
+         button = self.transmit_button
+ 
+         if colors is None:
+-            colors = getattr(self.window(), "theme_colors", {}) or {}
++            colors = (
++                getattr(self, "_manual_transmit_theme_colors", None)
++                or getattr(self.window(), "theme_colors", {})
++                or {}
++            )
+ 
+         panel = QColor(colors.get("panel", "#FFFFFF"))
+         light = panel.lightness() >= 128
+@@ -1299,7 +1309,10 @@
+ 
+         if button.isEnabled():
+             button.setStyleSheet("")
+-            icon_color = "#FFFFFF"
++            icon_color = (
++                QColor(colors.get("text", "#FFFFFF")).name()
++                if hovered else "#FFFFFF"
++            )
+         else:
+             button.setStyleSheet(f"""
+                 QPushButton:disabled {{
+@@ -1351,6 +1364,7 @@
+             "#000000" if panel.lightness() >= 128 else "#FFFFFF"
+         )
+         self._transmit_light_mode = panel.lightness() >= 128
++        self._manual_transmit_theme_colors = dict(colors)
+         self._style_manual_transmit_button(colors)
+         self._style_history_details()
+ 

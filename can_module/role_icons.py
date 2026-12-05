@@ -18,6 +18,7 @@ def _button_colors(button):
     role = button.property("canRole") or ""
     name = button.objectName()
 
+
     success_text = (
         "#102033"
         if theme.get("success", "").lower() == "#4ade80"

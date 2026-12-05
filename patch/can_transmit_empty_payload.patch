@@ -1,0 +1,15 @@
+--- a/gui/can_transmit.py
++++ b/gui/can_transmit.py
+@@
+     def _validate_payload_length(self, data, is_fd):
+         length = len(data)
++        if length == 0:
++            raise ValueError(
++                "Cadrul CAN trebuie sa contina cel putin 1 byte."
++            )
+         if is_fd:
+             valid_lengths = {
+-                0, 1, 2, 3, 4, 5, 6, 7, 8,
++                1, 2, 3, 4, 5, 6, 7, 8,
+                 12, 16, 20, 24, 32, 48, 64
+             }
