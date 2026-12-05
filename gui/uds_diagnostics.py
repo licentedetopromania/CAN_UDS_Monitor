@@ -450,6 +450,7 @@ class UDSDiagnostics(QWidget):
         }
         self.security_seed = None
         self.security_unlocked = False
+        self.security_seed_received_at = None
         self.security_last_operation = "None"
         self.security_last_result = "Not performed"
         self.security_seed_status = "Not requested"
@@ -506,6 +507,12 @@ class UDSDiagnostics(QWidget):
         )
         self._tester_present_consecutive_failures = 0
         self.TESTER_PRESENT_MAX_FAILURES = 3
+
+        self.security_seed_timer = QTimer(self)
+        self.security_seed_timer.setInterval(1000)
+        self.security_seed_timer.timeout.connect(
+            self.update_security_seed_age
+        )
 
         self.s3_session_timer = QTimer(self)
         self.s3_session_timer.setInterval(self.S3_MONITOR_INTERVAL_MS)
@@ -1886,12 +1893,16 @@ class UDSDiagnostics(QWidget):
         self.send_key_button = QPushButton("Send Key")
         self.send_key_button.setObjectName("udsSendKeyButton")
         self.send_key_button.setMinimumHeight(40)
+        self.send_key_button.setEnabled(False)
 
         self.request_seed_button.clicked.connect(
             self.request_security_seed
         )
         self.send_key_button.clicked.connect(
             self.send_security_key
+        )
+        self.security_algorithm_combo.currentIndexChanged.connect(
+            self._update_security_controls
         )
 
         security_layout.addWidget(self.security_algorithm_combo)
@@ -1945,6 +1956,11 @@ class UDSDiagnostics(QWidget):
         )
 
         security_card_layout.addLayout(security_details_layout)
+
+        security_details_layout.addWidget(QLabel("Seed Age:"), 4, 0)
+        self.security_seed_age_label = QLabel("--:--")
+        security_details_layout.addWidget(self.security_seed_age_label, 4, 1)
+        self._update_security_controls()
 
         # DIAGNOSTIC TROUBLE CODES
 
@@ -2499,7 +2515,9 @@ class UDSDiagnostics(QWidget):
             self.stop_live_data()
             self.stop_automatic_tester_present(log_event=True)
 
+            self.security_seed_timer.stop()
             self.security_seed = None
+            self.security_seed_received_at = None
             self.security_unlocked = False
             self.set_security_status(False)
 
@@ -5026,6 +5044,42 @@ class UDSDiagnostics(QWidget):
             self.security_last_result
         )
 
+    def _update_security_controls(self, *_args):
+        if not hasattr(self, "send_key_button"):
+            return
+
+        has_seed = self.security_seed is not None
+        algorithm = self.security_algorithm_combo.currentData()
+        has_provider = algorithm in ("legacy_xor", "custom")
+
+        self.send_key_button.setEnabled(has_seed and has_provider)
+
+    def update_security_seed_age(self):
+        if not hasattr(self, "security_seed_age_label"):
+            return
+
+        if self.security_seed is None or self.security_seed_received_at is None:
+            self.security_seed_timer.stop()
+            self.security_seed_age_label.setText("--:--")
+            self.security_seed_age_label.setStyleSheet(
+                "color: #9299A5; font-weight: 600;"
+            )
+            return
+
+        elapsed = max(0, int(time.monotonic() - self.security_seed_received_at))
+        hours, remainder = divmod(elapsed, 3600)
+        minutes, seconds = divmod(remainder, 60)
+
+        if hours:
+            age_text = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+        else:
+            age_text = f"{minutes:02d}:{seconds:02d}"
+
+        self.security_seed_age_label.setText(age_text)
+        self.security_seed_age_label.setStyleSheet(
+            "color: #35B779; font-weight: 600;"
+        )
+
     def _refresh_security_details(self):
         green = "#35B779"
         red = "#EF6464"
@@ -5077,6 +5131,7 @@ class UDSDiagnostics(QWidget):
             result_color = muted
 
         apply_color(self.security_result_detail_label, result_color)
+        self.update_security_seed_age()
 
         apply_color(
             self.security_status_label,
@@ -5097,6 +5152,7 @@ class UDSDiagnostics(QWidget):
             self.security_status_label
         )
         self._refresh_security_details()
+        self._update_security_controls()
     def request_security_seed(self):
         self.security_seed = None
         self.security_unlocked = False
@@ -5138,9 +5194,12 @@ class UDSDiagnostics(QWidget):
             return
 
         self.security_seed = bytes(payload[1:])
+        self.security_seed_received_at = time.monotonic()
+        self.security_seed_timer.start()
         self.security_seed_status = "Received"
         self.security_last_result = "Seed received"
         self._refresh_security_details()
+        self._update_security_controls()
 
         self.log(
             f"Security Seed received: "
@@ -7199,8 +7258,10 @@ class UDSDiagnostics(QWidget):
         self.s3_session_timer.stop()
         self.monitor_timer.stop()
         self.roe_monitor_timer.stop()
+        self.security_seed_timer.stop()
 
         self.security_seed = None
+        self.security_seed_received_at = None
         self.security_unlocked = False
         self.set_security_status(False)
 
