@@ -1,0 +1,1289 @@
+========== GIT ==========
+## main...origin/main
+?? audit/
+9d35f55 Update project
+========== PYTHON ==========
+Python 3.13.7
+========== UDS FILES ==========
+uds/security_key_provider.py
+uds/__init__.py
+uds/__pycache__/dtc_history.cpython-313.pyc
+uds/__pycache__/uds_responses.cpython-313.pyc
+uds/__pycache__/security_key_provider.cpython-313.pyc
+uds/__pycache__/uds_services.cpython-313.pyc
+uds/__pycache__/uds_manager.cpython-313.pyc
+uds/__pycache__/uds_manager.cpython-314.pyc
+uds/__pycache__/transaction_manager.cpython-313.pyc
+uds/__pycache__/did_database.cpython-313.pyc
+uds/__pycache__/__init__.cpython-313.pyc
+uds/uds_services.py
+uds/transaction_manager.py
+uds/uds_responses.py
+uds/uds_manager.py
+uds/dtc_history.py
+uds/did_database.py
+========== GUI METHODS ==========
+56:    def __init__(self, parent=None):
+77:    def apply_theme(self, colors):
+89:    def clear_history(self):
+94:    def set_metric(self, did):
+104:    def set_metrics(self, metrics):
+120:    def add_value(self, did, value):
+142:    def paintEvent(self, event):
+268:    def __init__(
+279:    def set_paused(self, paused):
+283:    def _decode_value(did, definition, data):
+313:    def run(self):
+420:    def __init__(
+554:    def load_svg_icon(self, name, size=QSize(20, 20)):
+574:    def add_section_header(self, layout, text, icon_name):
+599:    def create_section_card(self, parent_layout, title, icon_name):
+613:    def setup_ui(self):
+2525:    def set_controls_enabled(self, enabled):
+2677:    def _set_status_label(self, label, text):
+2743:    def update_monitor_status(self):
+2774:    def _on_s3_timeout_changed(self, value):
+2781:    def _mark_session_activity(self, timestamp=None):
+2790:    def update_s3_session_status(self):
+2836:    def update_active_session(self, session):
+2871:    def get_uds(self):
+2897:    def execute_request(
+2993:    def parse_roe_hex_input(text, description):
+3013:    def _run_roe_with_live_data_paused(self, operation):
+3060:    def configure_roe_event(self):
+3066:    def _configure_roe_event_impl(self):
+3251:    def execute_roe_control(self, subfunction, description):
+3259:    def _execute_roe_control_impl(self, subfunction, description):
+3369:    def poll_roe_notifications(self):
+3437:    def change_session(self):
+3498:    def communication_control(self):
+3592:    def update_communication_status(self):
+3644:    def _on_routine_selected(self, index=None):
+3650:    def update_routine_display(self, index=None):
+3687:    def reset_routine_status(self):
+3695:    def routine_control(self, control_type):
+3864:    def update_output_display(self, index=None):
+3883:    def apply_output_control(self):
+3987:    def return_output_control(self):
+4065:    def reset_output_display(self):
+4075:    def get_memory_parameters(self):
+4141:    def read_memory_by_address(self):
+4229:    def write_memory_by_address(self):
+4366:    def get_dynamic_did(self):
+4386:    def get_dynamic_source_did(self):
+4406:    def define_dynamic_did(self):
+4491:    def define_dynamic_did_by_memory(self):
+4594:    def read_dynamic_did(self):
+4666:    def clear_dynamic_did(self):
+4741:    def tester_present(self):
+4782:    def toggle_automatic_tester_present(self):
+4839:    def stop_automatic_tester_present(self, log_event=False):
+4870:    def send_automatic_tester_present(self):
+4950:    def reset_ecu(self):
+5077:    def update_security_detail_labels(self):
+5098:    def _update_security_controls(self, *_args):
+5113:    def configure_security_provider(self):
+5148:        def browse_for_provider():
+5237:    def update_security_seed_age(self):
+5263:    def _refresh_security_details(self):
+5270:        def apply_color(label, color):
+5325:    def set_security_status(self, unlocked, unknown=False):
+5345:    def request_security_seed(self):
+5405:    def send_security_key(self):
+5540:    def apply_theme(self, colors):
+5582:    def start_live_data(self):
+5639:    def stop_live_data(self):
+5655:    def _on_live_data_finished(self, finished_worker=None):
+5688:    def toggle_live_data_pause(self):
+5743:    def clear_live_data_history(self):
+5751:    def _update_live_data_value(self, did, value):
+5803:    def _refresh_live_data_stale_states(self):
+5841:    def export_live_data_csv(self):
+5896:    def _set_live_data_status(self, message, state="info"):
+5910:    def _update_live_data_status(self, message):
+5925:    def refresh_did_database_table(self):
+5949:    def _selected_live_data_definitions(self):
+5960:    def _refresh_live_data_did_list(self):
+6032:    def _did_editor_selection_changed(self):
+6055:    def clear_did_editor(self):
+6065:    def _did_editor_definition(self):
+6086:    def add_did_definition(self):
+6097:    def edit_did_definition(self):
+6118:    def delete_did_definition(self):
+6154:    def read_selected_did(self):
+6168:    def read_did(self, did, description):
+6246:    def write_did(self):
+6393:    def describe_dtc_status(self, status):
+6429:    def _save_dtc_history_scan(self, status_mask):
+6477:    def show_dtc_history(self):
+6599:        def add_card(value, caption):
+6683:        def describe_changes(changes):
+6706:        def show_details(row, column=0):
+6810:    def export_dtc_history_report(self):
+6832:    def read_dtcs(self):
+7056:    def read_dtc_freeze_frame(self):
+7195:    def clear_dtcs(self):
+7237:    def _response_log_classify(self, message):
+7265:    def _refresh_response_log(self, *args):
+7351:    def export_response_log_csv(self):
+7390:    def log(self, message):
+7429:    def closeEvent(self, event):
+7469:    def poll_unsolicited_uds_responses(self):
+========== FEATURES ==========
+42:from uds.dtc_history import DTCHistoryStore
+48:    """Grafic Live Data compact, adaptat paletei Light/Dark."""
+65:        self._history = {did: [] for did in self.METRICS}
+89:    def clear_history(self):
+90:        for values in self._history.values():
+108:        old_history = self._history
+110:        self._history = {
+111:            did: old_history.get(did, [])
+121:        if did not in self._history:
+135:        values = self._history[did]
+157:        values = self._history[self._selected_did]
+217:                "Waiting for Live Data..."
+260:            f"History: {len(values)}/60 samples"
+393:    SECURITY_KEY_MASK = 0xA5C39E71
+394:    SECURITY_SEED_LEVEL = 0x01
+395:    SECURITY_KEY_LEVEL = 0x02
+408:    ROUTINES = {
+424:        dtc_database=None,
+425:        get_dtc_manufacturer=None,
+426:        get_dtc_vin=None,
+427:        security_key_provider=None,
+428:        security_seed_level=0x01,
+429:        security_key_level=0x02,
+435:        self.dtc_database = dtc_database
+436:        self.dtc_history_store = DTCHistoryStore()
+437:        self.get_dtc_manufacturer = get_dtc_manufacturer
+438:        self.get_dtc_vin = get_dtc_vin
+441:        self._live_data_worker = None
+442:        self._live_data_active = False
+443:        self._live_data_tester_was_active = False
+451:        self.security_seed = None
+452:        self.security_unlocked = False
+453:        self.security_seed_received_at = None
+454:        self.security_status_unknown = False
+455:        self.security_last_operation = "None"
+456:        self.security_last_result = "Not performed"
+457:        self.security_seed_status = "Not requested"
+458:        self.security_key_provider = security_key_provider
+459:        self.security_seed_level = int(security_seed_level)
+460:        self.security_key_level = int(security_key_level)
+462:        if not 1 <= self.security_seed_level <= 0x7F:
+463:            raise ValueError('Security Seed level invalid.')
+464:        if not 1 <= self.security_key_level <= 0x7F:
+465:            raise ValueError('Security Key level invalid.')
+466:        if self.security_seed_level == self.security_key_level:
+468:        if security_key_provider is not None and not callable(security_key_provider):
+469:            raise TypeError('security_key_provider trebuie să fie callable.')
+483:        self.routine_states = {
+484:            routine_id: "Not started"
+485:            for routine_id in self.ROUTINES
+488:        self.routine_results = {
+489:            routine_id: None
+490:            for routine_id in self.ROUTINES
+492:        self.routine_status_records = {
+493:            routine_id: b""
+494:            for routine_id in self.ROUTINES
+512:        self.security_seed_timer = QTimer(self)
+513:        self.security_seed_timer.setInterval(1000)
+514:        self.security_seed_timer.timeout.connect(
+515:            self.update_security_seed_age
+530:        # Monitorizare notificări Response On Event.
+636:            ("security_dtc", "SECURITY DTC", "error"),
+926:        # ROUTINE CONTROL
+928:        routine_card_layout = self.create_section_card(
+929:            self._uds_tab_layouts["ecu_control"], "Routine Control", "diagnostics"
+932:        routine_layout = QGridLayout()
+933:        routine_layout.setHorizontalSpacing(10)
+934:        routine_layout.setVerticalSpacing(8)
+936:        routine_layout.addWidget(
+937:            QLabel("Select Routine:"), 0, 0
+940:        self.routine_combo = QComboBox()
+942:        for routine_id, routine_name in self.ROUTINES.items():
+943:            self.routine_combo.addItem(
+944:                f"{routine_name} (0x{routine_id:04X})",
+945:                routine_id
+948:        routine_layout.addWidget(
+949:            self.routine_combo, 0, 1, 1, 2
+952:        routine_layout.addWidget(
+953:            QLabel("Routine ID (HEX):"), 4, 0
+955:        self.routine_id_input = QLineEdit()
+956:        self.routine_id_input.setMaxLength(4)
+957:        self.routine_id_input.setPlaceholderText("0000 - FFFF")
+958:        initial_routine_id = self.routine_combo.currentData()
+959:        if initial_routine_id is not None:
+960:            self.routine_id_input.setText(f"{initial_routine_id:04X}")
+961:        routine_layout.addWidget(
+962:            self.routine_id_input, 4, 1, 1, 2
+965:        routine_layout.addWidget(
+966:            QLabel("Routine Parameters (HEX):"), 5, 0
+968:        self.routine_parameters_input = QLineEdit()
+969:        self.routine_parameters_input.setPlaceholderText(
+972:        routine_layout.addWidget(
+973:            self.routine_parameters_input, 5, 1, 1, 2
+976:        self.start_routine_button = QPushButton("Start Routine")
+977:        self.stop_routine_button = QPushButton("Stop Routine")
+978:        self.request_routine_results_button = QPushButton(
+982:        self.start_routine_button.clicked.connect(
+983:            lambda: self.routine_control(0x01)
+985:        self.stop_routine_button.clicked.connect(
+986:            lambda: self.routine_control(0x02)
+988:        self.request_routine_results_button.clicked.connect(
+989:            lambda: self.routine_control(0x03)
+992:        routine_layout.addWidget(
+993:            self.start_routine_button, 1, 0
+995:        routine_layout.addWidget(
+996:            self.stop_routine_button, 1, 1
+998:        routine_layout.addWidget(
+999:            self.request_routine_results_button, 1, 2
+1002:        routine_layout.addWidget(
+1003:            QLabel("Routine Status:"), 2, 0
+1006:        self.routine_status_label = QLabel("Not started")
+1007:        self.routine_status_label.setObjectName("udsRoutineIdle")
+1008:        routine_layout.addWidget(
+1009:            self.routine_status_label, 2, 1, 1, 2
+1012:        routine_layout.addWidget(
+1013:            QLabel("Routine Result:"), 3, 0
+1016:        self.routine_result_label = QLabel("--")
+1017:        routine_layout.addWidget(
+1018:            self.routine_result_label, 3, 1, 1, 2
+1021:        self.routine_combo.currentIndexChanged.connect(
+1022:            self._on_routine_selected
+1024:        self.routine_id_input.textChanged.connect(
+1025:            self.update_routine_display
+1027:        routine_card_layout.addLayout(routine_layout)
+1217:            QLabel("Dynamic DID (hex):"), 0, 0
+1220:        self.dynamic_did_input = QLineEdit("F300")
+1221:        self.dynamic_did_input.setPlaceholderText("Example: F300")
+1222:        dynamic_layout.addWidget(self.dynamic_did_input, 0, 1)
+1251:        self.define_dynamic_did_button = QPushButton(
+1254:        self.define_dynamic_did_button.clicked.connect(
+1255:            self.define_dynamic_did
+1259:            self.define_dynamic_did_button, 4, 0, 1, 2
+1316:            self.define_dynamic_did_by_memory
+1323:        self.read_dynamic_did_button = QPushButton(
+1324:            "Read Dynamic DID (0x22)"
+1326:        self.read_dynamic_did_button.clicked.connect(
+1327:            self.read_dynamic_did
+1330:        self.clear_dynamic_did_button = QPushButton(
+1331:            "Clear Dynamic DID (0x03)"
+1333:        self.clear_dynamic_did_button.clicked.connect(
+1334:            self.clear_dynamic_did
+1338:            self.read_dynamic_did_button, 10, 0
+1341:            self.clear_dynamic_did_button, 10, 1
+1345:            QLabel("Dynamic DID Result:"), 11, 0
+1433:        self.vin_button = QPushButton("Read VIN")
+1440:        self.vin_button.clicked.connect(
+1441:            lambda: self.read_did(0xF190, "VIN")
+1453:        data_layout.addWidget(self.vin_button, 0, 0)
+1459:            self.vin_button,
+1473:        self.ecu_vin_value_label = QLabel("VIN: --")
+1479:            self.ecu_vin_value_label,
+1488:        data_card_layout.addWidget(self.ecu_vin_value_label)
+1498:        # LIVE DATA CONTROLS
+1499:        live_data_layout = QHBoxLayout()
+1500:        live_data_layout.setSpacing(8)
+1502:        self.live_data_start_button = QPushButton("Start Live Data")
+1503:        self.live_data_stop_button = QPushButton("Stop Live Data")
+1504:        self.live_data_stop_button.setEnabled(False)
+1506:        # LIVE_DATA_INDIVIDUAL_BUTTON_STYLES
+1508:        self.live_data_start_button.setStyleSheet("""
+1530:        self.live_data_stop_button.setStyleSheet("""
+1552:        self.live_data_interval_input = QSpinBox()
+1553:        self.live_data_interval_input.setRange(500, 10000)
+1554:        self.live_data_interval_input.setSingleStep(500)
+1555:        self.live_data_interval_input.setValue(2000)
+1556:        self.live_data_interval_input.setSuffix(" ms")
+1558:        # LIVE_DATA_HEX_TYPOGRAPHY
+1560:        self.live_data_interval_input.setStyleSheet("""
+1572:        self.live_data_status_label = QLabel("Live Data: Stopped")
+1574:        self.live_data_pause_button = QPushButton("Pause")
+1575:        self.live_data_pause_button.setEnabled(False)
+1576:        self.live_data_pause_button.setStyleSheet("""
+1591:        self.live_data_pause_button.clicked.connect(
+1592:            self.toggle_live_data_pause
+1595:        self.live_data_clear_button = QPushButton("Clear History")
+1596:        self.live_data_clear_button.setStyleSheet("""
+1611:        self.live_data_clear_button.clicked.connect(
+1612:            self.clear_live_data_history
+1615:        self.live_data_start_button.clicked.connect(self.start_live_data)
+1616:        self.live_data_stop_button.clicked.connect(self.stop_live_data)
+1618:        live_data_layout.addWidget(self.live_data_start_button)
+1619:        live_data_layout.addWidget(self.live_data_stop_button)
+1620:        live_data_layout.addWidget(self.live_data_interval_input)
+1621:        live_data_layout.addWidget(self.live_data_pause_button)
+1622:        live_data_layout.addWidget(self.live_data_clear_button)
+1624:        self.live_data_export_button = QPushButton("Export CSV")
+1625:        self.live_data_export_button.clicked.connect(
+1626:            self.export_live_data_csv
+1628:        live_data_layout.addWidget(self.live_data_export_button)
+1629:        live_data_layout.addWidget(self.live_data_status_label)
+1631:        data_card_layout.addLayout(live_data_layout)
+1633:        # LIVE DATA DID SELECTION AND VALUES
+1634:        live_data_database_layout = QHBoxLayout()
+1635:        live_data_database_layout.setSpacing(10)
+1637:        live_data_did_column = QVBoxLayout()
+1638:        live_data_did_column.addWidget(QLabel("DIDs to monitor:"))
+1640:        self.live_data_did_list = QListWidget()
+1641:        self.live_data_did_list.setMaximumHeight(125)
+1642:        self.live_data_did_list.setMinimumWidth(230)
+1643:        live_data_did_column.addWidget(self.live_data_did_list)
+1645:        live_data_values_column = QVBoxLayout()
+1646:        live_data_values_column.addWidget(QLabel("Live values:"))
+1648:        self.live_data_values_table = QTableWidget(0, 5)
+1649:        self.live_data_values_table.setHorizontalHeaderLabels(
+1652:        self.live_data_values_table.horizontalHeader().setDefaultAlignment(
+1655:        self.live_data_values_table.verticalHeader().setVisible(False)
+1656:        self.live_data_values_table.setEditTriggers(
+1659:        self.live_data_values_table.setSelectionMode(
+1662:        self.live_data_values_table.horizontalHeader().setSectionResizeMode(
+1665:        self.live_data_values_table.setMinimumHeight(90)
+1666:        self.live_data_values_table.setMaximumHeight(180)
+1667:        self.live_data_values_table.setVerticalScrollBarPolicy(
+1670:        self.live_data_values_table.setSizeAdjustPolicy(
+1673:        live_data_values_column.addWidget(self.live_data_values_table)
+1675:        live_data_database_layout.addLayout(live_data_did_column, 1)
+1676:        live_data_database_layout.addLayout(live_data_values_column, 2)
+1677:        data_card_layout.addLayout(live_data_database_layout)
+1679:        self._live_data_value_rows = {}
+1680:        self._live_data_last_seen = {}
+1681:        self._live_data_paused = False
+1682:        self._live_data_csv_history = []
+1684:        self._live_data_state_timer = QTimer(self)
+1685:        self._live_data_state_timer.setInterval(1000)
+1686:        self._live_data_state_timer.timeout.connect(
+1687:            self._refresh_live_data_stale_states
+1689:        self._live_data_state_timer.start()
+1691:        # LIVE DATA HISTORY GRAPH
+1692:        live_data_graph_controls = QHBoxLayout()
+1693:        live_data_graph_controls.addWidget(QLabel("Graph parameter:"))
+1695:        self.live_data_graph_combo = QComboBox()
+1697:        self.live_data_plot = _LiveDataPlot()
+1698:        self.live_data_graph_combo.currentIndexChanged.connect(
+1699:            lambda _index: self.live_data_plot.set_metric(
+1700:                self.live_data_graph_combo.currentData()
+1704:        live_data_graph_controls.addWidget(
+1705:            self.live_data_graph_combo
+1707:        live_data_graph_controls.addStretch()
+1708:        data_card_layout.addLayout(live_data_graph_controls)
+1709:        data_card_layout.addWidget(self.live_data_plot)
+1875:        # SECURITY ACCESS
+1877:        security_card_layout = self.create_section_card(
+1878:            self._uds_tab_layouts["security_dtc"], "Security Access", "diagnostics"
+1881:        security_layout = QHBoxLayout()
+1882:        security_layout.setSpacing(10)
+1884:        self.security_algorithm_combo = QComboBox()
+1885:        self.security_algorithm_combo.setObjectName("udsSecurityAlgorithmCombo")
+1886:        self.security_algorithm_combo.addItem("No provider", "none")
+1887:        self.security_algorithm_combo.addItem("Legacy XOR (demo)", "legacy_xor")
+1888:        self.security_algorithm_combo.addItem("Custom provider", "custom")
+1890:        self.configure_security_provider_button = QPushButton(
+1893:        self.configure_security_provider_button.setObjectName(
+1894:            "udsConfigureSecurityProviderButton"
+1896:        self.configure_security_provider_button.setMinimumWidth(155)
+1897:        self.configure_security_provider_button.setVisible(False)
+1898:        self.configure_security_provider_button.clicked.connect(
+1899:            self.configure_security_provider
+1914:            self.request_security_seed
+1917:            self.send_security_key
+1919:        self.security_algorithm_combo.currentIndexChanged.connect(
+1920:            self._update_security_controls
+1923:        security_layout.addWidget(self.security_algorithm_combo)
+1924:        security_layout.addWidget(self.configure_security_provider_button)
+1925:        security_layout.addWidget(self.request_seed_button)
+1926:        security_layout.addWidget(self.send_key_button)
+1928:        self.security_status_label = QLabel("Security: Locked")
+1929:        self.security_status_label.setObjectName("udsSecurityLocked")
+1930:        self.security_status_label.setMinimumHeight(36)
+1931:        security_layout.addWidget(self.security_status_label)
+1932:        security_layout.addStretch()
+1934:        security_card_layout.addLayout(security_layout)
+1936:        security_details_layout = QGridLayout()
+1937:        security_details_layout.setHorizontalSpacing(15)
+1938:        security_details_layout.setVerticalSpacing(8)
+1940:        security_details_layout.addWidget(
+1941:            QLabel("Security Level:"), 0, 0
+1943:        self.security_level_detail_label = QLabel(
+1944:            f"Locked (required: 0x{self.security_key_level:02X})"
+1946:        security_details_layout.addWidget(
+1947:            self.security_level_detail_label, 0, 1
+1950:        security_details_layout.addWidget(
+1953:        self.security_seed_detail_label = QLabel("Not requested")
+1954:        security_details_layout.addWidget(
+1955:            self.security_seed_detail_label, 1, 1
+1958:        security_details_layout.addWidget(
+1961:        self.security_operation_detail_label = QLabel("None")
+1962:        security_details_layout.addWidget(
+1963:            self.security_operation_detail_label, 2, 1
+1966:        security_details_layout.addWidget(
+1969:        self.security_result_detail_label = QLabel("Not performed")
+1970:        security_details_layout.addWidget(
+1971:            self.security_result_detail_label, 3, 1
+1974:        security_card_layout.addLayout(security_details_layout)
+1976:        security_details_layout.addWidget(QLabel("Seed Age:"), 4, 0)
+1977:        self.security_seed_age_label = QLabel("--:--")
+1978:        security_details_layout.addWidget(self.security_seed_age_label, 4, 1)
+1979:        self._update_security_controls()
+1983:        dtc_card_layout = self.create_section_card(
+1984:            self._uds_tab_layouts["security_dtc"], "Diagnostic Trouble Codes", "error"
+1987:        dtc_controls = QHBoxLayout()
+1988:        dtc_controls.setSpacing(8)
+2004:        self.read_dtc_button = QPushButton("Read DTCs")
+2005:        self.clear_dtc_button = QPushButton("Clear DTCs")
+2006:        self.dtc_history_button = QPushButton("DTC History")
+2007:        self.dtc_history_button.setObjectName("dtcHistoryButton")
+2008:        self.dtc_history_button.setStyleSheet("""
+2024:        self.dtc_history_button.clicked.connect(self.show_dtc_history)
+2026:        self.export_dtc_report_button = QPushButton("Export Report")
+2027:        self.export_dtc_report_button.setObjectName("exportDtcReportButton")
+2028:        self.export_dtc_report_button.setStyleSheet("""
+2044:        self.export_dtc_report_button.clicked.connect(self.export_dtc_history_report)
+2046:        self.freeze_frame_record_spin = QSpinBox()
+2047:        self.freeze_frame_record_spin.setObjectName(
+2050:        self.freeze_frame_record_spin.setRange(0, 255)
+2051:        self.freeze_frame_record_spin.setValue(1)
+2052:        self.freeze_frame_record_spin.setToolTip(
+2053:            "UDS Snapshot record number (0-255)"
+2055:        self.freeze_frame_record_spin.setFont(QFont("Menlo", 14))
+2056:        self.freeze_frame_record_spin.setStyleSheet("""
+2068:        self.read_dtc_freeze_frame_button = QPushButton(
+2069:            "Read Freeze Frame"
+2071:        self.read_dtc_freeze_frame_button.setObjectName(
+2072:            "udsReadDtcFreezeFrameButton"
+2074:        self.read_dtc_freeze_frame_button.setStyleSheet("""
+2095:        self.read_dtc_freeze_frame_button.clicked.connect(
+2096:            self.read_dtc_freeze_frame
+2099:        self.read_dtc_button.clicked.connect(self.read_dtcs)
+2100:        self.clear_dtc_button.clicked.connect(self.clear_dtcs)
+2102:                # DTC_CONTROLS_TWO_ROWS_V6
+2104:        # ROW 1: DTC filtering, history and report actions.
+2105:        dtc_controls.setSpacing(8)
+2106:        dtc_controls.addWidget(QLabel("Status Filter:"))
+2107:        dtc_controls.addWidget(self.status_mask_combo)
+2108:        dtc_controls.addWidget(self.read_dtc_button)
+2109:        dtc_controls.addWidget(self.clear_dtc_button)
+2110:        dtc_controls.addWidget(self.dtc_history_button)
+2111:        dtc_controls.addWidget(self.export_dtc_report_button)
+2112:        dtc_controls.addStretch()
+2114:        # ROW 2: Snapshot / Freeze Frame.
+2115:        freeze_frame_controls = QHBoxLayout()
+2116:        freeze_frame_controls.setSpacing(8)
+2117:        freeze_frame_controls.addWidget(QLabel("Snapshot Record:"))
+2118:        freeze_frame_controls.addWidget(self.freeze_frame_record_spin)
+2119:        freeze_frame_controls.addWidget(self.read_dtc_freeze_frame_button)
+2120:        freeze_frame_controls.addStretch()
+2122:        dtc_card_layout.addLayout(dtc_controls)
+2123:        dtc_card_layout.addLayout(freeze_frame_controls)
+2125:        self.dtc_table = QTableWidget(0, 8)
+2126:        self.dtc_table.setObjectName("udsDtcTable")
+2127:        self.dtc_table.verticalHeader().setVisible(False)
+2128:        self.dtc_table.horizontalHeader().setDefaultAlignment(
+2132:        self.dtc_table.setHorizontalHeaderLabels([
+2133:            "DTC Code",
+2143:        dtc_header = self.dtc_table.horizontalHeader()
+2144:        dtc_header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+2145:        dtc_header.setMinimumSectionSize(42)
+2148:        dtc_column_widths = (70, 50, 72, 82, 72, 62, 72, 58)
+2149:        for column, width in enumerate(dtc_column_widths):
+2150:            dtc_header.resizeSection(column, width)
+2152:        dtc_header.setStretchLastSection(True)
+2154:        self.dtc_table.setHorizontalScrollBarPolicy(
+2157:        self.dtc_table.setWordWrap(True)
+2158:        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+2159:        self.dtc_table.setEditTriggers(
+2162:        self.dtc_table.setSelectionBehavior(
+2165:        self.dtc_table.setMinimumHeight(160)
+2166:        self.dtc_table.setMaximumHeight(260)
+2167:        self.dtc_table.setAlternatingRowColors(True)
+2169:        dtc_card_layout.addWidget(self.dtc_table)
+2171:        # RESPONSE ON EVENT - SERVICE 0x86
+2174:            self._uds_tab_layouts["advanced_logs"], "Response On Event (ROE)", "monitor"
+2190:            "DTC Status Change (0x01)", 0x01
+2213:            QLabel("DTC Status Mask (hex):"), 2, 0
+2216:        self.roe_dtc_mask_input = QLineEdit("20")
+2217:        self.roe_dtc_mask_input.setPlaceholderText(
+2221:            self.roe_dtc_mask_input, 2, 1
+2364:        self.response_log_export_button = QPushButton("Export CSV")
+2365:        self.response_log_export_button.clicked.connect(
+2366:            self.export_response_log_csv
+2373:        log_filter_layout.addWidget(self.response_log_export_button)
+2403:            (self.start_routine_button, "success"),
+2404:            (self.stop_routine_button, "warning"),
+2405:            (self.request_routine_results_button, "primary"),
+2408:            (self.define_dynamic_did_button, "primary"),
+2410:            (self.read_dynamic_did_button, "primary"),
+2411:            (self.clear_dynamic_did_button, "danger"),
+2413:            (self.vin_button, "primary"),
+2417:            (self.read_dtc_button, "primary"),
+2418:            (self.clear_dtc_button, "danger"),
+2443:        self.update_routine_display()
+2476:            self.response_log_export_button,
+2483:        # DTC_TABLE_LAYOUT_PATCH_V2
+2484:        # Tabel DTC: coloane lizibile si scroll orizontal.
+2485:        self.dtc_table.setFont(hex_font)
+2486:        self.dtc_table.setWordWrap(True)
+2487:        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+2488:        self.dtc_table.setMinimumHeight(190)
+2489:        self.dtc_table.setMaximumHeight(360)
+2491:        self.dtc_table.setHorizontalScrollBarPolicy(
+2494:        self.dtc_table.setVerticalScrollBarPolicy(
+2497:        self.dtc_table.setHorizontalScrollMode(
+2501:        header = self.dtc_table.horizontalHeader()
+2509:        self.dtc_table.setHorizontalScrollBarPolicy(
+2512:        self.dtc_table.setWordWrap(True)
+2513:        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+2515:        self.dtc_table.verticalHeader().setSectionResizeMode(
+2531:            self.stop_live_data()
+2534:            self.security_seed_timer.stop()
+2535:            self.security_seed = None
+2536:            self.security_seed_received_at = None
+2537:            self.security_unlocked = False
+2538:            self.set_security_status(False)
+2584:        self.security_unlocked = False
+2592:            self.routine_combo,
+2593:            self.routine_id_input,
+2594:            self.routine_parameters_input,
+2595:            self.start_routine_button,
+2596:            self.stop_routine_button,
+2597:            self.request_routine_results_button,
+2610:            self.dynamic_did_input,
+2614:            self.define_dynamic_did_button,
+2620:            self.read_dynamic_did_button,
+2621:            self.clear_dynamic_did_button,
+2627:            self.vin_button,
+2648:            self.read_dtc_button,
+2649:            self.clear_dtc_button,
+2650:            self.freeze_frame_record_spin,
+2651:            self.read_dtc_freeze_frame_button,
+2656:            self.roe_dtc_mask_input,
+2703:        elif label is self.routine_status_label:
+2716:        elif label is self.routine_result_label:
+2904:        if self._live_data_active:
+2906:                "UDS command skipped: stop Live Data before "
+2989:    # RESPONSE ON EVENT - SERVICE 0x86
+3013:    def _run_roe_with_live_data_paused(self, operation):
+3014:        """Suspendă Live Data și Tester Present pe durata operației ROE."""
+3015:        was_live_data = self._live_data_active
+3019:                was_live_data
+3020:                and self._live_data_tester_was_active
+3028:            if was_live_data:
+3029:                self.log("ROE: pausing Live Data before diagnostic operation.")
+3030:                self.stop_live_data()
+3031:                if self._live_data_active:
+3034:                        "ERROR: Live Data worker did not stop; ROE cancelled."
+3047:                if was_live_data and not self._live_data_active:
+3048:                    self.log("ROE: restoring Live Data.")
+3049:                    self.start_live_data()
+3050:                    self._live_data_tester_was_active = (
+3054:                    not was_live_data
+3061:        """Configurează ROE cu suspendarea temporară a Live Data."""
+3062:        return self._run_roe_with_live_data_paused(
+3068:        """Configurează un eveniment ROE pentru DID, DTC sau Timer."""
+3119:                # DTC event:
+3120:                # 86 01 DTC_mask window service_record
+3123:                    self.roe_dtc_mask_input.text(),
+3124:                    "DTC Status Mask"
+3129:                        "DTC mask must contain exactly one byte."
+3155:            request = UdsServices.response_on_event(
+3247:            "Response On Event configuration accepted.\n\n"
+3252:        """Execută controlul ROE cu suspendarea temporară a Live Data."""
+3253:        return self._run_roe_with_live_data_paused(
+3304:            request = UdsServices.response_on_event(
+3641:    # ROUTINE CONTROL
+3644:    def _on_routine_selected(self, index=None):
+3645:        routine_id = self.routine_combo.currentData()
+3646:        if routine_id is not None:
+3647:            self.routine_id_input.setText(f"{routine_id:04X}")
+3648:        self.update_routine_display()
+3650:    def update_routine_display(self, index=None):
+3652:            routine_id = int(self.routine_id_input.text().strip(), 16)
+3654:            self._set_status_label(self.routine_status_label, "Unknown")
+3655:            self._set_status_label(self.routine_result_label, "--")
+3658:        if not 0 <= routine_id <= 0xFFFF:
+3659:            self._set_status_label(self.routine_status_label, "Unknown")
+3660:            self._set_status_label(self.routine_result_label, "--")
+3663:        state = self.routine_states.get(routine_id, "Unknown")
+3664:        self._set_status_label(self.routine_status_label, state)
+3667:            "Running": "udsRoutineRunning",
+3668:            "Stopped": "udsRoutineStopped",
+3669:            "Not started": "udsRoutineIdle",
+3671:        self.routine_status_label.setObjectName(
+3672:            state_styles.get(state, "udsRoutineUnknown")
+3674:        self.routine_status_label.style().unpolish(
+3675:            self.routine_status_label
+3677:        self.routine_status_label.style().polish(
+3678:            self.routine_status_label
+3681:        record = self.routine_status_records.get(routine_id, b"")
+3683:            self.routine_result_label,
+3687:    def reset_routine_status(self):
+3688:        for routine_id in self.ROUTINES:
+3689:            self.routine_states[routine_id] = "Not started"
+3690:            self.routine_results[routine_id] = None
+3691:            self.routine_status_records[routine_id] = b""
+3693:        self.update_routine_display()
+3695:    def routine_control(self, control_type):
+3697:            0x01: "Start Routine",
+3698:            0x02: "Stop Routine",
+3699:            0x03: "Request Routine Results",
+3705:                self, "Routine Control", "Invalid control type."
+3710:            routine_id_text = self.routine_id_input.text().strip()
+3711:            if not routine_id_text:
+3712:                raise ValueError("Introdu Routine ID în HEX.")
+3714:            if len(routine_id_text) > 4:
+3715:                raise ValueError("Routine ID poate avea maximum 4 cifre HEX.")
+3717:            routine_id = int(routine_id_text, 16)
+3718:            if not 0 <= routine_id <= 0xFFFF:
+3719:                raise ValueError("Routine ID trebuie să fie între 0000 și FFFF.")
+3721:            parameters_text = self.routine_parameters_input.text().strip()
+3736:            request = UdsServices.routine_control(
+3738:                routine_id,
+3743:            QMessageBox.warning(self, "Routine Control", str(error))
+3746:        routine_name = self.ROUTINES.get(
+3747:            routine_id, f"Custom Routine 0x{routine_id:04X}"
+3756:                "Confirm Start Routine",
+3757:                f"You are about to start an ECU routine.\n\n"
+3758:                f"Routine: {routine_name}\n"
+3759:                f"Routine ID: 0x{routine_id:04X}\n"
+3771:                    f"Start Routine cancelled by user: "
+3772:                    f"{routine_name} (0x{routine_id:04X})."
+3777:            request, f"{description} - {routine_name}"
+3785:                f"{description} rejected for {routine_name}: "
+3790:                "Routine Control Rejected",
+3796:            self.log("ERROR: Unexpected Routine Control response service.")
+3798:                self, "Routine Control",
+3806:            (routine_id >> 8) & 0xFF,
+3807:            routine_id & 0xFF,
+3811:            self.log("ERROR: Unexpected Routine Control response payload.")
+3814:                "Routine Control",
+3816:                "and Routine ID."
+3820:        # Restul payload-ului este Routine Status Record.
+3824:        self.routine_states.setdefault(routine_id, "Unknown")
+3825:        self.routine_results.setdefault(routine_id, None)
+3826:        self.routine_status_records[routine_id] = status_record
+3828:        if routine_id in self.ROUTINES and status_record:
+3838:            self.routine_states[routine_id] = state
+3839:            self.routine_results[routine_id] = result
+3842:            self.routine_states[routine_id] = state
+3843:            self.routine_results[routine_id] = (
+3847:        self.update_routine_display()
+3851:            f"{description} accepted for {routine_name}. "
+3852:            f"Routine Status Record: {record_hex}"
+3857:            "Routine Control",
+3858:            f"{routine_name}\\n\\n"
+3861:            f"Routine Status Record: {record_hex}"
+4366:    def get_dynamic_did(self):
+4367:        text = self.dynamic_did_input.text().strip()
+4376:                "Dynamic DID must be a hexadecimal value."
+4381:                "Dynamic DID must be between 0x0000 and 0xFFFF."
+4406:    def define_dynamic_did(self):
+4408:            dynamic_did = self.get_dynamic_did()
+4422:                dynamic_did,
+4431:                "Invalid Dynamic DID Parameters",
+4438:            "Define Dynamic DID By Identifier"
+4447:                "Dynamic DID Definition Rejected",
+4454:            (dynamic_did >> 8) & 0xFF,
+4455:            dynamic_did & 0xFF
+4465:                "ERROR: Unexpected Define Dynamic DID response."
+4469:                "Dynamic DID",
+4475:            f"0x{dynamic_did:04X} defined from "
+4480:            f"Dynamic DID 0x{dynamic_did:04X} defined "
+4486:            "Dynamic DID",
+4487:            f"Dynamic DID 0x{dynamic_did:04X} "
+4491:    def define_dynamic_did_by_memory(self):
+4493:            dynamic_did = self.get_dynamic_did()
+4523:                    dynamic_did,
+4534:                "Invalid Dynamic DID Parameters",
+4541:            "Define Dynamic DID By Memory Address"
+4550:                "Dynamic DID Definition Rejected",
+4557:            (dynamic_did >> 8) & 0xFF,
+4558:            dynamic_did & 0xFF
+4568:                "ERROR: Unexpected Define Dynamic DID response."
+4572:                "Dynamic DID",
+4578:            f"0x{dynamic_did:04X} defined at "
+4583:            f"Dynamic DID 0x{dynamic_did:04X} defined "
+4589:            "Dynamic DID",
+4590:            f"Dynamic DID 0x{dynamic_did:04X} "
+4594:    def read_dynamic_did(self):
+4596:            dynamic_did = self.get_dynamic_did()
+4599:                dynamic_did
+4605:                "Invalid Dynamic DID",
+4612:            f"Read Dynamic DID 0x{dynamic_did:04X}"
+4621:                "Dynamic DID Read Rejected",
+4629:            (dynamic_did >> 8) & 0xFF,
+4630:            dynamic_did & 0xFF
+4638:                "ERROR: Unexpected Dynamic DID read response."
+4642:                "Dynamic DID",
+4651:            f"0x{dynamic_did:04X}: {formatted_data}"
+4655:            f"Dynamic DID 0x{dynamic_did:04X} read: "
+4661:            "Dynamic DID Read",
+4662:            f"DID: 0x{dynamic_did:04X}\n"
+4666:    def clear_dynamic_did(self):
+4668:            dynamic_did = self.get_dynamic_did()
+4673:                    dynamic_did
+4680:                "Invalid Dynamic DID",
+4687:            f"Clear Dynamic DID 0x{dynamic_did:04X}"
+4696:                "Dynamic DID Clear Rejected",
+4703:            (dynamic_did >> 8) & 0xFF,
+4704:            dynamic_did & 0xFF
+4714:                "ERROR: Unexpected Clear Dynamic DID response."
+4718:                "Dynamic DID",
+4724:            f"0x{dynamic_did:04X} cleared"
+4728:            f"Dynamic DID 0x{dynamic_did:04X} cleared."
+4733:            "Dynamic DID",
+4734:            f"Dynamic DID 0x{dynamic_did:04X} cleared successfully."
+4871:        # Live Data trimite deja cereri UDS. Nu suprapunem Tester Present
+4873:        if self._live_data_active:
+4951:        if self._live_data_active:
+4955:                "Stop Live Data before resetting the ECU."
+5034:        self.security_seed = None
+5035:        self.security_unlocked = False
+5046:        self.reset_routine_status()
+5049:        self.set_security_status(False)
+5050:        self.dtc_table.setRowCount(0)
+5054:        self.log("Security Access state reset to Locked.")
+5056:        self.log("Local Routine Control display reset.")
+5066:            "Security Access: Locked\n"
+5068:            "Routine Control display: Reset\n\n"
+5074:    # SECURITY ACCESS
+5077:    def update_security_detail_labels(self):
+5078:        if self.security_unlocked:
+5080:                f"Unlocked (level: 0x{self.security_key_level:02X})"
+5084:                f"Locked (required: 0x{self.security_key_level:02X})"
+5087:        self.security_level_detail_label.setText(level_text)
+5088:        self.security_seed_detail_label.setText(
+5089:            self.security_seed_status
+5091:        self.security_operation_detail_label.setText(
+5092:            self.security_last_operation
+5094:        self.security_result_detail_label.setText(
+5095:            self.security_last_result
+5098:    def _update_security_controls(self, *_args):
+5102:        has_seed = self.security_seed is not None
+5103:        algorithm = self.security_algorithm_combo.currentData()
+5106:        if hasattr(self, "configure_security_provider_button"):
+5107:            self.configure_security_provider_button.setVisible(
+5113:    def configure_security_provider(self):
+5117:        dialog.setWindowTitle("Configure OEM Security Provider")
+5151:                "Select Security Key Provider",
+5170:                self, "Security Provider",
+5177:                self, "Security Provider",
+5184:                self, "Security Provider",
+5193:            module_name = "_can_uds_custom_security_provider"
+5212:                self, "Security Provider",
+5218:        settings.setValue("uds_security/provider_path", str(provider_path))
+5219:        settings.setValue("uds_security/function_name", function_name)
+5222:        self.security_key_provider = provider
+5223:        if self.security_algorithm_combo.findData("custom") < 0:
+5224:            self.security_algorithm_combo.addItem("Custom provider", "custom")
+5226:        self.security_algorithm_combo.setCurrentIndex(
+5227:            self.security_algorithm_combo.findData("custom")
+5229:        self._update_security_controls()
+5232:            self, "Security Provider",
+5237:    def update_security_seed_age(self):
+5238:        if not hasattr(self, "security_seed_age_label"):
+5241:        if self.security_seed is None or self.security_seed_received_at is None:
+5242:            self.security_seed_timer.stop()
+5243:            self.security_seed_age_label.setText("--:--")
+5244:            self.security_seed_age_label.setStyleSheet(
+5249:        elapsed = max(0, int(time.monotonic() - self.security_seed_received_at))
+5258:        self.security_seed_age_label.setText(age_text)
+5259:        self.security_seed_age_label.setStyleSheet(
+5263:    def _refresh_security_details(self):
+5275:        if self.security_unlocked:
+5276:            level_text = f"Unlocked: 0x{self.security_key_level:02X}"
+5277:        elif self.security_status_unknown:
+5278:            level_text = f"Unknown (required: 0x{self.security_key_level:02X})"
+5280:            level_text = f"Locked (required: 0x{self.security_key_level:02X})"
+5281:        self.security_level_detail_label.setText(level_text)
+5283:            self.security_level_detail_label,
+5284:            green if self.security_unlocked
+5285:            else amber if self.security_status_unknown
+5289:        self.security_seed_detail_label.setText(self.security_seed_status)
+5291:            green if self.security_seed_status == "Received"
+5292:            else amber if self.security_seed_status == "Requesting"
+5295:        apply_color(self.security_seed_detail_label, seed_color)
+5297:        self.security_operation_detail_label.setText(
+5298:            self.security_last_operation
+5300:        apply_color(self.security_operation_detail_label, blue)
+5302:        self.security_result_detail_label.setText(
+5303:            self.security_last_result
+5306:        result = self.security_last_result.lower()
+5316:        apply_color(self.security_result_detail_label, result_color)
+5317:        self.update_security_seed_age()
+5320:            self.security_status_label,
+5321:            green if self.security_unlocked
+5322:            else amber if self.security_status_unknown
+5325:    def set_security_status(self, unlocked, unknown=False):
+5326:        self.security_status_unknown = bool(unknown and not unlocked)
+5328:            self.security_status_label.setText("Security: Unlocked")
+5329:            self.security_status_label.setObjectName("udsSecurityUnlocked")
+5330:        elif self.security_status_unknown:
+5331:            self.security_status_label.setText("Security: Unknown")
+5332:            self.security_status_label.setObjectName("udsSecurityUnknown")
+5334:            self.security_status_label.setText("Security: Locked")
+5335:            self.security_status_label.setObjectName("udsSecurityLocked")
+5337:        self.security_status_label.style().unpolish(
+5338:            self.security_status_label
+5340:        self.security_status_label.style().polish(
+5341:            self.security_status_label
+5343:        self._refresh_security_details()
+5344:        self._update_security_controls()
+5345:    def request_security_seed(self):
+5346:        self.security_seed = None
+5347:        self.security_unlocked = False
+5348:        self.security_seed_status = "Requesting"
+5349:        self.security_last_operation = "Request Seed (0x27)"
+5350:        self.security_last_result = "Pending"
+5351:        self.set_security_status(False)
+5353:        request = bytes([0x27, self.security_seed_level])
+5356:            "Security Access - Request Seed"
+5360:            self.security_seed_status = "Not received"
+5361:            self.security_last_result = "No response"
+5362:            self._refresh_security_details()
+5366:            self.security_seed_status = "Not received"
+5367:            self.security_last_result = (
+5370:            self._refresh_security_details()
+5377:            or payload[0] != self.security_seed_level
+5379:            self.security_seed_status = "Invalid response"
+5380:            self.security_last_result = "Invalid response"
+5381:            self._refresh_security_details()
+5382:            self.log("ERROR: Invalid Security Access seed response.")
+5385:        self.security_seed = bytes(payload[1:])
+5386:        self.security_seed_received_at = time.monotonic()
+5387:        self.security_seed_timer.start()
+5388:        self.security_seed_status = "Received"
+5389:        self.security_last_result = "Seed received"
+5390:        self._refresh_security_details()
+5391:        self._update_security_controls()
+5394:            f"Security Seed received: "
+5395:            f"{self.security_seed.hex(' ').upper()}"
+5400:            "Security Access",
+5402:            f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
+5405:    def send_security_key(self):
+5406:        if self.security_seed is None:
+5409:                "Security Access",
+5414:        algorithm = self.security_algorithm_combo.currentData()
+5419:                "Security Access",
+5427:                if len(self.security_seed) != 4:
+5431:                seed_value = int.from_bytes(self.security_seed, "big")
+5432:                key_value = seed_value ^ self.SECURITY_KEY_MASK
+5436:                if self.security_key_provider is None:
+5439:                key = self.security_key_provider(
+5440:                    bytes(self.security_seed),
+5441:                    self.security_key_level
+5453:                raise ValueError("Unknown Security Access key provider.")
+5456:            self.security_last_operation = "Generate Key"
+5457:            self.security_last_result = f"Failed: {exc}"
+5458:            self._refresh_security_details()
+5459:            self.log(f"ERROR: Security key generation failed: {exc}")
+5462:                "Security Access",
+5463:                f"Could not generate the security key:\\n{exc}"
+5467:        self.security_last_operation = "Send Key (0x27)"
+5468:        self.security_last_result = "Pending"
+5469:        self._refresh_security_details()
+5471:        request = bytes([0x27, self.security_key_level]) + key
+5474:        self.security_seed = None
+5475:        self.security_seed_received_at = None
+5476:        self.security_seed_status = "Consumed"
+5477:        self.security_seed_timer.stop()
+5478:        self._update_security_controls()
+5479:        self.update_security_seed_age()
+5483:            "Security Access - Send Key"
+5487:            self.security_unlocked = False
+5488:            self.security_last_result = "No response"
+5489:            self.set_security_status(False, unknown=True)
+5495:                or response.get("payload") != bytes([self.security_key_level])
+5497:                self.security_seed = None
+5498:                self.security_seed_status = "Consumed"
+5499:                self.security_unlocked = False
+5500:                self.security_last_result = "Invalid response"
+5501:                self.set_security_status(False)
+5502:                self.log("ERROR: Invalid Security Access positive response.")
+5505:            self.security_seed = None
+5506:            self.security_seed_status = "Consumed"
+5507:            self.security_unlocked = True
+5508:            self.security_last_result = "Key accepted"
+5509:            self.set_security_status(True)
+5510:            self.log("Security Access successfully unlocked.")
+5514:                "Security Access",
+5515:                "ECU security access unlocked successfully."
+5518:            self.security_seed = None
+5519:            self.security_seed_status = "Consumed"
+5520:            self.security_unlocked = False
+5521:            self.security_last_result = (
+5522:                f"Rejected: {response.get('description', 'ECU rejected the security key.')}"
+5524:            self.set_security_status(False)
+5528:                "Security Access Rejected",
+5529:                response.get("description", "ECU rejected the security key.")
+5537:    # LIVE DATA - PERIODIC DID READING
+5541:        """Aplică tema principală și componentelor Live Data."""
+5545:        if hasattr(self, "live_data_plot"):
+5546:            self.live_data_plot.apply_theme(colors)
+5548:        if hasattr(self, "live_data_graph_combo"):
+5556:            self.live_data_graph_combo.setFont(hex_font)
+5557:            self.live_data_graph_combo.view().setFont(hex_font)
+5559:            self.live_data_graph_combo.setStyleSheet(f"""
+5582:    def start_live_data(self):
+5585:                self, "Live Data", "Connect CAN before starting Live Data."
+5589:        if self._live_data_worker is not None and self._live_data_worker.isRunning():
+5592:        self._live_data_tester_was_active = (
+5597:        definitions = self._selected_live_data_definitions()
+5600:                self, "Live Data", "Select at least one DID to monitor."
+5604:        interval = self.live_data_interval_input.value()
+5605:        self._live_data_paused = False
+5606:        self.live_data_pause_button.setText("Pause")
+5607:        self.live_data_pause_button.setEnabled(True)
+5608:        self.live_data_plot.clear_history()
+5609:        self._live_data_csv_history.clear()
+5610:        self._live_data_last_seen.clear()
+5619:        worker.value_updated.connect(self._update_live_data_value)
+5620:        worker.status_updated.connect(self._update_live_data_status)
+5622:            lambda worker=worker: self._on_live_data_finished(worker)
+5625:        self._live_data_worker = worker
+5626:        self._live_data_active = True
+5628:        self.live_data_start_button.setEnabled(False)
+5629:        self.live_data_stop_button.setEnabled(True)
+5630:        self.live_data_interval_input.setEnabled(False)
+5631:        self.live_data_did_list.setEnabled(False)
+5632:        self._set_live_data_status("Live Data: Active", "active")
+5635:            f"Live Data started; interval: {interval} ms."
+5639:    def stop_live_data(self):
+5640:        worker = self._live_data_worker
+5648:                self.live_data_status_label.setText(
+5649:                    "Live Data: Waiting for UDS transaction"
+5653:        self._on_live_data_finished(worker)
+5655:    def _on_live_data_finished(self, finished_worker=None):
+5657:        if finished_worker is not None and finished_worker is not self._live_data_worker:
+5660:        if not self._live_data_active:
+5663:        worker = self._live_data_worker
+5664:        self._live_data_active = False
+5665:        self._live_data_worker = None
+5667:        self.live_data_start_button.setEnabled(
+5670:        self.live_data_stop_button.setEnabled(False)
+5671:        self.live_data_interval_input.setEnabled(True)
+5672:        self.live_data_did_list.setEnabled(True)
+5673:        self.live_data_pause_button.setEnabled(False)
+5674:        self.live_data_pause_button.setText("Pause")
+5675:        self._live_data_paused = False
+5676:        self._set_live_data_status("Live Data: Stopped", "stopped")
+5678:        self.log("Live Data stopped.")
+5681:            self._live_data_tester_was_active
+5685:            self._live_data_tester_was_active = False
+5688:    def toggle_live_data_pause(self):
+5689:        worker = self._live_data_worker
+5693:            or not self._live_data_active
+5697:        self._live_data_paused = not self._live_data_paused
+5698:        worker.set_paused(self._live_data_paused)
+5700:        if self._live_data_paused:
+5701:            self.live_data_pause_button.setText("Resume")
+5702:            self.live_data_pause_button.setStyleSheet("""
+5717:            self._set_live_data_status(
+5718:                "Live Data: Paused", "waiting"
+5720:            self.log("Live Data paused.")
+5722:            self.live_data_pause_button.setText("Pause")
+5723:            self.live_data_pause_button.setStyleSheet("""
+5738:            self._set_live_data_status(
+5739:                "Live Data: Active", "active"
+5741:            self.log("Live Data resumed.")
+5743:    def clear_live_data_history(self):
+5744:        self.live_data_values_table.setRowCount(0)
+5745:        self._live_data_value_rows.clear()
+5746:        self._live_data_last_seen.clear()
+5747:        self._live_data_csv_history.clear()
+5748:        self.live_data_plot.clear_history()
+5749:        self.log("Live Data history cleared.")
+5751:    def _update_live_data_value(self, did, value):
+5766:        row = self._live_data_value_rows.get(did)
+5768:            row = self.live_data_values_table.rowCount()
+5769:            self.live_data_values_table.insertRow(row)
+5770:            self._live_data_value_rows[did] = row
+5774:                self.live_data_values_table.setItem(row, column, item)
+5778:        self.live_data_values_table.setItem(row, 2, value_item)
+5781:        self._live_data_last_seen[did] = now
+5786:        self.live_data_values_table.setItem(row, 3, timestamp_item)
+5791:        self.live_data_values_table.setItem(row, 4, state_item)
+5793:        self._live_data_csv_history.append({
+5801:        self.live_data_plot.add_value(did, value)
+5803:    def _refresh_live_data_stale_states(self):
+5804:        if not self._live_data_active or self._live_data_paused:
+5807:        interval_ms = self.live_data_interval_input.value()
+5811:        for did, last_seen in self._live_data_last_seen.items():
+5812:            row = self._live_data_value_rows.get(did)
+5816:            state_item = self.live_data_values_table.item(row, 4)
+5820:                self.live_data_values_table.setItem(row, 4, state_item)
+5824:                    value_item = self.live_data_values_table.item(row, 2)
+5825:                    name_item = self.live_data_values_table.item(row, 1)
+5826:                    self._live_data_csv_history.append({
+5841:    def export_live_data_csv(self):
+5842:        if not self._live_data_csv_history:
+5845:                "Export Live Data",
+5846:                "There is no Live Data history to export yet."
+5851:            f"live_data_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+5855:            "Export Live Data CSV",
+5876:                writer.writerows(self._live_data_csv_history)
+5880:                "Export Live Data",
+5886:            f"Live Data CSV exported: {file_path} "
+5887:            f"({len(self._live_data_csv_history)} records)"
+5891:            "Export Live Data",
+5892:            f"Export completed successfully.\\n"
+5893:            f"Records: {len(self._live_data_csv_history)}"
+5896:    def _set_live_data_status(self, message, state="info"):
+5905:        self.live_data_status_label.setText(message)
+5906:        self.live_data_status_label.setStyleSheet(
+5910:    def _update_live_data_status(self, message):
+5918:        self._set_live_data_status(message, state)
+5919:        self.log(f"Live Data: {message}")
+5947:        self._refresh_live_data_did_list()
+5949:    def _selected_live_data_definitions(self):
+5951:        for index in range(self.live_data_did_list.count()):
+5952:            item = self.live_data_did_list.item(index)
+5960:    def _refresh_live_data_did_list(self):
+5961:        if not hasattr(self, "live_data_did_list"):
+5965:            self.live_data_did_list.item(index).data(Qt.ItemDataRole.UserRole)
+5966:            for index in range(self.live_data_did_list.count())
+5967:            if self.live_data_did_list.item(index).checkState()
+5971:        first_population = self.live_data_did_list.count() == 0
+5975:        self.live_data_did_list.clear()
+6001:            self.live_data_did_list.addItem(item)
+6006:        previous_graph_did = self.live_data_graph_combo.currentData()
+6007:        self.live_data_plot.set_metrics(metrics)
+6009:        self.live_data_graph_combo.blockSignals(True)
+6010:        self.live_data_graph_combo.clear()
+6013:            self.live_data_graph_combo.addItem(
+6017:        graph_index = self.live_data_graph_combo.findData(previous_graph_did)
+6019:            graph_index = self.live_data_graph_combo.findData(0xF40C)
+6024:            self.live_data_graph_combo.setCurrentIndex(graph_index)
+6025:            self.live_data_plot.set_metric(
+6026:                self.live_data_graph_combo.currentData()
+6029:        self.live_data_graph_combo.setEnabled(bool(metrics))
+6030:        self.live_data_graph_combo.blockSignals(False)
+6229:            self.ecu_vin_value_label.setText(f"VIN: {value}")
+6255:        if not self.security_unlocked:
+6259:                "Security Access must be unlocked first."
+6393:    def describe_dtc_status(self, status):
+6397:            (0x04, "Pending DTC"),
+6398:            (0x08, "Confirmed DTC"),
+6429:    def _save_dtc_history_scan(self, status_mask):
+6431:        for row in range(self.dtc_table.rowCount()):
+6433:                self.dtc_table.item(row, column)
+6455:            self.get_dtc_manufacturer()
+6456:            if callable(self.get_dtc_manufacturer) else None
+6458:        vin = (
+6459:            self.get_dtc_vin()
+6460:            if callable(self.get_dtc_vin) else None
+6464:            changes = self.dtc_history_store.record_scan(
+6466:                vin=vin,
+6471:                f"DTC history saved: {len(records)} code(s), "
+6475:            self.log(f"WARNING: Could not save DTC history: {error}")
+6477:    def show_dtc_history(self):
+6478:        """Afișează istoricul DTC într-o fereastră dedicată."""
+6481:            entries = self.dtc_history_store.history(50)
+6483:            QMessageBox.warning(self, "DTC History", str(error))
+6487:        dialog.setWindowTitle("DTC History — Diagnostic Records")
+6508:            QLabel#historyTitle {{
+6513:            QLabel#historySubtitle {{
+6573:        title = QLabel("DTC Diagnostic History")
+6574:        title.setObjectName("historyTitle")
+6580:        subtitle.setObjectName("historySubtitle")
+6615:        add_card(latest_total, "LATEST DTC COUNT")
+6616:        add_card(new_changes, "NEW DTC EVENTS")
+6631:            "VIN",
+6633:            "DTCs",
+6672:        table.setColumnWidth(2, 165)  # VIN
+6674:        table.setColumnWidth(4, 55)   # DTC count
+6714:                f"VIN: {entry['vin'] or 'Not available'}",
+6716:                f"DTC count: {entry['total']}",
+6745:                    "Note: An absent DTC is not proof that the ECU "
+6760:                entry["vin"] or "—",
+6792:                "No DTC scans have been saved yet.\n"
+6793:                "Run Read DTCs to create the first history record."
+6810:    def export_dtc_history_report(self):
+6813:            "Export DTC Diagnostic Report",
+6814:            "dtc_diagnostic_report.html",
+6823:            count = self.dtc_history_store.export_html(destination)
+6826:                "DTC Report Export",
+6827:                f"Export completed.\nScans: {count}\nFile: {destination}",
+6830:            QMessageBox.warning(self, "DTC Report Export", str(error))
+6832:    def read_dtcs(self):
+6838:            "Read DTC Information"
+6847:            self.log("ERROR: Invalid DTC response format.")
+6851:        dtc_data = payload[2:]
+6853:        if len(dtc_data) % 4 != 0:
+6854:            self.log("ERROR: Incomplete DTC response.")
+6857:        self.dtc_table.setRowCount(0)
+6859:        dtc_count = len(dtc_data) // 4
+6863:            self.get_dtc_manufacturer()
+6864:            if callable(self.get_dtc_manufacturer)
+6867:        vin = (
+6868:            self.get_dtc_vin()
+6869:            if callable(self.get_dtc_vin)
+6873:        for _ in range(dtc_count):
+6875:                dtc_data[offset:offset + 3],
+6878:            status = dtc_data[offset + 3]
+6880:            row = self.dtc_table.rowCount()
+6881:            self.dtc_table.insertRow(row)
+6885:            status_item.setToolTip("UDS DTC status byte")
+6888:                self.describe_dtc_status(status)
+6898:            if self.dtc_database is not None:
+6899:                description_data = self.dtc_database.lookup(
+6902:                    vin=vin,
+6906:                    "description": "DTC database unavailable",
+6939:                    "WARNING: Multiple definitions exist for this DTC.",
+6996:            # V17: Centrare continutul tuturor celulelor DTC.
+7012:                self.dtc_table.setItem(row, column, item)
+7015:            # Pastram condition_item pentru istoricul DTC.
+7017:            condition_label.setObjectName("dtcConditionBadge")
+7021:            condition_label.setFont(self.dtc_table.font())
+7028:                "QLabel#dtcConditionBadge {"
+7038:            self.dtc_table.setCellWidget(
+7044:        self.dtc_table.resizeRowsToContents()
+7045:        self._save_dtc_history_scan(status_mask)
+7048:            f"DTC read completed. Found {dtc_count} code(s), "
+7053:    # READ DTC FREEZE FRAME - SERVICE 0x19 / SUBFUNCTION 0x04
+7056:    def read_dtc_freeze_frame(self):
+7057:        selected_rows = self.dtc_table.selectionModel().selectedRows()
+7062:                "Read Freeze Frame",
+7063:                "Select a DTC from the table first."
+7068:        code_item = self.dtc_table.item(row, 0)
+7073:                "Read Freeze Frame",
+7074:                "The selected DTC row is incomplete."
+7079:            dtc = int(code_item.text().strip(), 16)
+7080:            record_number = self.freeze_frame_record_spin.value()
+7081:            request = UdsServices.read_dtc_snapshot_by_dtc(
+7082:                dtc,
+7088:                "Read Freeze Frame",
+7095:            "Read DTC Freeze Frame"
+7105:                    "Freeze Frame Not Supported",
+7106:                    "The ECU does not support ReadDTCInformation "
+7112:                    "Freeze Frame Rejected",
+7118:            self.log("ERROR: Unexpected service ID in Freeze Frame response.")
+7121:                "Invalid Freeze Frame Response",
+7128:            self.log("ERROR: Invalid Freeze Frame payload type.")
+7134:        # subfunction, DTC(3), status, record number,
+7137:            self.log("ERROR: Invalid or incomplete Freeze Frame response.")
+7140:                "Invalid Freeze Frame Response",
+7145:        returned_dtc = int.from_bytes(payload[1:4], "big")
+7151:        if returned_dtc != dtc:
+7153:                "ERROR: Freeze Frame response DTC does not match request."
+7157:                "Invalid Freeze Frame Response",
+7158:                "The ECU returned a different DTC than requested."
+7164:                "ERROR: Freeze Frame response record number mismatch."
+7168:                "Invalid Freeze Frame Response",
+7169:                "The ECU returned a different Snapshot record number."
+7176:            f"Freeze Frame received: DTC 0x{dtc:06X}, "
+7183:            "DTC Freeze Frame",
+7184:            f"DTC: 0x{dtc:06X}\n"
+7186:            f"Snapshot record: 0x{returned_record:02X}\n"
+7188:            f"Raw Snapshot data:\n{raw_hex}"
+7195:    def clear_dtcs(self):
+7198:            "Confirm DTC Clear",
+7219:            self.dtc_table.setRowCount(0)
+7223:                "DTC Clear",
+7224:                "The ECU accepted the DTC clear request."
+7229:                "DTC Clear Rejected",
+7351:    def export_response_log_csv(self):
+7352:        """Exportă întregul istoric păstrat, indiferent de filtre."""
+7355:            "Export UDS Response Log",
+7379:                "Export Complete",
+7380:                f"Response Log exported successfully:\\n{filename}"
+7386:                "Export Failed",
+7430:        """Oprește worker-ul Live Data înainte de închiderea ferestrei."""
+7432:        # LIVE_DATA_SAFE_ASYNC_CLOSE
+7433:        worker = self._live_data_worker
+7442:            self._set_live_data_status(
+7443:                "Live Data: Waiting for worker to stop", "waiting"
+7454:        self.stop_live_data()
+7460:        self.security_seed_timer.stop()
+7462:        self.security_seed = None
+7463:        self.security_seed_received_at = None
+7464:        self.security_unlocked = False
+7465:        self.set_security_status(False)
+========== TESTS ==========
+./tests/test_vehicle_catalog_importer.py
+./tests/test_can_monitor.py
+./tests/test_can_transmit_automatic.py
+./tests/test_can_manager_platform.py
+./tests/test_dtc_database.py
+./tests/test_backend_registry.py
+./tests/test_uds.py
+./tests/test_isotp.py
+./tests/test_dynamic_did.py
+./tests/test_roe_end_to_end.py
+./tests/test_uds_routine_io.py
+./tests/test_can_integration.py
+./tests/test_ecu.py
+./tests/test_vehicle_catalog_database.py
+./tests/test_roe_simulator.py
+./tests/test_adapter_registry_integration.py
+./tests/test_can.py
+./tests/test_roe_notifications.py
+./tests/test_can_receiver_transactions.py
+./tests/test_can_periodicity.py
+./test_dynamic_memory.py
+./patch/improve_automatic_tester_present.py
+./data/external_sources/wal33d-dtc-database/test.py
+./data/external_sources/wal33d-dtc-database/test_schema.py
+./backups/pre_five_features_20261130_184205/test_can_monitor.py
+./backups/test_can_monitor_before_anomaly_upgrade_20261130_131410.py
+./backups/CAN_UDS_Monitor/tests/test_vehicle_catalog_importer.py
+./backups/CAN_UDS_Monitor/tests/test_can_monitor.py
+./backups/CAN_UDS_Monitor/tests/test_can_transmit_automatic.py
+./backups/CAN_UDS_Monitor/tests/test_can_manager_platform.py
+./backups/CAN_UDS_Monitor/tests/test_dtc_database.py
+./backups/CAN_UDS_Monitor/tests/test_backend_registry.py
+./backups/CAN_UDS_Monitor/tests/test_uds.py
+./backups/CAN_UDS_Monitor/tests/test_isotp.py
+./backups/CAN_UDS_Monitor/tests/test_dynamic_did.py
+./backups/CAN_UDS_Monitor/tests/test_roe_end_to_end.py
+./backups/CAN_UDS_Monitor/tests/test_can_integration.py
+./backups/CAN_UDS_Monitor/tests/test_ecu.py
+./backups/CAN_UDS_Monitor/tests/test_vehicle_catalog_database.py
+./backups/CAN_UDS_Monitor/tests/test_roe_simulator.py
+./backups/CAN_UDS_Monitor/tests/test_adapter_registry_integration.py
+./backups/CAN_UDS_Monitor/tests/test_can.py
+./backups/CAN_UDS_Monitor/tests/test_roe_notifications.py
+./backups/CAN_UDS_Monitor/tests/test_can_receiver_transactions.py
+./backups/CAN_UDS_Monitor/tests/test_can_periodicity.py
+./backups/CAN_UDS_Monitor/test_dynamic_memory.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_vehicle_catalog_importer.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_can_monitor.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_can_manager_platform.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_dtc_database.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_backend_registry.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_uds.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_isotp.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_dynamic_did.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_roe_end_to_end.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_can_integration.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_ecu.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_vehicle_catalog_database.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_roe_simulator.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_adapter_registry_integration.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_can.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_roe_notifications.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/tests/test_can_receiver_transactions.py
+./backups/CAN_UDS_Monitor_BACKUP_20261203_205725/test_dynamic_memory.py
+./backups/can_monitor_before_test_fix_20261130_132247.py
+./backups/dtc_database_test_before_obd2_expansion.py
+./backups/can_monitor_before_new_features_20261130_163453/test_can_monitor.py
+./backups/dtc_database_tests_before_alphanumeric_obd2.py
+./backups/vehicle_catalog_pre_migration_20261128/test_vehicle_catalog_importer.py
+./backups/vehicle_catalog_pre_migration_20261128/test_vehicle_catalog_database.py
+./backups/dtc_database_tests_before_alphanumeric_tests.py
+========== UDS IMPORTS ==========
+2:import time
+3:import csv
+4:from html import escape as html_escape
+5:from datetime import datetime
+7:from pathlib import Path
+8:from gui.brand_dialogs import QMessageBox
+10:from can_module.section_icons import render_section_svg, SvgIconLabel
+11:from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread, QSettings
+12:from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath, QFont
+13:from PySide6.QtSvg import QSvgRenderer
+14:from PySide6.QtWidgets import (
+39:from uds.uds_manager import UDSManager
+40:from uds.uds_services import UdsServices
+41:from uds.did_database import DIDDatabase
+42:from uds.dtc_history import DTCHistoryStore

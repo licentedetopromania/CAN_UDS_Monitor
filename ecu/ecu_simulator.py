@@ -346,12 +346,8 @@ class ECUSimulator:
             dynamic_did = int.from_bytes(request[2:4], "big")
             address_and_length_format = request[4]
 
-            address_length = (
-                ((address_and_length_format >> 4) & 0x0F) + 1
-            )
-            memory_size_length = (
-                (address_and_length_format & 0x0F) + 1
-            )
+            address_length = (address_and_length_format >> 4) & 0x0F
+            memory_size_length = address_and_length_format & 0x0F
 
             if address_length > 4 or memory_size_length > 4:
                 return self.negative_response(0x2C, 0x31)
@@ -739,8 +735,8 @@ class ECUSimulator:
         if len(request) != expected_length:
             return self.negative_response(0x3D, 0x13)
 
-        # Memory Write este permis în Programming Session.
-        if self.state.session != 0x02:
+        # Memory Write este permis în Extended Diagnostic Session.
+        if self.state.session != 0x03:
             return self.negative_response(0x3D, 0x7E)
 
         if not self.state.security_unlocked:

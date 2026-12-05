@@ -1,0 +1,192 @@
+diff --git a/gui/uds_diagnostics.py b/gui/uds_diagnostics.py
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -39,6 +39,7 @@
+ from uds.uds_manager import UDSManager
+ from uds.uds_services import UdsServices
+ from uds.did_database import DIDDatabase
++from uds.did_decoder import decode_did_value
+ from uds.dtc_history import DTCHistoryStore
+ 
+ 
+@@ -281,34 +282,7 @@
+ 
+     @staticmethod
+     def _decode_value(did, definition, data):
+-        data_format = str(definition.get("format", "HEX")).upper()
+-        length = int(definition.get("length", 0))
+-
+-        if len(data) != length:
+-            return None
+-
+-        if did == 0xF40C and len(data) == 2:
+-            return f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
+-
+-        if did == 0xF405 and len(data) == 1:
+-            return f"{data[0] - 40} °C"
+-
+-        if did == 0xF40D and len(data) == 1:
+-            return f"{data[0]} km/h"
+-
+-        if data_format == "ASCII":
+-            return data.decode("ascii", errors="replace").rstrip("\x00")
+-
+-        if data_format == "HEX":
+-            return data.hex(" ").upper()
+-
+-        if data_format in ("UINT8", "UINT16", "UINT32"):
+-            expected = {"UINT8": 1, "UINT16": 2, "UINT32": 4}[data_format]
+-            if len(data) != expected:
+-                return None
+-            return str(int.from_bytes(data, "big"))
+-
+-        return data.hex(" ").upper()
++        return decode_did_value(did, definition, data)
+ 
+     def run(self):
+         uds = UDSManager(
+@@ -6210,20 +6184,10 @@
+             )
+             return
+ 
+-        if did == 0xF190:
+-            value = data.decode("ascii", errors="replace")
+-        elif did == 0xF40C and len(data) == 2:
+-            value = f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
+-        elif did == 0xF405 and len(data) == 1:
+-            value = f"{data[0] - 40} °C"
+-        elif did == 0xF40D and len(data) == 1:
+-            value = f"{data[0]} km/h"
+-        elif definition and definition["format"] == "ASCII":
+-            value = data.decode("ascii", errors="replace")
+-        elif definition and definition["format"] in ("UINT8", "UINT16", "UINT32"):
+-            value = str(int.from_bytes(data, "big"))
+-        else:
+-            value = data.hex(" ").upper()
++        value = decode_did_value(did, definition, data)
++        if value is None:
++            self.log(f"ERROR: Unable to decode DID 0x{did:04X}.")
++            return
+ 
+         if did == 0xF190:
+             self.ecu_vin_value_label.setText(f"VIN: {value}")
+diff --git a/uds/did_decoder.py b/uds/did_decoder.py
+new file mode 100644
+--- /dev/null
++++ b/uds/did_decoder.py
+@@ -0,0 +1,54 @@
++"""Shared decoder for UDS Data Identifiers."""
++
++
++def decode_did_value(did, definition, data):
++    """Decode a DID using its definition and known vehicle-specific rules."""
++    try:
++        data = bytes(data)
++    except (TypeError, ValueError):
++        return None
++
++    if definition is not None:
++        try:
++            expected_length = int(definition.get("length", 0))
++        except (TypeError, ValueError):
++            return None
++
++        if len(data) != expected_length:
++            return None
++
++    data_format = str(
++        (definition or {}).get("format", "HEX")
++    ).upper()
++
++    # Known standard DIDs with application-specific scaling.
++    if did == 0xF190:
++        return data.decode("ascii", errors="replace").rstrip("\x00")
++
++    if did == 0xF40C and len(data) == 2:
++        return f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
++
++    if did == 0xF405 and len(data) == 1:
++        return f"{data[0] - 40} °C"
++
++    if did == 0xF40D and len(data) == 1:
++        return f"{data[0]} km/h"
++
++    if data_format == "ASCII":
++        return data.decode("ascii", errors="replace").rstrip("\x00")
++
++    if data_format == "HEX":
++        return data.hex(" ").upper()
++
++    expected_lengths = {
++        "UINT8": 1,
++        "UINT16": 2,
++        "UINT32": 4,
++    }
++
++    if data_format in expected_lengths:
++        if len(data) != expected_lengths[data_format]:
++            return None
++        return str(int.from_bytes(data, "big"))
++
++    return data.hex(" ").upper()
+diff --git a/tests/test_did_decoder.py b/tests/test_did_decoder.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_did_decoder.py
+@@ -0,0 +1,56 @@
++import pytest
++
++from uds.did_decoder import decode_did_value
++
++
++@pytest.mark.parametrize(
++    ("did", "definition", "data", "expected"),
++    [
++        (0xF190, {"length": 17, "format": "ASCII"},
++         b"VIN12345678901234", "VIN12345678901234"),
++        (0xF190, {"length": 4, "format": "ASCII"},
++         b"AB\x00\x00", "AB"),
++        (0xF40C, {"length": 2, "format": "UINT16"},
++         bytes.fromhex("1F40"), "2000 RPM"),
++        (0xF405, {"length": 1, "format": "UINT8"},
++         bytes([90]), "50 °C"),
++        (0xF40D, {"length": 1, "format": "UINT8"},
++         bytes([80]), "80 km/h"),
++        (0x1234, {"length": 2, "format": "UINT16"},
++         bytes.fromhex("1234"), "4660"),
++        (0x1234, {"length": 2, "format": "HEX"},
++         bytes.fromhex("12 AB"), "12 AB"),
++        (0x1234, {"length": 3, "format": "ASCII"},
++         b"ABC", "ABC"),
++    ],
++)
++def test_decode_did_value(did, definition, data, expected):
++    assert decode_did_value(did, definition, data) == expected
++
++
++def test_decode_rejects_definition_length_mismatch():
++    assert decode_did_value(
++        0x1234,
++        {"length": 2, "format": "HEX"},
++        b"\x01",
++    ) is None
++
++
++@pytest.mark.parametrize(
++    ("data_format", "data"),
++    [
++        ("UINT8", b"\x01\x02"),
++        ("UINT16", b"\x01"),
++        ("UINT32", b"\x01\x02"),
++    ],
++)
++def test_decode_rejects_invalid_integer_length(data_format, data):
++    assert decode_did_value(
++        0x1234,
++        {"length": len(data), "format": data_format},
++        data,
++    ) is None
++
++
++def test_decode_without_definition_defaults_to_hex():
++    assert decode_did_value(0x1234, None, b"\x12\xAB") == "12 AB"

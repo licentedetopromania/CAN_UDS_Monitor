@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
 from uds.uds_manager import UDSManager
 from uds.uds_services import UdsServices
 from uds.did_database import DIDDatabase
+from uds.did_decoder import decode_did_value
 from uds.dtc_history import DTCHistoryStore
 
 
@@ -281,34 +282,7 @@ class _LiveDataWorker(QThread):
 
     @staticmethod
     def _decode_value(did, definition, data):
-        data_format = str(definition.get("format", "HEX")).upper()
-        length = int(definition.get("length", 0))
-
-        if len(data) != length:
-            return None
-
-        if did == 0xF40C and len(data) == 2:
-            return f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
-
-        if did == 0xF405 and len(data) == 1:
-            return f"{data[0] - 40} °C"
-
-        if did == 0xF40D and len(data) == 1:
-            return f"{data[0]} km/h"
-
-        if data_format == "ASCII":
-            return data.decode("ascii", errors="replace").rstrip("\x00")
-
-        if data_format == "HEX":
-            return data.hex(" ").upper()
-
-        if data_format in ("UINT8", "UINT16", "UINT32"):
-            expected = {"UINT8": 1, "UINT16": 2, "UINT32": 4}[data_format]
-            if len(data) != expected:
-                return None
-            return str(int.from_bytes(data, "big"))
-
-        return data.hex(" ").upper()
+        return decode_did_value(did, definition, data)
 
     def run(self):
         uds = UDSManager(
@@ -6210,20 +6184,10 @@ class UDSDiagnostics(QWidget):
             )
             return
 
-        if did == 0xF190:
-            value = data.decode("ascii", errors="replace")
-        elif did == 0xF40C and len(data) == 2:
-            value = f"{int.from_bytes(data, 'big') / 4:.0f} RPM"
-        elif did == 0xF405 and len(data) == 1:
-            value = f"{data[0] - 40} °C"
-        elif did == 0xF40D and len(data) == 1:
-            value = f"{data[0]} km/h"
-        elif definition and definition["format"] == "ASCII":
-            value = data.decode("ascii", errors="replace")
-        elif definition and definition["format"] in ("UINT8", "UINT16", "UINT32"):
-            value = str(int.from_bytes(data, "big"))
-        else:
-            value = data.hex(" ").upper()
+        value = decode_did_value(did, definition, data)
+        if value is None:
+            self.log(f"ERROR: Unable to decode DID 0x{did:04X}.")
+            return
 
         if did == 0xF190:
             self.ecu_vin_value_label.setText(f"VIN: {value}")
