@@ -1496,15 +1496,19 @@ class CANTransmit(QWidget):
     @staticmethod
     def _validate_payload_length(data, is_fd):
         length = len(data)
+        if length == 0:
+            raise ValueError(
+                "Introdu cel puțin un byte de date."
+            )
         if is_fd:
             valid_lengths = {
-                0, 1, 2, 3, 4, 5, 6, 7, 8,
+                1, 2, 3, 4, 5, 6, 7, 8,
                 12, 16, 20, 24, 32, 48, 64
             }
             if length not in valid_lengths:
                 raise ValueError(
                     "Lungime CAN-FD invalidă. Lungimi permise: "
-                    "0-8, 12, 16, 20, 24, 32, 48 sau 64 bytes."
+                    "1-8, 12, 16, 20, 24, 32, 48 sau 64 bytes."
                 )
         elif length > 8:
             raise ValueError(

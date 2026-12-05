@@ -1,0 +1,20 @@
+--- backups/main_window.py.20261205_141500.bak
++++ gui/main_window.py
+@@ -4243,6 +4243,17 @@
+                 border-color: #B91C1C;
+                 color: #FFFFFF;
+             }}
++
++            QFrame#udsCard QPushButton[canRole="warning"] {{
++                background-color: {colors['warning']};
++                color: #172033;
++                border: 1px solid {colors['warning']};
++            }}
++            QFrame#udsCard QPushButton[canRole="warning"]:hover:!disabled {{
++                background-color: {QColor(colors['warning']).darker(115).name()};
++                border-color: {QColor(colors['warning']).darker(115).name()};
++                color: #172033;
++            }}
+         """)
+ 
+     def create_stat_card(self, title, value, icon_name):

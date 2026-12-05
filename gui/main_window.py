@@ -1788,6 +1788,8 @@ class MainWindow(QMainWindow):
         self.update_can_mode_controls()
 
         self.uds_diagnostics.set_controls_enabled(connected)
+        if hasattr(self, "can_transmit"):
+            self.can_transmit._update_manual_preview()
         self.can_monitor.set_connection_available(connected)
         self.refresh_ecu_page()
 
@@ -4240,6 +4242,17 @@ class MainWindow(QMainWindow):
                 background-color: #B91C1C;
                 border-color: #B91C1C;
                 color: #FFFFFF;
+            }}
+
+            QFrame#udsCard QPushButton[canRole="warning"] {{
+                background-color: {colors['warning']};
+                color: #172033;
+                border: 1px solid {colors['warning']};
+            }}
+            QFrame#udsCard QPushButton[canRole="warning"]:hover:!disabled {{
+                background-color: {QColor(colors['warning']).darker(115).name()};
+                border-color: {QColor(colors['warning']).darker(115).name()};
+                color: #172033;
             }}
         """)
 
