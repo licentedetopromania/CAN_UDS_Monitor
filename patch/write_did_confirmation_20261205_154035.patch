@@ -1,0 +1,25 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -5730,6 +5730,22 @@
+                 "Invalid DID Value",
+                 str(error)
+             )
++            return
++
++                confirmation = QMessageBox.question(
++            self,
++            "Confirm Write DID",
++            (
++                f"Confirmi scrierea în ECU?\\n\\n"
++                f"DID: 0x{did:04X}\\n"
++                f"Data: {data.hex(' ').upper()}\\n\\n"
++                "Operația poate modifica permanent datele ECU."
++            ),
++            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
++            QMessageBox.StandardButton.No,
++        )
++
++        if confirmation != QMessageBox.StandardButton.Yes:
+             return
+ 
+         request = UdsServices.write_data_by_identifier(did, data)

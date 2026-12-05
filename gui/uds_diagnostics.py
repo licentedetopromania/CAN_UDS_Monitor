@@ -600,7 +600,7 @@ class UDSDiagnostics(QWidget):
         return card_layout
 
     def setup_ui(self):
-        from PySide6.QtWidgets import QTabWidget
+        from PySide6.QtWidgets import QTabWidget, QTabBar, QStackedWidget
         from PySide6.QtGui import QFont
 
         main_layout = QVBoxLayout(self)
@@ -630,28 +630,91 @@ class UDSDiagnostics(QWidget):
             page = QWidget()
             page_layout = QVBoxLayout(page)
             page_layout.setContentsMargins(18, 18, 18, 20)
-            page_layout.setSpacing(16)
+            page_layout.setSpacing(10)
 
-            scroll = QScrollArea()
-            scroll.setWidgetResizable(True)
-            scroll.setFrameShape(QFrame.Shape.NoFrame)
-            scroll.setHorizontalScrollBarPolicy(
-                Qt.ScrollBarPolicy.ScrollBarAsNeeded
-            )
-            scroll.setVerticalScrollBarPolicy(
-                Qt.ScrollBarPolicy.ScrollBarAsNeeded
-            )
+            if key == "data_memory":
+                # Bara de navigare rămâne fixă, în afara zonelor derulabile.
+                subtab_bar = QTabBar()
+                subtab_bar.setObjectName("dataMemorySubTabs")
+                subtab_bar.setShape(QTabBar.Shape.RoundedNorth)
+                subtab_bar.setDrawBase(False)
+                subtab_bar.setExpanding(False)
+                subtab_bar.setIconSize(QSize(18, 18))
 
-            content = QWidget()
-            content.setMinimumWidth(0)
-            content_layout = QVBoxLayout(content)
-            content_layout.setContentsMargins(0, 0, 0, 0)
-            content_layout.setSpacing(16)
+                page_layout.addWidget(subtab_bar)
 
-            scroll.setWidget(content)
-            page_layout.addWidget(scroll)
+                subtab_stack = QStackedWidget()
+                page_layout.addWidget(subtab_stack)
 
-            self._uds_tab_layouts[key] = content_layout
+                memory_subtabs = (
+                    ("READ LIVE", "read_live", "data_memory_read_live"),
+                    ("DID OPERATIONS", "did_operations", "data_memory_did_ops"),
+                    ("MEMORY", "memory_access", "data_memory_access"),
+                )
+
+                for subtab_title, icon_name, layout_key in memory_subtabs:
+                    subtab_page = QWidget()
+                    subtab_page_layout = QVBoxLayout(subtab_page)
+                    subtab_page_layout.setContentsMargins(0, 0, 0, 0)
+                    subtab_page_layout.setSpacing(0)
+
+                    subtab_scroll = QScrollArea()
+                    subtab_scroll.setWidgetResizable(True)
+                    subtab_scroll.setFrameShape(QFrame.Shape.NoFrame)
+                    subtab_scroll.setHorizontalScrollBarPolicy(
+                        Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                    )
+                    subtab_scroll.setVerticalScrollBarPolicy(
+                        Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                    )
+
+                    subtab_content = QWidget()
+                    subtab_content.setMinimumWidth(0)
+                    subtab_layout = QVBoxLayout(subtab_content)
+                    subtab_layout.setContentsMargins(0, 0, 0, 0)
+                    subtab_layout.setSpacing(16)
+
+                    subtab_scroll.setWidget(subtab_content)
+                    subtab_page_layout.addWidget(subtab_scroll)
+                    subtab_stack.addWidget(subtab_page)
+
+                    self._uds_tab_layouts[layout_key] = subtab_layout
+                    subtab_bar.addTab(
+                        self.load_svg_icon(icon_name, QSize(20, 20)),
+                        subtab_title,
+                    )
+
+                subtab_bar.currentChanged.connect(
+                    subtab_stack.setCurrentIndex
+                )
+
+                # Compatibilitate pentru eventuale referințe vechi.
+                self._uds_tab_layouts[key] = self._uds_tab_layouts[
+                    "data_memory_read_live"
+                ]
+
+            else:
+                scroll = QScrollArea()
+                scroll.setWidgetResizable(True)
+                scroll.setFrameShape(QFrame.Shape.NoFrame)
+                scroll.setHorizontalScrollBarPolicy(
+                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                )
+                scroll.setVerticalScrollBarPolicy(
+                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                )
+
+                content = QWidget()
+                content.setMinimumWidth(0)
+                content_layout = QVBoxLayout(content)
+                content_layout.setContentsMargins(0, 0, 0, 0)
+                content_layout.setSpacing(16)
+
+                scroll.setWidget(content)
+                page_layout.addWidget(scroll)
+
+                self._uds_tab_layouts[key] = content_layout
+
             self.diagnostics_tabs.addTab(
                 page, self.load_svg_icon(icon_name, QSize(20, 20)), title
             )
@@ -1025,7 +1088,7 @@ class UDSDiagnostics(QWidget):
         # MEMORY ACCESS - SERVICES 0x23 AND 0x3D
 
         memory_card_layout = self.create_section_card(
-            self._uds_tab_layouts["data_memory"], "Memory Access", "dashboard"
+            self._uds_tab_layouts["data_memory_access"], "Memory Access", "dashboard"
         )
 
         memory_layout = QGridLayout()
@@ -1132,7 +1195,7 @@ class UDSDiagnostics(QWidget):
         # DYNAMIC DATA IDENTIFIER - SERVICE 0x2C
 
         dynamic_card_layout = self.create_section_card(
-            self._uds_tab_layouts["data_memory"], "Dynamic Data Identifier", "dashboard"
+            self._uds_tab_layouts["data_memory_access"], "Dynamic Data Identifier", "dashboard"
         )
 
         dynamic_layout = QGridLayout()
@@ -1349,7 +1412,7 @@ class UDSDiagnostics(QWidget):
         # ECU DATA
 
         data_card_layout = self.create_section_card(
-            self._uds_tab_layouts["data_memory"], "ECU Data", "receive"
+            self._uds_tab_layouts["data_memory_read_live"], "ECU Data", "receive"
         )
 
         data_layout = QGridLayout()
@@ -1638,7 +1701,7 @@ class UDSDiagnostics(QWidget):
         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
 
         write_did_card_layout = self.create_section_card(
-            self._uds_tab_layouts["data_memory"], "Write Data By Identifier", "transmit"
+            self._uds_tab_layouts["data_memory_did_ops"], "Write Data By Identifier", "transmit"
         )
 
         write_did_layout = QHBoxLayout()
@@ -1676,7 +1739,7 @@ class UDSDiagnostics(QWidget):
 
         # LOCAL DID DATABASE AND EDITOR
         did_db_layout = self.create_section_card(
-            self._uds_tab_layouts["data_memory"],
+            self._uds_tab_layouts["data_memory_did_ops"],
             "DID Database & Editor",
             "dashboard",
         )
@@ -5730,6 +5793,22 @@ class UDSDiagnostics(QWidget):
                 "Invalid DID Value",
                 str(error)
             )
+            return
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Write DID",
+            (
+                f"Confirmi scrierea în ECU?\n\n"
+                f"DID: 0x{did:04X}\n"
+                f"Data: {data.hex(' ').upper()}\n\n"
+                "Operația poate modifica permanent datele ECU."
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
             return
 
         request = UdsServices.write_data_by_identifier(did, data)

@@ -1,0 +1,156 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -630,61 +630,91 @@
+             page = QWidget()
+             page_layout = QVBoxLayout(page)
+             page_layout.setContentsMargins(18, 18, 18, 20)
+-            page_layout.setSpacing(16)
+-
+-            scroll = QScrollArea()
+-            scroll.setWidgetResizable(True)
+-            scroll.setFrameShape(QFrame.Shape.NoFrame)
+-            scroll.setHorizontalScrollBarPolicy(
+-                Qt.ScrollBarPolicy.ScrollBarAsNeeded
+-            )
+-            scroll.setVerticalScrollBarPolicy(
+-                Qt.ScrollBarPolicy.ScrollBarAsNeeded
+-            )
+-
+-            content = QWidget()
+-            content.setMinimumWidth(0)
+-            content_layout = QVBoxLayout(content)
+-            content_layout.setContentsMargins(0, 0, 0, 0)
+-            content_layout.setSpacing(16)
++            page_layout.setSpacing(10)
+ 
+             if key == "data_memory":
++                # Bara de navigare rămâne fixă, în afara zonelor derulabile.
+                 subtab_bar = QTabBar()
+                 subtab_bar.setObjectName("dataMemorySubTabs")
+                 subtab_bar.setShape(QTabBar.Shape.RoundedNorth)
+                 subtab_bar.setDrawBase(False)
+                 subtab_bar.setExpanding(False)
+-                content_layout.addWidget(subtab_bar)
++                subtab_bar.setIconSize(QSize(18, 18))
++
++                page_layout.addWidget(subtab_bar)
+ 
+                 subtab_stack = QStackedWidget()
+-                content_layout.addWidget(subtab_stack)
++                page_layout.addWidget(subtab_stack)
+ 
+                 memory_subtabs = (
+-                    ("READ & LIVE", "data_memory_read_live"),
+-                    ("DID OPERATIONS", "data_memory_did_ops"),
+-                    ("MEMORY", "data_memory_access"),
++                    ("READ LIVE", "read_live", "data_memory_read_live"),
++                    ("DID OPERATIONS", "did_operations", "data_memory_did_ops"),
++                    ("MEMORY", "memory_access", "data_memory_access"),
+                 )
+ 
+-                for subtab_title, layout_key in memory_subtabs:
++                for subtab_title, icon_name, layout_key in memory_subtabs:
+                     subtab_page = QWidget()
+-                    subtab_layout = QVBoxLayout(subtab_page)
++                    subtab_page_layout = QVBoxLayout(subtab_page)
++                    subtab_page_layout.setContentsMargins(0, 0, 0, 0)
++                    subtab_page_layout.setSpacing(0)
++
++                    subtab_scroll = QScrollArea()
++                    subtab_scroll.setWidgetResizable(True)
++                    subtab_scroll.setFrameShape(QFrame.Shape.NoFrame)
++                    subtab_scroll.setHorizontalScrollBarPolicy(
++                        Qt.ScrollBarPolicy.ScrollBarAsNeeded
++                    )
++                    subtab_scroll.setVerticalScrollBarPolicy(
++                        Qt.ScrollBarPolicy.ScrollBarAsNeeded
++                    )
++
++                    subtab_content = QWidget()
++                    subtab_content.setMinimumWidth(0)
++                    subtab_layout = QVBoxLayout(subtab_content)
+                     subtab_layout.setContentsMargins(0, 0, 0, 0)
+                     subtab_layout.setSpacing(16)
+-                    subtab_layout.addStretch(1)
+-
++
++                    subtab_scroll.setWidget(subtab_content)
++                    subtab_page_layout.addWidget(subtab_scroll)
+                     subtab_stack.addWidget(subtab_page)
++
+                     self._uds_tab_layouts[layout_key] = subtab_layout
+-
+-                    subtab_bar.addTab(subtab_title)
++                    subtab_bar.addTab(
++                        self.load_svg_icon(icon_name, QSize(20, 20)),
++                        subtab_title,
++                    )
+ 
+                 subtab_bar.currentChanged.connect(
+                     subtab_stack.setCurrentIndex
+                 )
+ 
+-            scroll.setWidget(content)
+-            page_layout.addWidget(scroll)
+-
+-            self._uds_tab_layouts[key] = content_layout
++                # Compatibilitate pentru eventuale referințe vechi.
++                self._uds_tab_layouts[key] = self._uds_tab_layouts[
++                    "data_memory_read_live"
++                ]
++
++            else:
++                scroll = QScrollArea()
++                scroll.setWidgetResizable(True)
++                scroll.setFrameShape(QFrame.Shape.NoFrame)
++                scroll.setHorizontalScrollBarPolicy(
++                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
++                )
++                scroll.setVerticalScrollBarPolicy(
++                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
++                )
++
++                content = QWidget()
++                content.setMinimumWidth(0)
++                content_layout = QVBoxLayout(content)
++                content_layout.setContentsMargins(0, 0, 0, 0)
++                content_layout.setSpacing(16)
++
++                scroll.setWidget(content)
++                page_layout.addWidget(scroll)
++
++                self._uds_tab_layouts[key] = content_layout
++
+             self.diagnostics_tabs.addTab(
+                 page, self.load_svg_icon(icon_name, QSize(20, 20)), title
+             )
+
+--- assets/icons/read_live.svg (before)
++++ assets/icons/read_live.svg
+@@ -0,0 +1,6 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
++<g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++<path d="M3 12h3l2.2-6 4.1 12 2.2-6H21"/>
++<path d="M5 4.5a10 10 0 0 1 14 0"/>
++<path d="M8 7.5a6 6 0 0 1 8 0"/>
++</g></svg>
+
+--- assets/icons/did_operations.svg (before)
++++ assets/icons/did_operations.svg
+@@ -0,0 +1,6 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
++<g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/>
++<path d="M13 3v7h7"/>
++<path d="m8 16 1.5-3.5L16 6l2 2-6.5 6.5L8 16z"/>
++</g></svg>
+
+--- assets/icons/memory_access.svg (before)
++++ assets/icons/memory_access.svg
+@@ -0,0 +1,6 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
++<g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
++<rect x="6" y="6" width="12" height="12" rx="2"/>
++<path d="M9 10h6v4H9z"/>
++<path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>
++</g></svg>

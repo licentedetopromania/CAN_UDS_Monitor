@@ -1,0 +1,96 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -600,7 +600,7 @@
+         return card_layout
+ 
+     def setup_ui(self):
+-        from PySide6.QtWidgets import QTabWidget
++        from PySide6.QtWidgets import QTabWidget, QTabBar, QStackedWidget
+         from PySide6.QtGui import QFont
+ 
+         main_layout = QVBoxLayout(self)
+@@ -648,6 +648,39 @@
+             content_layout.setContentsMargins(0, 0, 0, 0)
+             content_layout.setSpacing(16)
+ 
++            if key == "data_memory":
++                subtab_bar = QTabBar()
++                subtab_bar.setObjectName("dataMemorySubTabs")
++                subtab_bar.setShape(QTabBar.Shape.RoundedNorth)
++                subtab_bar.setDrawBase(False)
++                subtab_bar.setExpanding(False)
++                content_layout.addWidget(subtab_bar)
++
++                subtab_stack = QStackedWidget()
++                content_layout.addWidget(subtab_stack)
++
++                memory_subtabs = (
++                    ("READ & LIVE", "data_memory_read_live"),
++                    ("DID OPERATIONS", "data_memory_did_ops"),
++                    ("MEMORY", "data_memory_access"),
++                )
++
++                for subtab_title, layout_key in memory_subtabs:
++                    subtab_page = QWidget()
++                    subtab_layout = QVBoxLayout(subtab_page)
++                    subtab_layout.setContentsMargins(0, 0, 0, 0)
++                    subtab_layout.setSpacing(16)
++                    subtab_layout.addStretch(1)
++
++                    subtab_stack.addWidget(subtab_page)
++                    self._uds_tab_layouts[layout_key] = subtab_layout
++
++                    subtab_bar.addTab(subtab_title)
++
++                subtab_bar.currentChanged.connect(
++                    subtab_stack.setCurrentIndex
++                )
++
+             scroll.setWidget(content)
+             page_layout.addWidget(scroll)
+ 
+@@ -1025,7 +1058,7 @@
+         # MEMORY ACCESS - SERVICES 0x23 AND 0x3D
+ 
+         memory_card_layout = self.create_section_card(
+-            self._uds_tab_layouts["data_memory"], "Memory Access", "dashboard"
++            self._uds_tab_layouts["data_memory_access"], "Memory Access", "dashboard"
+         )
+ 
+         memory_layout = QGridLayout()
+@@ -1132,7 +1165,7 @@
+         # DYNAMIC DATA IDENTIFIER - SERVICE 0x2C
+ 
+         dynamic_card_layout = self.create_section_card(
+-            self._uds_tab_layouts["data_memory"], "Dynamic Data Identifier", "dashboard"
++            self._uds_tab_layouts["data_memory_access"], "Dynamic Data Identifier", "dashboard"
+         )
+ 
+         dynamic_layout = QGridLayout()
+@@ -1349,7 +1382,7 @@
+         # ECU DATA
+ 
+         data_card_layout = self.create_section_card(
+-            self._uds_tab_layouts["data_memory"], "ECU Data", "receive"
++            self._uds_tab_layouts["data_memory_read_live"], "ECU Data", "receive"
+         )
+ 
+         data_layout = QGridLayout()
+@@ -1638,7 +1671,7 @@
+         # WRITE DATA BY IDENTIFIER - SERVICE 0x2E
+ 
+         write_did_card_layout = self.create_section_card(
+-            self._uds_tab_layouts["data_memory"], "Write Data By Identifier", "transmit"
++            self._uds_tab_layouts["data_memory_did_ops"], "Write Data By Identifier", "transmit"
+         )
+ 
+         write_did_layout = QHBoxLayout()
+@@ -1676,7 +1709,7 @@
+ 
+         # LOCAL DID DATABASE AND EDITOR
+         did_db_layout = self.create_section_card(
+-            self._uds_tab_layouts["data_memory"],
++            self._uds_tab_layouts["data_memory_did_ops"],
+             "DID Database & Editor",
+             "dashboard",
+         )
