@@ -1,0 +1,35 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -3624,6 +3624,32 @@
+         routine_name = self.ROUTINES.get(
+             routine_id, f"Custom Routine 0x{routine_id:04X}"
+         )
++
++        if control_type == 0x01:
++            parameters_display = (
++                parameters.hex(" ").upper() if parameters else "(none)"
++            )
++            confirmation = QMessageBox.question(
++                self,
++                "Confirm Start Routine",
++                f"You are about to start an ECU routine.\n\n"
++                f"Routine: {routine_name}\n"
++                f"Routine ID: 0x{routine_id:04X}\n"
++                f"Parameters: {parameters_display}\n\n"
++                "This operation may change ECU state or perform "
++                "a potentially irreversible action.\n\n"
++                "Continue?",
++                QMessageBox.StandardButton.Yes
++                | QMessageBox.StandardButton.No,
++                QMessageBox.StandardButton.No
++            )
++
++            if confirmation != QMessageBox.StandardButton.Yes:
++                self.log(
++                    f"Start Routine cancelled by user: "
++                    f"{routine_name} (0x{routine_id:04X})."
++                )
++                return
+ 
+         response = self.execute_request(
+             request, f"{description} - {routine_name}"

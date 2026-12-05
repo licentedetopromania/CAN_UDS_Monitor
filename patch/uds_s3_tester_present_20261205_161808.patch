@@ -1,0 +1,75 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -2727,18 +2727,19 @@
+         if remaining <= 0:
+             expired_session = self.active_session
+             self.s3_session_timer.stop()
+-            self.active_session = 0x01
++            self.active_session = None
+             self.last_session_activity_at = None
+             self._s3_warning_shown = False
+-            self.session_combo.setCurrentIndex(0)
++            self.stop_automatic_tester_present(log_event=True)
+             self._set_status_label(
+                 self.active_session_label,
+-                "Default Session (assumed after S3 timeout)"
+-            )
+-            self.session_remaining_label.setText("Expired")
++                "Session status unknown (S3 estimate elapsed)"
++            )
++            self.session_remaining_label.setText("Expired (unverified)")
+             self.log(
+-                f"S3 timeout elapsed for session 0x{expired_session:02X}. "
+-                "Local state reset to Default; ECU state is not verified."
++                f"Local S3 estimate elapsed for session "
++                f"0x{expired_session:02X}. ECU session state is unknown; "
++                "Default Session has not been assumed."
+             )
+             return
+ 
+@@ -2769,10 +2770,18 @@
+         if session == 0x01:
+             self.s3_session_timer.stop()
+             self.session_remaining_label.setText("--")
++            self.stop_automatic_tester_present(log_event=True)
+         else:
+             self.last_session_activity_at = time.monotonic()
+             self.s3_session_timer.start()
+             self.update_s3_session_status()
++
++            if (
++                self.can_manager.connected
++                and self.can_manager.receiver is not None
++                and not self.tester_present_timer.isActive()
++            ):
++                self.toggle_automatic_tester_present()
+ 
+         self._set_status_label(
+             self.active_session_label,
+@@ -2838,13 +2847,13 @@
+                 )
+ 
+             started_at = time.monotonic()
+-            self._mark_session_activity(started_at)
+             response = uds.send_request(request_bytes)
+             response_time_ms = (time.monotonic() - started_at) * 1000
+ 
+             if not isinstance(response, dict):
+                 raise RuntimeError("Invalid UDS response.")
+ 
++            self._mark_session_activity(time.monotonic())
+             self.last_ecu_response_at = time.monotonic()
+             self._set_status_label(self.ecu_communication_label, "Responding")
+ 
+@@ -4653,6 +4662,11 @@
+             self.log("Automatic Tester Present stopped.")
+ 
+     def send_automatic_tester_present(self):
++        # Live Data trimite deja cereri UDS. Nu suprapunem Tester Present
++        # și nu numărăm intervalele suspendate drept eșecuri.
++        if self._live_data_active:
++            return
++
+         if (
+             not self.can_manager.connected
+             or self.can_manager.receiver is None

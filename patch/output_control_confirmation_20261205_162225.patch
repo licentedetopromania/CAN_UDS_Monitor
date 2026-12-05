@@ -1,0 +1,32 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -3766,6 +3766,29 @@
+             return
+ 
+         output_name = self.OUTPUTS[did]
++        requested_state = "ON" if requested_value == 0x01 else "OFF"
++
++        confirmation = QMessageBox.question(
++            self,
++            "Confirm Output Control",
++            f"You are about to change an ECU output.\n\n"
++            f"Output: {output_name}\n"
++            f"DID: 0x{did:04X}\n"
++            f"Requested state: {requested_state}\n\n"
++            "This command may affect connected actuators or "
++            "vehicle functions. Make sure the environment is safe.\n\n"
++            "Continue?",
++            QMessageBox.StandardButton.Yes
++            | QMessageBox.StandardButton.No,
++            QMessageBox.StandardButton.No
++        )
++
++        if confirmation != QMessageBox.StandardButton.Yes:
++            self.log(
++                f"Output Control cancelled by user: "
++                f"{output_name} -> {requested_state}."
++            )
++            return
+ 
+         try:
+             request = UdsServices.input_output_control_by_identifier(

@@ -83,8 +83,8 @@ class UdsServices:
             )
 
         return (
-            ((address_length - 1) << 4)
-            | (memory_size_length - 1)
+            (address_length << 4)
+            | memory_size_length
         )
 
     @classmethod

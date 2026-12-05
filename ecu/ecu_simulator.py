@@ -739,8 +739,8 @@ class ECUSimulator:
         if len(request) != expected_length:
             return self.negative_response(0x3D, 0x13)
 
-        # Politica de acces este aceeași ca pentru WriteDataByIdentifier.
-        if self.state.session != 0x03:
+        # Memory Write este permis în Programming Session.
+        if self.state.session != 0x02:
             return self.negative_response(0x3D, 0x7E)
 
         if not self.state.security_unlocked:

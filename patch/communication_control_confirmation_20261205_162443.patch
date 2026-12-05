@@ -1,0 +1,40 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -3407,6 +3407,37 @@
+     def communication_control(self):
+         control_type = self.communication_control_combo.currentData()
+         communication_type = self.communication_type_combo.currentData()
++
++        control_name = self.communication_control_combo.currentText()
++        communication_name = self.communication_type_combo.currentText()
++
++        warning = (
++            "This may interrupt diagnostic or vehicle communication."
++            if control_type == 0x03
++            else "This changes the ECU communication configuration."
++        )
++
++        confirmation = QMessageBox.question(
++            self,
++            "Confirm Communication Control",
++            f"You are about to change ECU communication.\n\n"
++            f"Control Type: {control_name}\n"
++            f"Communication Type: {communication_name}\n\n"
++            f"{warning}\n\n"
++            "Make sure this operation is safe for the current vehicle "
++            "and diagnostic setup.\n\n"
++            "Continue?",
++            QMessageBox.StandardButton.Yes
++            | QMessageBox.StandardButton.No,
++            QMessageBox.StandardButton.No
++        )
++
++        if confirmation != QMessageBox.StandardButton.Yes:
++            self.log(
++                f"Communication Control cancelled by user: "
++                f"{control_name}, {communication_name}."
++            )
++            return
+ 
+         request = UdsServices.communication_control(
+             control_type,

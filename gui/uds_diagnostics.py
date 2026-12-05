@@ -2727,18 +2727,19 @@ class UDSDiagnostics(QWidget):
         if remaining <= 0:
             expired_session = self.active_session
             self.s3_session_timer.stop()
-            self.active_session = 0x01
+            self.active_session = None
             self.last_session_activity_at = None
             self._s3_warning_shown = False
-            self.session_combo.setCurrentIndex(0)
+            self.stop_automatic_tester_present(log_event=True)
             self._set_status_label(
                 self.active_session_label,
-                "Default Session (assumed after S3 timeout)"
+                "Session status unknown (S3 estimate elapsed)"
             )
-            self.session_remaining_label.setText("Expired")
+            self.session_remaining_label.setText("Expired (unverified)")
             self.log(
-                f"S3 timeout elapsed for session 0x{expired_session:02X}. "
-                "Local state reset to Default; ECU state is not verified."
+                f"Local S3 estimate elapsed for session "
+                f"0x{expired_session:02X}. ECU session state is unknown; "
+                "Default Session has not been assumed."
             )
             return
 
@@ -2769,10 +2770,18 @@ class UDSDiagnostics(QWidget):
         if session == 0x01:
             self.s3_session_timer.stop()
             self.session_remaining_label.setText("--")
+            self.stop_automatic_tester_present(log_event=True)
         else:
             self.last_session_activity_at = time.monotonic()
             self.s3_session_timer.start()
             self.update_s3_session_status()
+
+            if (
+                self.can_manager.connected
+                and self.can_manager.receiver is not None
+                and not self.tester_present_timer.isActive()
+            ):
+                self.toggle_automatic_tester_present()
 
         self._set_status_label(
             self.active_session_label,
@@ -2838,13 +2847,13 @@ class UDSDiagnostics(QWidget):
                 )
 
             started_at = time.monotonic()
-            self._mark_session_activity(started_at)
             response = uds.send_request(request_bytes)
             response_time_ms = (time.monotonic() - started_at) * 1000
 
             if not isinstance(response, dict):
                 raise RuntimeError("Invalid UDS response.")
 
+            self._mark_session_activity(time.monotonic())
             self.last_ecu_response_at = time.monotonic()
             self._set_status_label(self.ecu_communication_label, "Responding")
 
@@ -3399,6 +3408,37 @@ class UDSDiagnostics(QWidget):
         control_type = self.communication_control_combo.currentData()
         communication_type = self.communication_type_combo.currentData()
 
+        control_name = self.communication_control_combo.currentText()
+        communication_name = self.communication_type_combo.currentText()
+
+        warning = (
+            "This may interrupt diagnostic or vehicle communication."
+            if control_type == 0x03
+            else "This changes the ECU communication configuration."
+        )
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Communication Control",
+            f"You are about to change ECU communication.\n\n"
+            f"Control Type: {control_name}\n"
+            f"Communication Type: {communication_name}\n\n"
+            f"{warning}\n\n"
+            "Make sure this operation is safe for the current vehicle "
+            "and diagnostic setup.\n\n"
+            "Continue?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            self.log(
+                f"Communication Control cancelled by user: "
+                f"{control_name}, {communication_name}."
+            )
+            return
+
         request = UdsServices.communication_control(
             control_type,
             communication_type
@@ -3616,6 +3656,32 @@ class UDSDiagnostics(QWidget):
             routine_id, f"Custom Routine 0x{routine_id:04X}"
         )
 
+        if control_type == 0x01:
+            parameters_display = (
+                parameters.hex(" ").upper() if parameters else "(none)"
+            )
+            confirmation = QMessageBox.question(
+                self,
+                "Confirm Start Routine",
+                f"You are about to start an ECU routine.\n\n"
+                f"Routine: {routine_name}\n"
+                f"Routine ID: 0x{routine_id:04X}\n"
+                f"Parameters: {parameters_display}\n\n"
+                "This operation may change ECU state or perform "
+                "a potentially irreversible action.\n\n"
+                "Continue?",
+                QMessageBox.StandardButton.Yes
+                | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+
+            if confirmation != QMessageBox.StandardButton.Yes:
+                self.log(
+                    f"Start Routine cancelled by user: "
+                    f"{routine_name} (0x{routine_id:04X})."
+                )
+                return
+
         response = self.execute_request(
             request, f"{description} - {routine_name}"
         )
@@ -3731,6 +3797,29 @@ class UDSDiagnostics(QWidget):
             return
 
         output_name = self.OUTPUTS[did]
+        requested_state = "ON" if requested_value == 0x01 else "OFF"
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Output Control",
+            f"You are about to change an ECU output.\n\n"
+            f"Output: {output_name}\n"
+            f"DID: 0x{did:04X}\n"
+            f"Requested state: {requested_state}\n\n"
+            "This command may affect connected actuators or "
+            "vehicle functions. Make sure the environment is safe.\n\n"
+            "Continue?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            self.log(
+                f"Output Control cancelled by user: "
+                f"{output_name} -> {requested_state}."
+            )
+            return
 
         try:
             request = UdsServices.input_output_control_by_identifier(
@@ -4086,6 +4175,32 @@ class UDSDiagnostics(QWidget):
                 self,
                 "Invalid Memory Parameters",
                 str(error)
+            )
+            return
+
+        formatted_data = data.hex(" ").upper()
+
+        confirmation = QMessageBox.question(
+            self,
+            "Confirm Memory Write",
+            f"You are about to write data directly to ECU memory.\n\n"
+            f"Address: 0x{address:08X}\n"
+            f"Size: {memory_size} bytes\n"
+            f"Data: {formatted_data}\n\n"
+            "This operation may permanently alter ECU memory "
+            "and affect vehicle operation.\n\n"
+            "Make sure the address and data are correct.\n\n"
+            "Do you want to continue?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+
+        if confirmation != QMessageBox.StandardButton.Yes:
+            self.log(
+                f"Memory Write cancelled by user. "
+                f"Address: 0x{address:08X}, "
+                f"Size: {memory_size} bytes."
             )
             return
 
@@ -4653,6 +4768,11 @@ class UDSDiagnostics(QWidget):
             self.log("Automatic Tester Present stopped.")
 
     def send_automatic_tester_present(self):
+        # Live Data trimite deja cereri UDS. Nu suprapunem Tester Present
+        # și nu numărăm intervalele suspendate drept eșecuri.
+        if self._live_data_active:
+            return
+
         if (
             not self.can_manager.connected
             or self.can_manager.receiver is None
