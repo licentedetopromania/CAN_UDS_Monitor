@@ -8,7 +8,7 @@ from pathlib import Path
 from gui.brand_dialogs import QMessageBox
 
 from can_module.section_icons import render_section_svg, SvgIconLabel
-from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread
+from PySide6.QtCore import Qt, QTimer, QSize, Signal, QRectF, QThread, QSettings
 from PySide6.QtGui import QPixmap, QPainter, QIcon, QColor, QBrush, QPen, QPainterPath, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
@@ -451,6 +451,7 @@ class UDSDiagnostics(QWidget):
         self.security_seed = None
         self.security_unlocked = False
         self.security_seed_received_at = None
+        self.security_status_unknown = False
         self.security_last_operation = "None"
         self.security_last_result = "Not performed"
         self.security_seed_status = "Not requested"
@@ -1884,8 +1885,19 @@ class UDSDiagnostics(QWidget):
         self.security_algorithm_combo.setObjectName("udsSecurityAlgorithmCombo")
         self.security_algorithm_combo.addItem("No provider", "none")
         self.security_algorithm_combo.addItem("Legacy XOR (demo)", "legacy_xor")
-        if self.security_key_provider is not None:
-            self.security_algorithm_combo.addItem("Custom provider", "custom")
+        self.security_algorithm_combo.addItem("Custom provider", "custom")
+
+        self.configure_security_provider_button = QPushButton(
+            "Configure Provider"
+        )
+        self.configure_security_provider_button.setObjectName(
+            "udsConfigureSecurityProviderButton"
+        )
+        self.configure_security_provider_button.setMinimumWidth(155)
+        self.configure_security_provider_button.setVisible(False)
+        self.configure_security_provider_button.clicked.connect(
+            self.configure_security_provider
+        )
 
         self.request_seed_button = QPushButton("Request Seed")
         self.request_seed_button.setObjectName("udsRequestSeedButton")
@@ -1894,6 +1906,9 @@ class UDSDiagnostics(QWidget):
         self.send_key_button.setObjectName("udsSendKeyButton")
         self.send_key_button.setMinimumHeight(40)
         self.send_key_button.setEnabled(False)
+        self.send_key_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.send_key_button.setAutoDefault(False)
+        self.send_key_button.setDefault(False)
 
         self.request_seed_button.clicked.connect(
             self.request_security_seed
@@ -1906,6 +1921,7 @@ class UDSDiagnostics(QWidget):
         )
 
         security_layout.addWidget(self.security_algorithm_combo)
+        security_layout.addWidget(self.configure_security_provider_button)
         security_layout.addWidget(self.request_seed_button)
         security_layout.addWidget(self.send_key_button)
 
@@ -5052,7 +5068,136 @@ class UDSDiagnostics(QWidget):
         algorithm = self.security_algorithm_combo.currentData()
         has_provider = algorithm in ("legacy_xor", "custom")
 
+        if hasattr(self, "configure_security_provider_button"):
+            self.configure_security_provider_button.setVisible(
+                algorithm == "custom"
+            )
+
         self.send_key_button.setEnabled(has_seed and has_provider)
+
+    def configure_security_provider(self):
+        from PySide6.QtWidgets import QCheckBox
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Configure OEM Security Provider")
+        dialog.setMinimumWidth(520)
+
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel(
+            "Select a trusted Python file containing your OEM key algorithm."
+        ))
+
+        file_row = QHBoxLayout()
+        path_edit = QLineEdit()
+        path_edit.setPlaceholderText("Path to provider .py file")
+        browse_button = QPushButton("Browse...")
+        file_row.addWidget(path_edit, 1)
+        file_row.addWidget(browse_button)
+        layout.addLayout(file_row)
+
+        function_edit = QLineEdit("calculate_key")
+        layout.addWidget(QLabel("Function name:"))
+        layout.addWidget(function_edit)
+
+        trust_check = QCheckBox(
+            "I trust this file. Loading it executes its Python code."
+        )
+        layout.addWidget(trust_check)
+
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok
+            | QDialogButtonBox.StandardButton.Cancel
+        )
+        layout.addWidget(buttons)
+
+        def browse_for_provider():
+            selected, _ = QFileDialog.getOpenFileName(
+                dialog,
+                "Select Security Key Provider",
+                str(Path.home()),
+                "Python files (*.py)"
+            )
+            if selected:
+                path_edit.setText(selected)
+
+        browse_button.clicked.connect(browse_for_provider)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        provider_path = Path(path_edit.text().strip()).expanduser()
+        function_name = function_edit.text().strip()
+
+        if not provider_path.is_file() or provider_path.suffix.lower() != ".py":
+            QMessageBox.warning(
+                self, "Security Provider",
+                "Select an existing Python (.py) file."
+            )
+            return
+
+        if not function_name.isidentifier():
+            QMessageBox.warning(
+                self, "Security Provider",
+                "Enter a valid Python function name."
+            )
+            return
+
+        if not trust_check.isChecked():
+            QMessageBox.warning(
+                self, "Security Provider",
+                "You must confirm that you trust the selected Python file."
+            )
+            return
+
+        try:
+            import importlib.util
+            import sys
+
+            module_name = "_can_uds_custom_security_provider"
+            spec = importlib.util.spec_from_file_location(
+                module_name, str(provider_path)
+            )
+            if spec is None or spec.loader is None:
+                raise ImportError("Could not load the selected Python file.")
+
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[module_name] = module
+            spec.loader.exec_module(module)
+
+            provider = getattr(module, function_name, None)
+            if not callable(provider):
+                raise TypeError(
+                    f"'{function_name}' does not exist or is not callable."
+                )
+
+        except Exception as exc:
+            QMessageBox.warning(
+                self, "Security Provider",
+                f"Provider validation failed:\\n{exc}"
+            )
+            return
+
+        settings = QSettings("CAN_UDS_Monitor", "CAN_UDS_Monitor")
+        settings.setValue("uds_security/provider_path", str(provider_path))
+        settings.setValue("uds_security/function_name", function_name)
+        settings.sync()
+
+        self.security_key_provider = provider
+        if self.security_algorithm_combo.findData("custom") < 0:
+            self.security_algorithm_combo.addItem("Custom provider", "custom")
+
+        self.security_algorithm_combo.setCurrentIndex(
+            self.security_algorithm_combo.findData("custom")
+        )
+        self._update_security_controls()
+
+        QMessageBox.information(
+            self, "Security Provider",
+            f"Custom provider configured successfully.\\n"
+            f"Function: {function_name}"
+        )
 
     def update_security_seed_age(self):
         if not hasattr(self, "security_seed_age_label"):
@@ -5092,15 +5237,18 @@ class UDSDiagnostics(QWidget):
                 f"color: {color}; font-weight: 600;"
             )
 
-        level_text = (
-            f"Unlocked: 0x{self.security_key_level:02X}"
-            if self.security_unlocked
-            else f"Locked (required: 0x{self.security_key_level:02X})"
-        )
+        if self.security_unlocked:
+            level_text = f"Unlocked: 0x{self.security_key_level:02X}"
+        elif self.security_status_unknown:
+            level_text = f"Unknown (required: 0x{self.security_key_level:02X})"
+        else:
+            level_text = f"Locked (required: 0x{self.security_key_level:02X})"
         self.security_level_detail_label.setText(level_text)
         apply_color(
             self.security_level_detail_label,
-            green if self.security_unlocked else red
+            green if self.security_unlocked
+            else amber if self.security_status_unknown
+            else red
         )
 
         self.security_seed_detail_label.setText(self.security_seed_status)
@@ -5135,12 +5283,18 @@ class UDSDiagnostics(QWidget):
 
         apply_color(
             self.security_status_label,
-            green if self.security_unlocked else red
+            green if self.security_unlocked
+            else amber if self.security_status_unknown
+            else red
         )
-    def set_security_status(self, unlocked):
+    def set_security_status(self, unlocked, unknown=False):
+        self.security_status_unknown = bool(unknown and not unlocked)
         if unlocked:
             self.security_status_label.setText("Security: Unlocked")
             self.security_status_label.setObjectName("udsSecurityUnlocked")
+        elif self.security_status_unknown:
+            self.security_status_label.setText("Security: Unknown")
+            self.security_status_label.setObjectName("udsSecurityUnknown")
         else:
             self.security_status_label.setText("Security: Locked")
             self.security_status_label.setObjectName("udsSecurityLocked")
@@ -5280,14 +5434,24 @@ class UDSDiagnostics(QWidget):
         self._refresh_security_details()
 
         request = bytes([0x27, self.security_key_level]) + key
+
+        # Consume the Seed before transmission; never reuse it after an attempt.
+        self.security_seed = None
+        self.security_seed_received_at = None
+        self.security_seed_status = "Consumed"
+        self.security_seed_timer.stop()
+        self._update_security_controls()
+        self.update_security_seed_age()
+
         response = self.execute_request(
             request,
             "Security Access - Send Key"
         )
 
         if response is None:
+            self.security_unlocked = False
             self.security_last_result = "No response"
-            self._refresh_security_details()
+            self.set_security_status(False, unknown=True)
             return
 
         if response.get("positive"):

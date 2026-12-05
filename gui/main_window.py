@@ -197,18 +197,53 @@ class MainWindow(QMainWindow):
         self.dtc_manufacturer = "AUTO"
         self.ecu_adapter = None
 
-        # Load an optional OEM Security Access key provider.
+        # Load the user-configured OEM Security Access provider, if present.
         security_key_provider = None
-        try:
-            from uds.security_key_provider import (
-                PROVIDER_CONFIGURED,
-                calculate_key,
-            )
+        custom_provider_path = self.settings.value(
+            "uds_security/provider_path", ""
+        )
+        custom_function_name = self.settings.value(
+            "uds_security/function_name", "calculate_key"
+        )
 
-            if PROVIDER_CONFIGURED and callable(calculate_key):
-                security_key_provider = calculate_key
-        except Exception as exc:
-            print(f"Security key provider unavailable: {exc}")
+        if custom_provider_path:
+            try:
+                import importlib.util
+                import sys
+
+                module_name = "_can_uds_custom_security_provider"
+                spec = importlib.util.spec_from_file_location(
+                    module_name, str(custom_provider_path)
+                )
+                if spec is None or spec.loader is None:
+                    raise ImportError("Could not load configured provider file.")
+
+                module = importlib.util.module_from_spec(spec)
+                sys.modules[module_name] = module
+                spec.loader.exec_module(module)
+
+                candidate = getattr(module, custom_function_name, None)
+                if not callable(candidate):
+                    raise TypeError(
+                        f"'{custom_function_name}' is not callable."
+                    )
+
+                security_key_provider = candidate
+
+            except Exception as exc:
+                print(f"Custom Security provider unavailable: {exc}")
+
+        if security_key_provider is None:
+            try:
+                from uds.security_key_provider import (
+                    PROVIDER_CONFIGURED,
+                    calculate_key,
+                )
+
+                if PROVIDER_CONFIGURED and callable(calculate_key):
+                    security_key_provider = calculate_key
+            except Exception as exc:
+                print(f"Security key provider unavailable: {exc}")
 
         self.uds_diagnostics = UDSDiagnostics(
             self.can_manager,
