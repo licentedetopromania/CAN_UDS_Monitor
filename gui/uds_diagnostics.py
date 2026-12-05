@@ -3443,6 +3443,20 @@ class UDSDiagnostics(QWidget):
         )
 
         if response is None:
+            self.s3_session_timer.stop()
+            self.active_session = None
+            self.last_session_activity_at = None
+            self._s3_warning_shown = False
+            self.stop_automatic_tester_present(log_event=True)
+            self._set_status_label(
+                self.active_session_label,
+                "Session status unknown (session change timeout)"
+            )
+            self.session_remaining_label.setText("Unknown")
+            self.log(
+                "Session change received no response. "
+                "ECU session state is now unknown."
+            )
             return
 
         if response["positive"]:
@@ -4770,6 +4784,15 @@ class UDSDiagnostics(QWidget):
             self.stop_automatic_tester_present(log_event=True)
             return
 
+        if self.active_session in (None, 0x01):
+            QMessageBox.warning(
+                self,
+                "Automatic Tester Present",
+                "Activate and confirm a non-default diagnostic session "
+                "before starting automatic Tester Present."
+            )
+            return
+
         if not self.can_manager.connected:
             QMessageBox.warning(
                 self,
@@ -4884,9 +4907,21 @@ class UDSDiagnostics(QWidget):
                     "No ECU response"
                 )
                 self.stop_automatic_tester_present(log_event=True)
+
+                self.s3_session_timer.stop()
+                self.active_session = None
+                self.last_session_activity_at = None
+                self._s3_warning_shown = False
+                self._set_status_label(
+                    self.active_session_label,
+                    "Session status unknown (Tester Present timeout)"
+                )
+                self.session_remaining_label.setText("Unknown")
+
                 self.log(
                     "Automatic Tester Present stopped after "
-                    f"{maximum} consecutive failures."
+                    f"{maximum} consecutive failures. "
+                    "ECU session state is now unknown."
                 )
             return
 
