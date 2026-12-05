@@ -1,0 +1,23 @@
+--- a/can_module/can_receiver.py
++++ b/can_module/can_receiver.py
+@@ -298,13 +298,17 @@
+         if frame_type == 3:
+             return False
+ 
+-        # Pentru First Frame trimitem FC automat.
+-        if frame_type == 1:
++        # Capturăm starea tranzacției pentru o decizie consecventă.
++        uds_transaction_active = self._is_uds_transaction_active()
++
++        # Flow Control automat doar pentru recepția pasivă.
++        # În tranzacțiile UDS active, ISOTPHandler gestionează FC.
++        if frame_type == 1 and not uds_transaction_active:
+             self._send_automatic_flow_control()
+ 
+         # În timpul unei tranzacții active, toate cadrele ECU
+         # sunt păstrate pentru ISOTPHandler.
+-        if self._is_uds_transaction_active():
++        if uds_transaction_active:
+ 
+             self._passive_assembly = None
+ 
