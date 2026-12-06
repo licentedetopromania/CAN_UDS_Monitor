@@ -60,11 +60,21 @@ class DTCHistoryStore:
             )
 
     def record_scan(
-        self, records, vin=None, manufacturer=None, status_mask=None
+        self, records, vin=None, manufacturer=None, status_mask=None,
+        tx_id=None, rx_id=None
     ):
         records = list(records)
-        ecu_key = (str(vin or "").strip() or
-                   str(manufacturer or "").strip() or "unknown")
+        ecu_identity = (
+            str(vin or "").strip()
+            or str(manufacturer or "").strip()
+            or "unknown"
+        )
+        can_identity = (
+            f"tx:{int(tx_id):X}|rx:{int(rx_id):X}"
+            if tx_id is not None and rx_id is not None
+            else "can:unknown"
+        )
+        ecu_key = f"{ecu_identity}|{can_identity}"
         now = datetime.now().astimezone().isoformat(timespec="seconds")
 
         with self._connect() as db:

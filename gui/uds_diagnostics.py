@@ -6452,11 +6452,19 @@ class UDSDiagnostics(QWidget):
         )
 
         try:
+            transport = getattr(
+                getattr(self, "uds", None), "transport", None
+            )
+            tx_id = getattr(transport, "tx_id", None)
+            rx_id = getattr(transport, "rx_id", None)
+
             changes = self.dtc_history_store.record_scan(
                 records,
                 vin=vin,
                 manufacturer=manufacturer,
                 status_mask=status_mask,
+                tx_id=tx_id,
+                rx_id=rx_id,
             )
             self.log(
                 f"DTC history saved: {len(records)} code(s), "

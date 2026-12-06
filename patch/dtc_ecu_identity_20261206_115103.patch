@@ -1,0 +1,53 @@
+diff --git a/gui/uds_diagnostics.py b/gui/uds_diagnostics.py
+index 013c66a..69bed1b 100644
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -6452,11 +6452,19 @@ class UDSDiagnostics(QWidget):
+         )
+ 
+         try:
++            transport = getattr(
++                getattr(self, "uds", None), "transport", None
++            )
++            tx_id = getattr(transport, "tx_id", None)
++            rx_id = getattr(transport, "rx_id", None)
++
+             changes = self.dtc_history_store.record_scan(
+                 records,
+                 vin=vin,
+                 manufacturer=manufacturer,
+                 status_mask=status_mask,
++                tx_id=tx_id,
++                rx_id=rx_id,
+             )
+             self.log(
+                 f"DTC history saved: {len(records)} code(s), "
+diff --git a/uds/dtc_history.py b/uds/dtc_history.py
+index 31d9232..4cb9636 100644
+--- a/uds/dtc_history.py
++++ b/uds/dtc_history.py
+@@ -60,11 +60,21 @@ class DTCHistoryStore:
+             )
+ 
+     def record_scan(
+-        self, records, vin=None, manufacturer=None, status_mask=None
++        self, records, vin=None, manufacturer=None, status_mask=None,
++        tx_id=None, rx_id=None
+     ):
+         records = list(records)
+-        ecu_key = (str(vin or "").strip() or
+-                   str(manufacturer or "").strip() or "unknown")
++        ecu_identity = (
++            str(vin or "").strip()
++            or str(manufacturer or "").strip()
++            or "unknown"
++        )
++        can_identity = (
++            f"tx:{int(tx_id):X}|rx:{int(rx_id):X}"
++            if tx_id is not None and rx_id is not None
++            else "can:unknown"
++        )
++        ecu_key = f"{ecu_identity}|{can_identity}"
+         now = datetime.now().astimezone().isoformat(timespec="seconds")
+ 
+         with self._connect() as db:
