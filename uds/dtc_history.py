@@ -69,13 +69,15 @@ class DTCHistoryStore:
 
         with self._connect() as db:
             previous = db.execute(
-                "SELECT id FROM scans WHERE ecu_key=? "
+                "SELECT id, status_mask FROM scans WHERE ecu_key=? "
                 "ORDER BY id DESC LIMIT 1",
                 (ecu_key,)
             ).fetchone()
 
+            # Compare only scans with identical Status Masks.
+            # Different masks can hide DTCs and cause false changes.
             old = {}
-            if previous:
+            if previous and previous[1] == status_mask:
                 rows = db.execute(
                     "SELECT code, status FROM dtcs WHERE scan_id=?",
                     (previous[0],)
@@ -88,18 +90,27 @@ class DTCHistoryStore:
             }
 
             changes = []
-            for code in sorted(current.keys() - old.keys()):
-                changes.append({"type": "NEW", "code": code})
-            for code in sorted(old.keys() - current.keys()):
-                changes.append({"type": "CLEARED_OR_ABSENT", "code": code})
-            for code in sorted(current.keys() & old.keys()):
-                if current[code] != old[code]:
-                    changes.append({
-                        "type": "STATUS_CHANGED",
-                        "code": code,
-                        "old": old[code],
-                        "new": current[code],
-                    })
+
+            # The first scan establishes the baseline and reports its
+            # DTCs as NEW. Later scans are compared only when their
+            # Status Masks match.
+            comparison_allowed = (
+                previous is None or previous[1] == status_mask
+            )
+
+            if comparison_allowed:
+                for code in sorted(current.keys() - old.keys()):
+                    changes.append({"type": "NEW", "code": code})
+                for code in sorted(old.keys() - current.keys()):
+                    changes.append({"type": "CLEARED_OR_ABSENT", "code": code})
+                for code in sorted(current.keys() & old.keys()):
+                    if current[code] != old[code]:
+                        changes.append({
+                            "type": "STATUS_CHANGED",
+                            "code": code,
+                            "old": old[code],
+                            "new": current[code],
+                        })
 
             cursor = db.execute("""
                 INSERT INTO scans

@@ -23,7 +23,7 @@ class UDSManager:
         self.services = UdsServices
         self.responses = UdsResponses
 
-    def send_request(self, payload):
+    def send_request(self, payload, on_sent=None):
         if not self.can_manager.connected:
             raise RuntimeError("CAN nu este conectat.")
 
@@ -38,6 +38,8 @@ class UDSManager:
         # O singură tranzacție UDS poate folosi transportul la un moment dat.
         with self.transaction_manager.transaction():
             self.transport.send(payload)
+            if on_sent is not None:
+                on_sent()
 
             if payload[0] == 0x10 and len(payload) >= 2:
                 response = self.transport.receive(

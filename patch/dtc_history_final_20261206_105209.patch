@@ -1,0 +1,64 @@
+--- a/uds/dtc_history.py
++++ b/uds/dtc_history.py
+@@ -90,18 +90,27 @@
+             }
+ 
+             changes = []
+-            for code in sorted(current.keys() - old.keys()):
+-                changes.append({"type": "NEW", "code": code})
+-            for code in sorted(old.keys() - current.keys()):
+-                changes.append({"type": "CLEARED_OR_ABSENT", "code": code})
+-            for code in sorted(current.keys() & old.keys()):
+-                if current[code] != old[code]:
+-                    changes.append({
+-                        "type": "STATUS_CHANGED",
+-                        "code": code,
+-                        "old": old[code],
+-                        "new": current[code],
+-                    })
++
++            # The first scan establishes the baseline and reports its
++            # DTCs as NEW. Later scans are compared only when their
++            # Status Masks match.
++            comparison_allowed = (
++                previous is None or previous[1] == status_mask
++            )
++
++            if comparison_allowed:
++                for code in sorted(current.keys() - old.keys()):
++                    changes.append({"type": "NEW", "code": code})
++                for code in sorted(old.keys() - current.keys()):
++                    changes.append({"type": "CLEARED_OR_ABSENT", "code": code})
++                for code in sorted(current.keys() & old.keys()):
++                    if current[code] != old[code]:
++                        changes.append({
++                            "type": "STATUS_CHANGED",
++                            "code": code,
++                            "old": old[code],
++                            "new": current[code],
++                        })
+ 
+             cursor = db.execute("""
+                 INSERT INTO scans
+--- a/tests/test_dtc_history.py
++++ b/tests/test_dtc_history.py
+@@ -8,7 +8,7 @@
+     return {"code": code, "status": status}
+ 
+ 
+-def test_first_scan_has_no_changes(tmp_path):
++def test_first_scan_records_new_codes(tmp_path):
+     store = DTCHistoryStore(tmp_path / "history.sqlite3")
+ 
+     changes = store.record_scan(
+@@ -17,7 +17,9 @@
+         status_mask=0xFF,
+     )
+ 
+-    assert changes == []
++    assert changes == [
++        {"type": "NEW", "code": "P0100"}
++    ]
+ 
+ 
+ def test_same_mask_compares_scans(tmp_path):

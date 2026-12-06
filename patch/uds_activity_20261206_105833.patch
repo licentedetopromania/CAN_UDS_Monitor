@@ -1,0 +1,45 @@
+--- a/uds/uds_manager.py
++++ b/uds/uds_manager.py
+@@ -23,7 +23,7 @@
+         self.services = UdsServices
+         self.responses = UdsResponses
+ 
+-    def send_request(self, payload):
++    def send_request(self, payload, on_sent=None):
+         if not self.can_manager.connected:
+             raise RuntimeError("CAN nu este conectat.")
+ 
+@@ -38,6 +38,8 @@
+         # O singură tranzacție UDS poate folosi transportul la un moment dat.
+         with self.transaction_manager.transaction():
+             self.transport.send(payload)
++            if on_sent is not None:
++                on_sent()
+ 
+             if payload[0] == 0x10 and len(payload) >= 2:
+                 response = self.transport.receive(
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -286,6 +286,7 @@
+     ):
+         super().__init__(parent)
+         self.can_manager = can_manager
++        self.activity_callback = None
+         self.interval_ms = interval_ms
+         self.p2_timeout = p2_timeout
+         self.definitions = [dict(item) for item in definitions]
+@@ -333,10 +334,10 @@
+                 description = str(definition.get("name", f"DID {did:04X}"))
+ 
+                 try:
+-                    response = uds.send_request(bytes([
+-                        0x22, (did >> 8) & 0xFF, did & 0xFF
+-                    ]))
+-                    self.activity_updated.emit()
++                    response = uds.send_request(
++                        bytes([0x22, (did >> 8) & 0xFF, did & 0xFF]),
++                        on_sent=self.activity_updated.emit,
++                    )
+                 except RuntimeError as error:
+                     if "tranzacție UDS activă" in str(error):
+                         self.msleep(100)

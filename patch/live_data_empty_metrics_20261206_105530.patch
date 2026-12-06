@@ -1,0 +1,22 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -153,6 +153,19 @@
+         accent = QColor(colors["success"])
+ 
+         painter.fillRect(self.rect(), panel)
++
++        if (
++            self._selected_did not in self.METRICS
++            or self._selected_did not in self._history
++        ):
++            painter.setPen(muted)
++            painter.drawText(
++                self.rect(),
++                Qt.AlignmentFlag.AlignCenter,
++                "No Live Data metrics available"
++            )
++            painter.end()
++            return
+ 
+         title, unit = self.METRICS[self._selected_did]
+         values = self._history[self._selected_did]

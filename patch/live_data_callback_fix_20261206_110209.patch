@@ -1,0 +1,27 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -334,10 +334,20 @@
+                 description = str(definition.get("name", f"DID {did:04X}"))
+ 
+                 try:
+-                    response = uds.send_request(
+-                        bytes([0x22, (did >> 8) & 0xFF, did & 0xFF]),
+-                        on_sent=self.activity_updated.emit,
+-                    )
++                    request = bytes([
++                        0x22, (did >> 8) & 0xFF, did & 0xFF
++                    ])
++                    try:
++                        response = uds.send_request(
++                            request,
++                            on_sent=self.activity_updated.emit,
++                        )
++                    except TypeError as error:
++                        if "unexpected keyword argument 'on_sent'" not in str(error):
++                            raise
++                        # Compatibilitate cu implementări/mock-uri vechi.
++                        response = uds.send_request(request)
++                        self.activity_updated.emit()
+                 except RuntimeError as error:
+                     if "tranzacție UDS activă" in str(error):
+                         self.msleep(100)

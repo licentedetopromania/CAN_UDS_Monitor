@@ -154,6 +154,19 @@ class _LiveDataPlot(QWidget):
 
         painter.fillRect(self.rect(), panel)
 
+        if (
+            self._selected_did not in self.METRICS
+            or self._selected_did not in self._history
+        ):
+            painter.setPen(muted)
+            painter.drawText(
+                self.rect(),
+                Qt.AlignmentFlag.AlignCenter,
+                "No Live Data metrics available"
+            )
+            painter.end()
+            return
+
         title, unit = self.METRICS[self._selected_did]
         values = self._history[self._selected_did]
 
@@ -273,6 +286,7 @@ class _LiveDataWorker(QThread):
     ):
         super().__init__(parent)
         self.can_manager = can_manager
+        self.activity_callback = None
         self.interval_ms = interval_ms
         self.p2_timeout = p2_timeout
         self.definitions = [dict(item) for item in definitions]
@@ -320,10 +334,20 @@ class _LiveDataWorker(QThread):
                 description = str(definition.get("name", f"DID {did:04X}"))
 
                 try:
-                    response = uds.send_request(bytes([
+                    request = bytes([
                         0x22, (did >> 8) & 0xFF, did & 0xFF
-                    ]))
-                    self.activity_updated.emit()
+                    ])
+                    try:
+                        response = uds.send_request(
+                            request,
+                            on_sent=self.activity_updated.emit,
+                        )
+                    except TypeError as error:
+                        if "unexpected keyword argument 'on_sent'" not in str(error):
+                            raise
+                        # Compatibilitate cu implementări/mock-uri vechi.
+                        response = uds.send_request(request)
+                        self.activity_updated.emit()
                 except RuntimeError as error:
                     if "tranzacție UDS activă" in str(error):
                         self.msleep(100)
