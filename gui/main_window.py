@@ -869,6 +869,21 @@ class MainWindow(QMainWindow):
             #ecuSimulatorPage QPushButton#startEngineButton:pressed {
                 background-color: #14532d;
             }
+
+            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="true"] {
+                background-color: #b91c1c;
+                border-color: #991b1b;
+            }
+            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="true"]:hover {
+                background-color: #991b1b;
+            }
+            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="false"] {
+                background-color: #15803d;
+                border-color: #166534;
+            }
+            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="false"]:hover {
+                background-color: #166534;
+            }
             #ecuSimulatorPage QPushButton#stopEngineButton:hover,
             #ecuSimulatorPage QPushButton#clearDtcsButton:hover {
                 background-color: #991b1b;
@@ -996,18 +1011,8 @@ class MainWindow(QMainWindow):
         parameters_layout.setContentsMargins(20, 24, 20, 18)
         parameters_layout.setSpacing(18)
 
-        parameters_form = QFormLayout()
-        parameters_form.setHorizontalSpacing(30)
-        parameters_form.setVerticalSpacing(16)
-
-        parameters_form.setLabelAlignment(
-            Qt.AlignmentFlag.AlignRight
-            | Qt.AlignmentFlag.AlignVCenter
-        )
-
-        parameters_form.setFieldGrowthPolicy(
-            QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
-        )
+        parameters_form = QHBoxLayout()
+        parameters_form.setSpacing(24)
 
         self.rpm_input = QSpinBox()
         self.rpm_input.setRange(0, 10000)
@@ -1045,17 +1050,44 @@ class MainWindow(QMainWindow):
             self.speed_input,
             self.voltage_input,
         ):
-            widget.setMinimumWidth(210)
+            widget.setMinimumWidth(120)
             widget.setMinimumHeight(44)
             widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        parameters_form.addRow("Engine RPM:", self.rpm_input)
-        parameters_form.addRow(
-            "Coolant Temperature:",
-            self.temperature_input
+        def create_parameter_column(fields):
+            column = QVBoxLayout()
+            column.setSpacing(10)
+
+            for label_text, widget in fields:
+                field = QVBoxLayout()
+                field.setSpacing(5)
+
+                label = QLabel(label_text)
+                label.setMinimumHeight(22)
+                label.setWordWrap(True)
+
+                field.addWidget(label)
+                field.addWidget(widget)
+                column.addLayout(field)
+
+            column.addStretch(1)
+            return column
+
+        parameters_form.addLayout(
+            create_parameter_column([
+                ("Engine RPM:", self.rpm_input),
+                ("Coolant Temperature:", self.temperature_input),
+            ]),
+            1
         )
-        parameters_form.addRow("Vehicle Speed:", self.speed_input)
-        parameters_form.addRow("Battery Voltage:", self.voltage_input)
+
+        parameters_form.addLayout(
+            create_parameter_column([
+                ("Vehicle Speed:", self.speed_input),
+                ("Battery Voltage:", self.voltage_input),
+            ]),
+            1
+        )
 
         parameters_layout.addLayout(parameters_form)
 
@@ -1101,6 +1133,22 @@ class MainWindow(QMainWindow):
         )
 
         parameters_layout.addLayout(parameters_buttons)
+
+        fuel_pump_controls = QHBoxLayout()
+        self.fuel_pump_label = QLabel("FUEL PUMP: OFF")
+        self.fuel_pump_label.setObjectName("fuelPumpStatusLabel")
+
+        self.fuel_pump_button = QPushButton("Turn Fuel Pump ON")
+        self.fuel_pump_button.setObjectName("fuelPumpControlButton")
+        self.fuel_pump_button.setMinimumHeight(40)
+        self.fuel_pump_button.clicked.connect(
+            self.toggle_ecu_fuel_pump
+        )
+
+        fuel_pump_controls.addWidget(self.fuel_pump_label)
+        fuel_pump_controls.addStretch()
+        fuel_pump_controls.addWidget(self.fuel_pump_button)
+        parameters_layout.addLayout(fuel_pump_controls)
 
         vehicle_tab_layout.addWidget(parameters_group)
 
@@ -1252,26 +1300,21 @@ class MainWindow(QMainWindow):
         dtc_header = self.dtc_table.horizontalHeader()
         dtc_header.setFont(QFont("Menlo", 14))
         dtc_header.setDefaultAlignment(Qt.AlignmentFlag.AlignCenter)
+        dtc_header.setMinimumSectionSize(80)
+
+        for column in (0, 1, 3, 4, 5):
+            dtc_header.setSectionResizeMode(
+                column,
+                QHeaderView.ResizeMode.ResizeToContents
+            )
+
         dtc_header.setSectionResizeMode(
+            2,
             QHeaderView.ResizeMode.Stretch
         )
-        dtc_header.setSectionResizeMode(
-            0, QHeaderView.ResizeMode.ResizeToContents
-        )
-        dtc_header.setSectionResizeMode(
-            1, QHeaderView.ResizeMode.ResizeToContents
-        )
-        dtc_header.setSectionResizeMode(
-            2, QHeaderView.ResizeMode.Stretch
-        )
-        dtc_header.setSectionResizeMode(
-            3, QHeaderView.ResizeMode.ResizeToContents
-        )
-        dtc_header.setSectionResizeMode(
-            4, QHeaderView.ResizeMode.ResizeToContents
-        )
-        dtc_header.setSectionResizeMode(
-            5, QHeaderView.ResizeMode.ResizeToContents
+
+        self.dtc_table.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
         )
         self.dtc_table.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.ResizeToContents
@@ -1618,6 +1661,103 @@ class MainWindow(QMainWindow):
         self.ecu_simulator.dtc_manager.clear_dtcs()
         self.refresh_ecu_page()
 
+    def set_ecu_fuel_pump(self, enabled):
+        simulator = self.ecu_simulator
+        did = simulator.FUEL_PUMP_DID
+        requested_value = 0x01 if enabled else 0x00
+
+        if not simulator.rx_enabled or not simulator.tx_enabled:
+            QMessageBox.warning(
+                self,
+                "Fuel Pump Control",
+                "ECU reception or transmission is disabled."
+            )
+            return
+
+        try:
+            with simulator._uds_lock:
+                session_response = simulator.process_request(
+                    bytes([0x10, 0x03])
+                )
+                if session_response != bytes([
+                    0x50, 0x03, 0x00, 0x32, 0x01, 0xF4
+                ]):
+                    raise RuntimeError(
+                        f"Extended Session rejected: {session_response!r}"
+                    )
+
+                seed_response = simulator.process_request(
+                    bytes([0x27, 0x01])
+                )
+                if (
+                    seed_response is None
+                    or len(seed_response) != 6
+                    or seed_response[:2] != bytes([0x67, 0x01])
+                ):
+                    raise RuntimeError(
+                        f"Security seed rejected: {seed_response!r}"
+                    )
+
+                key = simulator.security.calculate_key(
+                    seed_response[2:]
+                )
+                key_response = simulator.process_request(
+                    bytes([0x27, 0x02]) + key
+                )
+                if key_response != bytes([0x67, 0x02]):
+                    raise RuntimeError(
+                        f"Security access rejected: {key_response!r}"
+                    )
+
+                request = (
+                    bytes([
+                        0x2F,
+                        (did >> 8) & 0xFF,
+                        did & 0xFF,
+                        0x03,
+                        requested_value,
+                    ])
+                )
+                response = simulator.process_request(request)
+                expected = bytes([
+                    0x6F,
+                    (did >> 8) & 0xFF,
+                    did & 0xFF,
+                    0x03,
+                    requested_value,
+                ])
+
+                if response != expected:
+                    raise RuntimeError(
+                        f"Fuel Pump command rejected: {response!r}"
+                    )
+
+        except Exception as error:
+            QMessageBox.warning(
+                self,
+                "Fuel Pump Control",
+                str(error)
+            )
+            self.refresh_ecu_page()
+            return
+
+        self.refresh_ecu_page()
+
+    def toggle_ecu_fuel_pump(self):
+        status = self.ecu_simulator.get_status()
+        output = status["outputs"].get(
+            self.ecu_simulator.FUEL_PUMP_DID
+        )
+        if output is None:
+            QMessageBox.warning(
+                self,
+                "Fuel Pump Control",
+                "Fuel Pump output is unavailable."
+            )
+            return
+
+        self.set_ecu_fuel_pump(output["value"] != 0x01)
+
     def refresh_ecu_page(self):
         if not hasattr(self, "ecu_connection_label"):
             return
@@ -1748,6 +1888,39 @@ class MainWindow(QMainWindow):
         self.engine_stop_button.setEnabled(
             status["engine_running"]
         )
+
+        fuel_pump = status["outputs"].get(
+            self.ecu_simulator.FUEL_PUMP_DID
+        )
+        if fuel_pump is not None and hasattr(self, "fuel_pump_label"):
+            pump_on = fuel_pump["value"] == 0x01
+            self.fuel_pump_label.setText(
+                f"FUEL PUMP: {'ON' if pump_on else 'OFF'}"
+            )
+            self.fuel_pump_label.setStyleSheet(
+                "color: #16a34a; font-weight: bold;"
+                if pump_on
+                else "color: #dc2626; font-weight: bold;"
+            )
+            self.fuel_pump_button.setText(
+                "Turn Fuel Pump OFF" if pump_on
+                else "Turn Fuel Pump ON"
+            )
+
+            self.fuel_pump_button.setProperty(
+                "pumpOn", pump_on
+            )
+            self.fuel_pump_button.style().unpolish(
+                self.fuel_pump_button
+            )
+            self.fuel_pump_button.style().polish(
+                self.fuel_pump_button
+            )
+            self.fuel_pump_button.update()
+
+            self.fuel_pump_button.setEnabled(
+                status["rx_enabled"] and status["tx_enabled"]
+            )
 
         # Update DTC table only when data changes
         dtcs = self.ecu_simulator.dtc_manager.get_dtcs()

@@ -116,6 +116,7 @@ class ECUSimulator:
         self.dynamic_dids = {}
 
         # RESPONSE ON EVENT - SERVICE 0x86
+        self._uds_lock = threading.RLock()
         self._roe_lock = threading.RLock()
         self._roe_check_lock = threading.Lock()
 
@@ -142,6 +143,10 @@ class ECUSimulator:
     def process_request(self, request):
         """Procesează o cerere UDS și returnează răspunsul."""
 
+        with self._uds_lock:
+            return self._process_request_locked(request)
+
+    def _process_request_locked(self, request):
         if not isinstance(request, (bytes, bytearray)) or len(request) == 0:
             raise ValueError("Cerere UDS invalidă sau goală.")
 

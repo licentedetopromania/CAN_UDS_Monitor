@@ -1,0 +1,156 @@
+--- gui/main_window.py (original)
++++ gui/main_window.py (modified)
+@@ -869,6 +869,21 @@
+             #ecuSimulatorPage QPushButton#startEngineButton:pressed {
+                 background-color: #14532d;
+             }
++
++            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="true"] {
++                background-color: #b91c1c;
++                border-color: #991b1b;
++            }
++            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="true"]:hover {
++                background-color: #991b1b;
++            }
++            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="false"] {
++                background-color: #15803d;
++                border-color: #166534;
++            }
++            #ecuSimulatorPage QPushButton#fuelPumpControlButton[pumpOn="false"]:hover {
++                background-color: #166534;
++            }
+             #ecuSimulatorPage QPushButton#stopEngineButton:hover,
+             #ecuSimulatorPage QPushButton#clearDtcsButton:hover {
+                 background-color: #991b1b;
+@@ -996,18 +1011,8 @@
+         parameters_layout.setContentsMargins(20, 24, 20, 18)
+         parameters_layout.setSpacing(18)
+ 
+-        parameters_form = QFormLayout()
+-        parameters_form.setHorizontalSpacing(30)
+-        parameters_form.setVerticalSpacing(16)
+-
+-        parameters_form.setLabelAlignment(
+-            Qt.AlignmentFlag.AlignRight
+-            | Qt.AlignmentFlag.AlignVCenter
+-        )
+-
+-        parameters_form.setFieldGrowthPolicy(
+-            QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow
+-        )
++        parameters_form = QHBoxLayout()
++        parameters_form.setSpacing(24)
+ 
+         self.rpm_input = QSpinBox()
+         self.rpm_input.setRange(0, 10000)
+@@ -1045,17 +1050,44 @@
+             self.speed_input,
+             self.voltage_input,
+         ):
+-            widget.setMinimumWidth(210)
++            widget.setMinimumWidth(120)
+             widget.setMinimumHeight(44)
+             widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
+ 
+-        parameters_form.addRow("Engine RPM:", self.rpm_input)
+-        parameters_form.addRow(
+-            "Coolant Temperature:",
+-            self.temperature_input
+-        )
+-        parameters_form.addRow("Vehicle Speed:", self.speed_input)
+-        parameters_form.addRow("Battery Voltage:", self.voltage_input)
++        def create_parameter_column(fields):
++            column = QVBoxLayout()
++            column.setSpacing(10)
++
++            for label_text, widget in fields:
++                field = QVBoxLayout()
++                field.setSpacing(5)
++
++                label = QLabel(label_text)
++                label.setMinimumHeight(22)
++                label.setWordWrap(True)
++
++                field.addWidget(label)
++                field.addWidget(widget)
++                column.addLayout(field)
++
++            column.addStretch(1)
++            return column
++
++        parameters_form.addLayout(
++            create_parameter_column([
++                ("Engine RPM:", self.rpm_input),
++                ("Coolant Temperature:", self.temperature_input),
++            ]),
++            1
++        )
++
++        parameters_form.addLayout(
++            create_parameter_column([
++                ("Vehicle Speed:", self.speed_input),
++                ("Battery Voltage:", self.voltage_input),
++            ]),
++            1
++        )
+ 
+         parameters_layout.addLayout(parameters_form)
+ 
+@@ -1268,26 +1300,21 @@
+         dtc_header = self.dtc_table.horizontalHeader()
+         dtc_header.setFont(QFont("Menlo", 14))
+         dtc_header.setDefaultAlignment(Qt.AlignmentFlag.AlignCenter)
++        dtc_header.setMinimumSectionSize(80)
++
++        for column in (0, 1, 3, 4, 5):
++            dtc_header.setSectionResizeMode(
++                column,
++                QHeaderView.ResizeMode.ResizeToContents
++            )
++
+         dtc_header.setSectionResizeMode(
++            2,
+             QHeaderView.ResizeMode.Stretch
+         )
+-        dtc_header.setSectionResizeMode(
+-            0, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        dtc_header.setSectionResizeMode(
+-            1, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        dtc_header.setSectionResizeMode(
+-            2, QHeaderView.ResizeMode.Stretch
+-        )
+-        dtc_header.setSectionResizeMode(
+-            3, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        dtc_header.setSectionResizeMode(
+-            4, QHeaderView.ResizeMode.ResizeToContents
+-        )
+-        dtc_header.setSectionResizeMode(
+-            5, QHeaderView.ResizeMode.ResizeToContents
++
++        self.dtc_table.setHorizontalScrollBarPolicy(
++            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+         )
+         self.dtc_table.verticalHeader().setSectionResizeMode(
+             QHeaderView.ResizeMode.ResizeToContents
+@@ -1879,6 +1906,18 @@
+                 "Turn Fuel Pump OFF" if pump_on
+                 else "Turn Fuel Pump ON"
+             )
++
++            self.fuel_pump_button.setProperty(
++                "pumpOn", pump_on
++            )
++            self.fuel_pump_button.style().unpolish(
++                self.fuel_pump_button
++            )
++            self.fuel_pump_button.style().polish(
++                self.fuel_pump_button
++            )
++            self.fuel_pump_button.update()
++
+             self.fuel_pump_button.setEnabled(
+                 status["rx_enabled"] and status["tx_enabled"]
+             )
