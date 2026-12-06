@@ -40,7 +40,7 @@ def test_routine_stop_success():
 
     response = ecu.process_request(routine_request(0x02))
 
-    assert response == bytes([0x71, 0x02, 0x02, 0x01, 0x02])
+    assert response == bytes([0x71, 0x02, 0x02, 0x01, 0x01])
     assert ecu.routines[0x0201]["status"] == "stopped"
 
 
@@ -111,6 +111,96 @@ def test_all_supported_routines_can_start(routine_id):
     assert response is not None
     assert response[0] == 0x71
     assert ecu.routines[routine_id]["status"] == "running"
+
+
+
+# ============================================================
+# ROUTINE CONTROL - TESTE PASS / FAIL
+# ============================================================
+
+def test_self_test_fails_with_low_voltage():
+    ecu = ECUSimulator()
+    ecu.state.set_voltage(10.5)
+
+    response = ecu.process_request(routine_request(0x01, 0x0201))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x01, 0x02])
+
+
+def test_self_test_fails_with_high_coolant_temperature():
+    ecu = ECUSimulator()
+    ecu.state.set_coolant_temperature(121)
+
+    response = ecu.process_request(routine_request(0x01, 0x0201))
+
+    assert response[-1] == 0x02
+
+
+def test_engine_test_fails_when_engine_stopped():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(0)
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response[-1] == 0x02
+
+
+def test_engine_test_fails_with_rpm_sensor_fault():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(1000)
+    ecu.fault_monitor.set_injection("rpm_sensor", True)
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response[-1] == 0x02
+
+
+def test_engine_test_passes_with_healthy_running_engine():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(1000)
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response[-1] == 0x01
+
+
+def test_communication_test_fails_when_tx_disabled():
+    ecu = ECUSimulator()
+    ecu.tx_enabled = False
+
+    response = ecu.process_request(routine_request(0x01, 0x0203))
+
+    assert response[-1] == 0x02
+
+
+def test_communication_test_fails_when_rx_disabled():
+    ecu = ECUSimulator()
+    ecu.rx_enabled = False
+
+    response = ecu.process_request(routine_request(0x01, 0x0203))
+
+    assert response[-1] == 0x02
+
+
+def test_communication_test_passes_when_both_directions_enabled():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(routine_request(0x01, 0x0203))
+
+    assert response[-1] == 0x01
+
+
+def test_routine_result_is_preserved_after_stop():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(1000)
+
+    ecu.process_request(routine_request(0x01, 0x0202))
+    stop_response = ecu.process_request(routine_request(0x02, 0x0202))
+    result_response = ecu.process_request(routine_request(0x03, 0x0202))
+
+    assert stop_response[-1] == 0x01
+    assert result_response[-1] == 0x01
+    assert ecu.routines[0x0202]["status"] == "stopped"
 
 
 # ============================================================
@@ -234,3 +324,80 @@ def test_output_rejects_unsupported_value():
     response = ecu.process_request(io_request(0xF200, 0x03, b"\x02"))
 
     assert response == bytes([0x7F, 0x2F, 0x31])
+
+
+# ============================================================
+# ROUTINE CONTROL - TESTE FUNCTIONALE
+# ============================================================
+
+def test_ecu_self_test_passes_without_active_faults():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(routine_request(0x01, 0x0201))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x01, 0x01])
+
+
+def test_ecu_self_test_fails_with_low_voltage():
+    ecu = ECUSimulator()
+    ecu.state.set_voltage(10.5)
+
+    response = ecu.process_request(routine_request(0x01, 0x0201))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x01, 0x02])
+
+
+def test_engine_system_test_fails_when_engine_is_stopped():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x02, 0x02])
+
+
+def test_engine_system_test_passes_when_engine_is_running():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(800)
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x02, 0x01])
+
+
+def test_engine_system_test_fails_with_rpm_sensor_fault():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(800)
+    ecu.set_fault_injection("rpm_sensor", True)
+
+    response = ecu.process_request(routine_request(0x01, 0x0202))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x02, 0x02])
+
+
+def test_communication_test_passes_when_rx_and_tx_are_enabled():
+    ecu = ECUSimulator()
+
+    response = ecu.process_request(routine_request(0x01, 0x0203))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x03, 0x01])
+
+
+def test_communication_test_fails_when_transmission_is_disabled():
+    ecu = ECUSimulator()
+    ecu.process_request(bytes([0x28, 0x01, 0x01]))
+
+    response = ecu.process_request(routine_request(0x01, 0x0203))
+
+    assert response == bytes([0x71, 0x01, 0x02, 0x03, 0x02])
+
+
+def test_stopping_routine_preserves_its_test_result():
+    ecu = ECUSimulator()
+    ecu.state.set_engine_rpm(800)
+
+    ecu.process_request(routine_request(0x01, 0x0202))
+    response = ecu.process_request(routine_request(0x02, 0x0202))
+
+    assert response == bytes([0x71, 0x02, 0x02, 0x02, 0x01])
+    assert ecu.routines[0x0202]["status"] == "stopped"
+    assert ecu.routines[0x0202]["result"] == 0x01

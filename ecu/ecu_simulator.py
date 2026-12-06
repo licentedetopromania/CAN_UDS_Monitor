@@ -174,8 +174,13 @@ class ECUSimulator:
 
         try:
             response = handler(request)
-            # Re-evaluate after state-changing UDS services as well.
-            self.fault_monitor.evaluate()
+
+            # After a successful Clear Diagnostic Information (0x14),
+            # do not immediately recreate DTCs from still-active faults.
+            # The next normal evaluation may detect and store them again.
+            if not (service_id == 0x14 and response == bytes([0x54])):
+                self.fault_monitor.evaluate()
+
             return response
         except (ValueError, OverflowError):
             return self.negative_response(service_id, 0x31)
@@ -505,13 +510,41 @@ class ECUSimulator:
     # ROUTINE CONTROL - SERVICE 0x31
     # --------------------------------------------------
 
+    def _execute_routine_test(self, routine_id):
+        """Execută verificarea asociată unei rutine și returnează PASS/FAIL."""
+
+        if routine_id == 0x0201:
+            # ECU Self-Test: verifică defectele active monitorizate.
+            conditions = self.fault_monitor._conditions()
+            return 0x01 if not any(conditions.values()) else 0x02
+
+        if routine_id == 0x0202:
+            # Engine System Test: verifică starea motorului și senzorul RPM.
+            engine_ok = (
+                self.state.engine_running
+                and self.state.engine_rpm > 0
+                and not self.fault_monitor.injected["rpm_sensor"]
+                and self.state.coolant_temperature <= 120
+            )
+            return 0x01 if engine_ok else 0x02
+
+        if routine_id == 0x0203:
+            # Communication Test: ambele direcții trebuie să fie disponibile.
+            communication_ok = (
+                self.state.communication_active
+                and self.rx_enabled
+                and self.tx_enabled
+            )
+            return 0x01 if communication_ok else 0x02
+
+        return 0x02
+
     def _routine_control(self, request):
         if len(request) < 4:
             return self.negative_response(0x31, 0x13)
 
         subfunction = request[1]
         control_type = subfunction & 0x7F
-
         routine_id = int.from_bytes(request[2:4], byteorder="big")
 
         if control_type not in (0x01, 0x02, 0x03):
@@ -527,14 +560,14 @@ class ECUSimulator:
                 return self.negative_response(0x31, 0x24)
 
             routine["status"] = "running"
-            routine["result"] = 0x01
+            routine["result"] = self._execute_routine_test(routine_id)
 
         elif control_type == 0x02:
             if routine["status"] != "running":
                 return self.negative_response(0x31, 0x24)
 
+            # Oprirea nu modifică rezultatul testului deja executat.
             routine["status"] = "stopped"
-            routine["result"] = 0x02
 
         elif control_type == 0x03:
             if routine["status"] == "not_started":
