@@ -72,6 +72,7 @@ def test_roe_did_notification_over_virtual_can():
     manager, receiver, simulator, adapter, uds = environment
 
     try:
+        simulator.outputs[simulator.FUEL_PUMP_DID]["value"] = 0x01
         simulator.state.set_engine_rpm(2000)
 
         configure_request = bytes([

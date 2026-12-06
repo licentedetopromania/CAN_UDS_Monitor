@@ -150,6 +150,28 @@ def test_incomplete_negative_response():
         UdsResponses.parse_response(bytes([0x7F, 0x22]))
 
 
+def test_engine_start_blocked_when_fuel_pump_off():
+    ecu = ECUSimulator()
+
+    assert ecu.outputs[ecu.FUEL_PUMP_DID]["value"] == 0x00
+
+    with pytest.raises(ValueError, match="Fuel Pump este OFF"):
+        ecu.state.set_engine_rpm(1000)
+
+    assert ecu.state.engine_rpm == 0
+    assert ecu.state.engine_running is False
+
+
+def test_engine_start_allowed_when_fuel_pump_on():
+    ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
+
+    ecu.state.set_engine_rpm(1000)
+
+    assert ecu.state.engine_rpm == 1000
+    assert ecu.state.engine_running is True
+
+
 def test_ecu_simulator_initialization():
     ecu = ECUSimulator()
 
@@ -179,6 +201,7 @@ def test_ecu_read_vin():
 
 def test_ecu_read_engine_rpm():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(2000)
 
     response = ecu.process_request(bytes([0x22, 0xF4, 0x0C]))
@@ -265,6 +288,7 @@ def unlock_ecu_for_write(ecu):
 def test_uds_write_data_by_identifier_success():
     ecu = ECUSimulator()
     unlock_ecu_for_write(ecu)
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
 
     # 2500 RPM = 10000 / 4 = 0x2710
     response = ecu.process_request(

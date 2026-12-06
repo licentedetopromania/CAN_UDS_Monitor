@@ -102,6 +102,7 @@ def test_uds_read_engine_rpm_over_virtual_can():
     receiver.start()
 
     simulator = ECUSimulator()
+    simulator.outputs[simulator.FUEL_PUMP_DID]["value"] = 0x01
     simulator.state.set_engine_rpm(2000)
 
     adapter = ECUCANAdapter(

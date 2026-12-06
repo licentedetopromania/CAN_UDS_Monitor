@@ -6061,18 +6061,18 @@ class MainWindow(QMainWindow):
 
             /* GLOBAL_BUTTON_HOVER_FIX_V1 */
             QPushButton:enabled:hover {{
-                background-color: {{COLORS['panel_header']}};
-                color: {{COLORS['text']}};
-                border: 1px solid {{COLORS['primary']}};
+                background-color: {COLORS['panel_header']};
+                color: {COLORS['text']};
+                border: 1px solid {COLORS['primary']};
             }}
 
             QPushButton[canRole="primary"]:enabled:hover,
             QPushButton[canRole="success"]:enabled:hover,
             QPushButton[canRole="warning"]:enabled:hover,
             QPushButton[canRole="danger"]:enabled:hover {{
-                background-color: {{COLORS['panel_header']}};
-                color: {{COLORS['text']}};
-                border: 1px solid {{COLORS['primary']}};
+                background-color: {COLORS['panel_header']};
+                color: {COLORS['text']};
+                border: 1px solid {COLORS['primary']};
             }}
 
         """)

@@ -15,6 +15,7 @@ def test_read_freeze_frame_returns_uds_1904_response():
     ecu = ECUSimulator()
     ecu.state.set_voltage(10.5)
     ecu.state.set_coolant_temperature(125)
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(2000)
     ecu.state.set_vehicle_speed(80)
 

@@ -24,6 +24,7 @@ def test_roe_did_change_generates_notification():
     assert response == bytes([0xC6, 0x05])
 
     # Modificăm RPM.
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(3000)
 
     notification = ecu.get_pending_response_on_event()
@@ -349,6 +350,7 @@ def test_roe_stop_preserves_already_queued_notifications():
 
     ecu.process_request(bytes([0x86, 0x05]))
 
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(3000)
 
     # Generăm notificarea fără să o extragem din coadă.

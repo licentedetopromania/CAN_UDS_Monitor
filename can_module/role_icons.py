@@ -53,6 +53,10 @@ def _button_colors(button):
 
         parent = parent.parentWidget()
 
+    if button.property("canIconName") == "logs" and role == "warning":
+        normal = normal_roles["warning"]
+        return normal, text, normal, normal
+
     if can_panel:
         if role:
             return "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"

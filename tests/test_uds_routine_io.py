@@ -147,6 +147,7 @@ def test_engine_test_fails_when_engine_stopped():
 
 def test_engine_test_fails_with_rpm_sensor_fault():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(1000)
     ecu.fault_monitor.set_injection("rpm_sensor", True)
 
@@ -157,6 +158,7 @@ def test_engine_test_fails_with_rpm_sensor_fault():
 
 def test_engine_test_passes_with_healthy_running_engine():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(1000)
 
     response = ecu.process_request(routine_request(0x01, 0x0202))
@@ -192,6 +194,7 @@ def test_communication_test_passes_when_both_directions_enabled():
 
 def test_routine_result_is_preserved_after_stop():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(1000)
 
     ecu.process_request(routine_request(0x01, 0x0202))
@@ -426,6 +429,7 @@ def test_engine_system_test_fails_when_engine_is_stopped():
 
 def test_engine_system_test_passes_when_engine_is_running():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(800)
 
     response = ecu.process_request(routine_request(0x01, 0x0202))
@@ -435,6 +439,7 @@ def test_engine_system_test_passes_when_engine_is_running():
 
 def test_engine_system_test_fails_with_rpm_sensor_fault():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(800)
     ecu.set_fault_injection("rpm_sensor", True)
 
@@ -462,6 +467,7 @@ def test_communication_test_fails_when_transmission_is_disabled():
 
 def test_stopping_routine_preserves_its_test_result():
     ecu = ECUSimulator()
+    ecu.outputs[ecu.FUEL_PUMP_DID]["value"] = 0x01
     ecu.state.set_engine_rpm(800)
 
     ecu.process_request(routine_request(0x01, 0x0202))
