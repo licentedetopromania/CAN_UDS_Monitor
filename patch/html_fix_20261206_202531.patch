@@ -1,0 +1,18 @@
+--- gui/main_window.py
++++ gui/main_window.py
+@@ -1685,7 +1685,14 @@
+                 return item.text() if item else "Unknown"
+ 
+             def esc(value):
+-                return html.escape(str(value))
++                return (
++                str(value)
++                .replace("&", "&amp;")
++                .replace("<", "&lt;")
++                .replace(">", "&gt;")
++                .replace('"', "&quot;")
++                .replace("'", "&#x27;")
++            )
+ 
+             status = entry["status"]
+             flags = (

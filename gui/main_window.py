@@ -1429,6 +1429,28 @@ class MainWindow(QMainWindow):
         self._apply_sensor_fault_checkbox_theme()
         dtc_layout.addWidget(self.dtc_table)
 
+        dtc_details_layout = QHBoxLayout()
+        dtc_details_layout.addStretch(1)
+
+        self.view_dtc_details_button = QPushButton(
+            "View DTC Details"
+        )
+        self.view_dtc_details_button.setObjectName(
+            "viewDtcDetailsButton"
+        )
+        self.view_dtc_details_button.setMinimumHeight(36)
+        self.view_dtc_details_button.setToolTip(
+            "View selected DTC information and Freeze Frame data."
+        )
+        self.view_dtc_details_button.clicked.connect(
+            self.view_selected_dtc_details
+        )
+
+        dtc_details_layout.addWidget(
+            self.view_dtc_details_button
+        )
+        dtc_layout.addLayout(dtc_details_layout)
+
         dtc_tab_layout.addWidget(dtc_group)
         overview_layout.addStretch(1)
         vehicle_tab_layout.addStretch(1)
@@ -1604,6 +1626,165 @@ class MainWindow(QMainWindow):
                 self,
                 "Invalid DTC",
                 str(error)
+            )
+
+    def view_selected_dtc_details(self):
+        row = self.dtc_table.currentRow()
+
+        if row < 0:
+            QMessageBox.information(
+                self, "DTC Details", "Select a DTC from the table first."
+            )
+            return
+
+        code_item = self.dtc_table.item(row, 0)
+        if code_item is None:
+            return
+
+        try:
+            code = int(code_item.text(), 16)
+            manager = self.ecu_simulator.dtc_manager
+            entry = manager.dtcs.get(code)
+
+            if entry is None:
+                QMessageBox.information(
+                    self, "DTC Details",
+                    "This DTC is no longer stored in the ECU."
+                )
+                return
+
+            def cell(column):
+                item = self.dtc_table.item(row, column)
+                return item.text() if item else "Unknown"
+
+            def esc(value):
+                return (
+                str(value)
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace('"', "&quot;")
+                .replace("'", "&#x27;")
+            )
+
+            status = entry["status"]
+            flags = (
+                (0x01, "Test failed"),
+                (0x02, "Test failed this operation cycle"),
+                (0x04, "Pending DTC"),
+                (0x08, "Confirmed DTC"),
+                (0x10, "Test not completed since last clear"),
+                (0x20, "Test failed since last clear"),
+                (0x40, "Test not completed this operation cycle"),
+                (0x80, "Warning indicator requested"),
+            )
+
+            status_rows = ""
+            for mask, label in flags:
+                active = bool(status & mask)
+                color = "#16a34a" if active else "#64748b"
+                state = "ACTIVE" if active else "Inactive"
+                status_rows += (
+                    f'<tr><td>{esc(label)}</td>'
+                    f'<td align="right"><span style="color:{color};'
+                    f'font-weight:600">{state}</span></td></tr>'
+                )
+
+            freeze = manager.get_freeze_frame(code)
+            freeze_rows = ""
+
+            if freeze is None:
+                freeze_content = (
+                    '<p style="color:#94a3b8">'
+                    'No Freeze Frame data available for this DTC.</p>'
+                )
+            else:
+                fields = (
+                    ("engine_rpm", "Engine RPM", "RPM"),
+                    ("coolant_temperature", "Coolant Temperature", "°C"),
+                    ("vehicle_speed", "Vehicle Speed", "km/h"),
+                    ("voltage", "Battery Voltage", "V"),
+                )
+
+                for key, label, unit in fields:
+                    value = freeze.get(key)
+                    if value is None:
+                        display = "Not available"
+                    elif key == "voltage":
+                        display = f"{float(value):.1f} {unit}"
+                    else:
+                        display = f"{value} {unit}"
+
+                    freeze_rows += (
+                        f'<tr><td>{esc(label)}</td>'
+                        f'<td align="right"><b>{esc(display)}</b></td></tr>'
+                    )
+
+                freeze_content = (
+                    '<table width="100%" cellspacing="0" cellpadding="7">'
+                    f'{freeze_rows}</table>'
+                )
+
+            info_rows = ""
+            for label, value in (
+                ("Description", cell(2)),
+                ("System", cell(3)),
+                ("Component", cell(4)),
+                ("Severity", cell(5)),
+            ):
+                info_rows += (
+                    f'<tr><td style="color:#94a3b8">{esc(label)}</td>'
+                    f'<td align="right"><b>{esc(value)}</b></td></tr>'
+                )
+
+            content = f"""
+            <div style="min-width:420px; max-width:560px;">
+              <div style="padding:8px 0 14px 0;">
+                <span style="font-size:12px;color:#94a3b8;">
+                  DIAGNOSTIC TROUBLE CODE
+                </span><br>
+                <span style="font-size:25px;font-weight:700;">
+                  {code:06X}
+                </span>
+                <span style="color:#94a3b8;padding-left:12px;">
+                  Status: 0x{status:02X}
+                </span>
+              </div>
+
+              <hr>
+              <p style="font-size:14px;font-weight:700;">
+                DTC INFORMATION
+              </p>
+              <table width="100%" cellspacing="0" cellpadding="6">
+                {info_rows}
+              </table>
+
+              <hr>
+              <p style="font-size:14px;font-weight:700;">
+                UDS STATUS FLAGS
+              </p>
+              <table width="100%" cellspacing="0" cellpadding="5">
+                {status_rows}
+              </table>
+
+              <hr>
+              <p style="font-size:14px;font-weight:700;">
+                FREEZE FRAME
+              </p>
+              {freeze_content}
+            </div>
+            """
+
+            QMessageBox.information(
+                self,
+                "DTC Details",
+                content
+            )
+
+        except (ValueError, KeyError, TypeError) as error:
+            QMessageBox.warning(
+                self, "DTC Details",
+                f"Unable to display DTC details: {error}"
             )
 
     def remove_selected_dtc(self):

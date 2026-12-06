@@ -1,0 +1,147 @@
+--- gui/main_window.py (original)
++++ gui/main_window.py (modified)
+@@ -1429,6 +1429,28 @@
+         self._apply_sensor_fault_checkbox_theme()
+         dtc_layout.addWidget(self.dtc_table)
+ 
++        dtc_details_layout = QHBoxLayout()
++        dtc_details_layout.addStretch(1)
++
++        self.view_dtc_details_button = QPushButton(
++            "View DTC Details"
++        )
++        self.view_dtc_details_button.setObjectName(
++            "viewDtcDetailsButton"
++        )
++        self.view_dtc_details_button.setMinimumHeight(36)
++        self.view_dtc_details_button.setToolTip(
++            "View selected DTC information and Freeze Frame data."
++        )
++        self.view_dtc_details_button.clicked.connect(
++            self.view_selected_dtc_details
++        )
++
++        dtc_details_layout.addWidget(
++            self.view_dtc_details_button
++        )
++        dtc_layout.addLayout(dtc_details_layout)
++
+         dtc_tab_layout.addWidget(dtc_group)
+         overview_layout.addStretch(1)
+         vehicle_tab_layout.addStretch(1)
+@@ -1604,6 +1626,115 @@
+                 self,
+                 "Invalid DTC",
+                 str(error)
++            )
++
++    def view_selected_dtc_details(self):
++        row = self.dtc_table.currentRow()
++
++        if row < 0:
++            QMessageBox.information(
++                self,
++                "DTC Details",
++                "Select a DTC from the table first."
++            )
++            return
++
++        code_item = self.dtc_table.item(row, 0)
++        status_item = self.dtc_table.item(row, 1)
++
++        if code_item is None or status_item is None:
++            QMessageBox.warning(
++                self,
++                "DTC Details",
++                "The selected DTC information is incomplete."
++            )
++            return
++
++        try:
++            code = int(code_item.text(), 16)
++            entry = self.ecu_simulator.dtc_manager.dtcs.get(code)
++
++            if entry is None:
++                QMessageBox.information(
++                    self,
++                    "DTC Details",
++                    "This DTC is no longer stored in the ECU."
++                )
++                return
++
++            status = entry["status"]
++
++            lines = [
++                f"DTC CODE: {code:06X}",
++                "",
++                f"Description: {self.dtc_table.item(row, 2).text() if self.dtc_table.item(row, 2) else 'Unknown'}",
++                f"System: {self.dtc_table.item(row, 3).text() if self.dtc_table.item(row, 3) else 'Unknown'}",
++                f"Component: {self.dtc_table.item(row, 4).text() if self.dtc_table.item(row, 4) else 'Unknown'}",
++                f"Severity: {self.dtc_table.item(row, 5).text() if self.dtc_table.item(row, 5) else 'Unknown'}",
++                "",
++                f"UDS STATUS BYTE: 0x{status:02X}",
++                "",
++                "STATUS FLAGS:",
++            ]
++
++            status_flags = (
++                (0x01, "Test failed"),
++                (0x02, "Test failed this operation cycle"),
++                (0x04, "Pending DTC"),
++                (0x08, "Confirmed DTC"),
++                (0x10, "Test not completed since last clear"),
++                (0x20, "Test failed since last clear"),
++                (0x40, "Test not completed this operation cycle"),
++                (0x80, "Warning indicator requested"),
++            )
++
++            for mask, description in status_flags:
++                state = "ACTIVE" if status & mask else "Inactive"
++                lines.append(f"  {description}: {state}")
++
++            freeze_frame = (
++                self.ecu_simulator.dtc_manager.get_freeze_frame(code)
++            )
++
++            lines.extend(["", "FREEZE FRAME DATA:"])
++
++            if freeze_frame is None:
++                lines.append(
++                    "No Freeze Frame data is available for this DTC."
++                )
++            else:
++                fields = (
++                    ("engine_rpm", "Engine RPM", "RPM"),
++                    ("coolant_temperature", "Coolant Temperature", "°C"),
++                    ("vehicle_speed", "Vehicle Speed", "km/h"),
++                    ("voltage", "Battery Voltage", "V"),
++                )
++
++                for key, label, unit in fields:
++                    if key not in freeze_frame:
++                        lines.append(f"{label}: Not available")
++                        continue
++
++                    value = freeze_frame[key]
++
++                    if key == "voltage":
++                        value = f"{float(value):.1f}"
++                    else:
++                        value = str(value)
++
++                    lines.append(f"{label}: {value} {unit}")
++
++            QMessageBox.information(
++                self,
++                "DTC Details - Freeze Frame",
++                "\n".join(lines)
++            )
++
++        except (ValueError, KeyError, TypeError) as error:
++            QMessageBox.warning(
++                self,
++                "DTC Details",
++                f"Unable to display DTC details: {error}"
+             )
+ 
+     def remove_selected_dtc(self):

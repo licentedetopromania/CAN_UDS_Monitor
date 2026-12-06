@@ -1,4 +1,6 @@
 from pathlib import Path
+import html
+import re
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap, QPalette
@@ -17,7 +19,6 @@ class QMessageBox(_QMessageBox):
     def _show(parent, title, text, buttons, default_button):
         dialog = _QMessageBox(parent)
         dialog.setWindowTitle(str(title))
-        dialog.setText(str(text))
         dialog.setStandardButtons(buttons)
 
         if default_button != _QMessageBox.StandardButton.NoButton:
@@ -35,15 +36,26 @@ class QMessageBox(_QMessageBox):
         logo_path = _LOGO_DARK if is_dark else _LOGO_LIGHT
         pixmap = QPixmap(str(logo_path))
 
-        if not pixmap.isNull():
-            pixmap = pixmap.scaled(
-                180, 48,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation
-            )
-            dialog.setIconPixmap(pixmap)
+        dialog.setIcon(_QMessageBox.Icon.NoIcon)
+
+        body = str(text)
+        if re.search(r"<[a-zA-Z][^>]*>", body):
+            body_html = body
         else:
-            dialog.setIcon(_QMessageBox.Icon.NoIcon)
+            body_html = html.escape(body).replace("\n", "<br>")
+
+        if not pixmap.isNull():
+            logo_html = (
+                f'<div align="center" style="margin-bottom:16px;">'
+                f'<img src="{logo_path.as_uri()}" '
+                f'width="180" height="48">'
+                f'</div>'
+            )
+        else:
+            logo_html = ""
+
+        dialog.setTextFormat(Qt.TextFormat.RichText)
+        dialog.setText(logo_html + body_html)
 
         return dialog.exec()
 
