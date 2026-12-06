@@ -1226,7 +1226,12 @@ class MainWindow(QMainWindow):
         dtc_layout.addWidget(self.dtc_manufacturer_help)
 
         self.dtc_table = QTableWidget(0, 6)
-        fit_compact_table(self.dtc_table, max_height=240)
+        fit_compact_table(self.dtc_table, max_height=420)
+        self.dtc_table.setMinimumHeight(180)
+        self.dtc_table.setMaximumHeight(420)
+        self.dtc_table.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
         self._last_displayed_dtcs = None
         self.dtc_table.setHorizontalHeaderLabels([
             "DTC Code",
