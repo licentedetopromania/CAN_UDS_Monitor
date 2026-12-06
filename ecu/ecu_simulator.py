@@ -109,6 +109,10 @@ class ECUSimulator:
             },
         }
 
+        self.state.set_engine_start_guard(
+            lambda: self.outputs[self.FUEL_PUMP_DID]["value"] == 0x01
+        )
+
         self.dynamic_dids = {}
 
         # RESPONSE ON EVENT - SERVICE 0x86
@@ -454,6 +458,14 @@ class ECUSimulator:
         if len(request) < 4:
             return self.negative_response(0x2F, 0x13)
 
+        # Este necesară sesiunea Extended.
+        if self.state.session != 0x03:
+            return self.negative_response(0x2F, 0x7F)
+
+        # Este necesar Security Access deblocat.
+        if not self.state.security_unlocked:
+            return self.negative_response(0x2F, 0x33)
+
         did = int.from_bytes(request[1:3], byteorder="big")
         control_parameter = request[3]
         control_option_record = request[4:]
@@ -497,6 +509,13 @@ class ECUSimulator:
 
             output["value"] = requested_value
             output["control_parameter"] = 0x03
+
+        if (
+            did == self.FUEL_PUMP_DID
+            and output["value"] == 0x00
+            and self.state.engine_running
+        ):
+            self.state.set_engine_rpm(0)
 
         return bytes([
             0x6F,

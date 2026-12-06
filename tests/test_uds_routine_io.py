@@ -222,9 +222,23 @@ def io_request(did, control_parameter, option=b""):
     )
 
 
+def _unlock_security_for_io_control(ecu):
+    """Activează sesiunea Extended și deblochează Security Access."""
+    session_response = ecu.process_request(bytes([0x10, 0x03]))
+    assert session_response[0] == 0x50
+
+    seed_response = ecu.process_request(bytes([0x27, 0x01]))
+    assert seed_response[:2] == bytes([0x67, 0x01])
+
+    key = ecu.security.calculate_key(seed_response[2:])
+    key_response = ecu.process_request(bytes([0x27, 0x02]) + key)
+    assert key_response == bytes([0x67, 0x02])
+
+
 @pytest.mark.parametrize("did", OUTPUT_DIDS)
 def test_output_short_term_adjustment_on(did):
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(did, 0x03, b"\x01"))
 
@@ -236,6 +250,7 @@ def test_output_short_term_adjustment_on(did):
 @pytest.mark.parametrize("did", OUTPUT_DIDS)
 def test_output_short_term_adjustment_off(did):
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(did, 0x03, b"\x00"))
 
@@ -245,6 +260,7 @@ def test_output_short_term_adjustment_off(did):
 
 def test_output_return_control_to_ecu():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
     ecu.outputs[0xF200]["value"] = 0x01
 
     response = ecu.process_request(io_request(0xF200, 0x00))
@@ -255,6 +271,7 @@ def test_output_return_control_to_ecu():
 
 def test_output_reset_to_default():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
     ecu.outputs[0xF200]["value"] = 0x01
 
     response = ecu.process_request(io_request(0xF200, 0x01))
@@ -265,6 +282,7 @@ def test_output_reset_to_default():
 
 def test_output_freeze_current_state():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
     ecu.outputs[0xF200]["value"] = 0x01
 
     response = ecu.process_request(io_request(0xF200, 0x02))
@@ -276,6 +294,7 @@ def test_output_freeze_current_state():
 
 def test_output_unknown_did():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(0x9999, 0x03, b"\x01"))
 
@@ -284,6 +303,7 @@ def test_output_unknown_did():
 
 def test_output_invalid_control_parameter():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(0xF200, 0x04))
 
@@ -301,6 +321,7 @@ def test_output_short_request():
 @pytest.mark.parametrize("control_parameter", [0x00, 0x01, 0x02])
 def test_output_rejects_unexpected_option_record(control_parameter):
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(
         io_request(0xF200, control_parameter, b"\x01")
@@ -312,6 +333,7 @@ def test_output_rejects_unexpected_option_record(control_parameter):
 @pytest.mark.parametrize("option", [b"", b"\x00\x01"])
 def test_output_short_term_adjustment_requires_one_byte(option):
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(0xF200, 0x03, option))
 
@@ -320,6 +342,7 @@ def test_output_short_term_adjustment_requires_one_byte(option):
 
 def test_output_rejects_unsupported_value():
     ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
 
     response = ecu.process_request(io_request(0xF200, 0x03, b"\x02"))
 
@@ -327,6 +350,52 @@ def test_output_rejects_unsupported_value():
 
 
 # ============================================================
+
+
+# TESTE ACCES IO CONTROL - SESSION / SECURITY
+
+def test_io_control_rejected_in_default_session():
+    ecu = ECUSimulator()
+    response = ecu.process_request(io_request(0xF200, 0x03, b"\x01"))
+    assert response == bytes([0x7F, 0x2F, 0x7F])
+    assert ecu.outputs[0xF200]["value"] == 0x00
+
+
+def test_io_control_rejected_in_extended_without_security():
+    ecu = ECUSimulator()
+    ecu.process_request(bytes([0x10, 0x03]))
+    response = ecu.process_request(io_request(0xF200, 0x03, b"\x01"))
+    assert response == bytes([0x7F, 0x2F, 0x33])
+    assert ecu.outputs[0xF200]["value"] == 0x00
+
+
+def test_io_control_allowed_in_extended_with_security():
+    ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
+    response = ecu.process_request(io_request(0xF200, 0x03, b"\x01"))
+    assert response == bytes([0x6F, 0xF2, 0x00, 0x03, 0x01])
+    assert ecu.outputs[0xF200]["value"] == 0x01
+
+
+def test_io_control_rejected_in_default_even_if_security_unlocked():
+    ecu = ECUSimulator()
+    _unlock_security_for_io_control(ecu)
+    ecu.process_request(bytes([0x10, 0x01]))
+    response = ecu.process_request(io_request(0xF200, 0x03, b"\x01"))
+    assert response == bytes([0x7F, 0x2F, 0x7F])
+    assert ecu.outputs[0xF200]["value"] == 0x00
+
+
+def test_io_return_control_rejected_without_security():
+    ecu = ECUSimulator()
+    ecu.outputs[0xF200]["value"] = 0x01
+    ecu.process_request(bytes([0x10, 0x03]))
+    response = ecu.process_request(io_request(0xF200, 0x00))
+    assert response == bytes([0x7F, 0x2F, 0x33])
+    assert ecu.outputs[0xF200]["value"] == 0x01
+
+
+
 # ROUTINE CONTROL - TESTE FUNCTIONALE
 # ============================================================
 
