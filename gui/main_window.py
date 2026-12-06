@@ -1438,6 +1438,14 @@ class MainWindow(QMainWindow):
             )
             return
 
+        if not vin.isalnum():
+            QMessageBox.warning(
+                self,
+                "Invalid VIN",
+                "VIN must contain only letters and digits."
+            )
+            return
+
         self.ecu_simulator.did_manager.vin = vin
         self.vin_input.setText(vin)
         self._last_displayed_dtcs = None

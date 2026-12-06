@@ -6,16 +6,16 @@ import threading
 import can
 import pytest
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QTableWidgetItem
+from PySide6.QtTest import QSignalSpy
+from PySide6.QtWidgets import QTableWidgetItem
 
 from gui.can_transmit import CANTransmit
 from can_module.can_receiver import CANReceiver
 
 
 @pytest.fixture(scope="module")
-def app():
-    instance = QApplication.instance() or QApplication([])
-    yield instance
+def app(qapp):
+    return qapp
 
 
 class FakeManager:
@@ -129,57 +129,42 @@ def test_stop_automatic_tx_stops_both_timers(app):
         widget.close()
 
 
-def test_fatal_can_error_stops_receiver():
+def test_fatal_can_error_stops_receiver(qapp):
     class FailingBus:
         def recv(self, timeout=None):
             raise can.CanError("Simulated bus failure")
 
     receiver = CANReceiver(FailingBus())
-    stopped = threading.Event()
-    errors = []
-
-    receiver.receiver_stopped.connect(
-        stopped.set, Qt.ConnectionType.DirectConnection
-    )
-    receiver.error_occurred.connect(
-        errors.append, Qt.ConnectionType.DirectConnection
-    )
-
+    errors = QSignalSpy(receiver.error_occurred)
+    stopped = QSignalSpy(receiver.receiver_stopped)
     receiver.start()
 
     try:
-        assert stopped.wait(3.0), "Receptorul nu s-a oprit."
-        assert receiver.wait(3000)
+        assert receiver.wait(3000), "Thread-ul nu s-a oprit."
+        qapp.processEvents()
         assert not receiver._running.is_set()
-        assert errors
-        assert "Simulated bus failure" in errors[0]
+        assert stopped.count() == 1
+        assert errors.count() == 1
+        assert "Simulated bus failure" in errors.at(0)[0]
     finally:
         receiver.stop()
 
-
-def test_fatal_os_error_stops_receiver():
+def test_fatal_os_error_stops_receiver(qapp):
     class FailingBus:
         def recv(self, timeout=None):
             raise OSError("Simulated adapter disconnect")
 
     receiver = CANReceiver(FailingBus())
-    stopped = threading.Event()
-    errors = []
-
-    receiver.receiver_stopped.connect(
-        stopped.set, Qt.ConnectionType.DirectConnection
-    )
-    receiver.error_occurred.connect(
-        errors.append, Qt.ConnectionType.DirectConnection
-    )
-
+    errors = QSignalSpy(receiver.error_occurred)
+    stopped = QSignalSpy(receiver.receiver_stopped)
     receiver.start()
 
     try:
-        assert stopped.wait(3.0), "Receptorul nu s-a oprit."
-        assert receiver.wait(3000)
+        assert receiver.wait(3000), "Thread-ul nu s-a oprit."
+        qapp.processEvents()
         assert not receiver._running.is_set()
-        assert errors
-        assert "Simulated adapter disconnect" in errors[0]
+        assert stopped.count() == 1
+        assert errors.count() == 1
+        assert "Simulated adapter disconnect" in errors.at(0)[0]
     finally:
         receiver.stop()

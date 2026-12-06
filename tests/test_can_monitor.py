@@ -2,15 +2,13 @@ import os
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PySide6.QtWidgets import QApplication
 
 from gui.can_monitor import CANMonitor
 
 
 @pytest.fixture(scope="module")
-def app():
-    instance = QApplication.instance() or QApplication([])
-    yield instance
+def app(qapp):
+    return qapp
 
 
 class FakeSignal:
