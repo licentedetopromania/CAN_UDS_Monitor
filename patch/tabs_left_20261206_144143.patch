@@ -1,0 +1,18 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -5450,6 +5450,7 @@
+             QTabWidget::tab-bar {{
+                 background: transparent;
+                 border: none;
++                alignment: left;
+             }}
+ 
+             QTabBar {{
+@@ -5464,6 +5465,7 @@
+ 
+             QTabWidget::tab-bar {{
+                 background-color: {COLORS['background']};
++                alignment: left;
+             }}
+ 
+             QTabBar {{

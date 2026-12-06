@@ -1,0 +1,34 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -572,6 +572,7 @@
+         self.tabs = QTabWidget()
+         self.tabs.setUsesScrollButtons(False)
+         self.tabs.setElideMode(Qt.TextElideMode.ElideNone)
++        self.tabs.tabBar().setExpanding(False)
+         self.tabs.setIconSize(QSize(18, 18))
+ 
+ 
+@@ -773,6 +774,7 @@
+         tabs = QTabWidget()
+         tabs.setObjectName("ecuSimulatorTabs")
+         tabs.setDocumentMode(True)
++        tabs.tabBar().setExpanding(False)
+         outer_layout.addWidget(tabs)
+ 
+         def create_subtab(title, icon_name):
+@@ -5450,7 +5452,6 @@
+             QTabWidget::tab-bar {{
+                 background: transparent;
+                 border: none;
+-                alignment: left;
+             }}
+ 
+             QTabBar {{
+@@ -5465,7 +5466,6 @@
+ 
+             QTabWidget::tab-bar {{
+                 background-color: {COLORS['background']};
+-                alignment: left;
+             }}
+ 
+             QTabBar {{

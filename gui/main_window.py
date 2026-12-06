@@ -572,6 +572,7 @@ class MainWindow(QMainWindow):
         self.tabs = QTabWidget()
         self.tabs.setUsesScrollButtons(False)
         self.tabs.setElideMode(Qt.TextElideMode.ElideNone)
+        self.tabs.tabBar().setExpanding(False)
         self.tabs.setIconSize(QSize(18, 18))
 
 
@@ -773,6 +774,7 @@ class MainWindow(QMainWindow):
         tabs = QTabWidget()
         tabs.setObjectName("ecuSimulatorTabs")
         tabs.setDocumentMode(True)
+        tabs.tabBar().setExpanding(False)
         outer_layout.addWidget(tabs)
 
         def create_subtab(title, icon_name):
