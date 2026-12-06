@@ -9,7 +9,7 @@ import can
 
 from can_module.section_icons import render_section_svg, SvgIconLabel
 from PySide6.QtCore import QTimer, QTime, QSettings, Qt, QSize, QPointF, QPropertyAnimation, QRectF, QUrl
-from PySide6.QtGui import QImage, QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont, QDesktopServices
+from PySide6.QtGui import QImage, QIcon, QPixmap, QPainter, QColor, QBrush, QPen, QFont, QPalette, QDesktopServices
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCharts import QChart, QChartView, QLineSeries, QValueAxis, QScatterSeries
 from PySide6.QtWidgets import (
@@ -759,45 +759,178 @@ class MainWindow(QMainWindow):
 
     def create_ecu_simulator_page(self):
         page = QWidget()
+        page.setObjectName("ecuSimulatorPage")
 
         outer_layout = QVBoxLayout(page)
-        outer_layout.setContentsMargins(0, 0, 0, 0)
-        outer_layout.setSpacing(0)
-
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        scroll.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
-        )
-
-        scroll.setVerticalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
-        )
-
-        content = QWidget()
-        content.setMinimumWidth(0)
-
-        layout = QVBoxLayout(content)
-        layout.setContentsMargins(20, 16, 20, 20)
-        layout.setSpacing(14)
+        outer_layout.setContentsMargins(20, 16, 20, 20)
+        outer_layout.setSpacing(12)
 
         heading = QLabel("ECU Simulator")
         heading.setObjectName("sectionTitle")
-        layout.addWidget(heading)
+        outer_layout.addWidget(heading)
+
+        tabs = QTabWidget()
+        tabs.setObjectName("ecuSimulatorTabs")
+        tabs.setDocumentMode(True)
+        outer_layout.addWidget(tabs)
+
+        def create_subtab(title, icon_name):
+            tab = QWidget()
+            tab_outer_layout = QVBoxLayout(tab)
+            tab_outer_layout.setContentsMargins(0, 8, 0, 0)
+            tab_outer_layout.setSpacing(0)
+
+            tab_scroll = QScrollArea()
+            tab_scroll.setWidgetResizable(True)
+            tab_scroll.setFrameShape(QFrame.Shape.NoFrame)
+            tab_scroll.setHorizontalScrollBarPolicy(
+                Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+            )
+            tab_scroll.setVerticalScrollBarPolicy(
+                Qt.ScrollBarPolicy.ScrollBarAsNeeded
+            )
+
+            tab_content = QWidget()
+            tab_content.setMinimumWidth(0)
+            tab_layout = QVBoxLayout(tab_content)
+            tab_layout.setContentsMargins(4, 8, 4, 12)
+            tab_layout.setSpacing(14)
+
+            tab_scroll.setWidget(tab_content)
+            tab_outer_layout.addWidget(tab_scroll)
+            tabs.addTab(tab, self.get_icon(icon_name), title)
+            return tab_layout
+
+        overview_layout = create_subtab("OVERVIEW", "dashboard")
+        vehicle_tab_layout = create_subtab(
+            "VEHICLE PARAMETERS", "did_operations"
+        )
+        dtc_tab_layout = create_subtab(
+            "DTC MANAGEMENT", "error_analysis"
+        )
+
+        page.setStyleSheet("""
+            #ecuSimulatorPage QGroupBox {
+                font-family: Menlo, monospace;
+                font-size: 14px;
+                font-weight: 600;
+            }
+            #ecuSimulatorPage QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 12px;
+                padding: 0 5px;
+            }
+            #ecuSimulatorPage QLabel {
+                font-family: Menlo, monospace;
+                font-size: 14px;
+            }
+            #ecuSimulatorPage QLineEdit,
+            #ecuSimulatorPage QComboBox,
+            #ecuSimulatorPage QSpinBox,
+            #ecuSimulatorPage QDoubleSpinBox {
+                font-family: Menlo, monospace;
+                font-size: 14px;
+                padding: 4px 8px;
+            }
+            #ecuSimulatorPage QPushButton {
+                color: white;
+                background-color: #475569;
+                border: 1px solid #64748b;
+                border-radius: 6px;
+                padding: 7px 13px;
+                min-height: 34px;
+                font-weight: 600;
+            }
+            #ecuSimulatorPage QPushButton:hover {
+                background-color: #64748b;
+                border-color: #94a3b8;
+            }
+            #ecuSimulatorPage QPushButton:pressed {
+                background-color: #334155;
+            }
+            #ecuSimulatorPage QPushButton#saveVinButton:hover,
+            #ecuSimulatorPage QPushButton#applyParametersButton:hover,
+            #ecuSimulatorPage QPushButton#addDtcButton:hover {
+                background-color: #1d4ed8;
+                border-color: #1e40af;
+            }
+            #ecuSimulatorPage QPushButton#saveVinButton:pressed,
+            #ecuSimulatorPage QPushButton#applyParametersButton:pressed,
+            #ecuSimulatorPage QPushButton#addDtcButton:pressed {
+                background-color: #1e40af;
+            }
+            #ecuSimulatorPage QPushButton#startEngineButton:hover {
+                background-color: #166534;
+                border-color: #14532d;
+            }
+            #ecuSimulatorPage QPushButton#startEngineButton:pressed {
+                background-color: #14532d;
+            }
+            #ecuSimulatorPage QPushButton#stopEngineButton:hover,
+            #ecuSimulatorPage QPushButton#clearDtcsButton:hover {
+                background-color: #991b1b;
+                border-color: #7f1d1d;
+            }
+            #ecuSimulatorPage QPushButton#stopEngineButton:pressed,
+            #ecuSimulatorPage QPushButton#clearDtcsButton:pressed {
+                background-color: #7f1d1d;
+            }
+            #ecuSimulatorPage QPushButton#removeDtcButton:hover {
+                background-color: #92400e;
+                border-color: #78350f;
+            }
+            #ecuSimulatorPage QPushButton#removeDtcButton:pressed {
+                background-color: #78350f;
+            }
+            #ecuSimulatorPage QPushButton:disabled {
+                color: #cbd5e1;
+                background-color: #64748b;
+            }
+            #ecuSimulatorPage QPushButton#saveVinButton,
+            #ecuSimulatorPage QPushButton#applyParametersButton,
+            #ecuSimulatorPage QPushButton#addDtcButton {
+                background-color: #2563eb;
+                border-color: #1d4ed8;
+            }
+            #ecuSimulatorPage QPushButton#startEngineButton {
+                background-color: #15803d;
+                border-color: #166534;
+            }
+            #ecuSimulatorPage QPushButton#stopEngineButton,
+            #ecuSimulatorPage QPushButton#clearDtcsButton {
+                background-color: #b91c1c;
+                border-color: #991b1b;
+            }
+            #ecuSimulatorPage QPushButton#removeDtcButton {
+                background-color: #b45309;
+                border-color: #92400e;
+            }
+            #ecuSimulatorPage QTableWidget {
+                font-family: Menlo, monospace;
+                font-size: 14px;
+            }
+            #ecuSimulatorPage QTableWidget::item {
+                padding: 4px;
+            }
+        """)
+
+        placeholder_palette = QPalette()
+        placeholder_palette.setColor(
+            QPalette.ColorRole.PlaceholderText,
+            QColor("#8792a2")
+        )
 
         # ECU STATUS
-        status_group = QGroupBox("Simulator Status")
+        status_group = QGroupBox("SIMULATOR STATUS")
         status_group.setMinimumHeight(90)
 
         status_layout = QHBoxLayout(status_group)
         status_layout.setContentsMargins(16, 22, 16, 16)
         status_layout.setSpacing(20)
 
-        self.ecu_connection_label = QLabel("● Disconnected")
-        self.ecu_engine_label = QLabel("Engine: Stopped")
-        self.ecu_session_label = QLabel("UDS Session: Default")
+        self.ecu_connection_label = QLabel("● ECU: DISCONNECTED")
+        self.ecu_engine_label = QLabel("ENGINE: STOPPED")
+        self.ecu_session_label = QLabel("UDS SESSION: DEFAULT")
 
         for label in (
             self.ecu_connection_label,
@@ -812,14 +945,14 @@ class MainWindow(QMainWindow):
             )
             status_layout.addWidget(label, 1)
 
-        layout.addWidget(status_group)
+        overview_layout.addWidget(status_group)
 
         # VEHICLE IDENTIFICATION
-        vehicle_group = QGroupBox("Vehicle Identification")
-        vehicle_group.setMinimumHeight(100)
+        vehicle_group = QGroupBox("VEHICLE IDENTIFICATION")
+        vehicle_group.setMinimumHeight(120)
 
         vehicle_layout = QHBoxLayout(vehicle_group)
-        vehicle_layout.setContentsMargins(16, 22, 16, 16)
+        vehicle_layout.setContentsMargins(16, 24, 16, 26)
         vehicle_layout.setSpacing(14)
 
         vin_label = QLabel("VIN:")
@@ -834,8 +967,11 @@ class MainWindow(QMainWindow):
         self.vin_input.setPlaceholderText(
             "Enter 17-character VIN"
         )
+        self.vin_input.setFont(QFont("Menlo", 14))
+        self.vin_input.setPalette(placeholder_palette)
 
         self.save_vin_button = QPushButton("Save VIN")
+        self.save_vin_button.setObjectName("saveVinButton")
         self.save_vin_button.setMinimumWidth(110)
         self.save_vin_button.setMinimumHeight(38)
 
@@ -847,10 +983,10 @@ class MainWindow(QMainWindow):
         vehicle_layout.addWidget(self.vin_input, 1)
         vehicle_layout.addWidget(self.save_vin_button)
 
-        layout.addWidget(vehicle_group)
+        vehicle_tab_layout.addWidget(vehicle_group)
 
         # ECU PARAMETERS
-        parameters_group = QGroupBox("ECU Parameters")
+        parameters_group = QGroupBox("ECU PARAMETERS")
         parameters_group.setMinimumHeight(310)
 
         parameters_layout = QVBoxLayout(parameters_group)
@@ -926,16 +1062,19 @@ class MainWindow(QMainWindow):
         self.apply_parameters_button = QPushButton(
             "Apply Parameters"
         )
+        self.apply_parameters_button.setObjectName("applyParametersButton")
         self.apply_parameters_button.clicked.connect(
             self.apply_ecu_parameters
         )
 
         self.engine_start_button = QPushButton("Start Engine")
+        self.engine_start_button.setObjectName("startEngineButton")
         self.engine_start_button.clicked.connect(
             self.start_engine
         )
 
         self.engine_stop_button = QPushButton("Stop Engine")
+        self.engine_stop_button.setObjectName("stopEngineButton")
         self.engine_stop_button.clicked.connect(
             self.stop_engine
         )
@@ -960,10 +1099,10 @@ class MainWindow(QMainWindow):
 
         parameters_layout.addLayout(parameters_buttons)
 
-        layout.addWidget(parameters_group)
+        vehicle_tab_layout.addWidget(parameters_group)
 
         # LIVE ECU DATA
-        live_group = QGroupBox("Live ECU Data")
+        live_group = QGroupBox("LIVE ECU DATA")
         live_group.setMinimumHeight(100)
 
         live_layout = QHBoxLayout(live_group)
@@ -971,9 +1110,9 @@ class MainWindow(QMainWindow):
         live_layout.setSpacing(20)
 
         self.live_rpm_label = QLabel("RPM: 0")
-        self.live_temperature_label = QLabel("Temperature: 90 °C")
-        self.live_speed_label = QLabel("Speed: 0 km/h")
-        self.live_voltage_label = QLabel("Voltage: 12.6 V")
+        self.live_temperature_label = QLabel("TEMPERATURE: 90 °C")
+        self.live_speed_label = QLabel("SPEED: 0 km/h")
+        self.live_voltage_label = QLabel("VOLTAGE: 12.6 V")
 
         for label in (
             self.live_rpm_label,
@@ -986,7 +1125,7 @@ class MainWindow(QMainWindow):
             label.setMinimumHeight(35)
             live_layout.addWidget(label, 1)
 
-        layout.addWidget(live_group)
+        overview_layout.addWidget(live_group)
 
         # DTC MANAGEMENT
         dtc_group = QGroupBox("DTC Management")
@@ -1006,6 +1145,8 @@ class MainWindow(QMainWindow):
         self.dtc_code_input.setMaxLength(6)
         self.dtc_code_input.setMinimumWidth(220)
         self.dtc_code_input.setMinimumHeight(36)
+        self.dtc_code_input.setFont(QFont("Menlo", 14))
+        self.dtc_code_input.setPalette(placeholder_palette)
 
         self.dtc_status_input = QSpinBox()
         self.dtc_status_input.setRange(0, 255)
@@ -1016,6 +1157,7 @@ class MainWindow(QMainWindow):
         self.dtc_status_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.add_dtc_button = QPushButton("Add DTC")
+        self.add_dtc_button.setObjectName("addDtcButton")
         self.add_dtc_button.setMinimumWidth(110)
         self.add_dtc_button.setMinimumHeight(36)
         self.add_dtc_button.clicked.connect(self.add_ecu_dtc)
@@ -1028,8 +1170,16 @@ class MainWindow(QMainWindow):
 
         manufacturer_layout = QHBoxLayout()
         manufacturer_label = QLabel("DTC Manufacturer:")
+        manufacturer_label.setToolTip(
+            "Alege baza de date folosită pentru decodificarea DTC-urilor."
+        )
 
         self.dtc_manufacturer_selector = QComboBox()
+        self.dtc_manufacturer_selector.setFont(QFont("Menlo", 14))
+        self.dtc_manufacturer_selector.setToolTip(
+            "Auto (VIN): selectează baza producătorului pe baza VIN-ului. "
+            "Selectarea manuală forțează baza producătorului ales."
+        )
 
         manufacturer_labels = {
             "MERCEDES-BENZ": "Mercedes-Benz",
@@ -1064,6 +1214,17 @@ class MainWindow(QMainWindow):
         )
         dtc_layout.addLayout(manufacturer_layout)
 
+        self.dtc_manufacturer_help = QLabel(
+            "Auto (VIN) folosește VIN-ul salvat pentru a identifica "
+            "producătorul. Selectează manual un producător pentru a "
+            "folosi baza sa DTC indiferent de VIN."
+        )
+        self.dtc_manufacturer_help.setWordWrap(True)
+        self.dtc_manufacturer_help.setStyleSheet(
+            "color: #8792a2; font-size: 10pt;"
+        )
+        dtc_layout.addWidget(self.dtc_manufacturer_help)
+
         self.dtc_table = QTableWidget(0, 6)
         fit_compact_table(self.dtc_table, max_height=240)
         self._last_displayed_dtcs = None
@@ -1076,8 +1237,36 @@ class MainWindow(QMainWindow):
             "Severity",
         ])
 
-        self.dtc_table.horizontalHeader().setSectionResizeMode(
+        self.dtc_table.setFont(QFont("Menlo", 14))
+        self.dtc_table.setWordWrap(True)
+        self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+
+        dtc_header = self.dtc_table.horizontalHeader()
+        dtc_header.setFont(QFont("Menlo", 14))
+        dtc_header.setDefaultAlignment(Qt.AlignmentFlag.AlignCenter)
+        dtc_header.setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
+        )
+        dtc_header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+        dtc_header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.ResizeToContents
+        )
+        dtc_header.setSectionResizeMode(
+            2, QHeaderView.ResizeMode.Stretch
+        )
+        dtc_header.setSectionResizeMode(
+            3, QHeaderView.ResizeMode.ResizeToContents
+        )
+        dtc_header.setSectionResizeMode(
+            4, QHeaderView.ResizeMode.ResizeToContents
+        )
+        dtc_header.setSectionResizeMode(
+            5, QHeaderView.ResizeMode.ResizeToContents
+        )
+        self.dtc_table.verticalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
         )
 
         self.dtc_table.setSelectionBehavior(
@@ -1091,36 +1280,33 @@ class MainWindow(QMainWindow):
         self.dtc_table.setMinimumHeight(160)
         self.dtc_table.setAlternatingRowColors(True)
 
-        dtc_layout.addWidget(self.dtc_table)
-
-        dtc_buttons = QHBoxLayout()
-        dtc_buttons.setSpacing(12)
-
+        self.dtc_table.setMinimumHeight(180)
+        dtc_layout.setSpacing(14)
         self.remove_dtc_button = QPushButton(
             "Remove Selected DTC"
         )
+        self.remove_dtc_button.setObjectName("removeDtcButton")
         self.remove_dtc_button.setMinimumHeight(36)
         self.remove_dtc_button.clicked.connect(
             self.remove_selected_dtc
         )
 
         self.clear_dtcs_button = QPushButton("Clear All DTCs")
+        self.clear_dtcs_button.setObjectName("clearDtcsButton")
         self.clear_dtcs_button.setMinimumHeight(36)
         self.clear_dtcs_button.clicked.connect(
             self.clear_ecu_dtcs
         )
 
-        dtc_buttons.addWidget(self.remove_dtc_button)
-        dtc_buttons.addWidget(self.clear_dtcs_button)
-        dtc_buttons.addStretch()
+        manufacturer_layout.addWidget(self.remove_dtc_button)
+        manufacturer_layout.addWidget(self.clear_dtcs_button)
 
-        dtc_layout.addLayout(dtc_buttons)
+        dtc_layout.addWidget(self.dtc_table)
 
-        layout.addWidget(dtc_group)
-        layout.addStretch(1)
-
-        scroll.setWidget(content)
-        outer_layout.addWidget(scroll)
+        dtc_tab_layout.addWidget(dtc_group)
+        overview_layout.addStretch(1)
+        vehicle_tab_layout.addStretch(1)
+        dtc_tab_layout.addStretch(1)
 
         self.refresh_ecu_page()
 
@@ -1171,6 +1357,8 @@ class MainWindow(QMainWindow):
 
         self.ecu_simulator.did_manager.vin = vin
         self.vin_input.setText(vin)
+        self._last_displayed_dtcs = None
+        self.refresh_ecu_page()
 
         QMessageBox.information(
             self,
@@ -1357,14 +1545,14 @@ class MainWindow(QMainWindow):
 
         if ecu_online:
             self.ecu_connection_label.setText(
-                "● ECU Connected"
+                "● ECU: CONNECTED"
             )
             self.ecu_connection_label.setStyleSheet(
                 f"color: {self.theme_colors['success']}; font-weight: bold;"
             )
         else:
             self.ecu_connection_label.setText(
-                "● ECU Offline"
+                "● ECU: OFFLINE"
             )
             self.ecu_connection_label.setStyleSheet(
                 f"color: {self.theme_colors['warning']}; font-weight: bold;"
@@ -1401,7 +1589,12 @@ class MainWindow(QMainWindow):
         )
 
         self.ecu_engine_label.setText(
-            f"Engine: {engine_text}"
+            f"ENGINE: {engine_text.upper()}"
+        )
+        self.ecu_engine_label.setStyleSheet(
+            "color: #16a34a; font-weight: bold;"
+            if status["engine_running"]
+            else "color: #dc2626; font-weight: bold;"
         )
 
         session_names = {
@@ -1416,7 +1609,18 @@ class MainWindow(QMainWindow):
         )
 
         self.ecu_session_label.setText(
-            f"UDS Session: {session_name}"
+            f"UDS SESSION: {session_name.upper()}"
+        )
+        session_colors = {
+            0x01: "#64748b",
+            0x02: "#9333ea",
+            0x03: "#0d9488",
+        }
+        session_color = session_colors.get(
+            status["session"], "#d97706"
+        )
+        self.ecu_session_label.setStyleSheet(
+            f"color: {session_color}; font-weight: bold;"
         )
 
         # Live ECU Data
@@ -1425,15 +1629,15 @@ class MainWindow(QMainWindow):
         )
 
         self.live_temperature_label.setText(
-            f"Temperature: {status['coolant_temperature']} °C"
+            f"TEMPERATURE: {status['coolant_temperature']} °C"
         )
 
         self.live_speed_label.setText(
-            f"Speed: {status['vehicle_speed']} km/h"
+            f"SPEED: {status['vehicle_speed']} km/h"
         )
 
         self.live_voltage_label.setText(
-            f"Voltage: {status['voltage']:.1f} V"
+            f"VOLTAGE: {status['voltage']:.1f} V"
         )
 
         # Nu actualizăm automat câmpurile de introducere
@@ -1521,9 +1725,20 @@ class MainWindow(QMainWindow):
                 self.dtc_table.setItem(row, 4, component_item)
                 self.dtc_table.setItem(row, 5, severity_item)
 
+                for item in (
+                    code_item,
+                    status_item,
+                    description_item,
+                    system_item,
+                    component_item,
+                    severity_item,
+                ):
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
                 if code in selected_codes:
                     self.dtc_table.selectRow(row)
 
+            self.dtc_table.resizeRowsToContents()
             self._last_displayed_dtcs = current_dtcs
 
     def scan_can_adapters(self):

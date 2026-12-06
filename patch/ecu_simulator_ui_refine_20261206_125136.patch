@@ -1,0 +1,220 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -801,15 +801,34 @@
+             tabs.addTab(tab, self.get_icon(icon_name), title)
+             return tab_layout
+ 
+-        overview_layout = create_subtab("Overview", "dashboard")
++        overview_layout = create_subtab("OVERVIEW", "dashboard")
+         vehicle_tab_layout = create_subtab(
+-            "Vehicle & Parameters", "did_operations"
++            "VEHICLE PARAMETERS", "did_operations"
+         )
+         dtc_tab_layout = create_subtab(
+-            "DTC Management", "error_analysis"
++            "DTC MANAGEMENT", "error_analysis"
+         )
+ 
+         page.setStyleSheet("""
++            #ecuSimulatorPage QGroupBox {
++                font-family: Menlo, monospace;
++                font-size: 14px;
++                font-weight: 600;
++            }
++            #ecuSimulatorPage QGroupBox::title {
++                subcontrol-origin: margin;
++                left: 12px;
++                padding: 0 5px;
++            }
++            #ecuSimulatorPage QLabel {
++                font-family: Menlo, monospace;
++                font-size: 14px;
++            }
++            #ecuSimulatorPage QTabWidget#ecuSimulatorTabs QTabBar::tab {
++                font-family: Menlo, monospace;
++                font-size: 14px;
++                font-weight: 600;
++            }
+             #ecuSimulatorPage QLineEdit,
+             #ecuSimulatorPage QComboBox,
+             #ecuSimulatorPage QSpinBox,
+@@ -829,6 +848,44 @@
+             }
+             #ecuSimulatorPage QPushButton:hover {
+                 background-color: #64748b;
++                border-color: #94a3b8;
++            }
++            #ecuSimulatorPage QPushButton:pressed {
++                background-color: #334155;
++            }
++            #ecuSimulatorPage QPushButton#saveVinButton:hover,
++            #ecuSimulatorPage QPushButton#applyParametersButton:hover,
++            #ecuSimulatorPage QPushButton#addDtcButton:hover {
++                background-color: #1d4ed8;
++                border-color: #1e40af;
++            }
++            #ecuSimulatorPage QPushButton#saveVinButton:pressed,
++            #ecuSimulatorPage QPushButton#applyParametersButton:pressed,
++            #ecuSimulatorPage QPushButton#addDtcButton:pressed {
++                background-color: #1e40af;
++            }
++            #ecuSimulatorPage QPushButton#startEngineButton:hover {
++                background-color: #166534;
++                border-color: #14532d;
++            }
++            #ecuSimulatorPage QPushButton#startEngineButton:pressed {
++                background-color: #14532d;
++            }
++            #ecuSimulatorPage QPushButton#stopEngineButton:hover,
++            #ecuSimulatorPage QPushButton#clearDtcsButton:hover {
++                background-color: #991b1b;
++                border-color: #7f1d1d;
++            }
++            #ecuSimulatorPage QPushButton#stopEngineButton:pressed,
++            #ecuSimulatorPage QPushButton#clearDtcsButton:pressed {
++                background-color: #7f1d1d;
++            }
++            #ecuSimulatorPage QPushButton#removeDtcButton:hover {
++                background-color: #92400e;
++                border-color: #78350f;
++            }
++            #ecuSimulatorPage QPushButton#removeDtcButton:pressed {
++                background-color: #78350f;
+             }
+             #ecuSimulatorPage QPushButton:disabled {
+                 color: #cbd5e1;
+@@ -878,16 +935,16 @@
+         )
+ 
+         # ECU STATUS
+-        status_group = QGroupBox("Simulator Status")
++        status_group = QGroupBox("SIMULATOR STATUS")
+         status_group.setMinimumHeight(90)
+ 
+         status_layout = QHBoxLayout(status_group)
+         status_layout.setContentsMargins(16, 22, 16, 16)
+         status_layout.setSpacing(20)
+ 
+-        self.ecu_connection_label = QLabel("● Disconnected")
+-        self.ecu_engine_label = QLabel("Engine: Stopped")
+-        self.ecu_session_label = QLabel("UDS Session: Default")
++        self.ecu_connection_label = QLabel("● ECU: DISCONNECTED")
++        self.ecu_engine_label = QLabel("ENGINE: STOPPED")
++        self.ecu_session_label = QLabel("UDS SESSION: DEFAULT")
+ 
+         for label in (
+             self.ecu_connection_label,
+@@ -905,11 +962,11 @@
+         overview_layout.addWidget(status_group)
+ 
+         # VEHICLE IDENTIFICATION
+-        vehicle_group = QGroupBox("Vehicle Identification")
+-        vehicle_group.setMinimumHeight(100)
++        vehicle_group = QGroupBox("VEHICLE IDENTIFICATION")
++        vehicle_group.setMinimumHeight(120)
+ 
+         vehicle_layout = QHBoxLayout(vehicle_group)
+-        vehicle_layout.setContentsMargins(16, 22, 16, 16)
++        vehicle_layout.setContentsMargins(16, 24, 16, 26)
+         vehicle_layout.setSpacing(14)
+ 
+         vin_label = QLabel("VIN:")
+@@ -943,7 +1000,7 @@
+         vehicle_tab_layout.addWidget(vehicle_group)
+ 
+         # ECU PARAMETERS
+-        parameters_group = QGroupBox("ECU Parameters")
++        parameters_group = QGroupBox("ECU PARAMETERS")
+         parameters_group.setMinimumHeight(310)
+ 
+         parameters_layout = QVBoxLayout(parameters_group)
+@@ -1059,7 +1116,7 @@
+         vehicle_tab_layout.addWidget(parameters_group)
+ 
+         # LIVE ECU DATA
+-        live_group = QGroupBox("Live ECU Data")
++        live_group = QGroupBox("LIVE ECU DATA")
+         live_group.setMinimumHeight(100)
+ 
+         live_layout = QHBoxLayout(live_group)
+@@ -1067,9 +1124,9 @@
+         live_layout.setSpacing(20)
+ 
+         self.live_rpm_label = QLabel("RPM: 0")
+-        self.live_temperature_label = QLabel("Temperature: 90 °C")
+-        self.live_speed_label = QLabel("Speed: 0 km/h")
+-        self.live_voltage_label = QLabel("Voltage: 12.6 V")
++        self.live_temperature_label = QLabel("TEMPERATURE: 90 °C")
++        self.live_speed_label = QLabel("SPEED: 0 km/h")
++        self.live_voltage_label = QLabel("VOLTAGE: 12.6 V")
+ 
+         for label in (
+             self.live_rpm_label,
+@@ -1235,10 +1292,13 @@
+         self.dtc_table.setMinimumHeight(160)
+         self.dtc_table.setAlternatingRowColors(True)
+ 
++        self.dtc_table.setMinimumHeight(180)
++        dtc_layout.setSpacing(14)
+         dtc_layout.addWidget(self.dtc_table)
+ 
+         dtc_buttons = QHBoxLayout()
+         dtc_buttons.setSpacing(12)
++        dtc_buttons.setContentsMargins(0, 10, 0, 12)
+ 
+         self.remove_dtc_button = QPushButton(
+             "Remove Selected DTC"
+@@ -1504,14 +1564,14 @@
+ 
+         if ecu_online:
+             self.ecu_connection_label.setText(
+-                "● ECU Connected"
++                "● ECU: CONNECTED"
+             )
+             self.ecu_connection_label.setStyleSheet(
+                 f"color: {self.theme_colors['success']}; font-weight: bold;"
+             )
+         else:
+             self.ecu_connection_label.setText(
+-                "● ECU Offline"
++                "● ECU: OFFLINE"
+             )
+             self.ecu_connection_label.setStyleSheet(
+                 f"color: {self.theme_colors['warning']}; font-weight: bold;"
+@@ -1548,7 +1608,7 @@
+         )
+ 
+         self.ecu_engine_label.setText(
+-            f"Engine: {engine_text}"
++            f"ENGINE: {engine_text.upper()}"
+         )
+         self.ecu_engine_label.setStyleSheet(
+             "color: #16a34a; font-weight: bold;"
+@@ -1568,7 +1628,7 @@
+         )
+ 
+         self.ecu_session_label.setText(
+-            f"UDS Session: {session_name}"
++            f"UDS SESSION: {session_name.upper()}"
+         )
+         session_colors = {
+             0x01: "#64748b",
+@@ -1588,15 +1648,15 @@
+         )
+ 
+         self.live_temperature_label.setText(
+-            f"Temperature: {status['coolant_temperature']} °C"
++            f"TEMPERATURE: {status['coolant_temperature']} °C"
+         )
+ 
+         self.live_speed_label.setText(
+-            f"Speed: {status['vehicle_speed']} km/h"
++            f"SPEED: {status['vehicle_speed']} km/h"
+         )
+ 
+         self.live_voltage_label.setText(
+-            f"Voltage: {status['voltage']:.1f} V"
++            f"VOLTAGE: {status['voltage']:.1f} V"
+         )
+ 
+         # Nu actualizăm automat câmpurile de introducere

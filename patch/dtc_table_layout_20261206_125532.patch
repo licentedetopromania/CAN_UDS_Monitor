@@ -1,0 +1,51 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1251,11 +1251,13 @@
+             "Severity",
+         ])
+ 
+-        self.dtc_table.setFont(QFont("Menlo", 9))
++        self.dtc_table.setFont(QFont("Menlo", 10))
+         self.dtc_table.setWordWrap(True)
+         self.dtc_table.setTextElideMode(Qt.TextElideMode.ElideNone)
+ 
+         dtc_header = self.dtc_table.horizontalHeader()
++        dtc_header.setFont(QFont("Menlo", 10))
++        dtc_header.setDefaultAlignment(Qt.AlignmentFlag.AlignCenter)
+         dtc_header.setSectionResizeMode(
+             QHeaderView.ResizeMode.Stretch
+         )
+@@ -1294,8 +1296,6 @@
+ 
+         self.dtc_table.setMinimumHeight(180)
+         dtc_layout.setSpacing(14)
+-        dtc_layout.addWidget(self.dtc_table)
+-
+         dtc_buttons = QHBoxLayout()
+         dtc_buttons.setSpacing(12)
+         dtc_buttons.setContentsMargins(0, 10, 0, 12)
+@@ -1321,6 +1321,7 @@
+         dtc_buttons.addStretch()
+ 
+         dtc_layout.addLayout(dtc_buttons)
++        dtc_layout.addWidget(self.dtc_table)
+ 
+         dtc_tab_layout.addWidget(dtc_group)
+         overview_layout.addStretch(1)
+@@ -1743,6 +1744,16 @@
+                 self.dtc_table.setItem(row, 3, system_item)
+                 self.dtc_table.setItem(row, 4, component_item)
+                 self.dtc_table.setItem(row, 5, severity_item)
++
++                for item in (
++                    code_item,
++                    status_item,
++                    description_item,
++                    system_item,
++                    component_item,
++                    severity_item,
++                ):
++                    item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+ 
+                 if code in selected_codes:
+                     self.dtc_table.selectRow(row)
