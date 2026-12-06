@@ -1,0 +1,27 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -5563,17 +5563,17 @@
+         if self._live_data_worker is not None and self._live_data_worker.isRunning():
+             return
+ 
++        definitions = self._selected_live_data_definitions()
++        if not definitions:
++            QMessageBox.warning(
++                self, "Live Data", "Select at least one DID to monitor."
++            )
++            return
++
+         self._live_data_tester_was_active = (
+             self.tester_present_timer.isActive()
+         )
+         self.stop_automatic_tester_present(log_event=True)
+-
+-        definitions = self._selected_live_data_definitions()
+-        if not definitions:
+-            QMessageBox.warning(
+-                self, "Live Data", "Select at least one DID to monitor."
+-            )
+-            return
+ 
+         interval = self.live_data_interval_input.value()
+         self._live_data_paused = False

@@ -1,0 +1,86 @@
+diff --git a/gui/uds_diagnostics.py b/gui/uds_diagnostics.py
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -265,6 +265,7 @@
+ class _LiveDataWorker(QThread):
+     value_updated = Signal(int, str)
+     status_updated = Signal(str)
++    activity_updated = Signal()
+ 
+     def __init__(
+         self, can_manager, interval_ms, p2_timeout,
+@@ -322,6 +323,7 @@
+                     response = uds.send_request(bytes([
+                         0x22, (did >> 8) & 0xFF, did & 0xFF
+                     ]))
++                    self.activity_updated.emit()
+                 except RuntimeError as error:
+                     if "tranzacție UDS activă" in str(error):
+                         self.msleep(100)
+@@ -5592,6 +5594,7 @@
+         )
+         worker.value_updated.connect(self._update_live_data_value)
+         worker.status_updated.connect(self._update_live_data_status)
++        worker.activity_updated.connect(self._mark_session_activity)
+         worker.finished.connect(
+             lambda worker=worker: self._on_live_data_finished(worker)
+         )
+diff --git a/tests/test_uds_live_data_worker.py b/tests/test_uds_live_data_worker.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_uds_live_data_worker.py
+@@ -0,0 +1,54 @@
++import os
++os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
++
++from gui import uds_diagnostics as module
++
++
++def test_worker_emits_activity_after_negative_response(monkeypatch):
++    class FakeCanManager:
++        connected = True
++
++    class FakeUDSManager:
++        def __init__(self, can_manager, **kwargs):
++            self.can_manager = can_manager
++
++        def send_request(self, payload):
++            self.can_manager.connected = False
++            return {"positive": False, "nrc": 0x31}
++
++    monkeypatch.setattr(module, "UDSManager", FakeUDSManager)
++
++    worker = module._LiveDataWorker(
++        FakeCanManager(), 0, 1, [{"did": 0xF190}]
++    )
++    activities = []
++    worker.activity_updated.connect(lambda: activities.append(True))
++
++    worker.run()
++
++    assert activities == [True]
++
++
++def test_worker_does_not_emit_activity_on_timeout(monkeypatch):
++    class FakeCanManager:
++        connected = True
++
++    class FakeUDSManager:
++        def __init__(self, can_manager, **kwargs):
++            self.can_manager = can_manager
++
++        def send_request(self, payload):
++            self.can_manager.connected = False
++            raise TimeoutError("No ECU response")
++
++    monkeypatch.setattr(module, "UDSManager", FakeUDSManager)
++
++    worker = module._LiveDataWorker(
++        FakeCanManager(), 0, 1, [{"did": 0xF190}]
++    )
++    activities = []
++    worker.activity_updated.connect(lambda: activities.append(True))
++
++    worker.run()
++
++    assert activities == []

@@ -265,6 +265,7 @@ class _LiveDataPlot(QWidget):
 class _LiveDataWorker(QThread):
     value_updated = Signal(int, str)
     status_updated = Signal(str)
+    activity_updated = Signal()
 
     def __init__(
         self, can_manager, interval_ms, p2_timeout,
@@ -322,6 +323,7 @@ class _LiveDataWorker(QThread):
                     response = uds.send_request(bytes([
                         0x22, (did >> 8) & 0xFF, did & 0xFF
                     ]))
+                    self.activity_updated.emit()
                 except RuntimeError as error:
                     if "tranzacție UDS activă" in str(error):
                         self.msleep(100)
@@ -5563,17 +5565,17 @@ class UDSDiagnostics(QWidget):
         if self._live_data_worker is not None and self._live_data_worker.isRunning():
             return
 
-        self._live_data_tester_was_active = (
-            self.tester_present_timer.isActive()
-        )
-        self.stop_automatic_tester_present(log_event=True)
-
         definitions = self._selected_live_data_definitions()
         if not definitions:
             QMessageBox.warning(
                 self, "Live Data", "Select at least one DID to monitor."
             )
             return
+
+        self._live_data_tester_was_active = (
+            self.tester_present_timer.isActive()
+        )
+        self.stop_automatic_tester_present(log_event=True)
 
         interval = self.live_data_interval_input.value()
         self._live_data_paused = False
@@ -5592,6 +5594,7 @@ class UDSDiagnostics(QWidget):
         )
         worker.value_updated.connect(self._update_live_data_value)
         worker.status_updated.connect(self._update_live_data_status)
+        worker.activity_updated.connect(self._mark_session_activity)
         worker.finished.connect(
             lambda worker=worker: self._on_live_data_finished(worker)
         )
