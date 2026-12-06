@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
     QSpinBox,
     QDoubleSpinBox,
     QGroupBox,
+    QCheckBox,
     QScrollArea,
     QStyledItemDelegate,
     QStyle,
@@ -1306,6 +1307,23 @@ class MainWindow(QMainWindow):
         manufacturer_layout.addWidget(self.remove_dtc_button)
         manufacturer_layout.addWidget(self.clear_dtcs_button)
 
+        fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
+        fault_layout = QHBoxLayout(fault_group)
+        self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
+        self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")
+        self.rpm_sensor_fault.toggled.connect(
+            lambda enabled: self.ecu_simulator.set_fault_injection(
+                "rpm_sensor", enabled
+            )
+        )
+        self.speed_sensor_fault.toggled.connect(
+            lambda enabled: self.ecu_simulator.set_fault_injection(
+                "vehicle_speed_sensor", enabled
+            )
+        )
+        fault_layout.addWidget(self.rpm_sensor_fault)
+        fault_layout.addWidget(self.speed_sensor_fault)
+        dtc_layout.addWidget(fault_group)
         dtc_layout.addWidget(self.dtc_table)
 
         dtc_tab_layout.addWidget(dtc_group)
@@ -1536,6 +1554,7 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "ecu_connection_label"):
             return
 
+        self.ecu_simulator.check_fault_conditions()
         state = self.ecu_simulator.state
         status = self.ecu_simulator.get_status()
 
@@ -5940,6 +5959,23 @@ class MainWindow(QMainWindow):
                 border: 1px solid {COLORS['secondary']};
                 padding: 5px 8px;
             }}
+
+            /* GLOBAL_BUTTON_HOVER_FIX_V1 */
+            QPushButton:enabled:hover {{
+                background-color: {{COLORS['panel_header']}};
+                color: {{COLORS['text']}};
+                border: 1px solid {{COLORS['primary']}};
+            }}
+
+            QPushButton[canRole="primary"]:enabled:hover,
+            QPushButton[canRole="success"]:enabled:hover,
+            QPushButton[canRole="warning"]:enabled:hover,
+            QPushButton[canRole="danger"]:enabled:hover {{
+                background-color: {{COLORS['panel_header']}};
+                color: {{COLORS['text']}};
+                border: 1px solid {{COLORS['primary']}};
+            }}
+
         """)
 
     # SAFE APPLICATION SHUTDOWN

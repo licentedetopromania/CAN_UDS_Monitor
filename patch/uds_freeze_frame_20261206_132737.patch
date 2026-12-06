@@ -1,0 +1,367 @@
+diff --git a/ecu/ecu_simulator.py b/ecu/ecu_simulator.py
+index 00aeeb4..8a0c023 100644
+--- a/ecu/ecu_simulator.py
++++ b/ecu/ecu_simulator.py
+@@ -5,6 +5,7 @@ import time
+ from ecu.did_manager import DIDManager
+ from ecu.dtc_manager import DTCManager
+ from ecu.ecu_state import ECUState
++from ecu.fault_monitor import ECUFaultMonitor
+ from ecu.security_access import SecurityAccess
+ 
+ 
+@@ -55,6 +56,9 @@ class ECUSimulator:
+         self.state = ECUState()
+         self.did_manager = DIDManager(self.state, vin)
+         self.dtc_manager = DTCManager()
++        self.fault_monitor = ECUFaultMonitor(
++            self.state, self.dtc_manager
++        )
+         self.security = SecurityAccess(self.state)
+ 
+         self.communication_control_type = 0x00
+@@ -138,6 +142,10 @@ class ECUSimulator:
+             raise ValueError("Cerere UDS invalidă sau goală.")
+ 
+         request = bytes(request)
++
++        # Detect faults independently of GUI refresh cycles.
++        self.fault_monitor.evaluate()
++
+         service_id = request[0]
+ 
+         handlers = {
+@@ -165,7 +173,10 @@ class ECUSimulator:
+             return self.negative_response(service_id, 0x11)
+ 
+         try:
+-            return handler(request)
++            response = handler(request)
++            # Re-evaluate after state-changing UDS services as well.
++            self.fault_monitor.evaluate()
++            return response
+         except (ValueError, OverflowError):
+             return self.negative_response(service_id, 0x31)
+ 
+@@ -830,28 +841,84 @@ class ECUSimulator:
+     # --------------------------------------------------
+ 
+     def _read_dtc_information(self, request):
+-        if len(request) != 3:
++        if len(request) < 2:
+             return self.negative_response(0x19, 0x13)
+ 
+         subfunction = request[1] & 0x7F
+ 
+-        if subfunction != 0x02:
+-            return self.negative_response(0x19, 0x12)
++        # Report DTC by status mask (19 02).
++        if subfunction == 0x02:
++            if len(request) != 3:
++                return self.negative_response(0x19, 0x13)
++
++            status_mask = request[2]
++            matching_dtcs = [
++                dtc for dtc in self.dtc_manager.get_dtcs()
++                if dtc["status"] & status_mask
++            ]
+ 
+-        status_mask = request[2]
++            response = bytearray([0x59, 0x02, 0xFF])
+ 
+-        matching_dtcs = [
+-            dtc for dtc in self.dtc_manager.get_dtcs()
+-            if dtc["status"] & status_mask
+-        ]
++            for dtc in matching_dtcs:
++                response.extend(dtc["code"].to_bytes(3, "big"))
++                response.append(dtc["status"])
+ 
+-        response = bytearray([0x59, 0x02, 0xFF])
++            return bytes(response)
+ 
+-        for dtc in matching_dtcs:
+-            response.extend(dtc["code"].to_bytes(3, "big"))
+-            response.append(dtc["status"])
++        # Report DTC snapshot record by DTC number (19 04).
++        if subfunction == 0x04:
++            if len(request) != 6:
++                return self.negative_response(0x19, 0x13)
+ 
+-        return bytes(response)
++            code = int.from_bytes(request[2:5], "big")
++            record_number = request[5]
++
++            if record_number != 0x01:
++                return self.negative_response(0x19, 0x31)
++
++            entry = self.dtc_manager.dtcs.get(code)
++            snapshot = self.fault_monitor.get_freeze_frame(code)
++
++            if entry is None or snapshot is None:
++                return self.negative_response(0x19, 0x31)
++
++            # Use existing DID encoders to preserve the project's
++            # established UDS data representation.
++            snapshot_dids = (
++                (0xF40F, 2),  # Voltage, millivolts
++                (0xF405, 1),  # Coolant temperature, offset +40
++                (0xF40C, 2),  # Engine RPM, multiplier 4
++                (0xF40D, 1),  # Vehicle speed, km/h
++            )
++
++            response = bytearray([
++                0x59,
++                0x04,
++                *code.to_bytes(3, "big"),
++                entry["status"],
++                record_number,
++                len(snapshot_dids),
++            ])
++
++            for did, expected_length in snapshot_dids:
++                if did == 0xF40F:
++                    value = int(snapshot["voltage"] * 1000).to_bytes(2, "big")
++                elif did == 0xF405:
++                    value = bytes([int(snapshot["coolant_temperature"] + 40)])
++                elif did == 0xF40C:
++                    value = int(snapshot["engine_rpm"] * 4).to_bytes(2, "big")
++                else:
++                    value = bytes([int(snapshot["vehicle_speed"])])
++
++                if len(value) != expected_length:
++                    return self.negative_response(0x19, 0x31)
++
++                response.extend(did.to_bytes(2, "big"))
++                response.extend(value)
++
++            return bytes(response)
++
++        return self.negative_response(0x19, 0x12)
+ 
+     # --------------------------------------------------
+     # CONTROL DTC SETTING - SERVICE 0x85
+@@ -1575,6 +1642,15 @@ class ECUSimulator:
+     # PUBLIC DTC API
+     # --------------------------------------------------
+ 
++    def check_fault_conditions(self):
++        self.fault_monitor.evaluate()
++
++    def set_fault_injection(self, name, enabled):
++        self.fault_monitor.set_injection(name, enabled)
++
++    def get_fault_freeze_frame(self, code):
++        return self.fault_monitor.get_freeze_frame(code)
++
+     def add_dtc(self, code, status=0x2F):
+         return self.dtc_manager.add_dtc(code, status)
+ 
+diff --git a/gui/main_window.py b/gui/main_window.py
+index 746cd07..a313837 100644
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
+     QSpinBox,
+     QDoubleSpinBox,
+     QGroupBox,
++    QCheckBox,
+     QScrollArea,
+     QStyledItemDelegate,
+     QStyle,
+@@ -1306,6 +1307,23 @@ class MainWindow(QMainWindow):
+         manufacturer_layout.addWidget(self.remove_dtc_button)
+         manufacturer_layout.addWidget(self.clear_dtcs_button)
+ 
++        fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
++        fault_layout = QHBoxLayout(fault_group)
++        self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
++        self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")
++        self.rpm_sensor_fault.toggled.connect(
++            lambda enabled: self.ecu_simulator.set_fault_injection(
++                "rpm_sensor", enabled
++            )
++        )
++        self.speed_sensor_fault.toggled.connect(
++            lambda enabled: self.ecu_simulator.set_fault_injection(
++                "vehicle_speed_sensor", enabled
++            )
++        )
++        fault_layout.addWidget(self.rpm_sensor_fault)
++        fault_layout.addWidget(self.speed_sensor_fault)
++        dtc_layout.addWidget(fault_group)
+         dtc_layout.addWidget(self.dtc_table)
+ 
+         dtc_tab_layout.addWidget(dtc_group)
+@@ -1536,6 +1554,7 @@ class MainWindow(QMainWindow):
+         if not hasattr(self, "ecu_connection_label"):
+             return
+ 
++        self.ecu_simulator.check_fault_conditions()
+         state = self.ecu_simulator.state
+         status = self.ecu_simulator.get_status()
+ 
+
+diff --git a/ecu/fault_monitor.py b/ecu/fault_monitor.py
+new file mode 100644
+index 0000000..e8f2634
+--- /dev/null
++++ b/ecu/fault_monitor.py
+@@ -0,0 +1,64 @@
++"""Automatic ECU fault detection and manual fault injection."""
++
++class ECUFaultMonitor:
++    FAULTS = {
++        "low_voltage": 0x0562,       # P0562
++        "high_coolant_temp": 0x0217, # P0217
++        "rpm_sensor": 0x0335,        # P0335
++        "vehicle_speed_sensor": 0x0500, # P0500
++    }
++
++    def __init__(self, state, dtc_manager):
++        self.state = state
++        self.dtc_manager = dtc_manager
++        self.injected = {name: False for name in self.FAULTS}
++        self.active = set()
++        self.freeze_frames = {}
++
++    def set_injection(self, name, enabled):
++        if name not in self.FAULTS:
++            raise ValueError(f"Defect necunoscut: {name}")
++        if not isinstance(enabled, bool):
++            raise ValueError("enabled trebuie să fie bool.")
++        self.injected[name] = enabled
++        self.evaluate()
++
++    def evaluate(self):
++        conditions = {
++            "low_voltage": self.state.voltage < 11.0,
++            "high_coolant_temp": self.state.coolant_temperature > 120,
++            "rpm_sensor": self.injected["rpm_sensor"],
++            "vehicle_speed_sensor": self.injected["vehicle_speed_sensor"],
++        }
++
++        for name, failed in conditions.items():
++            code = self.FAULTS[name]
++
++            if failed and name not in self.active:
++                snapshot = {
++                    "voltage": float(self.state.voltage),
++                    "coolant_temperature": self.state.coolant_temperature,
++                    "engine_rpm": self.state.engine_rpm,
++                    "vehicle_speed": self.state.vehicle_speed,
++                }
++                if self.dtc_manager.add_dtc(code, 0x2F):
++                    self.freeze_frames[code] = snapshot
++                    self.active.add(name)
++
++            elif not failed and name in self.active:
++                entry = self.dtc_manager.dtcs.get(code)
++                if entry is not None:
++                    # Defectul nu mai este prezent; păstrăm DTC-ul memorat.
++                    entry["status"] &= ~0x01
++                self.active.discard(name)
++
++        # Elimină cadrele asociate DTC-urilor șterse explicit.
++        stored = set(self.dtc_manager.dtcs)
++        self.freeze_frames = {
++            code: frame for code, frame in self.freeze_frames.items()
++            if code in stored
++        }
++
++    def get_freeze_frame(self, code):
++        frame = self.freeze_frames.get(code)
++        return dict(frame) if frame is not None else None
+
+diff --git a/tests/test_uds_freeze_frame.py b/tests/test_uds_freeze_frame.py
+new file mode 100644
+index 0000000..ae11a3b
+--- /dev/null
++++ b/tests/test_uds_freeze_frame.py
+@@ -0,0 +1,86 @@
++from ecu.ecu_simulator import ECUSimulator
++
++
++def make_snapshot_request(code, record=0x01):
++    return bytes([
++        0x19, 0x04,
++        (code >> 16) & 0xFF,
++        (code >> 8) & 0xFF,
++        code & 0xFF,
++        record,
++    ])
++
++
++def test_read_freeze_frame_returns_uds_1904_response():
++    ecu = ECUSimulator()
++    ecu.state.set_voltage(10.5)
++    ecu.state.set_coolant_temperature(125)
++    ecu.state.set_engine_rpm(2000)
++    ecu.state.set_vehicle_speed(80)
++
++    # Trigger automatic detection through the UDS processing path.
++    ecu.process_request(bytes([0x19, 0x02, 0xFF]))
++
++    response = ecu.process_request(make_snapshot_request(0x000562))
++
++    assert response[:2] == bytes([0x59, 0x04])
++    assert int.from_bytes(response[2:5], "big") == 0x000562
++    assert response[6] == 0x01
++    assert response[7] == 4
++
++    records = response[8:]
++    assert len(records) == 4 * 2 + 2 + 1 + 2 + 1
++
++    assert records[0:2] == bytes.fromhex("F40F")
++    assert int.from_bytes(records[2:4], "big") == 10500
++
++    assert records[4:6] == bytes.fromhex("F405")
++    assert records[6] == 165
++
++    assert records[7:9] == bytes.fromhex("F40C")
++    assert int.from_bytes(records[9:11], "big") == 8000
++
++    assert records[11:13] == bytes.fromhex("F40D")
++    assert records[13] == 80
++
++
++def test_read_freeze_frame_unknown_dtc_returns_nrc():
++    ecu = ECUSimulator()
++    response = ecu.process_request(make_snapshot_request(0x123456))
++    assert response == bytes([0x7F, 0x19, 0x31])
++
++
++def test_read_freeze_frame_unsupported_record_returns_nrc():
++    ecu = ECUSimulator()
++    ecu.state.set_voltage(10.0)
++    ecu.process_request(bytes([0x19, 0x02, 0xFF]))
++
++    response = ecu.process_request(
++        make_snapshot_request(0x000562, record=0x02)
++    )
++    assert response == bytes([0x7F, 0x19, 0x31])
++
++
++def test_read_freeze_frame_invalid_length_returns_nrc():
++    ecu = ECUSimulator()
++    response = ecu.process_request(bytes([0x19, 0x04, 0x00]))
++    assert response == bytes([0x7F, 0x19, 0x13])
++
++
++def test_read_dtc_by_status_mask_remains_supported():
++    ecu = ECUSimulator()
++    ecu.state.set_voltage(10.0)
++
++    response = ecu.process_request(bytes([0x19, 0x02, 0xFF]))
++
++    assert response[:3] == bytes([0x59, 0x02, 0xFF])
++    assert bytes.fromhex("000562") in response
++
++
++def test_fault_detection_runs_without_gui_refresh():
++    ecu = ECUSimulator()
++    ecu.state.set_coolant_temperature(125)
++
++    response = ecu.process_request(bytes([0x19, 0x02, 0xFF]))
++
++    assert bytes.fromhex("000217") in response

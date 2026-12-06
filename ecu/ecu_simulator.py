@@ -5,6 +5,7 @@ import time
 from ecu.did_manager import DIDManager
 from ecu.dtc_manager import DTCManager
 from ecu.ecu_state import ECUState
+from ecu.fault_monitor import ECUFaultMonitor
 from ecu.security_access import SecurityAccess
 
 
@@ -55,6 +56,9 @@ class ECUSimulator:
         self.state = ECUState()
         self.did_manager = DIDManager(self.state, vin)
         self.dtc_manager = DTCManager()
+        self.fault_monitor = ECUFaultMonitor(
+            self.state, self.dtc_manager
+        )
         self.security = SecurityAccess(self.state)
 
         self.communication_control_type = 0x00
@@ -138,6 +142,10 @@ class ECUSimulator:
             raise ValueError("Cerere UDS invalidă sau goală.")
 
         request = bytes(request)
+
+        # Detect faults independently of GUI refresh cycles.
+        self.fault_monitor.evaluate()
+
         service_id = request[0]
 
         handlers = {
@@ -165,7 +173,10 @@ class ECUSimulator:
             return self.negative_response(service_id, 0x11)
 
         try:
-            return handler(request)
+            response = handler(request)
+            # Re-evaluate after state-changing UDS services as well.
+            self.fault_monitor.evaluate()
+            return response
         except (ValueError, OverflowError):
             return self.negative_response(service_id, 0x31)
 
@@ -830,28 +841,84 @@ class ECUSimulator:
     # --------------------------------------------------
 
     def _read_dtc_information(self, request):
-        if len(request) != 3:
+        if len(request) < 2:
             return self.negative_response(0x19, 0x13)
 
         subfunction = request[1] & 0x7F
 
-        if subfunction != 0x02:
-            return self.negative_response(0x19, 0x12)
+        # Report DTC by status mask (19 02).
+        if subfunction == 0x02:
+            if len(request) != 3:
+                return self.negative_response(0x19, 0x13)
 
-        status_mask = request[2]
+            status_mask = request[2]
+            matching_dtcs = [
+                dtc for dtc in self.dtc_manager.get_dtcs()
+                if dtc["status"] & status_mask
+            ]
 
-        matching_dtcs = [
-            dtc for dtc in self.dtc_manager.get_dtcs()
-            if dtc["status"] & status_mask
-        ]
+            response = bytearray([0x59, 0x02, 0xFF])
 
-        response = bytearray([0x59, 0x02, 0xFF])
+            for dtc in matching_dtcs:
+                response.extend(dtc["code"].to_bytes(3, "big"))
+                response.append(dtc["status"])
 
-        for dtc in matching_dtcs:
-            response.extend(dtc["code"].to_bytes(3, "big"))
-            response.append(dtc["status"])
+            return bytes(response)
 
-        return bytes(response)
+        # Report DTC snapshot record by DTC number (19 04).
+        if subfunction == 0x04:
+            if len(request) != 6:
+                return self.negative_response(0x19, 0x13)
+
+            code = int.from_bytes(request[2:5], "big")
+            record_number = request[5]
+
+            if record_number != 0x01:
+                return self.negative_response(0x19, 0x31)
+
+            entry = self.dtc_manager.dtcs.get(code)
+            snapshot = self.fault_monitor.get_freeze_frame(code)
+
+            if entry is None or snapshot is None:
+                return self.negative_response(0x19, 0x31)
+
+            # Use existing DID encoders to preserve the project's
+            # established UDS data representation.
+            snapshot_dids = (
+                (0xF40F, 2),  # Voltage, millivolts
+                (0xF405, 1),  # Coolant temperature, offset +40
+                (0xF40C, 2),  # Engine RPM, multiplier 4
+                (0xF40D, 1),  # Vehicle speed, km/h
+            )
+
+            response = bytearray([
+                0x59,
+                0x04,
+                *code.to_bytes(3, "big"),
+                entry["status"],
+                record_number,
+                len(snapshot_dids),
+            ])
+
+            for did, expected_length in snapshot_dids:
+                if did == 0xF40F:
+                    value = int(snapshot["voltage"] * 1000).to_bytes(2, "big")
+                elif did == 0xF405:
+                    value = bytes([int(snapshot["coolant_temperature"] + 40)])
+                elif did == 0xF40C:
+                    value = int(snapshot["engine_rpm"] * 4).to_bytes(2, "big")
+                else:
+                    value = bytes([int(snapshot["vehicle_speed"])])
+
+                if len(value) != expected_length:
+                    return self.negative_response(0x19, 0x31)
+
+                response.extend(did.to_bytes(2, "big"))
+                response.extend(value)
+
+            return bytes(response)
+
+        return self.negative_response(0x19, 0x12)
 
     # --------------------------------------------------
     # CONTROL DTC SETTING - SERVICE 0x85
@@ -1574,6 +1641,15 @@ class ECUSimulator:
     # --------------------------------------------------
     # PUBLIC DTC API
     # --------------------------------------------------
+
+    def check_fault_conditions(self):
+        self.fault_monitor.evaluate()
+
+    def set_fault_injection(self, name, enabled):
+        self.fault_monitor.set_injection(name, enabled)
+
+    def get_fault_freeze_frame(self, code):
+        return self.fault_monitor.get_freeze_frame(code)
 
     def add_dtc(self, code, status=0x2F):
         return self.dtc_manager.add_dtc(code, status)

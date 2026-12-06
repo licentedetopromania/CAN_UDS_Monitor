@@ -1,0 +1,229 @@
+diff --git a/ecu/ecu_simulator.py b/ecu/ecu_simulator.py
+index 00aeeb4..ca2f21a 100644
+--- a/ecu/ecu_simulator.py
++++ b/ecu/ecu_simulator.py
+@@ -5,6 +5,7 @@ import time
+ from ecu.did_manager import DIDManager
+ from ecu.dtc_manager import DTCManager
+ from ecu.ecu_state import ECUState
++from ecu.fault_monitor import ECUFaultMonitor
+ from ecu.security_access import SecurityAccess
+ 
+ 
+@@ -55,6 +56,9 @@ class ECUSimulator:
+         self.state = ECUState()
+         self.did_manager = DIDManager(self.state, vin)
+         self.dtc_manager = DTCManager()
++        self.fault_monitor = ECUFaultMonitor(
++            self.state, self.dtc_manager
++        )
+         self.security = SecurityAccess(self.state)
+ 
+         self.communication_control_type = 0x00
+@@ -1575,6 +1579,15 @@ class ECUSimulator:
+     # PUBLIC DTC API
+     # --------------------------------------------------
+ 
++    def check_fault_conditions(self):
++        self.fault_monitor.evaluate()
++
++    def set_fault_injection(self, name, enabled):
++        self.fault_monitor.set_injection(name, enabled)
++
++    def get_fault_freeze_frame(self, code):
++        return self.fault_monitor.get_freeze_frame(code)
++
+     def add_dtc(self, code, status=0x2F):
+         return self.dtc_manager.add_dtc(code, status)
+ 
+diff --git a/gui/main_window.py b/gui/main_window.py
+index 746cd07..a313837 100644
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
+     QSpinBox,
+     QDoubleSpinBox,
+     QGroupBox,
++    QCheckBox,
+     QScrollArea,
+     QStyledItemDelegate,
+     QStyle,
+@@ -1306,6 +1307,23 @@ class MainWindow(QMainWindow):
+         manufacturer_layout.addWidget(self.remove_dtc_button)
+         manufacturer_layout.addWidget(self.clear_dtcs_button)
+ 
++        fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
++        fault_layout = QHBoxLayout(fault_group)
++        self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
++        self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")
++        self.rpm_sensor_fault.toggled.connect(
++            lambda enabled: self.ecu_simulator.set_fault_injection(
++                "rpm_sensor", enabled
++            )
++        )
++        self.speed_sensor_fault.toggled.connect(
++            lambda enabled: self.ecu_simulator.set_fault_injection(
++                "vehicle_speed_sensor", enabled
++            )
++        )
++        fault_layout.addWidget(self.rpm_sensor_fault)
++        fault_layout.addWidget(self.speed_sensor_fault)
++        dtc_layout.addWidget(fault_group)
+         dtc_layout.addWidget(self.dtc_table)
+ 
+         dtc_tab_layout.addWidget(dtc_group)
+@@ -1536,6 +1554,7 @@ class MainWindow(QMainWindow):
+         if not hasattr(self, "ecu_connection_label"):
+             return
+ 
++        self.ecu_simulator.check_fault_conditions()
+         state = self.ecu_simulator.state
+         status = self.ecu_simulator.get_status()
+ 
+\ndiff --git a/ecu/fault_monitor.py b/ecu/fault_monitor.py
+new file mode 100644
+index 0000000..e8f2634
+--- /dev/null
++++ b/ecu/fault_monitor.py
+@@ -0,0 +1,64 @@
++"""Automatic ECU fault detection and manual fault injection."""
++
++class ECUFaultMonitor:
++    FAULTS = {
++        "low_voltage": 0x0562,       # P0562
++        "high_coolant_temp": 0x0217, # P0217
++        "rpm_sensor": 0x0335,        # P0335
++        "vehicle_speed_sensor": 0x0500, # P0500
++    }
++
++    def __init__(self, state, dtc_manager):
++        self.state = state
++        self.dtc_manager = dtc_manager
++        self.injected = {name: False for name in self.FAULTS}
++        self.active = set()
++        self.freeze_frames = {}
++
++    def set_injection(self, name, enabled):
++        if name not in self.FAULTS:
++            raise ValueError(f"Defect necunoscut: {name}")
++        if not isinstance(enabled, bool):
++            raise ValueError("enabled trebuie să fie bool.")
++        self.injected[name] = enabled
++        self.evaluate()
++
++    def evaluate(self):
++        conditions = {
++            "low_voltage": self.state.voltage < 11.0,
++            "high_coolant_temp": self.state.coolant_temperature > 120,
++            "rpm_sensor": self.injected["rpm_sensor"],
++            "vehicle_speed_sensor": self.injected["vehicle_speed_sensor"],
++        }
++
++        for name, failed in conditions.items():
++            code = self.FAULTS[name]
++
++            if failed and name not in self.active:
++                snapshot = {
++                    "voltage": float(self.state.voltage),
++                    "coolant_temperature": self.state.coolant_temperature,
++                    "engine_rpm": self.state.engine_rpm,
++                    "vehicle_speed": self.state.vehicle_speed,
++                }
++                if self.dtc_manager.add_dtc(code, 0x2F):
++                    self.freeze_frames[code] = snapshot
++                    self.active.add(name)
++
++            elif not failed and name in self.active:
++                entry = self.dtc_manager.dtcs.get(code)
++                if entry is not None:
++                    # Defectul nu mai este prezent; păstrăm DTC-ul memorat.
++                    entry["status"] &= ~0x01
++                self.active.discard(name)
++
++        # Elimină cadrele asociate DTC-urilor șterse explicit.
++        stored = set(self.dtc_manager.dtcs)
++        self.freeze_frames = {
++            code: frame for code, frame in self.freeze_frames.items()
++            if code in stored
++        }
++
++    def get_freeze_frame(self, code):
++        frame = self.freeze_frames.get(code)
++        return dict(frame) if frame is not None else None
+\ndiff --git a/tests/test_fault_monitor.py b/tests/test_fault_monitor.py
+new file mode 100644
+index 0000000..cdc4f6c
+--- /dev/null
++++ b/tests/test_fault_monitor.py
+@@ -0,0 +1,71 @@
++import pytest
++from ecu.ecu_state import ECUState
++from ecu.dtc_manager import DTCManager
++from ecu.fault_monitor import ECUFaultMonitor
++
++
++@pytest.fixture
++def setup_monitor():
++    state = ECUState()
++    manager = DTCManager()
++    monitor = ECUFaultMonitor(state, manager)
++    return state, manager, monitor
++
++
++def test_low_voltage_generates_dtc_and_freeze_frame(setup_monitor):
++    state, manager, monitor = setup_monitor
++    state.voltage = 10.5
++    monitor.evaluate()
++    assert 0x0562 in manager.dtcs
++    assert monitor.get_freeze_frame(0x0562)["voltage"] == 10.5
++
++
++def test_high_temperature_generates_dtc(setup_monitor):
++    state, manager, monitor = setup_monitor
++    state.coolant_temperature = 121
++    monitor.evaluate()
++    assert 0x0217 in manager.dtcs
++    assert monitor.get_freeze_frame(0x0217)["coolant_temperature"] == 121
++
++
++@pytest.mark.parametrize(
++    "name,code",
++    [("rpm_sensor", 0x0335),
++     ("vehicle_speed_sensor", 0x0500)]
++)
++def test_manual_sensor_fault_injection(setup_monitor, name, code):
++    state, manager, monitor = setup_monitor
++    monitor.set_injection(name, True)
++    assert code in manager.dtcs
++    assert monitor.get_freeze_frame(code) is not None
++    monitor.set_injection(name, False)
++    assert name not in monitor.active
++    assert code in manager.dtcs
++
++
++def test_fault_recovery_keeps_stored_dtc(setup_monitor):
++    state, manager, monitor = setup_monitor
++    state.voltage = 10.0
++    monitor.evaluate()
++    state.voltage = 12.5
++    monitor.evaluate()
++    assert 0x0562 in manager.dtcs
++    assert "low_voltage" not in monitor.active
++
++
++def test_dtc_setting_disabled_prevents_generation(setup_monitor):
++    state, manager, monitor = setup_monitor
++    manager.set_dtc_setting(False)
++    state.voltage = 10.0
++    monitor.evaluate()
++    assert 0x0562 not in manager.dtcs
++
++
++def test_repeated_evaluation_does_not_duplicate_freeze_frame(setup_monitor):
++    state, manager, monitor = setup_monitor
++    state.voltage = 10.0
++    monitor.evaluate()
++    first = monitor.get_freeze_frame(0x0562)
++    state.voltage = 9.0
++    monitor.evaluate()
++    assert monitor.get_freeze_frame(0x0562) == first
