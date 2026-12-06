@@ -1,0 +1,442 @@
+--- a/ecu/dtc_manager.py
++++ b/ecu/dtc_manager.py
+@@ -1,68 +1,91 @@
++"""DTC storage and status-byte management."""
+ 
+ class DTCManager:
+-    """Gestionează codurile de eroare DTC ale ECU-ului virtual."""
++    # UDS status byte masks
++    TEST_FAILED = 0x01
++    TEST_FAILED_THIS_OPERATION_CYCLE = 0x02
++    PENDING_DTC = 0x04
++    CONFIRMED_DTC = 0x08
++    TEST_NOT_COMPLETED_SINCE_LAST_CLEAR = 0x10
++    TEST_FAILED_SINCE_LAST_CLEAR = 0x20
++    TEST_NOT_COMPLETED_THIS_OPERATION_CYCLE = 0x40
++    WARNING_INDICATOR_REQUESTED = 0x80
+ 
+     def __init__(self):
+         self.dtcs = {}
+         self.dtc_setting_enabled = True
+ 
+-    def add_dtc(self, code, status=0x2F):
+-        """Adaugă un DTC dacă înregistrarea este activată."""
+-
++    def add_dtc(self, code, status=0x2F, freeze_frame=None):
+         if not isinstance(code, int) or not 0 <= code <= 0xFFFFFF:
+             raise ValueError("Cod DTC invalid.")
+-
+         if not isinstance(status, int) or not 0 <= status <= 0xFF:
+             raise ValueError("Status DTC invalid.")
+-
+         if not self.dtc_setting_enabled:
+             return False
+ 
+-        self.dtcs[code] = {
+-            "code": code,
+-            "status": status,
+-        }
+-
++        existing = self.dtcs.get(code)
++        if existing is None:
++            self.dtcs[code] = {
++                "code": code,
++                "status": status,
++                "freeze_frame": (
++                    dict(freeze_frame) if freeze_frame is not None else None
++                ),
++            }
++        else:
++            existing["status"] = status
++            if freeze_frame is not None and existing.get("freeze_frame") is None:
++                existing["freeze_frame"] = dict(freeze_frame)
+         return True
+ 
++    def update_status(self, code, set_bits=0, clear_bits=0):
++        entry = self.dtcs.get(code)
++        if entry is None:
++            return False
++        status = entry["status"]
++        status |= set_bits & 0xFF
++        status &= ~(clear_bits & 0xFF)
++        entry["status"] = status & 0xFF
++        return True
++
++    def set_freeze_frame(self, code, snapshot):
++        entry = self.dtcs.get(code)
++        if entry is None:
++            return False
++        entry["freeze_frame"] = dict(snapshot)
++        return True
++
++    def get_freeze_frame(self, code):
++        entry = self.dtcs.get(code)
++        if entry is None or entry.get("freeze_frame") is None:
++            return None
++        return dict(entry["freeze_frame"])
++
+     def set_dtc_setting(self, enabled):
+-        """Activează sau dezactivează înregistrarea DTC-urilor."""
+-
+         if not isinstance(enabled, bool):
+             raise ValueError("Starea DTC trebuie să fie True sau False.")
+-
+         self.dtc_setting_enabled = enabled
+ 
+     def is_dtc_setting_enabled(self):
+-        """Returnează starea înregistrării DTC-urilor."""
+-
+         return self.dtc_setting_enabled
+ 
+     def remove_dtc(self, code):
+-        """Elimină un DTC."""
+-
+         return self.dtcs.pop(code, None) is not None
+ 
+     def clear_dtcs(self, group_of_dtc=0xFFFFFF):
+-        """Șterge DTC-urile din grupul solicitat."""
+-
+         if (
+             not isinstance(group_of_dtc, int)
+             or not 0 <= group_of_dtc <= 0xFFFFFF
+         ):
+             raise ValueError("Grup DTC invalid.")
+-
+         if group_of_dtc == 0xFFFFFF:
+             self.dtcs.clear()
+             return
+-
+         for code in list(self.dtcs):
+             if (code & group_of_dtc) == group_of_dtc:
+                 del self.dtcs[code]
+ 
+     def get_dtcs(self):
+-        """Returnează toate codurile DTC."""
+-
+         return list(self.dtcs.values())
+ 
+     def has_dtcs(self):
+--- a/ecu/fault_monitor.py
++++ b/ecu/fault_monitor.py
+@@ -2,10 +2,10 @@
+ 
+ class ECUFaultMonitor:
+     FAULTS = {
+-        "low_voltage": 0x0562,       # P0562
+-        "high_coolant_temp": 0x0217, # P0217
+-        "rpm_sensor": 0x0335,        # P0335
+-        "vehicle_speed_sensor": 0x0500, # P0500
++        "low_voltage": 0x0562,
++        "high_coolant_temp": 0x0217,
++        "rpm_sensor": 0x0335,
++        "vehicle_speed_sensor": 0x0500,
+     }
+ 
+     def __init__(self, state, dtc_manager):
+@@ -14,6 +14,20 @@
+         self.injected = {name: False for name in self.FAULTS}
+         self.active = set()
+         self.freeze_frames = {}
++        self.operation_cycle = 0
++        self.cycle_faults = set()
++        self.consecutive_failed_cycles = {
++            name: 0 for name in self.FAULTS
++        }
++        self.cycle_open = False
++
++    def _conditions(self):
++        return {
++            "low_voltage": self.state.voltage < 11.0,
++            "high_coolant_temp": self.state.coolant_temperature > 120,
++            "rpm_sensor": self.injected["rpm_sensor"],
++            "vehicle_speed_sensor": self.injected["vehicle_speed_sensor"],
++        }
+ 
+     def set_injection(self, name, enabled):
+         if name not in self.FAULTS:
+@@ -23,42 +37,131 @@
+         self.injected[name] = enabled
+         self.evaluate()
+ 
++    def _snapshot(self):
++        return {
++            "voltage": float(self.state.voltage),
++            "coolant_temperature": self.state.coolant_temperature,
++            "engine_rpm": self.state.engine_rpm,
++            "vehicle_speed": self.state.vehicle_speed,
++        }
++
+     def evaluate(self):
+-        conditions = {
+-            "low_voltage": self.state.voltage < 11.0,
+-            "high_coolant_temp": self.state.coolant_temperature > 120,
+-            "rpm_sensor": self.injected["rpm_sensor"],
+-            "vehicle_speed_sensor": self.injected["vehicle_speed_sensor"],
+-        }
++        conditions = self._conditions()
++
++        # Reconcile monitor state with direct/manual DTC removal or clearing.
++        for name, code in self.FAULTS.items():
++            if code not in self.dtc_manager.dtcs:
++                self.active.discard(name)
++                self.freeze_frames.pop(code, None)
+ 
+         for name, failed in conditions.items():
+             code = self.FAULTS[name]
++            entry = self.dtc_manager.dtcs.get(code)
+ 
+-            if failed and name not in self.active:
+-                snapshot = {
+-                    "voltage": float(self.state.voltage),
+-                    "coolant_temperature": self.state.coolant_temperature,
+-                    "engine_rpm": self.state.engine_rpm,
+-                    "vehicle_speed": self.state.vehicle_speed,
+-                }
+-                if self.dtc_manager.add_dtc(code, 0x2F):
+-                    self.freeze_frames[code] = snapshot
++            if failed:
++                self.cycle_faults.add(name)
++                if entry is None:
++                    snapshot = self._snapshot()
++                    initial_status = (
++                        self.dtc_manager.TEST_FAILED
++                        | self.dtc_manager.TEST_FAILED_THIS_OPERATION_CYCLE
++                        | self.dtc_manager.PENDING_DTC
++                        | self.dtc_manager.TEST_FAILED_SINCE_LAST_CLEAR
++                        | self.dtc_manager.TEST_NOT_COMPLETED_SINCE_LAST_CLEAR
++                    )
++                    if self.dtc_manager.add_dtc(
++                        code, initial_status, snapshot
++                    ):
++                        self.freeze_frames[code] = snapshot
++                        self.active.add(name)
++                else:
+                     self.active.add(name)
++                    self.dtc_manager.update_status(
++                        code,
++                        set_bits=(
++                            self.dtc_manager.TEST_FAILED
++                            | self.dtc_manager.TEST_FAILED_THIS_OPERATION_CYCLE
++                            | self.dtc_manager.PENDING_DTC
++                            | self.dtc_manager.TEST_FAILED_SINCE_LAST_CLEAR
++                        ),
++                        clear_bits=(
++                            self.dtc_manager.TEST_NOT_COMPLETED_THIS_OPERATION_CYCLE
++                        ),
++                    )
++                    if entry.get("freeze_frame") is None:
++                        snapshot = self._snapshot()
++                        self.dtc_manager.set_freeze_frame(code, snapshot)
++                        self.freeze_frames[code] = snapshot
++                    elif code not in self.freeze_frames:
++                        self.freeze_frames[code] = dict(entry["freeze_frame"])
++            else:
++                self.active.discard(name)
++                if entry is not None:
++                    self.dtc_manager.update_status(
++                        code,
++                        clear_bits=self.dtc_manager.TEST_FAILED,
++                    )
+ 
+-            elif not failed and name in self.active:
+-                entry = self.dtc_manager.dtcs.get(code)
+-                if entry is not None:
+-                    # Defectul nu mai este prezent; păstrăm DTC-ul memorat.
+-                    entry["status"] &= ~0x01
+-                self.active.discard(name)
+-
+-        # Elimină cadrele asociate DTC-urilor șterse explicit.
+-        stored = set(self.dtc_manager.dtcs)
++        # Remove stale compatibility snapshots after explicit DTC deletion.
+         self.freeze_frames = {
+             code: frame for code, frame in self.freeze_frames.items()
+-            if code in stored
++            if code in self.dtc_manager.dtcs
+         }
+ 
++    def start_operation_cycle(self):
++        if self.cycle_open:
++            raise RuntimeError("Ciclul de funcționare este deja deschis.")
++
++        self.operation_cycle += 1
++        self.cycle_open = True
++        self.cycle_faults.clear()
++
++        for entry in self.dtc_manager.get_dtcs():
++            entry["status"] &= ~(
++                self.dtc_manager.TEST_FAILED_THIS_OPERATION_CYCLE
++            )
++            entry["status"] |= (
++                self.dtc_manager.TEST_NOT_COMPLETED_THIS_OPERATION_CYCLE
++            )
++
++        return self.operation_cycle
++
++    def end_operation_cycle(self):
++        if not self.cycle_open:
++            raise RuntimeError("Nu există un ciclu de funcționare deschis.")
++
++        # Evaluate once more at the cycle boundary.
++        self.evaluate()
++
++        for name, code in self.FAULTS.items():
++            entry = self.dtc_manager.dtcs.get(code)
++            if name in self.cycle_faults:
++                self.consecutive_failed_cycles[name] += 1
++                if entry is not None:
++                    self.dtc_manager.update_status(
++                        code,
++                        set_bits=self.dtc_manager.TEST_FAILED_THIS_OPERATION_CYCLE,
++                        clear_bits=self.dtc_manager.TEST_NOT_COMPLETED_THIS_OPERATION_CYCLE,
++                    )
++                    if self.consecutive_failed_cycles[name] >= 2:
++                        self.dtc_manager.update_status(
++                            code,
++                            set_bits=self.dtc_manager.CONFIRMED_DTC,
++                        )
++            else:
++                self.consecutive_failed_cycles[name] = 0
++                if entry is not None:
++                    self.dtc_manager.update_status(
++                        code,
++                        clear_bits=self.dtc_manager.TEST_NOT_COMPLETED_THIS_OPERATION_CYCLE,
++                    )
++
++        self.cycle_open = False
++        return self.operation_cycle
++
+     def get_freeze_frame(self, code):
++        frame = self.dtc_manager.get_freeze_frame(code)
++        if frame is not None:
++            return frame
+         frame = self.freeze_frames.get(code)
+         return dict(frame) if frame is not None else None
+--- a/ecu/ecu_simulator.py
++++ b/ecu/ecu_simulator.py
+@@ -1644,6 +1644,12 @@
+ 
+     def check_fault_conditions(self):
+         self.fault_monitor.evaluate()
++
++    def start_operation_cycle(self):
++        return self.fault_monitor.start_operation_cycle()
++
++    def end_operation_cycle(self):
++        return self.fault_monitor.end_operation_cycle()
+ 
+     def set_fault_injection(self, name, enabled):
+         self.fault_monitor.set_injection(name, enabled)
+--- a/tests/test_dtc_lifecycle.py
++++ b/tests/test_dtc_lifecycle.py
+@@ -0,0 +1,111 @@
++from ecu.ecu_simulator import ECUSimulator
++from ecu.ecu_state import ECUState
++from ecu.dtc_manager import DTCManager
++from ecu.fault_monitor import ECUFaultMonitor
++
++
++def make_monitor():
++    state = ECUState()
++    manager = DTCManager()
++    monitor = ECUFaultMonitor(state, manager)
++    return state, manager, monitor
++
++
++def test_auto_dtc_status_tracks_failure_and_recovery():
++    state, manager, monitor = make_monitor()
++    state.voltage = 10.5
++    monitor.evaluate()
++
++    entry = manager.dtcs[0x0562]
++    assert entry["status"] & manager.TEST_FAILED
++    assert entry["status"] & manager.PENDING_DTC
++    assert entry["status"] & manager.TEST_FAILED_SINCE_LAST_CLEAR
++    assert entry["freeze_frame"]["voltage"] == 10.5
++
++    state.voltage = 12.5
++    monitor.evaluate()
++    assert not (entry["status"] & manager.TEST_FAILED)
++    assert entry["status"] & manager.PENDING_DTC
++
++
++def test_dtc_becomes_confirmed_after_two_failed_cycles():
++    state, manager, monitor = make_monitor()
++    state.voltage = 10.5
++
++    monitor.start_operation_cycle()
++    monitor.evaluate()
++    monitor.end_operation_cycle()
++    assert not (manager.dtcs[0x0562]["status"] & manager.CONFIRMED_DTC)
++
++    monitor.start_operation_cycle()
++    monitor.evaluate()
++    monitor.end_operation_cycle()
++    assert manager.dtcs[0x0562]["status"] & manager.CONFIRMED_DTC
++
++
++def test_good_cycle_breaks_consecutive_failure_sequence():
++    state, manager, monitor = make_monitor()
++    state.voltage = 10.5
++
++    monitor.start_operation_cycle()
++    monitor.evaluate()
++    monitor.end_operation_cycle()
++
++    state.voltage = 12.5
++    monitor.start_operation_cycle()
++    monitor.evaluate()
++    monitor.end_operation_cycle()
++
++    state.voltage = 10.5
++    monitor.start_operation_cycle()
++    monitor.evaluate()
++    monitor.end_operation_cycle()
++
++    assert not (manager.dtcs[0x0562]["status"] & manager.CONFIRMED_DTC)
++
++
++def test_clear_while_fault_present_allows_detection_again():
++    state, manager, monitor = make_monitor()
++    state.voltage = 10.0
++    monitor.evaluate()
++    manager.clear_dtcs()
++    monitor.evaluate()
++
++    assert 0x0562 in manager.dtcs
++    assert monitor.get_freeze_frame(0x0562) is not None
++
++
++def test_freeze_frame_is_stored_in_dtc_record():
++    state, manager, monitor = make_monitor()
++    state.voltage = 10.2
++    monitor.evaluate()
++
++    saved = manager.dtcs[0x0562]["freeze_frame"]
++    state.voltage = 9.0
++    monitor.evaluate()
++
++    assert manager.dtcs[0x0562]["freeze_frame"] == saved
++
++
++def test_operation_cycle_api_on_simulator():
++    ecu = ECUSimulator()
++    assert ecu.start_operation_cycle() == 1
++    assert ecu.end_operation_cycle() == 1
++
++
++def test_duplicate_cycle_start_and_end_are_rejected():
++    _, _, monitor = make_monitor()
++    try:
++        monitor.end_operation_cycle()
++    except RuntimeError:
++        pass
++    else:
++        raise AssertionError("End fără start trebuia respins.")
++
++    monitor.start_operation_cycle()
++    try:
++        monitor.start_operation_cycle()
++    except RuntimeError:
++        pass
++    else:
++        raise AssertionError("Start duplicat trebuia respins.")

@@ -1,0 +1,38 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1335,13 +1335,13 @@
+             QCheckBox#ecuRpmSensorFault::indicator {
+                 width: 16px;
+                 height: 16px;
+-                border: 2px solid #9CA3AF;
++                border: 2px solid palette(mid);
+                 border-radius: 3px;
+-                background-color: #1F2937;
++                background-color: palette(base);
+             }
+             QCheckBox#ecuRpmSensorFault::indicator:checked {
+-                background-color: #0D9488;
+-                border: 2px solid #0D9488;
++                background-color: palette(highlight);
++                border: 2px solid palette(highlight);
+             }
+         """)
+ 
+@@ -1355,13 +1355,13 @@
+             QCheckBox#ecuVehicleSpeedSensorFault::indicator {
+                 width: 16px;
+                 height: 16px;
+-                border: 2px solid #9CA3AF;
++                border: 2px solid palette(mid);
+                 border-radius: 3px;
+-                background-color: #1F2937;
++                background-color: palette(base);
+             }
+             QCheckBox#ecuVehicleSpeedSensorFault::indicator:checked {
+-                background-color: #0D9488;
+-                border: 2px solid #0D9488;
++                background-color: palette(highlight);
++                border: 2px solid palette(highlight);
+             }
+         """)
+         self.rpm_sensor_fault.toggled.connect(

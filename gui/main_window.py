@@ -1310,22 +1310,80 @@ class MainWindow(QMainWindow):
         manufacturer_layout.addWidget(self.clear_dtcs_button)
 
         fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
+        fault_group.setObjectName("ecuManualSensorFaultGroup")
+        fault_group.setFlat(True)
+        fault_group.setStyleSheet("""
+            QGroupBox#ecuManualSensorFaultGroup {
+                background-color: transparent;
+                border: none;
+            }
+            QGroupBox#ecuManualSensorFaultGroup::title {
+                background-color: transparent;
+                border: none;
+            }
+        """)
+
         fault_layout = QHBoxLayout(fault_group)
+
         self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
+        self.rpm_sensor_fault.setObjectName("ecuRpmSensorFault")
+        self.rpm_sensor_fault.setStyleSheet("""
+            QCheckBox#ecuRpmSensorFault {
+                background-color: transparent;
+                border: none;
+            }
+            QCheckBox#ecuRpmSensorFault::indicator {
+                width: 16px;
+                height: 16px;
+                border: 2px solid palette(mid);
+                border-radius: 3px;
+                background-color: palette(base);
+            }
+            QCheckBox#ecuRpmSensorFault::indicator:checked {
+                background-color: #0D9488;
+                border: 2px solid #0D9488;
+            }
+        """)
+
         self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")
+        self.speed_sensor_fault.setObjectName("ecuVehicleSpeedSensorFault")
+        self.speed_sensor_fault.setStyleSheet("""
+            QCheckBox#ecuVehicleSpeedSensorFault {
+                background-color: transparent;
+                border: none;
+            }
+            QCheckBox#ecuVehicleSpeedSensorFault::indicator {
+                width: 16px;
+                height: 16px;
+                border: 2px solid palette(mid);
+                border-radius: 3px;
+                background-color: palette(base);
+            }
+            QCheckBox#ecuVehicleSpeedSensorFault::indicator:checked {
+                background-color: #0D9488;
+                border: 2px solid #0D9488;
+            }
+        """)
         self.rpm_sensor_fault.toggled.connect(
-            lambda enabled: self.ecu_simulator.set_fault_injection(
-                "rpm_sensor", enabled
+            lambda enabled: (
+                self.ecu_simulator.set_fault_injection(
+                    "rpm_sensor", enabled
+                ),
+                self.refresh_ecu_page()
             )
         )
         self.speed_sensor_fault.toggled.connect(
-            lambda enabled: self.ecu_simulator.set_fault_injection(
-                "vehicle_speed_sensor", enabled
+            lambda enabled: (
+                self.ecu_simulator.set_fault_injection(
+                    "vehicle_speed_sensor", enabled
+                ),
+                self.refresh_ecu_page()
             )
         )
         fault_layout.addWidget(self.rpm_sensor_fault)
         fault_layout.addWidget(self.speed_sensor_fault)
         dtc_layout.addWidget(fault_group)
+        self._apply_sensor_fault_checkbox_theme()
         dtc_layout.addWidget(self.dtc_table)
 
         dtc_tab_layout.addWidget(dtc_group)
@@ -5053,6 +5111,44 @@ class MainWindow(QMainWindow):
         self.settings.setValue("appearance/theme", mode)
         self.apply_theme()
 
+    def _apply_sensor_fault_checkbox_theme(self):
+        is_light = (
+            self.theme_colors["background"].lower() == "#eef2f7"
+        )
+
+        unchecked_bg = "#FFFFFF" if is_light else "#000000"
+        unchecked_border = "#64748B" if is_light else "#9CA3AF"
+        checked_color = "#3B82F6"
+
+        checkbox_styles = {
+            "ecuRpmSensorFault": self.rpm_sensor_fault
+                if hasattr(self, "rpm_sensor_fault") else None,
+            "ecuVehicleSpeedSensorFault": self.speed_sensor_fault
+                if hasattr(self, "speed_sensor_fault") else None,
+        }
+
+        for object_name, checkbox in checkbox_styles.items():
+            if checkbox is None:
+                continue
+
+            checkbox.setStyleSheet(f"""
+                QCheckBox#{object_name} {{
+                    background-color: transparent;
+                    border: none;
+                }}
+                QCheckBox#{object_name}::indicator {{
+                    width: 16px;
+                    height: 16px;
+                    border: 2px solid {unchecked_border};
+                    border-radius: 3px;
+                    background-color: {unchecked_bg};
+                }}
+                QCheckBox#{object_name}::indicator:checked {{
+                    background-color: {checked_color};
+                    border: 2px solid {checked_color};
+                }}
+            """)
+
     def apply_theme(self):
         if self.theme_mode == "Auto":
             hour = QTime.currentTime().hour()
@@ -5061,6 +5157,7 @@ class MainWindow(QMainWindow):
             theme_name = self.theme_mode.lower()
 
         self.theme_colors = THEMES[theme_name]
+        self._apply_sensor_fault_checkbox_theme()
         self.apply_styles()
 
         # Sigla originală pe Light Mode, varianta albă pe Dark Mode.

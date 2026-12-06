@@ -1,0 +1,42 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1310,15 +1310,38 @@
+         manufacturer_layout.addWidget(self.clear_dtcs_button)
+ 
+         fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
++        fault_group.setObjectName("ecuManualSensorFaultGroup")
++        fault_group.setFlat(True)
+         fault_group.setStyleSheet("""
+-            QGroupBox {
++            QGroupBox#ecuManualSensorFaultGroup {
++                background-color: transparent;
++                border: none;
++            }
++            QGroupBox#ecuManualSensorFaultGroup::title {
+                 background-color: transparent;
+                 border: none;
+             }
+         """)
++
+         fault_layout = QHBoxLayout(fault_group)
++
+         self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
++        self.rpm_sensor_fault.setObjectName("ecuRpmSensorFault")
++        self.rpm_sensor_fault.setStyleSheet("""
++            QCheckBox#ecuRpmSensorFault {
++                background-color: transparent;
++                border: none;
++            }
++        """)
++
+         self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")
++        self.speed_sensor_fault.setObjectName("ecuVehicleSpeedSensorFault")
++        self.speed_sensor_fault.setStyleSheet("""
++            QCheckBox#ecuVehicleSpeedSensorFault {
++                background-color: transparent;
++                border: none;
++            }
++        """)
+         self.rpm_sensor_fault.toggled.connect(
+             lambda enabled: self.ecu_simulator.set_fault_injection(
+                 "rpm_sensor", enabled

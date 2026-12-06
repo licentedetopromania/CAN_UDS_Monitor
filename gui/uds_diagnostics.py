@@ -3855,9 +3855,9 @@ class UDSDiagnostics(QWidget):
         QMessageBox.information(
             self,
             "Routine Control",
-            f"{routine_name}\\n\\n"
-            f"Operation: {description}\\n"
-            f"Status: {state}\\n"
+            f"{routine_name}\n\n"
+            f"Operation: {description}\n"
+            f"Status: {state}\n"
             f"Routine Status Record: {record_hex}"
         )
 

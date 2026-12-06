@@ -1,0 +1,15 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1310,6 +1310,12 @@
+         manufacturer_layout.addWidget(self.clear_dtcs_button)
+ 
+         fault_group = QGroupBox("MANUAL SENSOR FAULT INJECTION")
++        fault_group.setStyleSheet("""
++            QGroupBox {
++                background-color: transparent;
++                border: none;
++            }
++        """)
+         fault_layout = QHBoxLayout(fault_group)
+         self.rpm_sensor_fault = QCheckBox("RPM sensor failure")
+         self.speed_sensor_fault = QCheckBox("Vehicle speed sensor failure")

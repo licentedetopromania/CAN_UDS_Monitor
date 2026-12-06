@@ -1645,6 +1645,12 @@ class ECUSimulator:
     def check_fault_conditions(self):
         self.fault_monitor.evaluate()
 
+    def start_operation_cycle(self):
+        return self.fault_monitor.start_operation_cycle()
+
+    def end_operation_cycle(self):
+        return self.fault_monitor.end_operation_cycle()
+
     def set_fault_injection(self, name, enabled):
         self.fault_monitor.set_injection(name, enabled)
 

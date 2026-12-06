@@ -1,0 +1,50 @@
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -1335,6 +1335,13 @@
+             QCheckBox#ecuRpmSensorFault::indicator {
+                 width: 16px;
+                 height: 16px;
++                border: 2px solid #9CA3AF;
++                border-radius: 3px;
++                background-color: #1F2937;
++            }
++            QCheckBox#ecuRpmSensorFault::indicator:checked {
++                background-color: #0D9488;
++                border: 2px solid #0D9488;
+             }
+         """)
+ 
+@@ -1348,16 +1355,29 @@
+             QCheckBox#ecuVehicleSpeedSensorFault::indicator {
+                 width: 16px;
+                 height: 16px;
++                border: 2px solid #9CA3AF;
++                border-radius: 3px;
++                background-color: #1F2937;
++            }
++            QCheckBox#ecuVehicleSpeedSensorFault::indicator:checked {
++                background-color: #0D9488;
++                border: 2px solid #0D9488;
+             }
+         """)
+         self.rpm_sensor_fault.toggled.connect(
+-            lambda enabled: self.ecu_simulator.set_fault_injection(
+-                "rpm_sensor", enabled
++            lambda enabled: (
++                self.ecu_simulator.set_fault_injection(
++                    "rpm_sensor", enabled
++                ),
++                self.refresh_ecu_page()
+             )
+         )
+         self.speed_sensor_fault.toggled.connect(
+-            lambda enabled: self.ecu_simulator.set_fault_injection(
+-                "vehicle_speed_sensor", enabled
++            lambda enabled: (
++                self.ecu_simulator.set_fault_injection(
++                    "vehicle_speed_sensor", enabled
++                ),
++                self.refresh_ecu_page()
+             )
+         )
+         fault_layout.addWidget(self.rpm_sensor_fault)
