@@ -35,7 +35,21 @@ class ECUCANAdapter:
 
     @staticmethod
     def _log(message):
-        print(f"[ECU CAN Adapter] {message}", flush=True)
+        text = str(message)
+        lowered = text.lower()
+        error_markers = (
+            "error", "failed", "failure", "invalid",
+            "exception", "timed out",
+            "unavailable", "no response", "too short",
+            "ignored", "disabled", "not initialized",
+        )
+        is_timeout_error = (
+            "timeout" in lowered and "timeout=" not in lowered
+        )
+        if is_timeout_error or any(
+            marker in lowered for marker in error_markers
+        ):
+            print(f"[ECU CAN Adapter] {text}", flush=True)
 
     def start(self):
         if self._running.is_set():

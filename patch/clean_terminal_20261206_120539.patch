@@ -1,0 +1,176 @@
+--- a/gui/uds_diagnostics.py
++++ b/gui/uds_diagnostics.py
+@@ -5399,11 +5399,12 @@
+         QMessageBox.information(
+             self,
+             "Security Access — Seed Received",
+-            "<div style='min-width: 280px; padding: 8px;'>"
+-            "<div style='font-size: 13px; color: #888;'>SEED RECEIVED</div>"
+-            f"<div style='font-size: 25px; font-weight: bold; "
+-            f"letter-spacing: 3px; padding: 12px 0;'>{seed_hex}</div>"
+-            "<div style='font-size: 13px;'>"
++            "<div style='min-width: 250px; padding: 6px;'>"
++            "<div style='font-size: 12px; color: #888;'>SEED RECEIVED</div>"
++            f"<div style='font-size: 17px; font-weight: bold; "
++            f"letter-spacing: 1px; white-space: nowrap; "
++            f"padding: 8px 0;'>{seed_hex}</div>"
++            "<div style='font-size: 12px;'>"
+             "Select the Key Provider, then press <b>Send Key</b>."
+             "</div></div>"
+         )
+--- a/gui/main_window.py
++++ b/gui/main_window.py
+@@ -4575,12 +4575,6 @@
+                     "No hardware or backend information was reported."
+                 )
+ 
+-            print("\\n========== HARDWARE DIAGNOSTICS ==========")
+-            print(f"{'CATEGORY':<24} | {'DEVICE / BACKEND':<34} | {'STATUS':<38} | DETAILS")
+-            print("-" * 150)
+-            for category, name, status, details in terminal_rows:
+-                print(f"{category:<24} | {name:<34} | {status:<38} | {details}")
+-            print("========== END HARDWARE DIAGNOSTICS ==========\\n")
+ 
+         except Exception as error:
+             self.hardware_summary_label.setText("Hardware scan failed.")
+@@ -4894,7 +4888,7 @@
+             QWidget {{
+                 background-color: {COLORS['background']};
+                 color: {COLORS['text']};
+-                font-family: "SF Pro Text", "Helvetica Neue", Arial;
++                font-family: Arial, sans-serif;
+                 font-size: 14px;
+             }}
+ 
+--- a/gui/can_monitor.py
++++ b/gui/can_monitor.py
+@@ -1209,109 +1209,6 @@
+         manager = getattr(self.receiver_callback, '__self__', None)
+         self.v2_panel.set_manager(manager)
+ 
+-        # TEMPORARY: diagnose vertical layout changes
+-
+-        def _analytics_layout_probe(index=-1):
+-            def report(stage):
+-                intelligence = self.intelligence_panel
+-                intelligence_tabs_info = " | ".join(
+-                    f"{i}:{intelligence.tabs.tabText(i)}"
+-                    f"(h={intelligence.tabs.widget(i).height()},"
+-                    f"hint={intelligence.tabs.widget(i).sizeHint().height()},"
+-                    f"min={intelligence.tabs.widget(i).minimumHeight()},"
+-                    f"max={intelligence.tabs.widget(i).maximumHeight()})"
+-                    for i in range(intelligence.tabs.count())
+-                )
+-                print(
+-                    f"[INTELLIGENCE PAGES {stage}] "
+-                    f"current={intelligence.tabs.currentIndex()} "
+-                    f"tabsHint={intelligence.tabs.sizeHint().height()} "
+-                    f"pages=[{intelligence_tabs_info}]",
+-                    flush=True
+-                )
+-                analytics = self.v2_panel
+-                table = intelligence.tabs.currentWidget()
+-
+-                parent = self.parentWidget()
+-                scroll = None
+-                while parent is not None:
+-                    if isinstance(parent, QScrollArea):
+-                        scroll = parent
+-                        break
+-                    parent = parent.parentWidget()
+-
+-                scroll_info = (
+-                    f"scroll={scroll.height()} "
+-                    f"scrollHint={scroll.sizeHint().height()} "
+-                    f"scrollViewport={scroll.viewport().height()} "
+-                    f"scrollContent={scroll.widget().height()}"
+-                    if scroll is not None else "scroll=NOT_FOUND"
+-                )
+-
+-                area = self.analytics_scroll
+-                content = self.analytics_content
+-                items_info = " | ".join(
+-                    f"{i}:{widget.__class__.__name__}"
+-                    f"(h={widget.height()},hint={widget.sizeHint().height()})"
+-                    for i in range(self.analytics_layout.count())
+-                    for layout_item in [self.analytics_layout.itemAt(i)]
+-                    for widget in [layout_item.widget()]
+-                    if widget is not None
+-                )
+-                container_info = (
+-                    f"scroll={area.height()} "
+-                    f"viewport={area.viewport().height()} "
+-                    f"scrollValue={area.verticalScrollBar().value()} "
+-                    f"scrollMax={area.verticalScrollBar().maximum()} "
+-                    f"content={content.height()} "
+-                    f"contentHint={content.sizeHint().height()} "
+-                    f"layoutHint={self.analytics_layout.sizeHint().height()} "
+-                    f"layoutGeom={self.analytics_layout.geometry().height()} "
+-                    f"items=[{items_info}]"
+-                )
+-                print(
+-                    f"[ANALYTICS CONTAINER {stage}] {container_info}",
+-                    flush=True
+-                )
+-                children_info = " | ".join(
+-                    (
+-                        f"{i}:{traffic_layout.itemAt(i).widget().__class__.__name__}"
+-                        f"(h={traffic_layout.itemAt(i).widget().height()},"
+-                        f"hint={traffic_layout.itemAt(i).widget().sizeHint().height()},"
+-                        f"min={traffic_layout.itemAt(i).widget().minimumHeight()},"
+-                        f"max={traffic_layout.itemAt(i).widget().maximumHeight()})"
+-                    )
+-                    for i in range(traffic_layout.count())
+-                    if traffic_layout.itemAt(i).widget() is not None
+-                )
+-
+-                print(
+-                    f"[TRAFFIC CHILDREN {stage}] {children_info}",
+-                    flush=True
+-                )
+-
+-                print(
+-                    f"[PANEL HEIGHTS {stage}] "
+-                    f"intelligence={intelligence.height()} "
+-                    f"intelligenceHint={intelligence.sizeHint().height()} "
+-                    f"intelligenceTabs={intelligence.tabs.height()} "
+-                    f"table={table.height()} "
+-                    f"analytics={analytics.height()} "
+-                    f"analyticsHint={analytics.sizeHint().height()} "
+-                    f"analyticsTabs={analytics.tabs.height()} "
+-                    f"trafficGroup={traffic_group.height()} "
+-                    f"trafficGroupHint={traffic_group.sizeHint().height()} "
+-                    f"intelligenceMin={intelligence.minimumHeight()} "
+-                    f"intelligenceMax={intelligence.maximumHeight()} "
+-                    f"{scroll_info}",
+-                    flush=True
+-                )
+-
+-            report("NOW")
+-            QTimer.singleShot(150, lambda: report("150MS"))
+-
+-        self.v2_panel.tabs.currentChanged.connect(_analytics_layout_probe)
+-        QTimer.singleShot(500, _analytics_layout_probe)
+         self.analytics_layout.addWidget(self.v2_panel)
+         self.can_tools_panel = CANMonitorToolsPanel(self)
+         self.advanced_tools_layout.addWidget(self.can_tools_panel)
+--- a/ecu/ecu_can_adapter.py
++++ b/ecu/ecu_can_adapter.py
+@@ -35,7 +35,16 @@
+ 
+     @staticmethod
+     def _log(message):
+-        print(f"[ECU CAN Adapter] {message}", flush=True)
++        text = str(message)
++        lowered = text.lower()
++        error_markers = (
++            "error", "failed", "failure", "invalid",
++            "exception", "timeout", "timed out",
++            "unavailable", "no response", "too short",
++            "ignored", "disabled", "not initialized",
++        )
++        if any(marker in lowered for marker in error_markers):
++            print(f"[ECU CAN Adapter] {text}", flush=True)
+ 
+     def start(self):
+         if self._running.is_set():

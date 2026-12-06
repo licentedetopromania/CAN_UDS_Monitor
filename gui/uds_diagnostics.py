@@ -5395,12 +5395,18 @@ class UDSDiagnostics(QWidget):
             f"{self.security_seed.hex(' ').upper()}"
         )
 
+        seed_hex = self.security_seed.hex(" ").upper()
         QMessageBox.information(
             self,
-            "Security Access",
-            "Seed received successfully.\\n"
-            f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
-            "Select the key provider and press Send Key."
+            "Security Access — Seed Received",
+            "<div style='min-width: 250px; padding: 6px;'>"
+            "<div style='font-size: 12px; color: #888;'>SEED RECEIVED</div>"
+            f"<div style='font-size: 17px; font-weight: bold; "
+            f"letter-spacing: 1px; white-space: nowrap; "
+            f"padding: 8px 0;'>{seed_hex}</div>"
+            "<div style='font-size: 12px;'>"
+            "Select the Key Provider, then press <b>Send Key</b>."
+            "</div></div>"
         )
     def send_security_key(self):
         if self.security_seed is None:

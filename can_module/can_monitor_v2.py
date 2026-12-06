@@ -144,27 +144,6 @@ class CANMonitorV2Panel(QWidget):
         self.tabs.tabBar().installEventFilter(self)
         self.tabs.currentChanged.connect(self._restore_analytics_scroll)
 
-        def report_analytics_geometry(index):
-            page = self.tabs.widget(index)
-
-            def report():
-                print(
-                    f"[CAN ANALYTICS] tab={self.tabs.tabText(index)} "
-                    f"panel={self.height()} "
-                    f"tabs={self.tabs.height()} "
-                    f"page={page.height()} "
-                    f"pageHint={page.sizeHint().height()} "
-                    f"pageMin={page.minimumHeight()}",
-                    flush=True
-                )
-
-            QTimer.singleShot(0, report)
-
-        self.tabs.currentChanged.connect(report_analytics_geometry)
-        QTimer.singleShot(
-            500,
-            lambda: report_analytics_geometry(self.tabs.currentIndex())
-        )
 
 
 

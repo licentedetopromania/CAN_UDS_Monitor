@@ -4575,12 +4575,6 @@ class MainWindow(QMainWindow):
                     "No hardware or backend information was reported."
                 )
 
-            print("\\n========== HARDWARE DIAGNOSTICS ==========")
-            print(f"{'CATEGORY':<24} | {'DEVICE / BACKEND':<34} | {'STATUS':<38} | DETAILS")
-            print("-" * 150)
-            for category, name, status, details in terminal_rows:
-                print(f"{category:<24} | {name:<34} | {status:<38} | {details}")
-            print("========== END HARDWARE DIAGNOSTICS ==========\\n")
 
         except Exception as error:
             self.hardware_summary_label.setText("Hardware scan failed.")
@@ -4894,7 +4888,7 @@ class MainWindow(QMainWindow):
             QWidget {{
                 background-color: {COLORS['background']};
                 color: {COLORS['text']};
-                font-family: "SF Pro Text", "Helvetica Neue", Arial;
+                font-family: Arial, sans-serif;
                 font-size: 14px;
             }}
 

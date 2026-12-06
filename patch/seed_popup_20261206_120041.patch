@@ -1,0 +1,24 @@
+--- gui/uds_diagnostics.py
++++ gui/uds_diagnostics.py
+@@ -5395,12 +5395,17 @@
+             f"{self.security_seed.hex(' ').upper()}"
+         )
+ 
++        seed_hex = self.security_seed.hex(" ").upper()
+         QMessageBox.information(
+             self,
+-            "Security Access",
+-            "Seed received successfully.\\n"
+-            f"Seed: {self.security_seed.hex(' ').upper()}\\n\\n"
+-            "Select the key provider and press Send Key."
++            "Security Access — Seed Received",
++            "<div style='min-width: 280px; padding: 8px;'>"
++            "<div style='font-size: 13px; color: #888;'>SEED RECEIVED</div>"
++            f"<div style='font-size: 25px; font-weight: bold; "
++            f"letter-spacing: 3px; padding: 12px 0;'>{seed_hex}</div>"
++            "<div style='font-size: 13px;'>"
++            "Select the Key Provider, then press <b>Send Key</b>."
++            "</div></div>"
+         )
+     def send_security_key(self):
+         if self.security_seed is None:

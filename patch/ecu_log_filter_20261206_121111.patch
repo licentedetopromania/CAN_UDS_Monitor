@@ -1,0 +1,21 @@
+--- a/ecu/ecu_can_adapter.py
++++ b/ecu/ecu_can_adapter.py
+@@ -39,11 +39,16 @@
+         lowered = text.lower()
+         error_markers = (
+             "error", "failed", "failure", "invalid",
+-            "exception", "timeout", "timed out",
++            "exception", "timed out",
+             "unavailable", "no response", "too short",
+             "ignored", "disabled", "not initialized",
+         )
+-        if any(marker in lowered for marker in error_markers):
++        is_timeout_error = (
++            "timeout" in lowered and "timeout=" not in lowered
++        )
++        if is_timeout_error or any(
++            marker in lowered for marker in error_markers
++        ):
+             print(f"[ECU CAN Adapter] {text}", flush=True)
+ 
+     def start(self):
